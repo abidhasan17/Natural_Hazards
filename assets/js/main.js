@@ -38,12 +38,11 @@ async function go() {
     const module = await import(`./pages/${page}.js`);
     if (mine !== visit) return;
     const room = el("div");
-    view.replaceChildren(room);
+    view.replaceChildren(room); if (name) scrollTo(0, 0);                            // now, not when all is built: someone may have scrolled by then
     await module.default(room, hit?.[0]?.[1]);
     if (mine !== visit) return;
     const head = view.querySelector("h1")?.textContent;
     document.title = page === "hazards" || !head ? "Natural Hazards Record" : `${head}${page === "storm" ? " " + (view.querySelector("[data-year]")?.dataset.year ?? "") : ""} | Natural Hazards Record`;
-    if (name) scrollTo(0, 0);
   } catch (err) {
     if (mine !== visit) return;
     console.error(err);
