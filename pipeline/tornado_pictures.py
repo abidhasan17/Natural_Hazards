@@ -91,7 +91,7 @@ def main():
                     Image.fromarray(satellite(box, day)).save(p, quality=72, method=5)
                     print(p.name, p.stat().st_size // 1000, "kB", flush=True)
             entry |= {"label": r["after"], "before": {"file": f"assets/img/tornado/{stem}-before.webp", "label": r["before"]},
-                      "credit": f"Contains modified Copernicus Sentinel data {r['before'][:4]} and {r['after'][:4]}. Sentinel-2, 10 m.", "source": "https://registry.opendata.aws/sentinel-2-l2a-cogs/"}
+                      "credit": f"Contains modified Copernicus Sentinel data {' and '.join(sorted({r['before'][:4], r['after'][:4]}))}. Sentinel-2, 10 m.", "source": "https://registry.opendata.aws/sentinel-2-l2a-cogs/"}
         index.setdefault(number[r["tornado"]], []).append(entry)
     write_json(DATA / "tornado-images.json", index)
     print(sum(map(len, index.values())), "pictures for", len(index), "tornadoes")

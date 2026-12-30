@@ -16,10 +16,11 @@ Two hazards are open: **hurricanes** worldwide since 1842 and **tornadoes** in t
 
 - **Every tornado since 1950.** More than 74,000, by year, state and rating, and the season moving across the country month by month.
 - **Day page.** An outbreak played on a map, with what the weather offices wrote.
-- **Tornado page.** Track by county, a model wind field that travels with the tornado, and the gust, direction and pressure at any spot, with three vortex models you can adjust. Survey text, victims by place, losses.
+- **Tornado page.** The track (for most recent tornadoes the line the surveyors drew), a model wind field that travels with it, and the gust, direction and pressure at any spot, with three vortex models you can adjust. Survey text, victims by place, losses.
+- **Damage points.** Every building and tree the National Weather Service surveyed, with its degree of damage, wind and photo, beside the gust the model has at the same place. Saved as CSV.
 - **Radar.** For tornadoes since 1991 the page reads the original NEXRAD files from NOAA's archive in your browser: velocity, reflectivity and debris, scan by scan, with the rotation measured at the tornado.
 - **Pictures.** Aerial photos and satellite pairs of the damage path, and every clear Landsat and Sentinel-2 pass since 2013.
-- **A tornado passes a house.** The wind model drawn from the ground at true scale. Parts of the house fail at the winds of the Enhanced Fujita scale.
+- **A tornado passes a house.** The wind model drawn from the ground at true scale. Parts of the house fail at the winds of the Enhanced Fujita scale, listed beside the winds surveyors gave for 37,867 real houses.
 
 **Check a site** lists every hurricane or tornado that came near a place, and how often that happens.
 
@@ -61,12 +62,13 @@ Tornadoes:
 
 ```bash
 python pipeline/tornado_events.py       # NOAA Storm Events, about 700 MB read
-python pipeline/tornadoes.py            # joins it with the Storm Prediction Center list
+python pipeline/tornado_survey.py       # how surveyors used the Enhanced Fujita scale
+python pipeline/tornadoes.py            # joins Storm Events, the Storm Prediction Center list and the surveyed track lines
 python pipeline/tornado_losses.py       # outbreak costs and insured losses
 python pipeline/tornado_pictures.py     # aerial crops and satellite pairs
 ```
 
-To refresh the tracks, delete `raw/ibtracs.ALL.v04r01.csv` and run `tracks.py` again. To refresh the tornadoes, run `tornado_events.py` and `tornadoes.py` again.
+To refresh the tracks, delete `raw/ibtracs.ALL.v04r01.csv` and run `tracks.py` again. To refresh the tornadoes, delete `raw/spc_tornadoes.csv` and `raw/dat_lines.json` and run the first four tornado scripts again. Once a year the Storm Prediction Center adds a year to its file name; change it at the top of `tornadoes.py`.
 
 | Folder | What it holds |
 |---|---|
@@ -88,6 +90,7 @@ Add the source to `pipeline/curated/refs.csv` (tornadoes: `tornado_refs.csv`), t
 | Hurricane tracks, winds, pressures, radii | IBTrACS v04r01, NOAA NCEI, [doi:10.25921/82ty-9e16](https://doi.org/10.25921/82ty-9e16) | public, please cite |
 | Tornado tracks and ratings | NOAA Storm Prediction Center, [Severe Weather Database](https://www.spc.noaa.gov/wcm/) | public domain |
 | Survey texts, damage, victims | NOAA NCEI, [Storm Events Database](https://www.ncei.noaa.gov/products/storm-events-database) | public domain |
+| Surveyed track lines, damage points, photos | NOAA National Weather Service, [Damage Assessment Toolkit](https://services.dat.noaa.gov/arcgis/rest/services/nws_damageassessmenttoolkit/DamageViewer/FeatureServer), points and photos read live | public domain, preliminary data |
 | Radar | NEXRAD Level II, [doi:10.7289/V5W9574V](https://doi.org/10.7289/V5W9574V), read live from the archive on AWS | open, please cite |
 | Infrared pictures | GridSat-B1 CDR, NOAA NCEI, [doi:10.7289/V59P2ZKR](https://doi.org/10.7289/V59P2ZKR) | no constraints |
 | True-color and 30 m pictures | NASA GIBS, loaded live | open, acknowledged on the site |
@@ -116,8 +119,10 @@ The full reference list, with the papers behind the wind models, is on the site'
 **Tornadoes**
 
 - A rating is an estimate of the wind from the damage. Over open country it is often too low.
-- The two NOAA files are joined tornado by tornado. Where both have a tornado, the deaths agree in 99.95% of cases.
+- The two NOAA files are joined tornado by tornado. Where both have a tornado, the deaths agree in 99.98% of cases and the ratings in 99.9%.
+- For more than 10,800 tornadoes since 2007 the track is the line the surveyors drew. The other tracks are straight lines between the points on record.
 - Storm Events holds wrong positions for several hundred tornadoes of 2001 and 2003 to 2006, and misses many of 1993 to 1995. The Storm Prediction Center list is used for those.
-- The wind on tornado pages is a round model vortex made to fit the rating, the forward speed and the path width. The core radius, the fading of the forward speed outside the core and the place of the center are assumptions. Do not use it for design.
+- The wind on tornado pages is a round model vortex made to fit the rating, the forward speed and the path width. The core radius, the fading of the forward speed outside the core and the place of the center are assumptions. Tested on 9,933 surveyed damage points of 168 random tornadoes since 2014 (EF1 or stronger, 3 miles or longer), it is 2 mph too high in the middle, misses a point by 21 mph on average, and has 58% of them within 20 mph. Within one tornado it hardly tells which points were hit harder (correlation 0.17). Do not use it for design.
+- Which tornado a damage point belongs to is decided here: the nearest path of that day.
 - The radar reader was compared with Py-ART on nine files from 1991 to 2026: every gate is identical, and more than 99.9% of velocities are unfolded the same way.
 - 27.4% of the tornadoes of 1950 to 2005 came at night, with 39.8% of the deaths. Ashley and others (2008) found 27.3% and 39.3%.

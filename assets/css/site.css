@@ -275,6 +275,8 @@ details > summary:hover { text-decoration: underline; text-underline-offset: 0.2
 .shots figure.third { grid-column: span 4; }
 .shots figcaption { font-family: var(--text); font-size: 0.92rem; line-height: 1.5; margin-top: 8px; }
 .shots figcaption b { font-family: var(--sign); font-weight: 700; font-size: 1rem; }
+.shots .hold { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; border: 1.5px dashed var(--ink); background: var(--shoal); color: var(--ink); font: 500 0.98rem var(--sign); cursor: pointer; }
+.shots .hold:hover { border-style: solid; }
 .shots .credit { display: block; color: var(--muted); font-size: 0.86rem; }
 .ir { position: relative; aspect-ratio: 1; background: light-dark(#dfe5e7, #1c282d); }
 .ir canvas { width: 100%; height: 100%; }
@@ -301,6 +303,7 @@ details > summary:hover { text-decoration: underline; text-underline-offset: 0.2
 .refs { font-family: var(--text); font-size: 0.93rem; line-height: 1.5; padding-left: 1.3em; max-width: 92ch; }
 .refs li + li { margin-top: 5px; }
 .refs a, .prose a, code { overflow-wrap: anywhere; }
+.prose, .note, figcaption { overflow-wrap: break-word; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: 14px; }
 
 @media (max-width: 1000px) {

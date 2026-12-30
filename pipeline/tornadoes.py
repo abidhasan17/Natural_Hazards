@@ -11,10 +11,12 @@ Backbone: the Storm Prediction Center list. Text, damage by county, end times an
 come from Storm Events. The two are joined in tornado_link.py.
 """
 import csv
+import hashlib
 import json
 import re
 import sys
 from collections import Counter
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -22,8 +24,9 @@ import pandas as pd
 from common import CURATED, DATA, RAW, download, write_json
 from geography import atlas, polygons
 from tornado_link import KM, chain, km, link, tidy_rows, utc_offset
+from tornado_survey import surveyed
 
-SPC = "https://www.spc.noaa.gov/wcm/data/1950-2024_actual_tornadoes.csv"
+SPC = "https://www.spc.noaa.gov/wcm/data/1950-2025_actual_tornadoes.csv"
 EPOCH = pd.Timestamp("1950-01-01")
 EF_FROM = pd.Timestamp("2007-02-01 06:00")                    # the Enhanced Fujita scale took over that day
 # Lowest wind of each class in mph, Fujita and Enhanced Fujita (3-second gust).
@@ -31,14 +34,60 @@ EF = [65, 86, 111, 136, 166, 201, 400]
 UNIT = {"": 1, "K": 1e3, "M": 1e6, "B": 1e9}
 
 
+# Before 1996 damage is a class. Storm Events writes each class as one amount near its middle; so does this.
+LOSS_CLASS = {1: 30, 2: 250, 3: 2500, 4: 25e3, 5: 250e3, 6: 2.5e6, 7: 25e6, 8: 250e6, 9: 2.5e9}
+
+
 def spc_list():
-    s = pd.read_csv(download(SPC, RAW / "spc_tornadoes.csv"), low_memory=False)
-    s["b"] = pd.to_datetime(s["date"] + " " + s["time"]) + pd.Timedelta(hours=6)      # all times are CST
+    s = pd.read_csv(download(SPC, RAW / "spc_tornadoes.csv"), low_memory=False, dtype={"om": str})
+    # Times are CST. Code 9 is GMT; code 6 is not explained, but only states on Mountain time have it.
+    shift = pd.to_timedelta(s["tz"].map({6: 7, 9: 0}).fillna(6), unit="h")
+    s["b"] = pd.to_datetime(s["date"] + " " + s["time"]) + shift
+    s["e"] = pd.to_datetime(s["edat"] + " " + s["etime"], errors="coerce") + shift
     s["mag"] = pd.to_numeric(s["mag"], errors="coerce").fillna(-9).astype(int)
     none = s["elat"] == 0
     s.loc[none, "elat"], s.loc[none, "elon"] = s["slat"], s["slon"]
     s["fc"] = s["fc"].astype(str).str.upper().isin(["1", "TRUE"])
+    s["usd"] = np.where(s["yr"] < 1996, s["loss"].map(LOSS_CLASS), s["loss"] * np.where(s["yr"] < 2007, 1e6, 1))      # millions until 2006, then dollars
+    s["usd"] = s["usd"].fillna(0)
+    s = rejoin(s)
+    # A number for every tornado of a year. Until 2006 the official one, since then its place in the year,
+    # because the official one became a date. Three old numbers were given out twice.
+    old = s["yr"] < 2007
+    s.loc[old, "no"] = pd.to_numeric(s.loc[old, "om"]) + 500_000 * s[old].duplicated(["yr", "om"])
+    s.loc[~old, "no"] = s[~old].sort_values("om").groupby("yr").cumcount() + 1
+    s["om"] = s["no"].astype(int)
     return s
+
+
+def rejoin(s):
+    """
+    Since 2007 the list has some tornadoes in two lines, cut at a county line. Lines are put back together
+    where one begins within 300 m and a minute of the end of another in the next county. In 9 of 10 of
+    these the survey text says that the tornado crossed; in the other close pairs it mostly does not.
+    """
+    n = s.assign(i=s.index)[s["yr"] >= 2007][["i", "date", "stf", "f1", "slat", "slon", "elat", "elon", "b", "e"]]
+    p = n.merge(n, on="date", suffixes=("", "2"))
+    km = np.hypot((p["slat2"] - p["elat"]) * 111.2, (p["slon2"] - p["elon"]) * 111.2 * np.cos(np.radians(p["elat"])))
+    p = p[(p["i"] != p["i2"]) & (km < 0.3) & ((p["b2"] - p["e"]).abs() <= pd.Timedelta(minutes=1)) & ((p["stf"] != p["stf2"]) | (p["f1"] != p["f12"]))]
+    head = {}
+    for q in p.sort_values("b").itertuples():
+        a, b = head.get(q.i, q.i), q.i2
+        if a == b or b in head:
+            continue
+        for k in ("len", "inj", "fat", "usd"):
+            s.loc[a, k] += s.loc[b, k]
+        for k in ("wid", "mag"):
+            s.loc[a, k] = max(s.loc[a, k], s.loc[b, k])
+        for k in ("elat", "elon", "e"):
+            s.loc[a, k] = s.loc[b, k]
+        s.loc[a, "ns"] = s.loc[a, "ns"] + (s.loc[a, "stf"] != s.loc[b, "stf"])
+        spare = [k for k in ("f2", "f3", "f4") if not s.loc[a, k]]
+        if spare and s.loc[a, "stf"] == s.loc[b, "stf"]:
+            s.loc[a, spare[0]] = s.loc[b, "f1"]
+        head[b] = a
+    print(len(s), "lines in the SPC list,", len(head), "rejoined at a county line")
+    return s.drop(index=list(head)).reset_index(drop=True)
 
 
 # ---- names ----------------------------------------------------------------------------------
@@ -205,7 +254,10 @@ def one(g, t, county):
     b = t.b if t is not None else g[0]["b"]
     if g and t is not None and abs((g[0]["b"] - t.b).total_seconds()) < 900:
         b = g[0]["b"]
-    dur = max(0, round((max(q["e"] for q in g) - g[0]["b"]).total_seconds() / 60)) if g and b.year >= 1996 else 0
+    if g and b.year >= 1996:
+        dur = max(0, round((max(q["e"] for q in g) - g[0]["b"]).total_seconds() / 60))
+    else:
+        dur = max(0, round((t.e - t.b).total_seconds() / 60)) if not g and t.e == t.e and t.e - t.b < pd.Timedelta(hours=6) else 0
     length = float(t.len) if t is not None else sum(q["len"] for q in g if q["len"] == q["len"])
     if t is not None:
         start, end = (float(t.slat), float(t.slon)), (float(t.elat), float(t.elon))
@@ -224,12 +276,18 @@ def one(g, t, county):
         fips = pieces[0]["sf"] * 1000 + pieces[0]["cf"]
     else:
         fips = int(t.stf) * 1000 + int(t.f1) if t is not None and t.f1 > 0 else states[0] * 1000
-    top = max(int(t.mag) if t is not None else max(p["r"] for p in pieces), -1)
+    best = max((p["r"] for p in pieces), default=-1)
+    top = max(int(t.mag), -1) if t is not None else best
+    # The list gives a few tornadoes the rating of their first county (St. Louis 2025). A tornado has the highest
+    # rating along its path, so take that where the counties add up to the length in the list.
+    if t is not None and g and b >= EF_FROM and abs(sum(p["len"] for p in pieces) - length) <= 0.1 * length + 0.2:
+        top = max(top, best)
     return {"id": int(g[0]["EVENT_ID"]) if g else -(int(t.yr) * 10 ** 6 + int(t.om)), "om": int(t.om) if t is not None else None, "b": b, "dur": dur, "r": top, "ef": b >= EF_FROM,
             "guess": bool(t is not None and t.fc), "len": length, "wid": int(t.wid) if t is not None else max(p["wid"] for p in pieces),
             "dead": int(t.fat) if t is not None else sum(p["dead"] for p in pieces), "hurt": int(t.inj) if t is not None else sum(p["hurt"] for p in pieces),
-            "usd": together("usd", pieces, b.year), "crop": together("crop", pieces, b.year), "mph": max([p["mph"] for p in pieces if p["r"] == top], default=0),
+            "usd": together("usd", pieces, b.year) if g else round(t.usd), "crop": together("crop", pieces, b.year), "mph": max([p["mph"] for p in pieces if p["r"] == top], default=0),
             "zone": utc_offset(g[0]["CZ_TIMEZONE"].strip()) if g and b.year >= 1996 else -6, "path": track(g, start, end, length), "states": states, "fips": fips, "pieces": pieces,
+            "ends": [((q["la"], q["lo"]), (q["lb"], q["lp"]), q["b"], int(q["r"]) if q["r"] == q["r"] else -1, float(q["len"])) for q in g if q["la"] == q["la"] and q["lb"] == q["lb"]],
             "ep": g[0]["EPISODE_ID"] if g else "", "wfo": g[0]["WFO"].strip() if g else "", "rows": [q["EVENT_ID"] for q in g]}
 
 
@@ -304,7 +362,9 @@ def write(made, episodes, county):
             if m["b"].year != year:
                 continue
             died = sum((where.get(e, Counter()) for e in m["rows"]), Counter())
-            e = {"id": m["id"], "path": [[round(a, 4), round(o, 4)] for a, o in m["path"]], "z": m["zone"]}
+            e = {"id": m["id"], "path": [[round(a, 5 if "survey" in m else 4), round(o, 5 if "survey" in m else 4)] for a, o in m["path"]], "z": m["zone"]}
+            if "survey" in m:
+                e["line"] = m["survey"]
             if m["pieces"]:
                 e["in"] = [{k: v for k, v in p.items() if v or k in ("r", "b", "e")} for p in m["pieces"]]
             if m["ep"]:
@@ -322,10 +382,12 @@ def write(made, episodes, county):
 
 
 def linked(spc):
-    """Storm Events rows with the tornado each belongs to. Kept in raw/ until an input changes."""
-    source, kept = RAW / "tornado_rows.parquet", RAW / "tornado_linked.parquet"
-    inputs = [source, RAW / "spc_tornadoes.csv"]
-    if kept.exists() and kept.stat().st_mtime > max(p.stat().st_mtime for p in inputs):
+    """Storm Events rows with the tornado each belongs to. Kept in raw/ under a name made from everything that goes in."""
+    source, code = RAW / "tornado_rows.parquet", Path(__file__).with_name("tornado_link.py")
+    inputs = pd.util.hash_pandas_object(spc[["yr", "om", "b", "mag", "inj", "fat", "slat", "slon", "elat", "elon", "len", "wid", "stf", "ns", "f1", "f2", "f3", "f4"]]).to_numpy().tobytes()
+    key = hashlib.sha1(inputs + code.read_bytes() + str(source.stat().st_mtime_ns).encode()).hexdigest()[:12]
+    kept = RAW / f"tornado_linked-{key}.parquet"
+    if kept.exists():
         return pd.read_parquet(kept)
     rows = link(tidy_rows(source), spc)
     # Leftover rows before the SPC list ends still need chains of their own.
@@ -335,11 +397,28 @@ def linked(spc):
     return rows
 
 
+def fill_winds(made):
+    """The survey text states the wind of about half the tornadoes. Where it does not, the survey line may."""
+    n = 0
+    for m in made:
+        v, r = m.get("said", 0), m["r"]
+        if not v or r < 0 or not EF[r] <= v < EF[r + 1] or m["mph"]:
+            continue
+        m["mph"], n = v, n + 1
+        best = [p for p in m["pieces"] if p["r"] == r]
+        if best:
+            max(best, key=lambda p: p["len"])["mph"] = v
+    print(n, "winds from survey lines")
+
+
 def main():
     spc = spc_list()
     rows, county = linked(spc), Counties()
     episodes = rows[rows["EPISODE_NARRATIVE"] != ""].drop_duplicates("EPISODE_ID").set_index("EPISODE_ID")["EPISODE_NARRATIVE"].to_dict()
-    write(build(rows, spc, county), episodes, county)
+    made = build(rows, spc, county)
+    surveyed(made)
+    fill_winds(made)
+    write(made, episodes, county)
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ import { MPH, RHO } from "../twister.js";
 
 /**
  * One- and two-family residences (damage indicator 2, FR12): expected wind, lower and upper bound, mph.
- * After the EF scale report, Texas Tech University 2006. NOT YET compared with the printed table: only degrees 4, 7 and 8 are confirmed.
+ * From the EF scale report, Texas Tech University 2006, revision 2, page A-3; all thirty winds compared with the printed table.
  */
 export const FR12 = [
   ["Threshold of visible damage", 65, 53, 80], ["Some roof cover, gutters and siding lost", 79, 63, 97], ["Glass broken in doors and windows", 96, 79, 114],

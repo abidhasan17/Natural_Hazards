@@ -4,9 +4,10 @@ Put whole tornadoes back together.
 NOAA Storm Events has one row per county. The Storm Prediction Center (SPC) list has one row per
 tornado, better coordinates before 2007, and no text. link() joins the two:
 
-  1. Rows that follow each other end to end are chained.
-  2. Chains are matched to SPC tornadoes on start, time, length, width, rating, deaths, injuries.
-  3. Loose rows go to the tornado whose line they lie on, if its length still has room for them.
+  1. A row that says the same as an SPC line (minute, place, length, rating) is that tornado.
+  2. The other rows are chained where one county's piece ends and the next begins.
+  3. Chains are matched to SPC tornadoes on start, time, length, width, rating, deaths, injuries.
+  4. Loose rows go to the tornado whose line they lie on, if its length still has room for them.
 
 Years the SPC list does not cover yet use the chains alone.
 """
@@ -77,7 +78,8 @@ def chain(g):
         gap = km(lb[i], lp[i], la, lo)
         if timed:
             wait = np.abs(b - e[i])
-            ok = ((gap <= 1.0) & (wait <= 12)) | ((gap <= 7) & (wait <= 1) & (county != county[i]) & (b > b[i]))
+            # Storm Events cuts a tornado only at county lines, so two rows of one county are two tornadoes.
+            ok = (county != county[i]) & (((gap <= 1.0) & (wait <= 12)) | ((gap <= 7) & (wait <= 1) & (b > b[i])))
         else:
             wait = b - b[i]
             ok = (gap <= 2.6) & (wait >= 0) & (wait <= 35 + L[i] * 1.609 / 0.6) & ((r == r[i]) | np.isnan(r) | np.isnan(r[i]))
@@ -105,25 +107,47 @@ def soft(x, scale, most):
     return np.minimum(np.abs(x) / scale, most)
 
 
+def twins(g, q):
+    """Rows and SPC lines that say the same, one to one. Returns the line of every row, or -1."""
+    gb, sb, own = minutes(g["b"]), minutes(q["b"]), np.full(len(g), -1)
+    la, lo, length, r, sf, cf = (g[k].to_numpy("f8") for k in ("la", "lo", "len", "r", "sf", "cf"))
+    hits = []
+    for i, t in enumerate(q.itertuples()):
+        k = np.where((np.abs(gb - sb[i]) <= 2) & (sf == t.stf) & (cf == t.f1) & (np.abs(length - t.len) <= 0.02 + 0.01 * t.len) & ((r == t.mag) | (np.isnan(r) & (t.mag < 0))))[0]
+        hits += [(i, j) for j in k if km(la[j], lo[j], t.slat, t.slon) < 1]
+    lines, rows = [i for i, _ in hits], [j for _, j in hits]
+    for i, j in hits:
+        if lines.count(i) == 1 and rows.count(j) == 1:
+            own[j] = i
+    return own
+
+
 def match(g, q):
     """Owner (row number in q) of every Storm Events row of one year, or -1."""
-    g = g.assign(c=chain(g))
+    same, name = twins(g, q), np.arange(len(g))
+    free = np.where(same < 0)[0]
+    name[free] = free[chain(g.iloc[free].reset_index(drop=True))]      # a twin is a chain of its own
+    g = g.assign(c=name)
     f = g.sort_values(["c", "b"]).groupby("c").agg(b=("b", "first"), la=("la", "first"), lo=("lo", "first"), len=("len", "sum"), wid=("wid", "max"),
                                                     r=("r", "max"), dead=("dead", "sum"), hurt=("hurt", "sum"), sf=("sf", "first"), cf=("cf", "first"))
     cb, sb = minutes(f["b"]), minutes(q["b"])
-    owner = {}
-    room = q["len"].to_numpy(copy=True)
+    place = {c: k for k, c in enumerate(f.index)}
+    owner = {place[name[j]]: same[j] for j in np.where(same >= 0)[0]}
+    used, room = set(owner.values()), q["len"].to_numpy(copy=True)
+    for j, i in owner.items():
+        room[i] -= f["len"].iloc[j]
     pairs = []
+    la, lo, length, wid, rate, dead, hurt, sf, cf = (f[k].to_numpy("f8") for k in ("la", "lo", "len", "wid", "r", "dead", "hurt", "sf", "cf"))
     for i, t in enumerate(q.itertuples()):
-        dt = cb - sb[i]
-        near = np.nan_to_num(km(f["la"].to_numpy(), f["lo"].to_numpy(), t.slat, t.slon), nan=30)
-        county = ((f["sf"] == t.stf) & f["cf"].isin([t.f1, t.f2, t.f3, t.f4])).to_numpy() if t.ns == 1 else np.zeros(len(f), bool)
-        ok = (np.abs(dt) <= 75) & ((near <= 25) | county) | (np.abs(dt) <= 1500) & county
-        fail = (f["r"] != t.mag) & f["r"].notna() & (t.mag >= 0)
-        cost = soft(near, 2, 6) + soft(dt, 6, 9) + soft(f["len"] - t.len, 0.3 + 0.08 * t.len, 5) + soft(f["wid"] - t.wid, 15 + 0.15 * t.wid, 3) \
-            + 3 * fail + soft(f["dead"] - t.fat, 1, 4) + soft(f["hurt"] - t.inj, 1 + 0.2 * t.inj, 3) + 1.0 * ~county
-        pairs += [(cost.iloc[j], i, j) for j in np.where(ok & (cost.to_numpy() < 17))[0]]
-    used = set()
+        k = np.where(np.abs(cb - sb[i]) <= 1500)[0]             # candidates: chains within a day
+        dt = cb[k] - sb[i]
+        near = np.nan_to_num(km(la[k], lo[k], t.slat, t.slon), nan=30)
+        county = (sf[k] == t.stf) & np.isin(cf[k], [t.f1, t.f2, t.f3, t.f4]) if t.ns == 1 else np.zeros(len(k), bool)
+        ok = (np.abs(dt) <= 75) & ((near <= 25) | county) | county
+        fail = (rate[k] != t.mag) & ~np.isnan(rate[k]) & (t.mag >= 0)
+        cost = soft(near, 2, 6) + soft(dt, 6, 9) + soft(length[k] - t.len, 0.3 + 0.08 * t.len, 5) + soft(wid[k] - t.wid, 15 + 0.15 * t.wid, 3) \
+            + 3 * fail + soft(dead[k] - t.fat, 1, 4) + soft(hurt[k] - t.inj, 1 + 0.2 * t.inj, 3) + 1.0 * ~county
+        pairs += [(cost[j], i, k[j]) for j in np.where(ok & (cost < 17))[0]]
     for _, i, j in sorted(pairs):
         if j not in owner and i not in used:
             owner[j] = i
@@ -134,14 +158,15 @@ def match(g, q):
     for j, i in owner.items():
         rows = g[g["c"] == f.index[j]]
         ends[i] += list(zip(rows["la"], rows["lo"])) + list(zip(rows["lb"], rows["lp"]))
-    last = g.sort_values("b").groupby("c").last()
+    last = g.sort_values("b").groupby("c").last().to_dict("index")
+    pieces, lines, long = f.to_dict("records"), q.to_dict("records"), q["len"].to_numpy()
     for reach in (3, 9, 30):
         for j in range(len(f)):
             if j in owner:
                 continue
-            p, z, best = f.iloc[j], last.loc[f.index[j]], (1e9, None)
-            for i in np.where((cb[j] - sb >= -15) & (cb[j] - sb <= 60 + q["len"].to_numpy() * 3))[0]:
-                t = q.iloc[i]
+            p, z, best = pieces[j], last[f.index[j]], (1e9, None)
+            for i in np.where((cb[j] - sb >= -15) & (cb[j] - sb <= 60 + long * 3))[0]:
+                t = lines[i]
                 if room[i] < p["len"] * 0.7 - 1.5 or (p["r"] > t["mag"] and t["mag"] >= 0):
                     continue
                 if np.isnan(p["la"]):
@@ -156,8 +181,7 @@ def match(g, q):
             if best[1] is not None:
                 owner[j] = best[1]
                 room[best[1]] -= p["len"]
-    number = {name: k for k, name in enumerate(f.index)}
-    return np.array([owner.get(number[c], -1) for c in g["c"]])
+    return np.array([owner.get(place[c], -1) for c in g["c"]])
 
 
 def off_line(lat, lon, t):

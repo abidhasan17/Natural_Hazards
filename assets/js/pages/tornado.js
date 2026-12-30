@@ -1,6 +1,6 @@
 // One tornado: its track with a model wind field, the wind at a spot, radar, pictures, survey text, losses, sources.
 
-import { load, loadIf, el, on, fit, keepDrawn, pageSignal, ink, efInk, efName, EF_LIMITS, EF_WORD, wind, windMph, speed, unitName, far, across, metric, count, money, latlon, compass, calm, suggestUnit, state } from "../state.js";
+import { load, loadIf, el, on, fit, keepDrawn, pageSignal, ink, efInk, efName, EF_LIMITS, EF_WORD, wind, windMph, speed, unitName, far, across, metric, count, money, latlon, compass, calm, suggestUnit, tip, state } from "../state.js";
 import { allTornadoes, counties, countyName, placeName, slug, yearFile, dateOf, dayOf, daySlug, badge } from "../twisters.js";
 import { Passage, history, reach, drop, SHAPES, MPH, YARD } from "../twister.js";
 import { ChartMap } from "../map.js";
@@ -11,6 +11,7 @@ import { passChart } from "../passchart.js";
 import { efKey, cells, figure, giveFile } from "../parts.js";
 import { radarSection } from "../radar/view.js";
 import { groundPictures } from "../ground.js";
+import { surveySection, drawPoints, pointAt, pointTip, modelGusts } from "../survey.js";
 import { REFS, cite } from "../refs.js";
 import { damageText, MONTHS } from "./tornado-year.js";
 
@@ -29,7 +30,7 @@ export default async function tornado(room, id) {
   if (i == null) { room.append(el("section", { class: "band" }, el("h1", {}, "No such tornado"), el("p", { class: "prose", style: { "margin-top": "12px" } }, "The link does not match any tornado on record. ", el("a", { href: "#tornadoes" }, "Pick a year"), " or search by town."))); return; }
   const file = await yearFile(T.y[i]), rec = file.tornadoes.find(t => t.id === T.id[i]), year = T.y[i], pieces = rec.in ?? [], title = placeName(T, i, names), ef = T.r[i];
   const pass = new Passage({ path: rec.path, pieces, start: T.t[i], minutes: T.dur[i], rating: ef, mph: T.mph[i], miles: T.l[i], yards: T.w[i] });
-  let rules = {}, clock = pass.minutes * middle(pass) / Math.max(pass.km, 1e-6) || 0, playing = false, site = null;
+  let rules = {}, points = [], dot = null, clock = pass.minutes * middle(pass) / Math.max(pass.km, 1e-6) || 0, playing = false, site = null;
 
   // --- heading -----------------------------------------------------------------------------------------
   const figures = el("dl", { class: "block" }), top = pass.top, end = T.t[i] + T.dur[i];
@@ -44,7 +45,7 @@ export default async function tornado(room, id) {
   // --- chart ----------------------------------------------------------------------------------------------
   const la = rec.path.map(p => p[0]), lo = rec.path.map(p => p[1]), c0 = Math.cos(la[0] * rad), room_ = Math.max(0.03, 0.14 * Math.max(Math.max(...la) - Math.min(...la), (Math.max(...lo) - Math.min(...lo)) * c0));
   const home = { w: Math.min(...lo) - room_ / c0, e: Math.max(...lo) + room_ / c0, s: Math.min(...la) - room_, n: Math.max(...la) + room_ };
-  const chart = el("div", { style: { height: "clamp(330px, 44vw, 600px)" } }), layers = localLayers(() => map.draw()), show = { strip: true, survey: true };
+  const chart = el("div", { style: { height: "clamp(330px, 44vw, 600px)" } }), layers = localLayers(() => map.draw()), show = { strip: true, points: true };
   let strips = [], spin = 0;
   const map = new ChartMap(chart, home, {
     under(g, m) { layers.under(g, m); if (show.strip) for (const s of strips) { g.beginPath(); s.edge.forEach(([a, o], k) => k ? g.lineTo(m.x(o), m.y(a)) : g.moveTo(m.x(o), m.y(a))); g.closePath(); g.fillStyle = efInk(s.r, 0.62); g.fill(); } },
@@ -52,9 +53,11 @@ export default async function tornado(room, id) {
       const pts = rec.path.map(([a, o]) => [m.x(o), m.y(a)]), now = pass.spot(pass.sAt(clock)), x = m.x(now.lon), y = m.y(now.lat);
       layers.over(g, m, [[x - 16, y - 16, x + 16, y + 16], ...pts.slice(1).flatMap((q, k) => { const p = pts[k], n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 12); return Array.from({ length: n + 1 }, (_, j) => { const u = p[0] + (q[0] - p[0]) * j / n, v = p[1] + (q[1] - p[1]) * j / n; return [u - 5, v - 5, u + 5, v + 5]; }); })]);
       g.lineCap = g.lineJoin = "round"; for (const [c, w] of [[ink("water", 0.9), 4.4], [ink("ink"), 1.7]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); pts.forEach((p, k) => k ? g.lineTo(...p) : g.moveTo(...p)); g.lineTo(pts.at(-1)[0] + 0.01, pts.at(-1)[1]); g.stroke(); }
+      if (show.points && points.length) drawPoints(g, m, points, dot);
       if (site) { const sx = m.x(site.lon), sy = m.y(site.lat); for (const [c, w] of [[ink("water", 0.9), 5], [ink("magenta"), 2]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(sx - 11, sy); g.lineTo(sx + 11, sy); g.moveTo(sx, sy - 11); g.lineTo(sx, sy + 11); g.stroke(); } g.beginPath(); g.arc(sx, sy, 5.5, 0, 7); g.stroke(); }
       cyclone(g, x, y, 8, { fill: efInk(now.leg.r), paper: ink("water"), turn: spin });
     },
+    hover(a, o, e, p) { const q = p && show.points ? pointAt(map, points, p) : null; if (q !== dot) { dot = q; map.paint(); } q ? pointTip(e, q) : tip(null); },
     tap(a, o) { place(a, o); },
   }, { label: `Track of the ${title} tornado`, limit: 16000, ruler: true });
   map.grip.classList.add("aim");
@@ -118,18 +121,19 @@ export default async function tornado(room, id) {
   ["gust", "move", "r", "inflow", "decay"].forEach((k, n) => S[n].q.addEventListener("input", () => { rules = { ...rules, [k]: +S[n].q.value }; changed(); }));
   const profile = cells("m-shape", "Shape of the wind profile", Object.entries(SHAPES).map(([k, v]) => [k, v.name]), "rankine", v => { rules = { ...rules, shape: v }; changed(); });
   const reset = el("button", { class: "burgee plain", type: "button", onclick: () => { rules = {}; profile.querySelector("input").checked = true; changed(); } }, "Back to the record");
-  let later; function changed() { S.forEach(s => s.set()); S[4].row.hidden = (rules.shape ?? "rankine") !== "rankine"; measure(); refresh(); clearTimeout(later); later = setTimeout(() => { makeStrips(); map.draw(); }, 60); }
+  let later; function changed() { S.forEach(s => s.set()); S[4].row.hidden = (rules.shape ?? "rankine") !== "rankine"; measure(); refresh(); clearTimeout(later); later = setTimeout(() => { makeStrips(); if (rec.line) modelGusts(points, pass, rules); map.draw(); }, 60); }
   const spotCsv = () => [`# ${title}, ${dateOf(T.t[i]).toISOString().slice(0, 10)}, ${efName(ef, T.t[i])}. Model estimate, not a measurement.`, `# Spot ${site.lat.toFixed(5)}, ${site.lon.toFixed(5)}; ${SHAPES[rules.shape ?? "rankine"].name} vortex; strongest gust ${(site.o.s + site.o.move).toFixed(1)} m/s, forward speed ${site.o.move.toFixed(1)} m/s, core radius ${site.o.r.toFixed(0)} m, inflow ${rules.inflow ?? 30} deg`, "seconds_from_closest,gust_ms,gust_mph,from_deg,pressure_change_pa", ...site.rows.map(r => [r.t.toFixed(2), r.v.toFixed(2), (r.v / MPH).toFixed(1), Math.round(site.from(r)), (-r.p).toFixed(0)].join(","))].join("\n");
 
   // --- page ----------------------------------------------------------------------------------------------------------
   const zone = rec.z, st = T.states[T.s[i]], day = dateOf(T.t[i]), when = `${day.getUTCHours() + zone < 0 ? new Date(+day + zone * 3600e3).getUTCDate() : day.getUTCDate()} ${new Date(+day + zone * 3600e3).toLocaleDateString("en-GB", { timeZone: "UTC", month: "long", year: "numeric" })}`;
   const local = T.dur[i] ? `${localTime(T.t[i], zone, st, year).replace(/ [A-Z]{2,5}$/, "")} to ${localTime(end, zone, st, year)}` : localTime(T.t[i], zone, st, year), utc = `${day.toISOString().slice(11, 16)}${T.dur[i] ? " to " + dateOf(end).toISOString().slice(11, 16) : ""} UTC`, sameDay = daySlug(dayOf(T.t[i]));
   const states = [st, ...(T.also.get(i) ?? []).map(k => T.states[k])], tick = (key, name) => el("label", { class: "tick" }, el("input", { type: "checkbox", id: "lay-" + key, checked: show[key], onchange: e => { show[key] = e.target.checked; map.draw(); } }), name);
+  const layerRow = el("div", { class: "layers", style: { margin: 0 } }, tick("strip", "Gust strips from the model"));
   room.append(
     el("section", { class: "band" }, el("p", { class: "crumb" }, el("a", { href: "#tornadoes" }, "All years"), " / ", el("a", { href: `#tornadoes-${year}` }, `Tornadoes of ${year}`), " / ", el("a", { href: "#" + sameDay }, "The whole day")),
       el("div", { class: "row", style: { "align-items": "center", gap: "14px" } }, el("h1", { "data-year": year }, title), el("span", { class: "big" }, badge(ef, T.t[i]))),
-      el("p", { style: { margin: "6px 0 18px", "font-size": "1.12rem" } }, `${when}, ${local} (${utc}). ${states.length > 1 ? "Crossed " + states.slice(0, -1).join(", ") + " and " + states.at(-1) + "." : T.name.has(i) ? "" : ""}`), figures, remarks(T, i, pass, year),
-      el("div", { class: "row between", style: { margin: "24px 0 12px" } }, el("div", { class: "layers", style: { margin: 0 } }, tick("strip", "Gust strips from the model")), efKey()),
+      el("p", { style: { margin: "6px 0 18px", "font-size": "1.12rem" } }, `${when}, ${local} (${utc}). ${states.length > 1 ? "Crossed " + states.slice(0, -1).join(", ") + " and " + states.at(-1) + "." : T.name.has(i) ? "" : ""}`), figures, remarks(T, i, pass, year, rec),
+      el("div", { class: "row between", style: { margin: "24px 0 12px" } }, layerRow, efKey()),
       el("div", { class: "bench" }, el("div", {}, chart, pass.km > 0.3 && [traceBox, el("div", { class: "player", style: { "margin-top": "2px" } }, play, el("label", { class: "slide" }, slider), out)]),
         el("div", { class: "panels" }, el("div", { class: "panel" }, el("h3", {}, "Close up"), close.box, el("p", { class: "note", style: { "margin-top": "6px" } }, `Wind over the ground in the model, ${PACE} times real speed. Dashed: the core. The line shows the way it moves.`)), el("div", { class: "panel" }, el("h3", {}, "At this moment"), gauges)))),
     el("section", { class: "band blue" }, el("h2", {}, "Wind at a spot"),
@@ -137,6 +141,7 @@ export default async function tornado(room, id) {
         el("div", { class: "row" }, el("label", { class: "field", for: "spot-lat" }, "Latitude", latIn), el("label", { class: "field", for: "spot-lon" }, "Longitude", lonIn), el("label", { class: "slide", for: "spot-off", style: { flex: "1 1 220px" } }, el("span", {}, "From the track: ", offOut), offset))),
       spotFacts, el("div", { class: "bench", style: { "margin-top": "18px" } }, spotChart, el("div", { class: "panels" }, el("div", { class: "panel" }, el("h3", {}, "Change the tornado"), el("div", { style: { margin: "4px 0 8px" } }, profile), S.map(s => s.row), el("div", { class: "actions" }, reset, el("button", { class: "burgee plain", type: "button", onclick: e => giveFile(`${slug(T, i)}-spot.csv`, spotCsv(), e.target) }, "Save as CSV"),
         el("button", { class: "burgee", type: "button", onclick: () => { const o = site.o; state.pass = { title, gust: (o.s + o.move) / MPH, move: o.move / MPH, r: o.r, off: o.shift - site.left, shape: rules.shape, inflow: rules.inflow, decay: rules.decay }; location.hash = "tornado-house"; } }, "Put a house here")))))),
+    surveySection({ T, i, pass, file, known: !!rec.line, title, rules: () => rules, place, slug: slug(T, i), ready: some => { points = some; layerRow.append(tick("points", `Damage points (${count(some.length)})`)); map.draw(); } }) ?? "",
     radarSection({ passage: pass, start: T.t[i], sites: radars.sites, title }) ?? "", groundPictures({ T, i, pass, images: images[id], title }) ?? "",
     report(T, i, rec, file, pieces, names), lossBand(T, i, rec, losses, id, year, states), sources(T, i, rec, id, year, rules, images[id], losses));
 
@@ -155,8 +160,9 @@ export default async function tornado(room, id) {
 /** Middle of the strongest piece, km from touchdown. */
 const middle = p => (p.top.s0 + p.top.s1) / 2;
 
-function remarks(T, i, pass, year) {
+function remarks(T, i, pass, year, rec) {
   const said = [];
+  if (rec.line) said.push("The track is the line the surveyors drew."); else if (pass.km > 1) said.push("The track is a straight line between the points on record; the real path can lie several hundred meters to the side.");
   if (T.guess.has(i)) said.push("This rating was not given at the time. The Storm Prediction Center estimated it later from path length and damage.");
   if (T.id[i] < 0) said.push("NOAA's detailed files have no entry for this tornado, so there is no text and no end time.");
   if (!pass.moveKnown && pass.km > 0.4) said.push("The record gives no usable end time, so the model moves it at 35 mph.");
@@ -185,12 +191,12 @@ function lossBand(T, i, rec, losses, id, year, states) {
   if (T.dead[i]) rows.push(["Deaths", count(T.dead[i]), states.join(", "), told.length ? `${told.join(", ")}${blank ? `, ${blank} not recorded` : ""}` : "Direct deaths", first ? source(first) : el("a", { href: "https://www.spc.noaa.gov/wcm/" }, "Storm Prediction Center")]);
   for (const r of losses?.rows?.filter(r => r.page === "tornado-" + id) ?? []) rows.push([r.what, r.value, r.area, r.note, el("a", { href: losses.refs[r.ref].url }, losses.refs[r.ref].short)]);
   const day = daySlug(dayOf(T.t[i])), big = losses?.outbreaks.find(o => o.days.includes(day.slice(10)));
-  if (big) rows.push(["Whole outbreak", money(big.then * 1e9), "United States", `${big.name}. ${money(big.cost * 1e9)} in ${losses.priceYear} dollars, insured and uninsured, all tornadoes, hail and wind of these storms`, el("a", { href: "https://doi.org/10.25921/stkw-7w73" }, "NOAA NCEI Billion-Dollar Disasters")]);
+  if (big && T.r[i] >= 2) rows.push(["Whole outbreak", money(big.then * 1e9), "United States", `${big.name}. ${money(big.cost * 1e9)} in ${losses.priceYear} dollars, insured and uninsured, all tornadoes, hail and wind of these storms`, el("a", { href: "https://doi.org/10.25921/stkw-7w73" }, "NOAA NCEI Billion-Dollar Disasters")]);
   return el("section", { class: "band buff" }, el("h2", {}, "Losses and insurance"), rows.length ? el("div", { class: "scroll" }, el("table", {}, el("thead", {}, el("tr", {}, ["What", "Amount", "Where", "What it covers", "Source"].map(h => el("th", { scope: "col" }, h)))), el("tbody", {}, rows.map(r => el("tr", {}, r.map((v, k) => el("td", { style: k === 1 ? { "font-weight": 600, "white-space": "nowrap" } : null }, v))))))) : el("p", { class: "prose" }, "No deaths and no damage figure on record for this tornado."));
 }
 
 function sources(T, i, rec, id, year, rules, images, losses) {
-  const keys = ["spcList", "stormEvents", "efscale", "wurman", "gillmeier", "baker", "karstens"]; if (year >= 1991) keys.push("nexrad", "pyart"); if (year >= 2013) keys.push("hls"); if (images?.some(p => p.kind === "aerial")) keys.push("eri"); if (images?.some(p => p.kind === "sentinel")) keys.push("sentinel");
+  const keys = ["spcList", "stormEvents", "efscale", "wurman", "gillmeier", "baker", "karstens"]; if (year >= 1991) keys.push("nexrad", "pyart"); if (year >= 2008) keys.push("dat"); if (year >= 2013) keys.push("hls"); if (images?.some(p => p.kind === "aerial")) keys.push("eri"); if (images?.some(p => p.kind === "sentinel")) keys.push("sentinel");
   const seen = losses?.rows?.filter(r => r.page === "tornado-" + id).map(r => r.ref) ?? [];
   const csv = () => ["order,lat,lon", ...rec.path.map((p, k) => [k, ...p].join(","))].join("\n");
   return el("section", { class: "band" }, el("h2", {}, "Sources"), el("div", { class: "actions" }, el("button", { class: "burgee", type: "button", onclick: e => giveFile(`${slug(T, i)}-track.csv`, csv(), e.target) }, "Save the track as CSV"), rec.in?.[0] && el("a", { href: `https://www.ncdc.noaa.gov/stormevents/eventdetails.jsp?id=${rec.in[0].ev}` }, "Official entry in NOAA Storm Events")),
