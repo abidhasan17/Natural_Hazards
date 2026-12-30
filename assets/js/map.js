@@ -2,7 +2,7 @@
 // black and white frame that GMT users will know. Equirectangular, true to scale at one
 // parallel, so satellite pictures on a lat/lon grid drop straight onto it.
 
-import { ink, fit, el, load, keepDrawn, on } from "./state.js";
+import { ink, fit, el, load, keepDrawn, metric } from "./state.js";
 
 let worldFile, detailFile;
 
@@ -35,17 +35,18 @@ const detail = () => detailFile ??= load("data/map-detail.bin", "bytes").then(bu
   return out;
 });
 
-const STEPS = [0.5, 1, 2, 5, 10, 20, 30, 60];
-const degree = (v, pos, neg) => `${+Math.abs(v).toFixed(1)}°${v === 0 || Math.abs(v) === 180 ? "" : v > 0 ? pos : neg}`;
+const STEPS = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 30, 60];
+const degree = (v, pos, neg) => `${+Math.abs(v).toFixed(2)}°${v === 0 || Math.abs(v) === 180 ? "" : v > 0 ? pos : neg}`;
 
 export class ChartMap {
   /**
    * box: {w, s, e, n} to show first (w may be greater than e across the date line).
    * hooks: over(ctx, map) draws on top; under(ctx, map) draws between land and coast;
    *        hover(lat, lon, event), tap(lat, lon, event).
+   * limit: most px per degree. ruler: draw a bar of km or miles, for maps of a few counties.
    */
-  constructor(host, box, hooks = {}, { label = "Map", limit = 420 } = {}) {
-    this.host = host; this.hooks = hooks; this.limit = limit; this.home = box;
+  constructor(host, box, hooks = {}, { label = "Map", limit = 420, ruler = false } = {}) {
+    this.host = host; this.hooks = hooks; this.limit = limit; this.home = box; this.ruler = ruler;
     this.base = el("canvas", { "aria-hidden": "true" });
     this.top = el("canvas", { "aria-hidden": "true" });
     this.grip = el("div", { class: "grip", tabindex: "0", role: "application", "aria-label": label + ". Arrow keys move, plus and minus zoom." });
@@ -62,7 +63,7 @@ export class ChartMap {
   // --- projection ---------------------------------------------------------------------------
   get inner() {
     const wide = this.W > 620;
-    return { l: wide ? 46 : 8, t: 8, r: 8, b: 26 };
+    return { l: wide ? (this.ruler ? 60 : 46) : 8, t: 8, r: 8, b: 26 };        // room for 37.05°N on local maps
   }
   x(lon) { let d = lon - this.lon; d -= 360 * Math.round(d / 360); return this.cx + d * this.k * this.c; }
   y(lat) { return this.cy + (this.lat - lat) * this.k; }
@@ -247,6 +248,15 @@ export class ChartMap {
       for (let v = Math.ceil(s / step) * step; v <= n; v += step) if (this.y(v) > m.t + 10 && this.y(v) < b - 6) g.fillText(degree(v, "N", "S"), m.l - 7, this.y(v));
     }
   }
+  /** A bar of a round length, bottom left. */
+  drawRuler(g) {
+    const m = this.inner, per = this.k / (metric() ? 111.195 : 69.093), want = 120 / per;
+    const p = 10 ** Math.floor(Math.log10(want)), v = [5, 2, 1].find(q => q * p <= want) * p, w = v * per, x = m.l + 20, y = this.H - m.b - 22;
+    g.fillStyle = ink("water", 0.82); g.fillRect(x - 8, y - 20, w + 16, 32);
+    g.fillStyle = ink("ink"); for (let i = 0; i < 4; i++) { g.fillStyle = ink(i % 2 ? "water" : "ink"); g.fillRect(x + i * w / 4, y, w / 4, 5); }
+    g.strokeStyle = g.fillStyle = ink("ink"); g.lineWidth = 1; g.strokeRect(x, y, w, 5);
+    g.font = `600 12px "National Park", sans-serif`; g.textBaseline = "alphabetic"; g.textAlign = "center"; g.fillText(`${+v.toPrecision(2)} ${metric() ? "km" : "mi"}`, x + w / 2, y - 5);
+  }
   /** Redraw only what sits on top of the chart. */
   paint() {
     if (!this.k) return;
@@ -255,6 +265,7 @@ export class ChartMap {
     g.save(); g.beginPath(); g.rect(m.l + 6, m.t + 6, W - m.l - m.r - 12, H - m.t - m.b - 12); g.clip();
     this.hooks.over?.(g, this);
     g.restore();
+    if (this.ruler) this.drawRuler(g);
   }
 }
 

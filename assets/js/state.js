@@ -10,15 +10,39 @@ export const UNITS = {
 const remembered = (() => { try { return localStorage.getItem("unit"); } catch { return null; } })();
 export const state = { unit: UNITS[remembered] ? remembered : "kt" };
 
+let chosen = !!UNITS[remembered];
 export function setUnit(u) {
-  state.unit = u;
+  state.unit = u; chosen = true;
   try { localStorage.setItem("unit", u); } catch { /* private window */ }
   dispatchEvent(new CustomEvent("unit"));
+}
+/** The usual unit of a hazard, until the reader picks one: kt for hurricanes, mph for tornadoes. */
+export function suggestUnit(u) {
+  if (chosen || state.unit === u) return;
+  state.unit = u; dispatchEvent(new CustomEvent("unit"));
 }
 export const unitName = () => UNITS[state.unit].name;
 export const speed = kt => kt * UNITS[state.unit].k;
 /** "120 kt" in the reader's unit. The number alone with bare = true. */
 export const wind = (kt, bare) => kt == null ? "not known" : Math.round(speed(kt)) + (bare ? "" : " " + unitName());
+
+// Tornado paths are recorded in miles and yards. Shown that way, or metric with m/s and km/h.
+export const metric = () => state.unit === "ms" || state.unit === "kmh";
+const short = v => v >= 10 ? count(v) : v >= 1 ? v.toFixed(1).replace(/\.0$/, "") : v.toPrecision(1);
+export const far = mi => metric() ? short(mi * 1.609344) + " km" : `${short(mi)} mi`;
+export const across = yd => metric() ? `${count(yd * 0.9144)} m` : `${count(yd)} yd`;
+/** Speeds of the EF scale are in mph. */
+export const windMph = (mph, bare) => wind(mph / UNITS.mph.k, bare);
+
+// --- Enhanced Fujita ratings, -1 for a tornado that was not rated ------------------------------
+
+export const EF_FROM = 30024360;                   // 1 February 2007 in minutes since 1950: ratings are EF from here, F before
+export const EF_LIMITS = [65, 86, 111, 136, 166, 201];                  // lowest 3-second gust, mph
+export const EF_TOKEN = ["ts", "c1", "c2", "c3", "c4", "c5"];
+export const efToken = r => r < 0 ? "td" : EF_TOKEN[r];
+export const efInk = (r, alpha) => ink(efToken(r), alpha);
+export const efName = (r, minute = EF_FROM) => r < 0 ? "Unrated" : (minute >= EF_FROM ? "EF" : "F") + r;
+export const EF_WORD = ["light damage", "moderate damage", "considerable damage", "severe damage", "devastating damage", "incredible damage"];
 
 // --- Saffir-Simpson classes, from the 1-minute wind ---------------------------------------
 

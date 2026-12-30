@@ -22,7 +22,9 @@ from common import DATA, RAW, write_json
 PACKAGES = {
     "world-atlas": "https://registry.npmjs.org/world-atlas/-/world-atlas-2.0.2.tgz",
     "us-atlas": "https://registry.npmjs.org/us-atlas/-/us-atlas-3.0.1.tgz",
+    "cities-with-1000": "https://registry.npmjs.org/cities-with-1000/-/cities-with-1000-1.0.4.tgz",
 }
+RADARS = "https://www.ncei.noaa.gov/access/homr/file/nexrad-stations.txt"
 DEG_KM = 111.2
 
 
@@ -36,6 +38,17 @@ def atlas(package, name):
         with tarfile.open(fileobj=io.BytesIO(tgz.content)) as tar:
             path.write_bytes(tar.extractfile(f"package/{name}.json").read())
     return json.loads(path.read_text())
+
+
+def towns_file():
+    """GeoNames, places of 1,000 people or more, as packed in the npm package cities-with-1000."""
+    path = RAW / "atlas" / "cities1000.txt"
+    if not path.exists():
+        tgz = requests.get(PACKAGES["cities-with-1000"], timeout=120)
+        tgz.raise_for_status()
+        with tarfile.open(fileobj=io.BytesIO(tgz.content)) as tar:
+            path.write_bytes(tar.extractfile("package/cities1000.txt").read())
+    return path
 
 
 def decode_arcs(topo):
@@ -250,8 +263,59 @@ def hero_map():
     print("map-front.json", len(land), "rings,", sum(len(r) // 2 for r in land), "points")
 
 
+def local_map():
+    """What a map of a few counties needs: county lines and names, and towns with the largest first."""
+    unit, topo = 0.002, atlas("us-atlas", "counties-10m")
+    lines = [steps(LineString(a).simplify(0.003).coords, unit).ravel().tolist() for a in interior_borders(topo, "counties")]
+    big = {}
+    for g, name in zip(topo["objects"]["counties"]["geometries"], polygons_by_shape(topo, "counties")):
+        big[int(g["id"])] = name
+    names = [[fips, n, round(p.y, 2), round(p.x, 2)] for fips, (n, p) in sorted(big.items())]
+    write_json(DATA / "map-counties.json", {"unit": unit, "lines": lines, "names": names})
+    places = []
+    for line in open(towns_file(), encoding="utf-8"):
+        c = line.rstrip("\n").split("\t")
+        if c[8] in ("US", "CA", "PR") and int(c[14] or 0) >= 1000 and c[7] != "PPLX":          # PPLX: part of a city
+            places.append((int(c[14]), c[1], float(c[4]), float(c[5])))
+    places.sort(reverse=True)
+    write_json(DATA / "map-towns.json", {"source": "GeoNames, CC BY 4.0", "name": [p[1] for p in places], "lat": [round(p[2] * 1000) for p in places],
+                                         "lon": [round(p[3] * 1000) for p in places], "people": [round(p[0], -2) // 100 for p in places]})
+    print("map-counties.json", len(lines), "lines,", len(names), "names; map-towns.json", len(places), "towns")
+
+
+def polygons_by_shape(topo, key):
+    """(name, label point in the largest part) for each shape of a layer, in file order."""
+    arcs = decode_arcs(topo)
+    for g in topo["objects"][key]["geometries"]:
+        groups = [g["arcs"]] if g["type"] == "Polygon" else g.get("arcs", [])
+        outer = [ring(arcs, rings[0]) for rings in groups]
+        parts = [Polygon(r).buffer(0) for r in outer if len(r) > 3]
+        # At this scale a few tiny counties shrink to a line; their middle will do.
+        yield g["properties"]["name"], max(parts, key=lambda p: p.area).representative_point() if parts else Point(np.concatenate(outer).mean(axis=0))
+
+
+def radar_sites():
+    """Where the U.S. weather radars (WSR-88D) stand, from NOAA's station list."""
+    text, out = requests.get(RADARS, timeout=60).text.splitlines(), {}
+    rule = next(i for i, line in enumerate(text) if line.startswith("--------"))
+    cols, at = [], 0
+    for part in text[rule].split(" "):
+        if part:
+            cols.append((at, at + len(part)))
+        at += len(part) + 1
+    head = [text[rule - 1][a:b].strip() for a, b in cols]
+    for line in text[rule + 1:]:
+        r = dict(zip(head, (line[a:b].strip() for a, b in cols)))
+        if r.get("ICAO") and "NEXRAD" in r.get("STNTYPE", "") and "ROC" not in r["NAME"]:       # the ROC ones are for testing
+            out[r["ICAO"]] = [r["NAME"].title(), r["ST"], round(float(r["LAT"]), 4), round(float(r["LON"]), 4), round(float(r["ELEV"]) * 0.3048)]
+    write_json(DATA / "radars.json", {"source": "NOAA NCEI, NEXRAD station list", "sites": dict(sorted(out.items()))})
+    print("radars.json", len(out), "radars")
+
+
 if __name__ == "__main__":
     DATA.mkdir(exist_ok=True)
+    local_map()
+    radar_sites()
     hero_map()
     world_map()
     detail_map()

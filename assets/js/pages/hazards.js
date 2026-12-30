@@ -6,8 +6,8 @@ import { roseLines } from "../glyphs.js";
 
 // flow: figure to show. data: where the record will come from.
 const HAZARDS = [
-  { name: "Hurricanes", flow: "hurricane", href: "#hurricanes", figure: "Spiral bands drawn in at the surface, an eyewall, and outflow turning the other way aloft." },
-  { name: "Tornadoes", flow: "tornado", data: "Planned from NOAA's Storm Prediction Center tornado database, 1950 onward.", figure: "More swirl widens the core until it breaks into several smaller vortices." },
+  { name: "Hurricanes", flow: "hurricane", href: "#hurricanes", open: "Open the hurricane record", extent: "Every tropical cyclone on record, worldwide.", figure: "Spiral bands drawn in at the surface, an eyewall, and outflow turning the other way aloft." },
+  { name: "Tornadoes", flow: "tornado", href: "#tornadoes", open: "Open the tornado record", extent: "Every tornado on record in the United States since 1950.", figure: "More swirl widens the core until it breaks into several smaller vortices." },
   { name: "Thunderstorm winds", flow: "downburst", data: "Planned from the NOAA Storm Events Database.", figure: "A downburst: air falls, hits the ground and spreads, with a roll at its leading edge." },
   { name: "Floods", flow: "flood", data: "Planned from the NOAA Storm Events Database and FEMA flood claims.", figure: "A river leaving its banks as the stage rises." },
   { name: "Wildfires", flow: "wildfire", data: "Planned from NASA FIRMS active-fire data.", figure: "A fire front, tallest where it runs with the wind." },
@@ -20,11 +20,10 @@ const HAZARDS = [
 export default async function hazards(room) {
   const canvas = el("canvas", { "aria-hidden": "true" }), chart = el("canvas", { "aria-hidden": "true" }), turn = el("div", { class: "turn", title: "Drag to turn" });
   const knob = el("input", { type: "range", id: "knob", min: 0, max: 1, step: 0.01 }), knobName = el("span"), caption = el("p", { class: "note" });
-  const extent = el("span", { class: "ds" }, "Every tropical cyclone on record, worldwide.");
   const items = HAZARDS.map((h, i) => {
     const li = el("li", { class: h.href ? null : "shut" });
     const show = () => pick(i);
-    if (h.href) li.append(el("a", { href: h.href, onpointerenter: show, onfocus: show }, el("span", { class: "nm" }, h.name)), extent, el("a", { class: "burgee", href: h.href, onfocus: show }, "Open the hurricane record"));
+    if (h.href) li.append(el("a", { href: h.href, onpointerenter: show, onfocus: show }, el("span", { class: "nm" }, h.name)), h.line = el("span", { class: "ds" }, h.extent), el("a", { class: "burgee", href: h.href, onfocus: show }, h.open));
     else li.append(el("button", { type: "button", onpointerenter: show, onfocus: show, onclick: show }, el("span", { class: "nm" }, h.name)), el("span", { class: "ds" }, "Not open yet. " + h.data));
     return li;
   });
@@ -33,7 +32,7 @@ export default async function hazards(room) {
     el("div", { class: "figcap" }, el("label", { class: "slide", for: "knob" }, knobName, knob), caption));
   room.append(hero);
 
-  allStorms().then(all => { extent.textContent = `${count(all.length)} tropical cyclones worldwide, ${all[0].season} to ${all.now}: tracks, wind fields, satellite pictures, losses and insurance.`; }).catch(() => {});
+  allStorms().then(all => { HAZARDS[0].line.textContent = `${count(all.length)} tropical cyclones worldwide, ${all[0].season} to ${all.now}: tracks, wind fields, satellite pictures, losses and insurance.`; }).catch(() => {});
 
   // --- figure ------------------------------------------------------------------------------------
   let now = 0, was = 0, since = -9, yaw = 0.5, spin = 0, t = 40, knobs = HAZARDS.map(h => FLOWS[h.flow].slider[1]);

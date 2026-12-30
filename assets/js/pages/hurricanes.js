@@ -1,16 +1,17 @@
 // All seasons: the year picker, a name search, and the combined statistics.
 
-import { allStorms, loadIf, el, on, fit, ink, classInk, classOf, CLASS, BASIN, title, slug, wind, unitName, speed, count, money, month, keepDrawn,
-  tip } from "../state.js";
+import { allStorms, loadIf, el, on, classInk, classOf, CLASS, BASIN, title, slug, wind, unitName, speed, count, money, month, suggestUnit } from "../state.js";
+import { yearPicker } from "../yearpicker.js";
 import { plot, columns, ranked, heat } from "../plots.js";
 import { scaleKey } from "../parts.js";
 import { REFS } from "../refs.js";
 
 export default async function hurricanes(room) {
+  suggestUnit("kt");
   const [all, losses] = await Promise.all([allStorms(), loadIf("data/losses.json", { storms: {} })]);
   const first = all[0].season, last = all.at(-1).season, years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
   const lossOf = s => losses.storms[s.sid];
-  let basin = "all", year = all.now;
+  let basin = "all";
 
   const pool = () => basin === "all" ? all : all.filter(s => s.basin === basin);
   let byYear;
@@ -22,11 +23,23 @@ export default async function hurricanes(room) {
   gather();
 
   // --- picker -----------------------------------------------------------------------------------
-  const canvas = el("canvas", { "aria-hidden": "true" });
-  const chart = el("div", { class: "years", tabindex: "0", role: "slider", "aria-label": "Season", "aria-valuemin": first, "aria-valuemax": last, style: { height: "clamp(230px, 27vw, 350px)" } }, canvas);
+  const picker = yearPicker({ years, start: all.now, label: "Season", height: "clamp(230px, 27vw, 350px)", href: y => `hurricanes-${y}`,
+    top: () => Math.max(...[...byYear.values()].map(v => v.length)),
+    column(g, y, x, w, base, unit) {
+      const gap = unit > 5 ? 1.6 : unit > 2.6 ? 0.9 : 0.5;
+      byYear.get(y).forEach((s, k) => { g.fillStyle = classInk(classOf(s.w)); g.fillRect(x, base - (k + 1) * unit, w, Math.max(0.6, unit - gap)); });
+      return byYear.get(y).length * unit;
+    },
+    said(year) {
+      const v = byYear.get(year), n = c => v.filter(s => s.w >= c).length, ace = v.reduce((t, s) => t + s.ace, 0), blind = v.filter(s => s.w == null).length;
+      const pair = (dd, dt) => el("div", {}, el("dt", {}, dt), el("dd", {}, dd));
+      yr.textContent = year; open.textContent = `Open ${year}`; open.href = `#hurricanes-${year}`;
+      facts.replaceChildren(pair(n(34), "storms"), pair(n(64), "hurricane force"), pair(n(96), "Category 3 or higher"), pair(count(ace), "ACE"), blind ? pair(blind, "without a wind") : "");
+      return `${year}: ${n(34)} storms, ${n(64)} of hurricane force`;
+    } });
   const yr = el("span", { class: "yr" }), facts = el("dl"), open = el("a", { class: "burgee" });
   const basins = el("fieldset", { class: "cells" }, el("legend", { class: "hush" }, "Part of the world"),
-    ["all", ...Object.keys(BASIN)].map((b, i) => el("label", {}, el("input", { type: "radio", name: "basin", id: "basin-" + b, value: b, checked: !i, onchange: () => { basin = b; gather(); show(); redraw(); } }), el("span", {}, b === "all" ? "World" : BASIN[b]))));
+    ["all", ...Object.keys(BASIN)].map((b, i) => el("label", {}, el("input", { type: "radio", name: "basin", id: "basin-" + b, value: b, checked: !i, onchange: () => { basin = b; gather(); picker.show(); redraw(); } }), el("span", {}, b === "all" ? "World" : BASIN[b]))));
 
   room.append(el("section", { class: "band" },
     el("div", { class: "row between" },
@@ -34,50 +47,11 @@ export default async function hurricanes(room) {
         el("p", { class: "prose", style: { "margin-top": "10px" } }, `Each mark is one storm, ${count(all.filter(s => s.w == null || s.w >= 34).length)} of them since ${first}, the strongest at the bottom. Pick a year to open its season.`)),
       finder(all)),
     el("div", { class: "row between", style: { "margin-top": "22px" } }, basins, scaleKey()),
-    chart,
+    picker.box,
     el("div", { class: "readout" }, yr, facts, open),
     el("p", { class: "note", style: { "margin-top": "12px" } }, "Gray marks are storms with a track but no wind on record. Before satellites, storms that stayed at sea were often missed, so early counts are too low; by how much is still debated (", el("a", { href: REFS.undercount.url }, "Landsea and others 2010"), ").")));
 
-  const geometry = () => { const W = canvas.clientWidth, l = 34; return { W, l, slot: (W - l) / years.length }; };
-  const draw = () => {
-    const [g, W, H] = fit(canvas), { l, slot } = geometry(), base = H - 24, most = Math.max(...[...byYear.values()].map(v => v.length));
-    const unit = Math.min(11, (base - 16) / most), gap = unit > 5 ? 1.6 : unit > 2.6 ? 0.9 : 0.5, w = Math.max(1, slot - (slot > 4 ? 1.4 : 0.5));
-    g.clearRect(0, 0, W, H);
-    g.font = `500 12.5px "National Park", sans-serif`; g.fillStyle = ink("ink"); g.textAlign = "right"; g.textBaseline = "middle";
-    const every = [1, 2, 5, 10, 25, 50].find(s => s * unit > 34) ?? 50;
-    g.strokeStyle = ink("ink", 0.16);
-    for (let v = every; v * unit < base - 6; v += every) { const y = Math.round(base - v * unit) + 0.5; g.beginPath(); g.moveTo(l, y); g.lineTo(W, y); g.stroke(); g.fillText(v, l - 7, y); }
-    years.forEach((y, i) => {
-      const x = l + i * slot;
-      byYear.get(y).forEach((s, k) => { g.fillStyle = classInk(classOf(s.w)); g.fillRect(x, base - (k + 1) * unit, w, Math.max(0.6, unit - gap)); });
-    });
-    g.strokeStyle = ink("ink"); g.lineWidth = 1.5; g.beginPath(); g.moveTo(l, base + 0.5); g.lineTo(W, base + 0.5); g.stroke();
-    g.fillStyle = ink("ink"); g.textAlign = "center";
-    const each = [10, 20, 50].find(s => s * slot > 44) ?? 50;
-    years.forEach((y, i) => { if (y % each === 0) { const x = l + (i + 0.5) * slot; g.fillRect(x - 0.6, base, 1.2, 5); if (Math.abs(y - year) * slot > 48) g.fillText(y, x, base + 15); } });
-    const x = l + (year - first + 0.5) * slot, top = base - byYear.get(year).length * unit - 7;
-    g.fillStyle = g.strokeStyle = ink("magenta"); g.lineWidth = 1.5;
-    g.strokeRect(x - slot / 2 - 2.5, top, slot + 4.5, base - top + 2);
-    g.font = `700 13.5px "National Park", sans-serif`; g.fillText(year, Math.min(W - 16, Math.max(l + 14, x)), base + 15);
-  };
-  const show = () => {
-    const v = byYear.get(year), n = c => v.filter(s => s.w >= c).length, ace = v.reduce((t, s) => t + s.ace, 0), blind = v.filter(s => s.w == null).length;
-    yr.textContent = year;
-    const pair = (dd, dt) => el("div", {}, el("dt", {}, dt), el("dd", {}, dd));
-    facts.replaceChildren(pair(n(34), "storms"), pair(n(64), "hurricane force"), pair(n(96), "Category 3 or higher"), pair(count(ace), "ACE"), blind ? pair(blind, "without a wind") : "");
-    open.textContent = `Open ${year}`; open.href = `#hurricanes-${year}`;
-    chart.setAttribute("aria-valuenow", year); chart.setAttribute("aria-valuetext", `${year}: ${n(34)} storms, ${n(64)} of hurricane force`);
-    draw();
-  };
-  const yearAt = e => { const { l, slot } = geometry(), b = canvas.getBoundingClientRect(); return Math.min(last, Math.max(first, first + Math.floor((e.clientX - b.left - l) / slot))); };
-  chart.addEventListener("pointermove", e => { const y = yearAt(e); if (y !== year) { year = y; show(); } });
-  chart.addEventListener("click", e => { year = yearAt(e); show(); if (e.pointerType !== "touch") location.hash = `hurricanes-${year}`; });
-  chart.addEventListener("keydown", e => {
-    const d = { ArrowLeft: -1, ArrowRight: 1, PageUp: 10, PageDown: -10 }[e.key];
-    if (d) { e.preventDefault(); year = Math.min(last, Math.max(first, year + d)); show(); }
-    else if (e.key === "Enter") location.hash = `hurricanes-${year}`;
-  });
-  keepDrawn(chart, draw, { unit: false }); show();
+  picker.show();
 
   // --- combined statistics -----------------------------------------------------------------------------
   const SAT = 1980, full = all.now - 1, span = full - SAT + 1;          // complete seasons with satellite cover

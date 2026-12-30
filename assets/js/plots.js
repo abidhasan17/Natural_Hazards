@@ -81,9 +81,9 @@ export function ranked(body, get, { color = "var(--ts)", label = "" } = {}) {
   draw(); return draw;
 }
 
-/** Months across, one row per region. value 0..1 sets the depth of one hue. */
-export function heat(body, get, { cols, label = "" }) {
-  const box = el("div", { class: "heat", role: "img", "aria-label": label }); body.append(box);
+/** Months or hours across, one row per region or month. The value sets the depth of one hue. */
+export function heat(body, get, { cols, label = "", names = "6.8em" }) {
+  const box = el("div", { class: "heat", role: "img", "aria-label": label, style: { "grid-template-columns": `${names} repeat(${cols.length}, minmax(0, 1fr))` } }); body.append(box);
   const draw = () => {
     const rows = get(), top = Math.max(...rows.flatMap(r => r.v));
     box.replaceChildren(el("span"), ...cols.map(c => el("span", { class: "hd" }, c)), ...rows.flatMap(r => [el("span", { class: "nm" }, r.name),
@@ -91,4 +91,25 @@ export function heat(body, get, { cols, label = "" }) {
         onpointermove: e => tip(e, strong(r.tip(i)[0]), ...r.tip(i).slice(1)), onpointerleave: () => tip(null) }))]));
   };
   draw(); return draw;
+}
+
+/**
+ * Spread of a quantity by group on a log axis: thin line 10 to 90 percent, thick 25 to 75, tick at the middle.
+ * get(): [{name, color, q: [p10, p25, p50, p75, p90], tip: [line, ...]}]
+ */
+export function spreads(body, get, { label = "", xName = String, stops }) {
+  const svg = s("svg", { role: "img", "aria-label": label }); body.append(svg);
+  const draw = () => {
+    const rows = get(), W = body.clientWidth, l = 42, row = 34, H = rows.length * row + 30, lo = Math.log10(stops()[0]), hi = Math.log10(stops().at(-1)), x = v => l + (Math.log10(Math.max(v, 10 ** lo)) - lo) / (hi - lo) * (W - l - 14);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H); svg.replaceChildren();
+    for (const v of stops()) svg.append(s("line", { x1: x(v), x2: x(v), y1: 0, y2: H - 24, class: "gr" }), text(xName(v), x(v), H - 7, "middle"));
+    rows.forEach((r, i) => {
+      const y = i * row + row / 2, [a, b, m, c, d] = r.q.map(x), g = s("g");
+      g.append(s("line", { x1: a, x2: d, y1: y, y2: y, stroke: r.color, "stroke-width": 2 }), s("rect", { x: b, y: y - 6, width: Math.max(2, c - b), height: 12, fill: r.color }), s("line", { x1: m, x2: m, y1: y - 10, y2: y + 10, stroke: "var(--ink)", "stroke-width": 2.5 }));
+      const hit = s("rect", { x: 0, y: i * row, width: W, height: row, fill: "transparent" });
+      hit.addEventListener("pointermove", e => tip(e, strong(r.tip[0]), ...r.tip.slice(1))); hit.addEventListener("pointerleave", () => tip(null));
+      svg.append(text(r.name, 0, y + 4), g, hit);
+    });
+  };
+  keepDrawn(body, draw); return draw;
 }

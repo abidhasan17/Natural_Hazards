@@ -1,6 +1,6 @@
 // Check a site: every storm in the record that came within a chosen distance.
 
-import { allStorms, load, el, on, keepDrawn, ink, classInk, classOf, CLASS, CLASS_NAME, LIMITS, title, slug, wind, count, latlon, compass, tip, unitName, limits } from "../state.js";
+import { allStorms, load, el, on, keepDrawn, ink, classInk, classOf, CLASS, CLASS_NAME, LIMITS, title, slug, wind, count, latlon, compass, tip, unitName, limits, suggestUnit } from "../state.js";
 import { ChartMap } from "../map.js";
 import { plot, columns, s as svg, text } from "../plots.js";
 import { scaleKey, giveFile } from "../parts.js";
@@ -8,7 +8,11 @@ import { distanceKm, bearing } from "../vortex.js";
 
 const START = { name: "Lake Charles, Louisiana", lat: 30.226, lon: -93.217 };
 
+/** The two hazards a site can be checked for. */
+export const siteSwitch = now => el("nav", { class: "cells", "aria-label": "Hazard", style: { "margin-top": "12px" } }, [["hurricanes", "site", "Hurricanes"], ["tornadoes", "site-tornadoes", "Tornadoes"]].map(([k, to, t]) => el("a", { href: "#" + to, "aria-current": k === now ? "page" : null }, t)));
+
 export default async function site(room) {
+  suggestUnit("kt");
   const [all, bytes] = await Promise.all([allStorms(), load("data/tracks.bin", "bytes")]);
   // Layout: pipeline/tracks.py, pack_tracks. Storms are in the same order as storms.json.
   const d = new DataView(bytes), n = d.getUint32(0, true), m = d.getUint32(4, true), first = new Uint32Array(bytes, 8, n + 1);
@@ -115,8 +119,8 @@ export default async function site(room) {
 
   const save = el("button", { class: "burgee", type: "button", onclick: e => giveFile(`storms-near-${here.lat.toFixed(2)}_${here.lon.toFixed(2)}.csv`, [`# IBTrACS v04r01 storms within ${radius} km of ${latlon(here.lat, here.lon)}, ${since} to ${last}`, "sid,name,season,closest_utc,closest_km,peak_kt_in_reach,heading_deg", ...hits.map(h => [h.s.sid, h.s.name, h.s.season, h.when.toISOString().slice(0, 13) + "Z", h.near.toFixed(1), h.w == null ? "" : Math.round(h.w), Math.round(h.dir)].join(","))].join("\n"), e.target) }, "Save the list as CSV");
   room.append(
-    el("section", { class: "band" }, el("h1", {}, "Check a site"),
-      el("p", { class: "prose", style: { margin: "10px 0 18px" } }, "Click the chart or type a position to see every storm that passed nearby, how strong it was at the time and how often that happens. It opens on Lake Charles, Louisiana."),
+    el("section", { class: "band" }, el("h1", {}, "Check a site"), siteSwitch("hurricanes"),
+      el("p", { class: "prose", style: { margin: "14px 0 18px" } }, "Click the chart or type a position to see every storm that passed nearby, how strong it was at the time and how often that happens. It opens on Lake Charles, Louisiana."),
       el("div", { class: "row", style: { "margin-bottom": "18px" } }, el("label", { class: "field", for: "at-lat" }, "Latitude", latIn), el("label", { class: "field", for: "at-lon" }, "Longitude", lonIn), el("label", { class: "field", for: "since" }, "Count from", from), el("label", { class: "slide", for: "reach", style: { flex: "1 1 240px", "max-width": "360px" } }, el("span", {}, "Within ", reachOut), reach), scaleKey()),
       facts, el("div", { style: { "margin-top": "18px" } }, chart),
       el("p", { class: "note", style: { "margin-top": "10px" } }, "Rates are plain counts divided by years. With few storms they are rough, and records before 1980 miss storms in most basins. They are not design return periods; use your building code for those.")),

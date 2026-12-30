@@ -1,0 +1,87 @@
+date,name,lat,lon,rating
+1953-05-11,"Waco, Texas",31.55,-97.13,5
+1953-06-08,"Flint and Beecher, Michigan",43.09,-83.69,5
+1953-06-09,"Worcester, Massachusetts",42.30,-71.80,4
+1953-12-05,"Vicksburg, Mississippi",32.35,-90.88,5
+1955-05-25,"Udall, Kansas",37.39,-97.12,5
+1957-05-20,"Ruskin Heights, Missouri",38.90,-94.52,5
+1957-06-20,"Fargo, North Dakota",46.88,-96.82,5
+1965-04-11,"Dunlap, Indiana",41.64,-85.92,4
+1966-03-03,"Candlestick Park, Mississippi",32.24,-90.26,5
+1966-06-08,"Topeka, Kansas",39.03,-95.70,5
+1967-04-21,"Oak Lawn, Illinois",41.71,-87.75,4
+1967-04-21,"Belvidere, Illinois",42.25,-88.85,4
+1968-05-15,"Charles City, Iowa",43.07,-92.67,5
+1968-05-15,"Jonesboro, Arkansas",35.84,-90.70,4
+1970-05-11,"Lubbock, Texas",33.59,-101.85,5
+1974-04-03,"Xenia, Ohio",39.68,-83.93,5
+1974-04-03,"Brandenburg, Kentucky",37.99,-86.17,5
+1974-04-03,"Guin, Alabama",33.97,-87.91,5
+1974-04-03,"Monticello, Indiana",40.75,-86.76,4
+1975-05-06,"Omaha, Nebraska",41.25,-96.03,4
+1979-04-10,"Wichita Falls, Texas",33.88,-98.52,4
+1984-06-07,"Barneveld, Wisconsin",43.01,-89.89,5
+1985-05-31,"Niles, Ohio, and Wheatland, Pennsylvania",41.18,-80.77,5
+1987-05-22,"Saragosa, Texas",31.02,-103.66,4
+1989-11-15,"Huntsville, Alabama",34.70,-86.58,4
+1990-03-13,"Hesston, Kansas",38.14,-97.43,5
+1990-08-28,"Plainfield, Illinois",41.61,-88.20,5
+1991-04-26,"Andover, Kansas",37.69,-97.13,5
+1991-04-26,"Red Rock, Oklahoma",36.46,-97.18,4
+1997-05-27,"Jarrell, Texas",30.82,-97.60,5
+1998-04-08,"Oak Grove, Alabama",33.45,-87.15,5
+1998-05-30,"Spencer, South Dakota",43.73,-97.59,4
+1999-05-03,"Bridge Creek and Moore, Oklahoma",35.34,-97.49,5
+2002-04-28,"La Plata, Maryland",38.53,-76.97,4
+2002-11-10,"Van Wert, Ohio",40.87,-84.58,4
+2003-05-04,"Franklin, Kansas",37.53,-94.70,4
+2003-05-08,"Moore and Choctaw, Oklahoma",35.34,-97.45,4
+2004-05-22,"Hallam, Nebraska",40.54,-96.79,4
+2005-11-06,"Evansville, Indiana",37.94,-87.47,3
+2007-03-01,"Enterprise, Alabama",31.32,-85.85,4
+2007-05-04,"Greensburg, Kansas",37.60,-99.29,5
+2008-05-10,"Picher, Oklahoma",36.98,-94.83,4
+2008-05-25,"Parkersburg, Iowa",42.57,-92.78,5
+2010-04-24,"Yazoo City, Mississippi",32.85,-90.41,4
+2011-04-27,"Hackleburg and Phil Campbell, Alabama",34.27,-87.83,5
+2011-04-27,"Smithville, Mississippi",34.07,-88.39,5
+2011-04-27,"Tuscaloosa and Birmingham, Alabama",33.20,-87.53,4
+2011-04-27,"Rainsville, Alabama",34.49,-85.85,5
+2011-04-27,"Philadelphia, Mississippi",32.85,-89.05,5
+2011-04-27,"Cullman, Alabama",34.17,-86.84,4
+2011-04-27,"Ringgold, Georgia",34.92,-85.11,4
+2011-05-22,"Joplin, Missouri",37.06,-94.53,5
+2011-05-24,"El Reno and Piedmont, Oklahoma",35.62,-97.84,5
+2011-06-01,"Springfield, Massachusetts",42.10,-72.58,3
+2012-03-02,"Henryville, Indiana",38.54,-85.77,4
+2012-03-02,"West Liberty, Kentucky",37.92,-83.26,3
+2013-05-15,"Granbury, Texas",32.42,-97.72,4
+2013-05-20,"Moore, Oklahoma",35.33,-97.51,5
+2013-05-31,"El Reno, Oklahoma",35.48,-98.01,3
+2013-11-17,"Washington, Illinois",40.70,-89.41,4
+2014-04-27,"Vilonia, Arkansas",35.08,-92.21,4
+2014-04-28,"Louisville, Mississippi",33.12,-89.06,4
+2015-04-09,"Rochelle and Fairdale, Illinois",42.11,-88.93,4
+2015-12-26,"Garland and Rowlett, Texas",32.88,-96.57,4
+2018-03-19,"Jacksonville, Alabama",33.82,-85.77,3
+2019-03-03,"Beauregard, Alabama",32.55,-85.33,4
+2019-05-27,"Dayton, Ohio",39.83,-84.21,4
+2019-05-28,"Linwood, Kansas",39.00,-95.03,4
+2019-10-20,"Dallas, Texas",32.88,-96.80,3
+2020-03-03,"Nashville, Tennessee",36.18,-86.75,3
+2020-03-03,"Cookeville, Tennessee",36.17,-85.58,4
+2020-04-12,"Bassfield and Soso, Mississippi",31.75,-89.27,4
+2021-03-25,"Newnan, Georgia",33.38,-84.81,4
+2021-12-10,"Mayfield, Kentucky",36.74,-88.64,4
+2021-12-11,"Bowling Green, Kentucky",36.97,-86.46,3
+2021-12-10,"Edwardsville, Illinois",38.78,-90.04,3
+2022-03-05,"Winterset, Iowa",41.33,-94.01,4
+2023-03-24,"Rolling Fork, Mississippi",32.91,-90.88,4
+2023-03-24,"Amory, Mississippi",33.98,-88.49,3
+2023-03-31,"Little Rock, Arkansas",34.77,-92.36,3
+2024-04-26,"Elkhorn, Nebraska",41.29,-96.24,4
+2024-05-06,"Barnsdall, Oklahoma",36.56,-96.16,4
+2024-05-21,"Greenfield, Iowa",41.31,-94.46,4
+2025-05-16,"St. Louis, Missouri",38.67,-90.25,3
+2025-05-16,"London, Kentucky",37.10,-84.07,4
+2025-06-20,"Enderlin, North Dakota",46.62,-97.60,5

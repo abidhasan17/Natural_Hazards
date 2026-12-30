@@ -6,9 +6,18 @@ const ROUTES = [
   [/^hurricanes$/, "hurricanes"],
   [/^hurricanes-(\d{4})$/, "season"],
   [/^storm-([0-9a-z]+)$/, "storm"],
+  [/^tornadoes$/, "tornadoes"],
+  [/^tornadoes-(\d{4})$/, "tornado-year"],
+  [/^tornadoes-(\d{8})$/, "tornado-day"],
+  [/^tornado-house$/, "house"],
+  [/^tornado-(\d+(?:n\d+)?)$/, "tornado"],
   [/^site$/, "site"],
+  [/^site-tornadoes$/, "site-tornadoes"],
   [/^sources$/, "sources"],
 ];
+
+/** Which link in the masthead a page belongs to. */
+const HOME = { season: "hurricanes", storm: "hurricanes", "tornado-year": "tornadoes", "tornado-day": "tornadoes", tornado: "tornadoes", house: "tornadoes", "site-tornadoes": "site" };
 
 let visit = 0;
 async function go() {
@@ -17,9 +26,7 @@ async function go() {
   const page = hit ? hit[1] : "hazards";
   leavePage(); tip(null);
   for (const a of document.querySelectorAll(".mast nav a")) {
-    const to = a.hash.slice(1);
-    const here = to === page || (to === "hurricanes" && (page === "season" || page === "storm"));
-    here ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+    a.hash.slice(1) === (HOME[page] ?? page) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   }
   try {
     const module = await import(`./pages/${page}.js`);
@@ -39,10 +46,9 @@ async function go() {
   }
 }
 
-for (const box of document.querySelectorAll("#units input")) {
-  box.checked = box.value === state.unit;
-  box.addEventListener("change", () => setUnit(box.value));
-}
+const boxes = [...document.querySelectorAll("#units input")], mark = () => boxes.forEach(b => { b.checked = b.value === state.unit; });
+for (const box of boxes) box.addEventListener("change", () => setUnit(box.value));
+mark(); addEventListener("unit", mark);
 document.getElementById("skip").addEventListener("click", () => view.focus());
 addEventListener("hashchange", go);
 go();
