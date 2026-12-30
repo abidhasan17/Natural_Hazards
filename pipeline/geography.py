@@ -8,6 +8,7 @@ taken from the npm packages world-atlas 2.0.2 and us-atlas 3.0.1.
 """
 import io
 import json
+import re
 import struct
 import tarfile
 
@@ -307,7 +308,7 @@ def radar_sites():
     for line in text[rule + 1:]:
         r = dict(zip(head, (line[a:b].strip() for a, b in cols)))
         if r.get("ICAO") and "NEXRAD" in r.get("STNTYPE", "") and "ROC" not in r["NAME"]:       # the ROC ones are for testing
-            out[r["ICAO"]] = [r["NAME"].title(), r["ST"], round(float(r["LAT"]), 4), round(float(r["LON"]), 4), round(float(r["ELEV"]) * 0.3048)]
+            out[r["ICAO"]] = [re.sub(r"\b(Afb|Ab|Nssl)\b", lambda m: m[0].upper(), r["NAME"].title()), r["ST"], round(float(r["LAT"]), 4), round(float(r["LON"]), 4), round(float(r["ELEV"]) * 0.3048)]
     write_json(DATA / "radars.json", {"source": "NOAA NCEI, NEXRAD station list", "sites": dict(sorted(out.items()))})
     print("radars.json", len(out), "radars")
 
