@@ -1,10 +1,10 @@
 // One storm: chart, moving wind field, a site anemometer, pictures, losses, sources.
 
-import { load, loadIf, allStorms, el, on, fit, keepDrawn, pageSignal, ink, classInk, classOf, CLASS_NAME, LIMITS, limits, BASIN, title, kind, wind, unitName, speed, state,
+import { load, loadIf, allStorms, el, on, fit, keepDrawn, pageSignal, ink, classInk, classOf, CLASS_NAME, LIMITS, limits, BASIN, title, wind, speed,
   stamp, day, dateRange, count, money, latlon, compass, calm, tip } from "../state.js";
 import { ChartMap, drawTrack } from "../map.js";
 import { cyclone, barb, signal } from "../glyphs.js";
-import { Track, vortex, profile, siteHistory, footprint, distanceKm, bearing, KT, NMI } from "../vortex.js";
+import { Track, vortex, profile, siteHistory, footprint, bearing, KT, NMI } from "../vortex.js";
 import { contour } from "../contour.js";
 import { Streaks } from "../streaks.js";
 import { ticks } from "../plots.js";
@@ -31,7 +31,7 @@ export default async function storm(room, id) {
   const cell = (dt, dd, note) => dd && el("div", {}, el("dt", {}, dt), el("dd", {}, dd), note && el("dd", {}, note));
   const deaths = loss?.us?.deaths != null ? [count(loss.us.deaths), "United States, NOAA NCEI"] : pickRow("Deaths");
   function pickRow(what) { const r = loss?.rows?.find(q => q.what === what); return r && [r.value, r.area]; }
-  const damage = loss?.us ? [money(loss.us.then * 1e9), `United States. ${money(loss.us.cost * 1e9)} in ${losses.priceYear} dollars`] : pickRow("Damage");
+  const damage = loss?.us ? [money(loss.us.then * 1e9), s.season >= losses.priceYear ? "United States" : `United States. ${money(loss.us.cost * 1e9)} in ${losses.priceYear} dollars`] : pickRow("Damage");
   const cover = pickRow("Insured loss") ?? (loss?.nfip && [money(loss.nfip.paid), `Flood insurance, ${count(loss.nfip.claims)} claims`]);
   const heading = () => figures.replaceChildren(...[
     cell(rec.from ? "Peak wind, converted" : "Peak wind, 1-minute", s.w == null ? "Not on record" : wind(s.w), s.w == null ? null : s.w >= 34 ? CLASS_NAME[classOf(s.w)] : "Below storm force"),
@@ -127,13 +127,15 @@ export default async function storm(room, id) {
     map.paint();
   }
   async function loadPhoto() {
-    if (backdrop === "chart") { if (photo) { photo = null; map.photo = false; map.draw(); } return; }
+    const bare = () => { if (photo) { photo = null; map.photo = false; map.draw(); } };
+    if (backdrop === "chart") return bare();
     const want = backdrop === "ir" ? infrared.frame(images, s, track.date(clock)) : nasaDay(track.date(clock), map.seen, map.W, map.H);
-    if (!want || photo?.key === want.key) return;
-    const img = await want.img().catch(() => null), still = want.key;
+    if (!want) { bare(); note.hidden = false; note.textContent = "No infrared picture within 3 hours of this time"; return; }
+    if (photo?.key === want.key) { note.hidden = true; return; }
+    const img = await want.img().catch(() => null);
     if (pageSignal().aborted || backdrop === "chart") return;
-    if (!img) { note.hidden = false; note.textContent = backdrop === "ir" ? "No infrared frame for this time" : "NASA imagery did not load"; return; }
-    note.hidden = true; photo = { ...want, key: still, img }; map.photo = true; map.draw();
+    if (!img) { bare(); note.hidden = false; note.textContent = backdrop === "ir" ? "The picture did not load" : "NASA imagery did not load"; return; }
+    note.hidden = true; photo = { ...want, img }; map.photo = true; map.draw();
   }
   const note = el("div", { class: "flagnote", hidden: true }); chart.append(note);
 
@@ -165,7 +167,7 @@ export default async function storm(room, id) {
   // --- side panels ----------------------------------------------------------------------------------------
   const gauges = el("dl", { class: "gauges" }), radial = el("canvas", { style: { width: "100%", height: "210px" }, role: "img", "aria-label": "Wind against distance from the center" }), radialNote = el("p", { class: "note", style: { "margin-top": "6px" } });
   const bIn = el("input", { type: "range", id: "tune-b", min: 0.6, max: 1.6, step: 0.02, value: 1 }), rIn = el("input", { type: "range", id: "tune-r", min: 0.5, max: 2.5, step: 0.05, value: 1 }), bOut = el("output", { for: "tune-b" }), rOut = el("output", { for: "tune-r" });
-  for (const [q, k] of [[bIn, "b"], [rIn, "r"]]) q.addEventListener("input", () => { tune = { ...tune, [k]: +q.value }; refresh(); if (site) measure(); clearTimeout(tune.wait); peak = null; if (layers.contours) { clearTimeout(settle); settle = setTimeout(peakWind, 160); } });
+  for (const [q, k] of [[bIn, "b"], [rIn, "r"]]) q.addEventListener("input", () => { tune = { ...tune, [k]: +q.value }; refresh(); if (site) measure(); peak = null; if (layers.contours) { clearTimeout(settle); settle = setTimeout(peakWind, 160); } });
   let settle;
   const reset = el("button", { class: "burgee plain", type: "button", onclick: () => { tune = {}; bIn.value = rIn.value = 1; refresh(); if (site) measure(); peak = null; if (layers.contours) peakWind(); } }, "Back to best track");
 
@@ -235,17 +237,17 @@ export default async function storm(room, id) {
 
   // --- page ------------------------------------------------------------------------------------------------------
   const tickbox = (id, name, key, after) => el("label", { class: "tick" }, el("input", { type: "checkbox", id, checked: layers[key], onchange: e => { layers[key] = e.target.checked; after?.(); map.paint(); } }), name);
-  const hasIr = !!infrared.frame(images, s, track.date(peakHour)), hasNasa = track.t0 >= Date.UTC(2000, 1, 24);
-  const back = el("fieldset", { class: "cells" }, el("legend", { class: "hush" }, "Background"), [["chart", "Chart"], hasIr && ["ir", "Infrared"], hasNasa && ["nasa", "NASA daily"]].filter(Boolean).map(([k, n], i) => el("label", {}, el("input", { type: "radio", name: "back", id: "back-" + k, value: k, checked: !i, onchange: () => { backdrop = k; photo = null; note.hidden = true; map.photo = false; k === "chart" ? map.draw() : loadPhoto(); } }), el("span", {}, n))));
+  const hasIr = !!infrared.nearest(images, s, track.date(peakHour)), hasNasa = track.t0 >= Date.UTC(2000, 1, 24);
+  const back = el("fieldset", { class: "cells" }, el("legend", { class: "hush" }, "Background"), [["chart", "Chart"], hasIr && ["ir", "Infrared"], hasNasa && ["nasa", "NASA daily"]].filter(Boolean).map(([k, n], i) => el("label", {}, el("input", { type: "radio", name: "back", id: "back-" + k, value: k, checked: !i, onchange: () => { backdrop = k; photo = null; note.hidden = true; map.photo = false; if (k === "ir" && !infrared.frame(images, s, track.date(clock))) setClock((infrared.nearest(images, s, track.date(clock)) - track.t0) / 3600e3); k === "chart" ? map.draw() : loadPhoto(); } }), el("span", {}, n))));
   room.append(
     el("section", { class: "band" },
       el("p", { class: "crumb" }, el("a", { href: "#hurricanes" }, "All years"), " / ", el("a", { href: `#hurricanes-${s.season}` }, `${s.season} season`)),
-      el("div", { class: "row", style: { "align-items": "center", gap: "14px" } }, el("h1", {}, title(s)), flag),
+      el("div", { class: "row", style: { "align-items": "center", gap: "14px" } }, el("h1", { "data-year": s.season }, title(s)), flag),
       el("p", { style: { margin: "6px 0 18px", "font-size": "1.12rem" } }, `${BASIN[s.basin]}, ${dateRange(track.t0, track.date(track.end))}`), figures, remarks(rec),
       el("div", { class: "row between", style: { margin: "24px 0 12px" } }, back, scaleKey()),
       el("div", { class: "bench" },
-        el("div", {}, chart, el("div", { class: "layers" }, tickbox("lay-wind", "Moving wind field", "streaks", () => { streaks.on = layers.streaks; if (!streaks.on) streaks.clear(); }), tickbox("lay-peak", "Highest wind of the passage", "contours", () => layers.contours && !peak && peakWind()), rec.r34 && tickbox("lay-radii", "Reported radii of 34, 50 and 64 kt", "radii")),
-          traceBox, el("div", { class: "player", style: { "margin-top": "2px" } }, play, el("label", { class: "slide" }, slider), clockOut)),
+        el("div", {}, chart, s.w && el("div", { class: "layers" }, tickbox("lay-wind", "Moving wind field", "streaks", () => { streaks.on = layers.streaks; if (!streaks.on) streaks.clear(); }), tickbox("lay-peak", "Highest wind of the passage", "contours", () => layers.contours && !peak && peakWind()), rec.r34 && tickbox("lay-radii", "Reported radii of 34, 50 and 64 kt", "radii")),
+          s.w && traceBox, el("div", { class: "player", style: { "margin-top": "2px" } }, play, el("label", { class: "slide" }, slider), clockOut)),
         el("div", { class: "panels" }, el("div", { class: "panel" }, el("h3", {}, "At this moment"), gauges),
           s.w && el("div", { class: "panel" }, el("h3", {}, "Wind against distance"), radial, rec.r34 && el("p", { class: "note" }, "Dots are the radii reported for each quadrant. The line is the model without the storm's own motion."), el("label", { class: "slide", for: "tune-b" }, el("span", {}, "Holland B ", bOut), bIn), el("label", { class: "slide", for: "tune-r" }, el("span", {}, "Radius of maximum wind ", rOut), rIn), radialNote, el("div", { class: "actions" }, reset))))),
     s.w && el("section", { class: "band blue" }, el("h2", {}, "Wind at a site"),

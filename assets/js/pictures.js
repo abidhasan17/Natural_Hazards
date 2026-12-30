@@ -1,7 +1,7 @@
 // Satellite and aerial pictures. Infrared frames ship with the site as gray images whose
 // gray level is the brightness temperature, so the pointer can read it back.
 
-import { el, fit, on, keepDrawn, pageSignal, stamp, day, latlon, ink, load } from "./state.js";
+import { el, fit, on, keepDrawn, stamp, day } from "./state.js";
 
 const COLD = 185, WARM = 310;                                    // K at white and at black
 export const kelvin = v => WARM - v / 255 * (WARM - COLD);
@@ -22,11 +22,15 @@ function frames(images, s) {
 }
 
 export const infrared = {
+  /** Time of the frame nearest to `when`, or null when the storm has no picture. */
+  nearest(images, s, when) {
+    return frames(images, s)?.at.reduce((p, q) => Math.abs(q.when - when) < Math.abs(p.when - when) ? q : p).when ?? null;
+  },
   /** The frame nearest to a time, placed on the map. Null when more than 3 hours away. */
   frame(images, s, when) {
     const f = frames(images, s); if (!f) return null;
     const a = f.at.reduce((p, q) => Math.abs(q.when - when) < Math.abs(p.when - when) ? q : p);
-    if (f.at.length > 1 && Math.abs(a.when - when) > 3 * 3600e3) return null;
+    if (Math.abs(a.when - when) > 3 * 3600e3) return null;
     const hx = f.half / Math.cos(a.lat * Math.PI / 180);
     return { key: `${f.file}#${a.i}`, w: a.lon - hx, e: a.lon + hx, s: a.lat - f.half, n: a.lat + f.half, when: a.when, img: async () => cut(await picture(f.file), f, a.i) };
   },

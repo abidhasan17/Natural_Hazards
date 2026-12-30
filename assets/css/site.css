@@ -284,6 +284,7 @@ details > summary:hover { text-decoration: underline; text-underline-offset: 0.2
 .wipe:focus-within { outline: 3px solid var(--magenta); outline-offset: 3px; }
 .refs { font-family: var(--text); font-size: 0.93rem; line-height: 1.5; padding-left: 1.3em; max-width: 92ch; }
 .refs li + li { margin-top: 5px; }
+.refs a, .prose a, code { overflow-wrap: anywhere; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: 14px; }
 
 @media (max-width: 1000px) {
@@ -291,7 +292,8 @@ details > summary:hover { text-decoration: underline; text-underline-offset: 0.2
   .bench { grid-template-columns: minmax(0, 1fr); row-gap: 26px; }
   .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px 34px; }
   .panel + .panel { margin-top: 0; }
-  .plot, .plot.third { grid-column: span 12; }
+  .plots { grid-template-columns: minmax(0, 1fr); }
+  .plot, .plot.wide, .plot.third { grid-column: auto; }
   .records { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
 }
 @media (max-width: 760px) {
@@ -303,7 +305,8 @@ details > summary:hover { text-decoration: underline; text-underline-offset: 0.2
   .hazards li.shut .nm { font-size: 1.35rem; }
   .mast { gap: 2px 18px; }
   .mast nav { order: 3; width: 100%; gap: 0 20px; }
-  .shots figure, .shots figure.third { grid-column: span 12; }
+  .shots { grid-template-columns: minmax(0, 1fr); }
+  .shots figure, .shots figure.wide, .shots figure.third { grid-column: auto; }
   .map .zoom { right: 14px; top: 14px; }
   .storms thead { display: none; }
   .storms tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 12px; padding: 11px 0; border-bottom: 1px solid var(--hair); }

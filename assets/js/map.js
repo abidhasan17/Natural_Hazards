@@ -79,7 +79,7 @@ export class ChartMap {
     const m = this.inner, iw = this.W - m.l - m.r, ih = this.H - m.t - m.b;
     let e = box.e; while (e <= box.w) e += 360;
     const lat = (box.s + box.n) / 2, lon = (box.w + e) / 2;
-    this.c = this.fixed ?? Math.cos(Math.min(60, Math.abs(lat)) * Math.PI / 180);
+    this.c = Math.cos(Math.min(60, Math.abs(lat)) * Math.PI / 180);
     const k = Math.min(iw / ((e - box.w) * this.c), ih / (box.n - box.s));
     this.cx = m.l + iw / 2; this.cy = m.t + ih / 2;
     if (animate && this.k) return this.glide(lat, lon, k);
@@ -165,7 +165,7 @@ export class ChartMap {
 
   // --- drawing ---------------------------------------------------------------------------------------
   path(lines, closed) {
-    const p = new Path2D(), v = this.seen ?? this.home, kx = this.k * this.c;
+    const p = new Path2D(), kx = this.k * this.c;
     const hw = this.W / 2 / kx + 1, hh = this.H / 2 / this.k + 1;
     for (const r of lines) {
       if (r.s > this.lat + hh || r.n < this.lat - hh) continue;
@@ -226,14 +226,14 @@ export class ChartMap {
     const { w, e, s, n } = this.span, step = this.step, half = step / 2, B = 6;
     const dark = ink("ink"), pale = ink("water"), r = W - m.r, b = H - m.b;
     g.font = `500 12px "National Park", sans-serif`; g.textBaseline = "middle";
-    const bar = (a, z, i, x0, y0, dx, dy) => { g.fillStyle = i % 2 ? pale : dark; g.fillRect(x0, y0, dx, dy); };
+    const bar = (i, x0, y0, dx, dy) => { g.fillStyle = i % 2 ? pale : dark; g.fillRect(x0, y0, dx, dy); };
     for (let i = Math.floor(w / half); i * half < e; i++) {
       const x0 = Math.max(m.l, this.xAt(i * half, 0)), x1 = Math.min(r, this.xAt((i + 1) * half, 0));
-      if (x1 > x0) { bar(0, 0, Math.abs(i), x0, m.t, x1 - x0, B); bar(0, 0, Math.abs(i), x0, b - B, x1 - x0, B); }
+      if (x1 > x0) { bar(Math.abs(i), x0, m.t, x1 - x0, B); bar(Math.abs(i), x0, b - B, x1 - x0, B); }
     }
     for (let i = Math.floor(s / half); i * half < n; i++) {
       const y1 = Math.min(b, this.y(i * half)), y0 = Math.max(m.t, this.y((i + 1) * half));
-      if (y1 > y0) { bar(0, 0, Math.abs(i), m.l, y0, B, y1 - y0); bar(0, 0, Math.abs(i), r - B, y0, B, y1 - y0); }
+      if (y1 > y0) { bar(Math.abs(i), m.l, y0, B, y1 - y0); bar(Math.abs(i), r - B, y0, B, y1 - y0); }
     }
     g.strokeStyle = dark; g.lineWidth = 1.2;
     g.strokeRect(m.l, m.t, r - m.l, b - m.t); g.strokeRect(m.l + B, m.t + B, r - m.l - 2 * B, b - m.t - 2 * B);
@@ -280,12 +280,14 @@ export function drawTrack(g, map, lat, lon, cls, { width = 2.4, upto = lat.lengt
     g.strokeStyle = ink("water", 0.85 * alpha); g.lineWidth = width + 2.4; g.beginPath();
     pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
   }
+  g.globalAlpha = alpha;
   for (let i = 0; i < pts.length - 1;) {
     const c = cls(i); let j = i;
     g.beginPath(); g.moveTo(...pts[i]);
     while (j < pts.length - 1 && cls(j) === c) g.lineTo(...pts[++j]);
-    g.strokeStyle = c.ink ?? c; g.lineWidth = width; g.stroke();
+    g.strokeStyle = c; g.lineWidth = width; g.stroke();
     i = j;
   }
+  g.globalAlpha = 1;
   return pts;
 }

@@ -27,7 +27,10 @@ async function go() {
     const room = el("div");
     view.replaceChildren(room);
     await module.default(room, hit?.[0]?.[1]);
-    if (mine === visit && !(page === "hazards" && !name)) scrollTo(0, 0);
+    if (mine !== visit) return;
+    const head = view.querySelector("h1")?.textContent;
+    document.title = page === "hazards" || !head ? "Natural Hazards Record" : `${head}${page === "storm" ? " " + (view.querySelector("[data-year]")?.dataset.year ?? "") : ""} | Natural Hazards Record`;
+    if (name) scrollTo(0, 0);
   } catch (err) {
     if (mine !== visit) return;
     console.error(err);

@@ -1,7 +1,7 @@
 // One season: every track on one chart, a player, and the list of storms.
 
-import { load, loadIf, allStorms, el, on, keepDrawn, fit, ink, classInk, classOf, CLASS_NAME, CLASS_SHORT, BASIN, title, slug, wind, unitName,
-  tip, strong, day, dateRange, count, money, calm } from "../state.js";
+import { load, loadIf, allStorms, el, on, keepDrawn, fit, ink, classInk, classOf, CLASS_NAME, CLASS_SHORT, BASIN, title, slug, wind, tip, strong,
+  day, dateRange, count, money, calm } from "../state.js";
 import { ChartMap, drawTrack } from "../map.js";
 import { cyclone, signal } from "../glyphs.js";
 import { scaleKey, thumb, LIGHT_TEXT } from "../parts.js";
@@ -12,6 +12,10 @@ const VIEWS = { all: { w: 28, e: 12, s: -46, n: 60 }, NA: { w: -101, e: -8, s: 4
 
 export default async function season(room, year) {
   year = +year;
+  if (!(await allStorms()).some(s => s.season === year)) {
+    room.append(el("section", { class: "band" }, el("h1", {}, `${year} season`), el("p", { class: "prose", style: { "margin-top": "12px" } }, "IBTrACS has no storm on record for this season. That says more about who was watching than about the weather. ", el("a", { href: "#hurricanes" }, "Pick another year"), ".")));
+    return;
+  }
   const [file, all, images, losses] = await Promise.all([
     load(`data/seasons/${year}.json`), allStorms(), loadIf("data/images.json", {}), loadIf("data/losses.json", { storms: {} })]);
   const sum = new Map(all.filter(s => s.season === year).map(s => [s.sid, s]));
@@ -29,12 +33,12 @@ export default async function season(room, year) {
   const n = c => storms.filter(s => s.w != null && s.w >= c).length;
   const figures = el("dl", { class: "block" });
   const say = (dt, dd, note) => el("div", {}, el("dt", {}, dt), el("dd", {}, dd), note && el("dd", {}, note));
-  const fillFigures = () => figures.replaceChildren(
-    say("Storms of 34 kt or more", count(n(34)), `${count(storms.length)} systems on record`),
+  const fillFigures = () => figures.replaceChildren(...[
+    say("Storms of 34 kt or more", count(n(34)), `${count(storms.length)} ${storms.length === 1 ? "system" : "systems"} on record`),
     say("Hurricane force, 64 kt or more", count(n(64)), `${count(n(96))} reached Category 3 or higher`),
     say("Accumulated cyclone energy", count(storms.reduce((t, s) => t + s.ace, 0)), "10⁴ kt², all basins"),
     strongest && say("Strongest wind", wind(strongest.w), el("a", { href: "#" + slug(strongest.sid) }, title(strongest))),
-    deepest && say("Lowest pressure", `${deepest.p} hPa`, el("a", { href: "#" + slug(deepest.sid) }, title(deepest))));
+    deepest && say("Lowest pressure", `${deepest.p} hPa`, el("a", { href: "#" + slug(deepest.sid) }, title(deepest)))].filter(Boolean));
   fillFigures(); on(window, "unit", fillFigures);
 
   const step = (i, name, mark) => years[i] ? el("a", { class: "key", href: `#hurricanes-${years[i]}`, "aria-label": `${name}, ${years[i]}` }, mark) : null;
@@ -60,7 +64,6 @@ export default async function season(room, year) {
     el("section", { class: "band", style: { "padding-top": "0" } }, el("h2", {}, "Storms of the season"), el("div", { class: "row between" }, el("p", { class: "note" }, "Press a heading to sort. Damage is in dollars of the year unless the storm page says otherwise; an empty cell means the sources used here give no figure, not that there was no loss.")), list));
 
   // --- chart ----------------------------------------------------------------------------------
-  const shown = b => b === "all" || b === "";
   let basin = "all";
   const map = new ChartMap(chart, VIEWS.all, {
     over(g) {
@@ -68,10 +71,8 @@ export default async function season(room, year) {
       for (const s of storms) {
         if (s === lit || s.a > clock) continue;
         const done = s.b <= clock, i = done ? s.lat.length - 1 : indexAt(s, clock);
-        drawTrack(g, map, s.lat, s.lon, k => classInk(s.cls[k]), { width: map.k > 9 ? 2.4 : 1.6, upto: i, alpha: lit || (live && done) ? 0.32 : 1, halo: map.k > 9 });
-        if (lit || (live && done)) continue;
+        drawTrack(g, map, s.lat, s.lon, k => classInk(s.cls[k]), { width: map.k > 9 ? 2.4 : 1.6, upto: i, alpha: lit || (live && done) ? 0.28 : 1, halo: map.k > 9 && !lit });
       }
-      if (lit || live) { g.globalAlpha = 0.62; g.fillStyle = ink("water"); if (lit) { g.fillRect(0, 0, map.W, map.H); } g.globalAlpha = 1; }
       if (lit) drawTrack(g, map, lit.lat, lit.lon, k => classInk(lit.cls[k]), { width: 4 });
       for (const s of storms) if (live && s.a <= clock && s.b >= clock) head(g, s, indexAt(s, clock));
       if (lit) label(g, lit, lit.lat.length >> 1);
@@ -149,7 +150,7 @@ export default async function season(room, year) {
   let sort = "start", down = false;
   function rows() {
     const key = COLS.find(c => c[0] === sort)[2];
-    const some = storms.filter(s => shown(basin) || s.basin === basin).sort((p, q) => { const a = key(p), b = key(q); return (a < b ? -1 : a > b ? 1 : p.a - q.a) * (down ? -1 : 1); });
+    const some = storms.filter(s => basin === "all" || s.basin === basin).sort((p, q) => { const a = key(p), b = key(q); return (a < b ? -1 : a > b ? 1 : p.a - q.a) * (down ? -1 : 1); });
     const heads = COLS.map(([id, name, , desc], i) => el("th", { class: i > 1 ? "r" : null, scope: "col", "aria-sort": sort === id ? (down ? "descending" : "ascending") : null },
       el("button", { type: "button", onclick: () => { down = sort === id ? !down : !!desc; sort = id; rows(); } }, name)));
     heads.splice(2, 0, el("th", { scope: "col" }, "Wind over its lifetime"));

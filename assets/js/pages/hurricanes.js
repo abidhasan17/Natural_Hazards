@@ -1,7 +1,7 @@
 // All seasons: the year picker, a name search, and the combined statistics.
 
-import { allStorms, loadIf, el, on, fit, ink, classInk, classOf, CLASS, CLASS_NAME, BASIN, title, slug, wind, unitName, speed, limits, count, money, month,
-  keepDrawn, tip } from "../state.js";
+import { allStorms, loadIf, el, on, fit, ink, classInk, classOf, CLASS, BASIN, title, slug, wind, unitName, speed, count, money, month, keepDrawn,
+  tip } from "../state.js";
 import { plot, columns, ranked, heat } from "../plots.js";
 import { scaleKey } from "../parts.js";
 import { REFS } from "../refs.js";
