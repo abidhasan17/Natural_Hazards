@@ -76,5 +76,6 @@ The full reference list, with the papers behind the wind model, is on the site's
 - Winds are 1-minute means from the U.S. best track. For 509 storms with little or no U.S. wind, the responsible agency's winds are used instead, and the storm page says so.
 - The wind field is a Holland (1980) vortex. It is fitted to the reported wind radii where there are any. At six stations in Hurricane Delta (2020) its gusts missed the reported ones by 13 kt on average. Do not use it for design.
 - Before satellites, storms that stayed at sea were often missed.
-- Tracks of 2026 and 2027 are provisional.
+- Tracks of 2026 and 2027 are provisional: estimates made while the storms were active, not the final review.
+- Checked against NHC's own Atlantic database (HURDAT2, 1851 to 2025): 1,980 of 1,985 peak winds, 1,282 of 1,284 lowest pressures and 724 of 725 landfall winds are identical. The rest are storms whose identifiers were merged.
 - NOAA's billion-dollar file dates Frances (1998) and Lili (2002) to August. Their names in the same file say September and October, which is right, so the script matches on the name.

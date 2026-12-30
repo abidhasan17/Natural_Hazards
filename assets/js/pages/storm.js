@@ -278,7 +278,7 @@ export default async function storm(room, id) {
 /** What the reader must know about where this storm's numbers come from. */
 function remarks(rec) {
   const said = [];
-  if (rec.provisional) said.push("This track is provisional. Winds, pressures and positions may change when the agency publishes its final review.");
+  if (rec.provisional) said.push("This track is provisional: it comes from estimates made while the storm was active. Winds, pressures and positions may change when the agency publishes its final review.");
   if (rec.from) { const [who, period] = AGENCY[rec.from]; said.push(`The U.S. record has little or no wind for this storm, so the winds here are those of ${who}, ${period === "10-minute" ? "10-minute means divided by 0.93 to compare with 1-minute winds" : `${period} means, not converted, so they read slightly low against 1-minute winds`}.`); }
   return said.length ? el("p", { class: "note", style: { "margin-top": "10px" } }, said.join(" ")) : null;
 }
