@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Natural Hazards Record</title>
+<meta name="claude:search" content="An open record of natural hazards for wind engineers. Pick a hazard, then a year, then a storm, and see its track, satellite images, wind field, losses and insurance with the source of every number. Looks like a nautical chart: white water, buff land, magenta notes. Also works as a hurricane database, storm atlas or best-track viewer.">
+<meta name="description" content="Tracks, satellite images, wind fields, losses and insurance claims for the world's hurricanes, typhoons and cyclones, with the source of every number.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/img/flag.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<button class="skip" id="skip" type="button">Skip to content</button>
+<header class="mast">
+  <a class="mark" href="#hazards">
+    <svg viewBox="0 0 22 32" aria-hidden="true"><path class="staff" d="M2 1v30"/><path class="flag" d="M3 2h15v13H3zM3 17h15v13H3z"/><path class="eye" d="M8 6.3h5v4.4H8zM8 21.3h5v4.4H8z"/></svg>
+    <span>Natural Hazards Record</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#hazards">Hazards</a>
+    <a href="#hurricanes">Hurricanes</a>
+    <a href="#site">Check a site</a>
+    <a href="#sources">Sources</a>
+  </nav>
+  <fieldset class="cells units" id="units">
+    <legend class="hush">Wind speed unit</legend>
+    <label><input type="radio" name="unit" value="kt" id="unit-kt"><span>kt</span></label>
+    <label><input type="radio" name="unit" value="mph" id="unit-mph"><span>mph</span></label>
+    <label><input type="radio" name="unit" value="ms" id="unit-ms"><span>m/s</span></label>
+    <label><input type="radio" name="unit" value="kmh" id="unit-kmh"><span>km/h</span></label>
+  </fieldset>
+</header>
+<div class="neatline" aria-hidden="true"></div>
+<main id="view" tabindex="-1"><p class="wait">Loading the record.</p></main>
+<div class="neatline" aria-hidden="true"></div>
+<footer class="foot">
+  <p>For research and teaching. This is a historical record, not a warning service. For a storm that is active now, go to the <a href="https://www.nhc.noaa.gov/">U.S. National Hurricane Center</a> or your national weather service.</p>
+  <p>Every dataset, its license and how to cite it are on the <a href="#sources">sources page</a>. Code and data tables are on <a href="https://github.com/abidhasan17/Natural_Hazards">GitHub</a>; corrections are welcome there.</p>
+</footer>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
