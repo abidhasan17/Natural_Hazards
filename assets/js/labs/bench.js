@@ -54,7 +54,7 @@ export function bench(room, { title, lead, look = "buff", View, args = [], label
   const show = dt => { if (view && size()) paint(view, dt, canvas.width, canvas.height); }, say = () => { const t = dial?.() ?? []; lines.forEach((l, i) => { l.textContent = t[i] ?? ""; }); }, all = dt => { charts?.(dt, clock); say(); };
   const gone = pageSignal(); let last = performance.now(), away = true, mean = 16, n = 0, since = 0; const watch = new IntersectionObserver(e => { away = !e.some(x => x.isIntersecting); last = performance.now(); }, { rootMargin: "80px" }); watch.observe(section); gone.addEventListener("abort", () => { watch.disconnect(); view?.gl.getExtension("WEBGL_lose_context")?.loseContext(); });      // a browser keeps only so many of these pictures alive
   const tick = now => {
-    if (gone.aborted) return; requestAnimationFrame(tick); const raw = now - last, dt = min(0.05, raw / 1000); last = now; if (away || document.hidden || !playing && stale <= 0) return;
+    if (gone.aborted) return; requestAnimationFrame(tick); const raw = max(0, now - last), dt = min(0.05, raw / 1000); last = now; if (away || document.hidden || !playing && stale <= 0) return;
     if (raw < 400) { mean += (raw - mean) * 0.05; if (view && ++since > 60 && mean > 30 && view.fine > 0.2) { view.fine *= 0.6; since = 0; } }        // a slow machine gets a coarser mist
     stale--; step(playing ? dt : 0, clock, mean > 30); if (playing) clock += dt; show(playing ? dt : 0); if (++n % every === 0 || !playing) all(playing ? dt * every : 0);
   };

@@ -42,6 +42,6 @@ export function burstLab(room) {
     how: [
       ["The air", "Under the cloud a lump of air is kept colder than its surroundings for as long as the rain lasts. It is heavier, so it falls. The equations of motion are solved for a round flow on 64 by 44 cells, with drag at the ground. What comes out agrees with what is known: the strongest wind is close to the ground, a little farther out than the downdraft is wide, with a roll at the front."],
       ["Against a tornado", "Set the picture to the highest wind so far, or lay it over a forest. Trees fall outward from one point. Under a tornado they fall inward and around. That is how surveyors tell the two apart."],
-      ["What it leaves out", "The flow is round, so the storm's own wind is only added on top, which is not quite right: Romanic and Hangan showed that the two do not simply add up. There are no gusts within the wind and only one lump. Rain is drawn where the air is cold, it does not fall by itself."]], refs: ["davenport", "curcic"],
+      ["What it leaves out", "The flow is round, so the storm's own wind is only added on top, which is not quite right: Romanic and Hangan showed that the two do not simply add up. There are no gusts within the wind and only one lump. Rain is drawn where the air is cold, it does not fall by itself."]], refs: ["romanic", "davenport", "curcic"],
   }); Object.assign(B.lab, { o, fall, set: q => { o.set(q); fall(); } }); return B.section;
 }

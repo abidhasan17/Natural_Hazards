@@ -32,6 +32,26 @@ An open record of natural hazards for the wind engineering community. Pick a haz
 - **Pictures.** Aerial photos and satellite pairs of the damage path, and every clear Landsat and Sentinel-2 pass since 2013.
 - **A tornado passes a house.** The wind model drawn from the ground at true scale. Parts of the house fail at the winds of the Enhanced Fujita scale, listed beside the winds surveyors gave for 37,867 real houses.
 
+## Simulations you can play with
+
+One on every hazard page, solved in the browser while you watch. You set the size, the strength and the ground, and see what changes.
+
+- **Hurricane.** Strength, size, reach, forward speed, and what it moves over: open sea, farmland, a town, a forest. Wind at a gauge you put anywhere, with height, and across the path.
+- **Tornado.** Size, wind, forward speed, swirl and ground, in a chamber like those of the laboratories.
+- **Downburst.** Size, cold, cloud base, duration and ground, with the roll at the front.
+- **Flood.** A river to turn up, a dam to let go, levees to raise and cut.
+- **Tsunami.** Height and length of the wave, a seawall and trees in front of a town.
+- **Wildfire.** Light it, turn the wind, cut a break, drop water.
+- **Earthquake.** Waves caught in an old lake bed, and which towers answer.
+- **Volcano.** Three kinds of lava, walls to turn it, ash in the wind.
+- **Drifting snow.** Put up a snow fence and see whether the road stays open.
+
+Below each picture, *How it works, and what it leaves out* names the equations, the papers and what the tests gave.
+
+## State of the art
+
+Every hazard page ends its statistics with recent research: field work, laboratories, computer models, data and design, 155 papers in all, each with what it found in one line, and three questions that are still open. `pipeline/research.py` compares every title, first author and year with the Crossref record of the DOI and stops if one does not match.
+
 ## The other seven hazards
 
 Each has a chart to pick a year from, a map you can play through the years, a page for every year and every event, statistics, records, losses, and one thing to try out:
@@ -105,6 +125,12 @@ python pipeline/eruptions.py            # volcanic eruptions
 python pipeline/other_losses.py         # costs, federal aid and insured losses, last
 ```
 
+The research sections:
+
+```bash
+python pipeline/research.py             # checks curated/research.csv against Crossref
+```
+
 To refresh one of them, delete its files in `raw/` (`stormevents/`, `spc_wind.zip`, `fires_*`, `usgs_quakes_*`, `hazel_*`, `gvp_*`) and run its script again.
 
 To refresh the tracks, delete `raw/ibtracs.ALL.v04r01.csv` and run `tracks.py` again. To refresh the tornadoes, delete `raw/spc_tornadoes.csv` and `raw/dat_lines.json` and run the first four tornado scripts again. Once a year the Storm Prediction Center adds a year to its file name; change it at the top of `tornadoes.py`.
@@ -114,11 +140,16 @@ To refresh the tracks, delete `raw/ibtracs.ALL.v04r01.csv` and run `tracks.py` a
 | `assets/js` | the website; `vortex.js` and `twister.js` are the two wind models on their own |
 | `assets/js/radar` | reads and draws NEXRAD Level II files, no library needed |
 | `assets/js/scene` | the tornado and the house |
+| `assets/js/labs` | the simulations. The solvers stand on their own: `chamber.js` (tornado), `inflow.js` and `cyclone.js` (hurricane), `pour.js` (downburst), `shallow.js` (water), `spread.js` (fire), `membrane.js` (ground), `lava.js`, `drift.js` (snow). `world.js`, `whirl3d.js` and `storm3d.js` draw |
 | `assets/js/hazards` | one file for each of the other seven hazards: what it shows and its tool |
 | `assets/js/sea.js` | tsunami travel times, on its own |
 | `data` | what the website reads, written by the pipeline |
 | `pipeline` | Python scripts that make `data` and the pictures |
 | `pipeline/curated` | tables typed by hand, each row with its source |
+
+### Add a paper
+
+Add a row to `pipeline/curated/research.csv` with the DOI, the title and what it found, and run `research.py`.
 
 ### Add a loss figure
 
@@ -175,6 +206,13 @@ The full reference list, with the papers behind the wind models, is on the site'
 - Which tornado a damage point belongs to is decided here: the nearest path of that day.
 - The radar reader was compared with Py-ART on nine files from 1991 to 2026: every gate is identical, and more than 99.9% of velocities are unfolded the same way.
 - 27.4% of the tornadoes of 1950 to 2005 came at night, with 39.8% of the deaths. Ashley and others (2008) found 27.3% and 39.3%.
+
+**The simulations**
+
+- They show which way things go. They are too simple to design with, and the land in them is made up.
+- The hurricane has no gusts and turns the air inward a little too much: 24° to 32° over the sea, where Zhang and Uhlhorn (2012) measured 22.6° on average.
+- Run-up of a tsunami is within 14% of Synolakis' law on a plane beach. A fire at an angle to the grid is up to 13% slow. Lava spreads too slowly in the first minutes.
+- The final shape of a snowdrift behind a fence is the one Tabler (1980) measured, not a result.
 
 **The other hazards**
 

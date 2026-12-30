@@ -99,6 +99,12 @@ const OTHER = {
     ["Deaths", "From NOAA, joined by volcano and time. They include tsunamis, mudflows long after, and famine."],
     ["Ash in the wind", "Smooth balls falling through a standard atmosphere and a made-up jet stream. Real ash clumps together and falls sooner."]] };
 
+const LABS = [
+  ["Solved while you watch", "Every hazard page has one simulation: a tornado, a hurricane, a downburst, a river, a wave, a fire, an earthquake, a volcano, drifting snow. The equations are solved in your browser at that moment, so every change you make has its own answer. The land, the towns and the storms in them are made up."],
+  ["How they were checked", "Each solver was run against an exact solution, a laboratory result or a second method, where there was one. The numbers stand under \"How it works, and what it leaves out\" below each picture, also where they are not good."],
+  ["What they are for", "To see which way things go: what a forest does to a tornado, how far from the road a snow fence has to stand, why a soft valley shakes longer. They are too simple to design with."],
+  ["The research on each page", "155 papers, picked by hand to cover field work, laboratories, computer models, data and design. It is a selection, not a review, and leans toward wind. Title, first author and year of every paper were compared with the Crossref record of its DOI. The one-line findings were written from the abstracts, so read the paper before you quote it."]];
+
 export default async function sources(room) {
   const [all, a, b, T, c] = await Promise.all([allStorms(), loadIf("data/losses.json", { refs: {} }), loadIf("data/tornado-losses.json", { refs: {} }), loadIf("data/tornadoes.json", null), loadIf("data/other-losses.json", { refs: {} })]);
   const reports = [...Object.values(a.refs ?? {}), ...Object.values(b.refs ?? {}), ...Object.values(c.refs ?? {})];
@@ -111,6 +117,7 @@ export default async function sources(room) {
     el("section", { class: "band blue" }, el("h2", {}, "How to read the hurricane numbers"), notes(HURRICANE)),
     el("section", { class: "band buff" }, el("h2", {}, "How to read the tornado numbers"), notes(TORNADO)),
     el("section", { class: "band blue" }, el("h2", {}, "How to read the other hazards"), Object.entries(OTHER).map(([h, list]) => el("details", { style: { "margin-top": "12px" } }, el("summary", { style: { "font-size": "1.15rem", "font-weight": 700 } }, h), notes(list)))),
+    el("section", { class: "band buff" }, el("h2", {}, "How to read the simulations and the research"), notes(LABS)),
     el("section", { class: "band" }, el("h2", {}, "References"), el("ol", { class: "refs", style: { "margin-top": "12px" } }, Object.values(REFS).map(r => el("li", {}, cite(r)))),
       reports.length ? [el("h3", { style: { margin: "24px 0 8px" } }, "Reports behind single loss figures"), el("ol", { class: "refs" }, reports.map(r => el("li", {}, r.text + " ", el("a", { href: r.url }, r.url))))] : null));
 }
