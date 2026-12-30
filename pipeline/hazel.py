@@ -42,6 +42,12 @@ def database(key):
     return pd.DataFrame(json.loads(path.read_text()))
 
 
+def waves():
+    """Numbers of the tsunamis the site has a page for: probable or definite ones since 1700."""
+    t = database("tsunamis")
+    return set(t["id"][(t["eventValidity"] >= 3) & (t["year"] >= 1700)].astype(int))
+
+
 SMALL = {"of", "the", "and", "de", "del", "la", "near", "off", "da", "do", "el", "al"}
 SIDES = {"N", "S", "E", "W", "NE", "NW", "SE", "SW", "NNE", "NNW", "SSE", "SSW", "ENE", "ESE", "WNW", "WSW", "C", "CENTRAL", "NORTHERN", "SOUTHERN", "EASTERN", "WESTERN", "SOUTHEASTERN", "SOUTHWESTERN", "NORTHEASTERN", "NORTHWESTERN", "SE.", "NE."}
 FIX = {"Usa": "United States", "Uk": "United Kingdom", "Bosnia-Herzegovina": "Bosnia and Herzegovina", "Is": "Islands", "Is.": "Islands", "Papua New Guinea": "Papua New Guinea", "Turkiye": "Türkiye", "Turkey": "Türkiye"}

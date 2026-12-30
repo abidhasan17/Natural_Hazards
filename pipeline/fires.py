@@ -417,7 +417,7 @@ def main():
 
     tolls = {(int(r.year), r.fire): r for r in pd.read_csv(CURATED / "fire_deaths.csv").itertuples()}
     found = set()
-    events, used = [], Counter()
+    events, used = [], set()
     # One small fire has 800 million dollars on file for fighting it, a slip: more than 50,000 an acre is left out.
     for q in fires:
         rs = told.get(id(q), [])
@@ -435,7 +435,11 @@ def main():
         acres = q["acres"]
         k = -1 if not acres else sum(acres >= s for s in SIZE)
         key = f"{t.year}-{re.sub(r'[^a-z0-9]+', '-', (q['p'] or 'unnamed').lower()).strip('-')[:34]}"
-        used[key] += 1
+        plainkey, k2 = key, 1
+        while key in used:                                         # 'Harris 2' may be the second Harris or the fire of that name
+            k2 += 1
+            key = f"{plainkey}-{k2}"
+        used.add(key)
         said = q.get("said") or (nice(RENAME.get(q["p"], q["name"])) if not nameless(q["p"]) else "")
         page = {}
         if q["g"] is not None:
@@ -462,7 +466,7 @@ def main():
         if wind:
             page["wind"] = wind
         end = q.get("end")
-        events.append({"id": key if used[key] == 1 else f"{key}-{used[key]}", "t": t, "loose": loose, "end": end if end is not None and t < end < t + pd.Timedelta(days=300) and not loose else None, "a": q["yy"], "o": q["x"], "k": k, "v": acres, "s": [q["state"] or "Unknown"],
+        events.append({"id": key, "t": t, "loose": loose, "end": end if end is not None and t < end < t + pd.Timedelta(days=300) and not loose else None, "a": q["yy"], "o": q["x"], "k": k, "v": acres, "s": [q["state"] or "Unknown"],
                        "dead": n.get("dead", 0), "hurt": n.get("hurt", 0), "usd": n.get("usd", 0), "cause": {"Natural": "n", "Human": "h"}.get(q.get("cause"), "-"), "cost": q["cost"] if 1000 <= (q.get("cost") or 0) < max(5e7, 5e4 * (acres or 0)) else 0, "name": said, "page": {k: v for k, v in page.items() if v}})
     events = [e for e in events if e["t"].year >= FIRST]
     events.sort(key=lambda e: (e["t"], str(e["id"])))

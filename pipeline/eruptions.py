@@ -13,7 +13,7 @@ import pandas as pd
 import requests
 
 from common import CURATED, RAW
-from hazel import Countries, database, place, words
+from hazel import database, place, waves
 from record import save, sparse
 
 GVP = "https://webservices.volcano.si.edu/geoserver/GVP-VOTW/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeName=GVP-VOTW:Smithsonian_VOTW_Holocene_"
@@ -46,7 +46,7 @@ def stamp(y, m, d, last=False):
 
 
 def main():
-    e, v, n, land = layer("Eruptions"), layer("Volcanoes"), database("volcanoes"), Countries()
+    e, v, n, sea = layer("Eruptions"), layer("Volcanoes"), database("volcanoes"), waves()
     e = e[e["Activity_Type"] == "Confirmed Eruption"]
     v = v.drop_duplicates("Volcano_Number").set_index("Volcano_Number")
     old = e[(e["ExplosivityIndexMax"] >= 6) & (e["StartDateYear"] < FIRST) & e["Volcano_Number"].isin(v.index)].sort_values("StartDateYear")
@@ -76,7 +76,7 @@ def main():
         agents = []
         for q in sorted(qs, key=lambda q: -num(q, "deathsTotal")):
             agents += [a.strip() for a in str(q.agent or "").split(",") if a.strip() in "TPMmWGLISAFE" and a.strip()]
-        page = {"by": list(dict.fromkeys(agents)), "houses": int(max(num(q, "housesDestroyedTotal") for q in qs)), "tsunami": next((int(q.tsunamiEventId) for q in sorted(qs, key=lambda q: -num(q, "deathsTotal")) if q.tsunamiEventId == q.tsunamiEventId), 0), "grade": [int(max(num(q, "deathsAmountOrderTotal") for q in qs)), int(max(num(q, "damageAmountOrderTotal") for q in qs))]}
+        page = {"by": list(dict.fromkeys(agents)), "houses": int(max(num(q, "housesDestroyedTotal") for q in qs)), "tsunami": next((int(q.tsunamiEventId) for q in sorted(qs, key=lambda q: -num(q, "deathsTotal")) if q.tsunamiEventId in sea), 0), "grade": [int(max(num(q, "deathsAmountOrderTotal") for q in qs)), int(max(num(q, "damageAmountOrderTotal") for q in qs))]}
         return {"dead": sum(num(q, "deathsTotal") for q in qs), "hurt": sum(num(q, "injuriesTotal") for q in qs), "usd": sum(num(q, "damageMillionsDollarsTotal") for q in qs) * 1e6, "page": {k: x for k, x in page.items() if x and x != [0, 0]}}
 
     events = []

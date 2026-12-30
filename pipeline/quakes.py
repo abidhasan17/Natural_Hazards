@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from common import CURATED, RAW, download
-from hazel import Countries, database, place
+from hazel import Countries, database, place, waves
 from record import save
 
 USGS = "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&minmagnitude=6&orderby=time-asc"
@@ -53,13 +53,13 @@ def partners(n, u):
 
 
 def main():
-    u, n, land = catalog(), database("quakes"), Countries()
+    u, n, land, sea = catalog(), database("quakes"), Countries(), waves()
     n["u"] = partners(n, u)
     num = lambda q, k: 0 if (v := getattr(q, k, None)) is None or v != v else float(v)
     events = []
 
     def harm(q):
-        page = {"at": place(q.locationName, 4), "mmi": num(q, "intensity"), "houses": [num(q, "housesDestroyedTotal"), num(q, "housesDamagedTotal")], "missing": num(q, "missingTotal"), "tsunami": int(num(q, "tsunamiEventId")), "volcano": int(num(q, "volcanoEventId")),
+        page = {"at": place(q.locationName, 4), "mmi": num(q, "intensity"), "houses": [num(q, "housesDestroyedTotal"), num(q, "housesDamagedTotal")], "missing": num(q, "missingTotal"), "tsunami": int(num(q, "tsunamiEventId")) if num(q, "tsunamiEventId") in sea else 0, "volcano": int(num(q, "volcanoEventId")),
                 "grade": [int(num(q, "deathsAmountOrderTotal")), int(num(q, "damageAmountOrderTotal")), int(num(q, "housesDestroyedAmountOrderTotal"))]}
         page = {k: [int(x) for x in v] if isinstance(v, list) else int(v) if isinstance(v, float) else v for k, v in page.items()}
         return {k: v for k, v in page.items() if v and v != [0, 0] and v != [0, 0, 0]}
