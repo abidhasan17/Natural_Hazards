@@ -53,6 +53,7 @@ export const pointTip = (e, p) => tip(e, strong(p.what || "Not said what"), p.se
 const layer = { key: "", canvas: null };
 export function drawPoints(g, map, points, lit) {
   const r = Math.min(5, Math.max(2, map.k / 900)), s = map.seen, W = g.canvas.width, H = g.canvas.height, key = [map.lat, map.lon, map.k, W, H, points.length, points[0]?.id, ink("ink"), ink("water")].join();
+  if (!W || !H) return;                                                  // the chart has no size yet
   if (layer.key !== key) {
     layer.canvas ??= document.createElement("canvas"); layer.canvas.width = W; layer.canvas.height = H; layer.key = key; const q = layer.canvas.getContext("2d"); q.setTransform(g.getTransform()); q.lineWidth = 0.9; q.strokeStyle = ink("ink", 0.75);
     for (const p of points) if (p.lon > s.w && p.lon < s.e && p.lat > s.s && p.lat < s.n) { q.beginPath(); q.arc(map.x(p.lon), map.y(p.lat), r, 0, 7); q.fillStyle = efInk(p.r); q.fill(); q.stroke(); }
