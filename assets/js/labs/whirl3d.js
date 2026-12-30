@@ -3,21 +3,10 @@
 // to its dew point. The dust is what the solved wind lifts. Both are looked through ray by ray.
 
 import { SURFACES, KINDS, AIR, GRAV } from "./whirl.js";
-import { ink } from "../state.js";
+import { Painter, HEAD, VIEW, HASH, FLAT_V, SUN, TAU, sin, cos, max, min, hypot, blend, rgb, half, seeded, meshes } from "./gl.js";
 
-const TAU = 2 * Math.PI, { sin, cos, max, min, hypot } = Math, SIDE = 72, MANY = SIDE * SIDE, BITS = 420, AIRS = 2200;
-let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const rgb = t => ink(t).match(/[\d.]+/g).slice(0, 3).map(v => v / 255), blend = (a, b, f) => a.map((v, i) => v + (b[i] - v) * f);
+const SIDE = 72, MANY = SIDE * SIDE, BITS = 420, AIRS = 2200, rnd = seeded(5);
 
-const HEAD = `#version 300 es
-precision highp float; precision highp int; precision highp sampler2D; precision highp sampler3D;
-`;
-const VIEW = `uniform vec3 eye, ex, ey, ez; uniform vec2 clip;
-vec4 put(vec3 p) { vec3 d = p - eye; float z = dot(d, ez); return vec4(dot(d, ex) / dot(ex, ex), dot(d, ey) / dot(ey, ey), z * (clip.y + clip.x) / (clip.y - clip.x) - 2. * clip.x * clip.y / (clip.y - clip.x), z); }
-`;
-const HASH = `float h1(vec2 p) { p = fract(p * vec2(.1031, .1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
-float vn(vec2 p) { vec2 i = floor(p), f = p - i; f = f * f * (3. - 2. * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + 1.), f.x), f.y); }
-`;
 // where the line down the middle of the tornado is at height z: it leans the way it moves and sways
 const LEAN = `uniform vec4 bend; vec2 axis(float z) { float q = z / bend.w; return vec2(bend.x * pow(max(q, 0.), 1.4) + bend.y * q * sin(3.1 * q + bend.z), bend.y * .9 * q * sin(2.3 * q + .8 * bend.z + 1.3)); }
 `;
@@ -57,10 +46,9 @@ void main() {
 }`;
 
 // The highest wind each spot has felt. The picture is glued to the ground; new land comes in clean.
-const SCAR_V = HEAD + `in vec2 at; out vec2 q; void main() { q = at; gl_Position = vec4(at, 0, 1); }`;
-const SCAR_F = HEAD + FLOW + `in vec2 q; out vec4 o; uniform vec4 way; uniform vec2 disc, core;
+const SCAR_F = HEAD + FLOW + `in vec2 q; out vec4 o; uniform vec4 way; uniform vec2 disc, core; uniform float pour;
 void main() { vec2 e = q * .5 + .5; float s = 2. * disc.x, x = mod(e.x * s - way.x + disc.x, s) - disc.x, y = mod(e.y * s + disc.x, s) - disc.x, r = length(vec2(x, y)); vec4 f = flow(r, 10.); vec2 w = air.y * air.w * vec2(-y * f.x + x * f.y, x * f.x + y * f.y) / max(r, 1.);
-  w.x += way.w * (r < core.x ? 1. : min(1., air.y * air.w * length(f.xy) / core.y)); o = vec4(length(w) / 150.); }`;
+  w.x += way.w * (r < core.x || pour > .5 ? 1. : min(1., air.y * air.w * length(f.xy) / core.y)); o = vec4(length(w) / 150.); }`;
 
 // Trees, houses and loose pieces. One small mesh each, put down many times.
 const THING_V = HEAD + VIEW + HASH + `in vec3 at; in vec3 up; in float part; in vec4 spot; in vec4 how; uniform float what, rim; out vec3 C; uniform vec3 sun, wood, dark, brown, land, paper, roofs[4];
@@ -85,16 +73,16 @@ void main() { vec4 a = spot(at.x), b = spot(at.x < .5 ? at.x + .04 : at.x - .04)
 const AIR_F = HEAD + `in vec4 C; in float e; out vec4 o; void main() { o = vec4(C.rgb, 1.) * C.a * smoothstep(1., .5, abs(e)); }`;
 
 // Cloud and dust, looked through from the eye outward.
-const MIST_F = HEAD + VIEW + LEAN + FLOW + `in vec2 q; out vec4 o; uniform sampler2D D, deep; uniform sampler3D N; uniform vec2 disc, core; uniform vec4 sky, ring; uniform vec3 sun, lit, shut, soil; uniform int steps; uniform float hide, murk, night, grain;
+const MIST_F = HEAD + VIEW + LEAN + FLOW + `in vec2 q; out vec4 o; uniform sampler2D D, deep; uniform sampler3D N; uniform vec2 disc, core; uniform vec4 sky, ring; uniform vec3 sun, lit, shut, soil; uniform int steps; uniform float hide, murk, night, grain, pour;
 // sky: cloud base, how thick, time, seconds a pattern lives; ring: how strong the small vortices are, how many, where they are now, size
 float puff(vec3 p, float r, float turn, float up, float k) { float a = turn * k * sky.w, c = cos(a), s = sin(a); vec3 w = vec3(mat2(c, -s, s, c) * p.xy, p.z - up * k * sky.w); w.z *= 1.9; float g = clamp(core.x, 45., 260.); return texture(N, w / (g * 3.4)).r * .62 + texture(N, w.zxy / (g * 1.2) + .37).g * .38; }
 vec2 mist(vec3 p, bool fine) {
-  vec2 d = p.xy - axis(min(p.z, sky.x)); float r = length(d), wide = 1. + max(0., p.z / air.x - 1.25) * .9; vec4 f = flow(r / wide, p.z); float drop = -f.w * ${AIR.toFixed(2)} * air.y * air.y, turn = air.y * f.x / wide / max(r, core.x * .25), up = air.y * f.z;
+  vec2 d = p.xy - axis(min(p.z, sky.x)); float r = length(d), wide = 1. + max(0., p.z / air.x - 1.25) * .9; vec4 f = flow(r / wide, p.z); float cold = pour > .5 ? clamp(f.w, 0., 1.4) : 0., drop = pour > .5 ? 0. : -f.w * ${AIR.toFixed(2)} * air.y * air.y, turn = air.y * f.x / wide / max(r, core.x * .25), up = air.y * f.z;
   if (ring.x > 0. && r < core.x * 2.4) { float a = atan(d.y, d.x) - ring.z, n = ring.y, k = 6.2832 / n; a -= k * floor(a / k + .5); vec2 e = vec2(r * cos(a) - core.x * .82, r * sin(a)); drop += ring.x * ${AIR.toFixed(2)} * core.y * core.y * .95 * exp(-dot(e, e) / (ring.w * ring.w)) * exp(-p.z / (4. * core.x)); }
   float n = .5; if (fine) { float t = sky.z / sky.w, a = fract(t), b = fract(t + .5), w = 1. - abs(2. * a - 1.); n = mix(puff(vec3(d, p.z) + 191. * floor(t + .5), r, turn, up, b), puff(vec3(d, p.z) + 77. * floor(t), r, turn, up, a), w); }
   float need = ${(AIR * GRAV).toFixed(2)} * (sky.x - p.z), low = max(drop, 0.), soft = 160. + .16 * low, cloud = smoothstep(-soft, soft, drop - need + (n - .5) * (380. + .5 * low)), away = length(p.xy) / disc.x;
   cloud *= smoothstep(1., .42, away + (n - .5) * .5) * smoothstep(.985, .86, away) * (1. - smoothstep(.15, 1., (p.z - sky.x) / sky.y + (n - .5) * 1.1 + .35 * away));
-  vec2 x = vec2((sqrt(1. + 28.16 * min(r / air.x, 1.)) - 1.) / 4.4, (sqrt(1. + 224. * min(p.z / air.x, 1.25) / air.z) - 1.) / 14.); float dust = r < air.x ? texture(D, x).r : 0.; dust = max(0., dust - .07) * smoothstep(.96, .4, r / air.x) * (.12 + 2.1 * smoothstep(.3, .82, n)) * (.45 + .55 * exp(-p.z / (1.4 * core.x))) * smoothstep(sky.x + 10., sky.x - 90., p.z); return vec2(cloud, dust * murk);
+  vec2 x = vec2((sqrt(1. + 28.16 * min(r / air.x, 1.)) - 1.) / 4.4, (sqrt(1. + 224. * min(p.z / air.x, 1.25) / air.z) - 1.) / 14.); float dust = r < air.x ? texture(D, x).r : 0.; dust = max(0., dust - .07) * smoothstep(.96, .4, r / air.x) * (.12 + 2.1 * smoothstep(.3, .82, n)) * (.45 + .55 * exp(-p.z / (1.4 * core.x))) * smoothstep(sky.x + 10., sky.x - 90., p.z); cloud += cold * (.05 + .34 * smoothstep(.3, .8, n)); return vec2(cloud, dust * murk);
 }
 void main() {
   vec3 v = ez + q.x * ex + q.y * ey; float a = dot(v.xy, v.xy), b = dot(eye.xy, v.xy), R = disc.x * .985, c = dot(eye.xy, eye.xy) - R * R, h = b * b - a * c; o = vec4(0); if (h <= 0.) return; h = sqrt(h); float s0 = max((-b - h) / a, clip.x), s1 = (-b + h) / a, top = sky.x + sky.y;
@@ -108,54 +96,16 @@ void main() {
   }
   o = vec4(C, 1. - T);
 }`;
-const LAST_F = HEAD + `in vec2 q; out vec4 o; uniform sampler2D scene, haze; void main() { vec2 u = q * .5 + .5; vec4 a = texture(scene, u), b = texture(haze, u); o = b + a * (1. - b.a); }`;
-
-const half = (() => { const f = new Float32Array(1), i = new Int32Array(f.buffer); return v => { f[0] = v; const x = i[0], s = (x >> 16) & 0x8000, e = ((x >> 23) & 255) - 112, m = (x >> 13) & 1023; return e <= 0 ? s : e > 30 ? s | 0x7bff : s | (e << 10) | m; }; })();
-
-/** Noise that repeats, three sizes in one, for the texture of cloud and dust. */
-function noise(n = 40) {
-  const make = c => { const g = Float32Array.from({ length: c * c * c }, rnd); return (x, y, z) => { const X = x * c / n, Y = y * c / n, Z = z * c / n, i = X | 0, j = Y | 0, k = Z | 0, s = t => t * t * (3 - 2 * t), a = s(X - i), b = s(Y - j), d = s(Z - k), at = (p, q, r) => g[((r % c) * c + (q % c)) * c + (p % c)], m = (u, v, f) => u + (v - u) * f; return m(m(m(at(i, j, k), at(i + 1, j, k), a), m(at(i, j + 1, k), at(i + 1, j + 1, k), a), b), m(m(at(i, j, k + 1), at(i + 1, j, k + 1), a), m(at(i, j + 1, k + 1), at(i + 1, j + 1, k + 1), a), b), d); }; };
-  const A = [make(5), make(10), make(20)], B = [make(5), make(10), make(20)], out = new Uint8Array(n * n * n * 2); let o = 0;
-  for (let z = 0; z < n; z++) for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) for (const F of [A, B]) out[o++] = 255 * min(1, max(0, (F[0](x, y, z) * .55 + F[1](x, y, z) * .29 + F[2](x, y, z) * .16 - .5) * 1.7 + .5));
-  return { n, out };
-}
-
-export class Stage3D {
-  /** Returns null where the browser has no WebGL 2. */
-  static on(canvas) { const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "high-performance" }); return gl ? new Stage3D(canvas, gl) : null; }
-  constructor(canvas, gl) {
-    Object.assign(this, { canvas, gl, turn: -1.15, tilt: .13, near: 1, map: false, winds: false, fine: 1, slow: 16 }); this.build();
-    canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); this.lost = true; }); canvas.addEventListener("webglcontextrestored", () => { this.lost = false; this.build(); });
-  }
+export class Stage3D extends Painter {
+  constructor(canvas, gl) { super(canvas, gl); Object.assign(this, { map: false, winds: false }); this.build(); }
   build() {
-    const { gl } = this, shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s)); return s; };
-    const program = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, shader(gl.VERTEX_SHADER, v)); gl.attachShader(p, shader(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p)); const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name.replace(/\[0\]$/, "")] = { at: gl.getUniformLocation(p, a.name), type: a.type }; } return { p, u }; };
-    this.P = { land: program(LAND_V, LAND_F), scar: program(SCAR_V, SCAR_F), thing: program(THING_V, THING_F), air: program(AIR_V, AIR_F), mist: program(SCAR_V, MIST_F), last: program(SCAR_V, LAST_F) };
-    const buffer = (data, use = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, use); return b; };
-    const vao = (prog, list) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); for (const [name, b, size, stride, off, div] of list) { const l = gl.getAttribLocation(prog.p, name); if (l < 0) continue; gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, stride * 4, off * 4); if (div) gl.vertexAttribDivisor(l, 1); } gl.bindVertexArray(null); return v; };
-    const disc = [], n = 120; for (let i = 0; i < n; i++) { const a = TAU * i / n, b = TAU * (i + 1) / n, A = [cos(a), sin(a)], B = [cos(b), sin(b)]; disc.push(0, 0, 0, ...A, 0, ...B, 0, ...A, 0, ...A, -1, ...B, 0, ...B, 0, ...A, -1, ...B, -1); } this.discN = disc.length / 3; this.vLand = vao(this.P.land, [["at", buffer(new Float32Array(disc)), 3, 3, 0]]);
-    const quad = buffer(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1])); this.vQuad = vao(this.P.last, [["at", quad, 2, 2, 0]]);
-    // meshes: position, normal, part
-    const M = { tree: [], house: [], bit: [] }, tri = (m, part, a, b, c) => { const u = b.map((v, i) => v - a[i]), w = c.map((v, i) => v - a[i]), k = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = hypot(...k) || 1; for (const p of [a, b, c]) M[m].push(...p, ...k.map(v => v / l), part); }, four = (m, part, a, b, c, d) => { tri(m, part, a, b, c); tri(m, part, a, c, d); };
-    for (let i = 0; i < 6; i++) { const a = TAU * i / 6, b = TAU * (i + 1) / 6, A = [cos(a), sin(a)], B = [cos(b), sin(b)]; tri("tree", 0, [...A.map(v => v * .8), .26], [...B.map(v => v * .8), .26], [0, 0, 1.02]); tri("tree", 0, [...B.map(v => v * .8), .26], [...A.map(v => v * .8), .26], [0, 0, .2]); if (i % 2) four("tree", 1, [A[0] * .13, A[1] * .13, 0], [B[0] * .13, B[1] * .13, 0], [B[0] * .13, B[1] * .13, .3], [A[0] * .13, A[1] * .13, .3]); }
-    const box = (m, part, x, y, z0, z1) => { const c = [[-x, -y], [x, -y], [x, y], [-x, y]]; for (let i = 0; i < 4; i++) { const p = c[i], q = c[(i + 1) % 4]; four(m, part, [...p, z0], [...q, z0], [...q, z1], [...p, z1]); } four(m, part, [-x, -y, z1], [x, -y, z1], [x, y, z1], [-x, y, z1]); }; box("house", 1, .5, .5, 0, .42);
-    { const e = .56, l = .42, h = .82; four("house", 2, [-e, -e, l], [e, -e, l], [e, 0, h], [-e, 0, h]); four("house", 2, [e, e, l], [-e, e, l], [-e, 0, h], [e, 0, h]); tri("house", 2, [-e, e, l], [-e, -e, l], [-e, 0, h]); tri("house", 2, [e, -e, l], [e, e, l], [e, 0, h]); } box("bit", 0, .5, .5, -.5, .5); four("bit", 0, [-.5, .5, -.5], [.5, .5, -.5], [.5, -.5, -.5], [-.5, -.5, -.5]);
+    const { gl } = this; this.common(rnd); this.P = { land: this.program(LAND_V, LAND_F), scar: this.program(FLAT_V, SCAR_F), thing: this.program(THING_V, THING_F), air: this.program(AIR_V, AIR_F), mist: this.program(FLAT_V, MIST_F) };
+    const disc = [], n = 120; for (let i = 0; i < n; i++) { const a = TAU * i / n, b = TAU * (i + 1) / n, A = [cos(a), sin(a)], B = [cos(b), sin(b)]; disc.push(0, 0, 0, ...A, 0, ...B, 0, ...A, 0, ...A, -1, ...B, 0, ...B, 0, ...A, -1, ...B, -1); } this.discN = disc.length / 3; this.vLand = this.vao(this.P.land, [["at", this.buffer(new Float32Array(disc)), 3, 3, 0]]);
     this.spots = new Float32Array(MANY * 4); this.hows = new Float32Array(MANY * 4); this.bits = new Float32Array(BITS * 4); this.bitHow = new Float32Array(BITS * 4); this.airA = new Float32Array(AIRS * 4); this.airB = new Float32Array(AIRS * 4);
-    this.bSpot = buffer(this.spots, gl.DYNAMIC_DRAW); this.bHow = buffer(this.hows, gl.DYNAMIC_DRAW); this.bBit = buffer(this.bits, gl.DYNAMIC_DRAW); this.bBitHow = buffer(this.bitHow, gl.DYNAMIC_DRAW); this.bA = buffer(this.airA, gl.DYNAMIC_DRAW); this.bB = buffer(this.airB, gl.DYNAMIC_DRAW);
-    this.meshes = {}; for (const [k, s, h] of [["tree", this.bSpot, this.bHow], ["house", this.bSpot, this.bHow], ["bit", this.bBit, this.bBitHow]]) { const b = buffer(new Float32Array(M[k])); this.meshes[k] = { n: M[k].length / 7, v: vao(this.P.thing, [["at", b, 3, 7, 0], ["up", b, 3, 7, 3], ["part", b, 1, 7, 6], ["spot", s, 4, 4, 0, 1], ["how", h, 4, 4, 0, 1]]) }; }
-    this.vAir = vao(this.P.air, [["at", buffer(new Float32Array(Array.from({ length: 9 }, (_, i) => [i / 8, -1, i / 8, 1]).flat())), 2, 2, 0], ["from", this.bA, 4, 4, 0, 1], ["to", this.bB, 4, 4, 0, 1]]);
-    // textures
-    const tex = (filter, wrap = gl.CLAMP_TO_EDGE) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [["MIN_FILTER", filter], ["MAG_FILTER", filter], ["WRAP_S", wrap], ["WRAP_T", wrap]]) gl.texParameteri(gl.TEXTURE_2D, gl["TEXTURE_" + k], v); return t; };
-    this.tF = tex(gl.LINEAR); this.tD = tex(gl.LINEAR); this.tScar = tex(gl.LINEAR, gl.REPEAT); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 512, 512, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); this.fScar = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fScar); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.tScar, 0); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    const N = noise(); this.tN = gl.createTexture(); gl.bindTexture(gl.TEXTURE_3D, this.tN); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage3D(gl.TEXTURE_3D, 0, gl.RG8, N.n, N.n, N.n, 0, gl.RG, gl.UNSIGNED_BYTE, N.out); for (const [k, v] of [["MIN_FILTER", gl.LINEAR], ["MAG_FILTER", gl.LINEAR], ["WRAP_S", gl.REPEAT], ["WRAP_T", gl.REPEAT], ["WRAP_R", gl.REPEAT]]) gl.texParameteri(gl.TEXTURE_3D, gl["TEXTURE_" + k], v);
-    this.tScene = tex(gl.LINEAR); this.tDeep = tex(gl.NEAREST); this.tHaze = tex(gl.LINEAR); this.fMany = gl.createFramebuffer(); this.fScene = gl.createFramebuffer(); this.fHaze = gl.createFramebuffer(); this.rC = gl.createRenderbuffer(); this.rD = gl.createRenderbuffer(); this.size = ""; this.cells = null; this.tex = tex;
-  }
-  /** Buffers of the right size. The mist is drawn smaller, and smaller still on a slow machine. */
-  fit(w, h) {
-    const { gl } = this, big = min(1, Math.sqrt(2.4e6 / (w * h))), W = max(2, Math.round(w * big)), H = max(2, Math.round(h * big)), k = min(1, Math.sqrt(2.6e5 * this.fine / (W * H))), a = max(2, Math.round(W * k)), b = max(2, Math.round(H * k)), key = `${W}x${H}x${a}`; if (key === this.size) return; this.size = key; Object.assign(this, { W, H, w2: a, h2: b });
-    gl.bindTexture(gl.TEXTURE_2D, this.tScene); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindTexture(gl.TEXTURE_2D, this.tDeep); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, W, H, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null); gl.bindTexture(gl.TEXTURE_2D, this.tHaze); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, a, b, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-    const many = min(4, gl.getParameter(gl.MAX_SAMPLES)); gl.bindRenderbuffer(gl.RENDERBUFFER, this.rC); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, many, gl.RGBA8, W, H); gl.bindRenderbuffer(gl.RENDERBUFFER, this.rD); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, many, gl.DEPTH_COMPONENT24, W, H);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fMany); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, this.rC); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, this.rD); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fScene); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.tScene, 0); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, this.tDeep, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fHaze); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.tHaze, 0);
+    [this.bSpot, this.bHow, this.bBit, this.bBitHow, this.bA, this.bB] = [this.spots, this.hows, this.bits, this.bitHow, this.airA, this.airB].map(d => this.buffer(d, gl.DYNAMIC_DRAW)); const M = meshes();
+    this.meshes = {}; for (const [k, s, h] of [["tree", this.bSpot, this.bHow], ["house", this.bSpot, this.bHow], ["bit", this.bBit, this.bBitHow]]) { const b = this.buffer(new Float32Array(M[k])); this.meshes[k] = { n: M[k].length / 7, v: this.vao(this.P.thing, [["at", b, 3, 7, 0], ["up", b, 3, 7, 3], ["part", b, 1, 7, 6], ["spot", s, 4, 4, 0, 1], ["how", h, 4, 4, 0, 1]]) }; }
+    this.vAir = this.vao(this.P.air, [["at", this.buffer(new Float32Array(Array.from({ length: 9 }, (_, i) => [i / 8, -1, i / 8, 1]).flat())), 2, 2, 0], ["from", this.bA, 4, 4, 0, 1], ["to", this.bB, 4, 4, 0, 1]]);
+    this.tF = this.tex(gl.LINEAR); this.tD = this.tex(gl.LINEAR); this.tScar = this.tex(gl.LINEAR, gl.REPEAT); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 512, 512, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); this.fScar = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fScar); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.tScar, 0); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); this.cells = null;
   }
   /** Put the trees and houses down on a loose grid that repeats as the ground goes by. */
   plant(o) {
@@ -189,35 +139,24 @@ export class Stage3D {
       const k = 4 * i, v = hypot(a[0], a[1]), turn = min(1.3, a[0] / max(p.r, 2) * last), r0 = max(.5, p.r - a[1] * last), fade = min(1, (p.life - p.left) * 4, p.left * 3); this.airB[k] = p.r; this.airB[k + 1] = p.a % TAU; this.airB[k + 2] = max(1, p.z); this.airB[k + 3] = v; this.airA[k] = r0; this.airA[k + 1] = p.a % TAU - turn; this.airA[k + 2] = max(1, p.z - a[2] * last); this.airA[k + 3] = max(0, fade);
     });
   }
-  camera(o, w, h) {
-    const wide = o.rim * 1.03, up = o.q.base + 120, fov = .52, asp = w / h, T0 = Math.tan(fov / 2), c = cos(this.tilt), s = sin(this.tilt), look = up * .4; let d = wide * Math.sqrt(1 + 1 / (T0 * asp) ** 2); while (d < 60 * wide && (Math.atan2(look + d * s + max(34, o.rim * .05), d * c - wide) - this.tilt > fov * .485 || Math.atan2(up - look - d * s, d * c + wide * .2) + this.tilt > fov * .49)) d *= 1.03; const fit = d; d *= this.near; const eye = [d * c * cos(this.turn), d * c * sin(this.turn), look + d * s], f = [-c * cos(this.turn), -c * sin(this.turn), -s], r = [-f[1], f[0], 0].map(v => -v / c), u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]], t = Math.tan(fov / 2);
-    eye[2] = max(4, eye[2]); return { eye, ex: r.map(v => v * t * asp), ey: u.map(v => v * t), ez: f, clip: [max(2, d - o.rim * 1.7), fit + o.rim * 2.6] };
-  }
-  use(p, vals) { const { gl } = this; gl.useProgram(p.p); let unit = 0; for (const k in p.u) { const { at, type } = p.u[k], v = vals[k]; if (v === undefined) continue; if (type === gl.FLOAT) gl.uniform1f(at, v); else if (type === gl.INT) gl.uniform1i(at, v); else if (type === gl.FLOAT_VEC2) gl.uniform2fv(at, v); else if (type === gl.FLOAT_VEC3) gl.uniform3fv(at, v); else if (type === gl.FLOAT_VEC4) gl.uniform4fv(at, v); else if (type === gl.INT_VEC2) gl.uniform2iv(at, v); else { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(type === gl.SAMPLER_3D ? gl.TEXTURE_3D : gl.TEXTURE_2D, v); gl.uniform1i(at, unit++); } } }
-  colors() {
-    const T = k => rgb(k), paper = T("water"), night = paper[0] < .4, I = T("ink"), dark = night ? T("water") : I, water = T("ts"), brown = T("land-edge"), wood = blend(blend(brown, water, night ? .5 : .42), dark, night ? .25 : .08), td = T("td");
-    return { night: night ? 1 : 0, paper: night ? blend(T("land"), I, .22) : paper, land: night ? blend(T("land"), brown, .3) : T("land"), brown, wood, sea: blend(T("shoal"), water, night ? .35 : .42), foam: night ? blend(I, water, .2) : paper, road: night ? blend(paper, td, .55) : blend(paper, td, .5), dark, scale: ["ts", "c1", "c2", "c3", "c4", "c5"].flatMap(T), calm_: T("muted"), roofs: [T("c3"), td, brown, T("c2")].flatMap(c => blend(blend(c, brown, .4), dark, night ? .3 : .12)),
-      lit: night ? blend(td, I, .55) : blend(td, paper, .74), shut: night ? blend(td, paper, .5) : blend(td, I, .52), soil: { water: night ? blend(td, I, .5) : blend(td, paper, .55), farm: blend(blend(brown, T("c2"), .2), night ? I : paper, .24), town: blend(blend(brown, td, .45), night ? I : paper, .16), forest: blend(wood, night ? I : brown, .4) } };
-  }
+  /** What each kind of ground gives to the air. */
+  soils(C) { const { night, paper, brown, wood, td, ink: I } = C, page = rgb("water"); return { water: night ? blend(td, I, .5) : blend(td, page, .55), farm: blend(blend(brown, rgb("c2"), .2), night ? I : paper, .24), town: blend(blend(brown, td, .45), night ? I : page, .16), forest: blend(wood, night ? I : brown, .4) }; }
   /** Upload the solved flow and draw one picture. */
   draw(o, dt, w, h) {
-    if (this.lost) return; const { gl, P } = this, { nr, nz, g, u, w: up, p, rc, top } = o.air, U = nr + 1, start = performance.now(); this.fit(w, h); this.F ??= new Uint16Array(nr * nz * 4); this.Dv ??= new Uint16Array(nr * nz); const far = p[Math.floor(nz * .62) * nr + nr - 1];
+    if (this.lost) return; const { gl, P } = this, { nr, nz, g, u, w: up, rc, top, cold } = o.air, p = cold ?? o.air.p, U = nr + 1, start = performance.now(); this.fit(w, h); this.F ??= new Uint16Array(nr * nz * 4); this.Dv ??= new Uint16Array(nr * nz); const far = cold ? 0 : p[Math.floor(nz * .62) * nr + nr - 1];
     for (let j = 0, k = 0; j < nz; j++) for (let i = 0; i < nr; i++, k++) { this.F[4 * k] = half(g[k] / rc[i]); this.F[4 * k + 1] = half(.5 * (u[j * U + i] + u[j * U + i + 1])); this.F[4 * k + 2] = half(up[k]); this.F[4 * k + 3] = half(p[k] - far); this.Dv[k] = half(o.dust[k]); }
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.bindTexture(gl.TEXTURE_2D, this.tF); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, nr, nz, 0, gl.RGBA, gl.HALF_FLOAT, this.F); gl.bindTexture(gl.TEXTURE_2D, this.tD); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, nr, nz, 0, gl.RED, gl.HALF_FLOAT, this.Dv);
     this.things(o, dt); this.fly(o, dt); this.parcels(o, dt); for (const [b, d] of [[this.bSpot, this.spots], [this.bHow, this.hows], [this.bBit, this.bits], [this.bBitHow, this.bitHow], [this.bA, this.airA], [this.bB, this.airB]]) { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, d); }
-    const S = o.q.swirl, R = o.at || o.q.size, C = this.colors(), cam = this.camera(o, w, h), q = o.q.size, many = S < .5 ? 2 : S < .68 ? 3 : S < .86 ? 4 : 5; this.orbit = ((this.orbit ?? 0) + .5 * o.top / R * dt * o.lapse) % TAU; const f = o.over, soils = [C.soil[o.kind], C.soil[o.next]];
-    const V = { ...C, ...cam, disc: [o.rim, max(34, o.rim * .05)], way: [o.gone, o.edge, o.time / o.lapse, o.q.move], kinds: [KINDS.indexOf(o.kind), KINDS.indexOf(o.next)], air: [o.L, o.W, top, o.dip ?? 1], F: this.tF, D: this.tD, N: this.tN, scar: this.tScar, bend: [.55 * q * (.4 + o.q.move / (o.spin * .35 + o.q.move + 1)), .15 * q, .5 * o.time / o.lapse, o.q.base], core: [R, o.top], map: this.map ? 1 : 0, sun: [-.42, -.55, .72], rim: o.rim, px: [this.W / 2, this.H / 2], full: this.winds ? 1 : 0,
-      sky: [o.q.base, 130, o.time, 2.4 * R / max(8, o.top)], ring: [min(1, max(0, (S - .42) / .22)), many, this.orbit, .3 * R], soil: blend(soils[0], soils[1], f), steps: this.fine > .6 ? 44 : 30, hide: this.winds ? 0 : 1, murk: this.winds ? .2 : 1, grain: this.grain = ((this.grain ?? 0) + .618034) % 1, scene: this.tScene, haze: this.tHaze, deep: this.tDeep };
+    const S = o.q.swirl, R = o.at || o.q.size, C = this.colors(), soil = this.soils(C), cam = this.camera(o.rim, o.q.base + 120, max(34, o.rim * .05), w, h), q = o.q.size, many = S < .5 ? 2 : S < .68 ? 3 : S < .86 ? 4 : 5; this.orbit = ((this.orbit ?? 0) + .5 * o.top / R * dt * o.lapse) % TAU; const f = o.over, soils = [soil[o.kind], soil[o.next]];
+    const V = { ...C, ...cam, disc: [o.rim, max(34, o.rim * .05)], way: [o.gone, o.edge, o.time / o.lapse, o.q.move], kinds: [KINDS.indexOf(o.kind), KINDS.indexOf(o.next)], air: [o.L, o.W, top, o.dip ?? 1], F: this.tF, D: this.tD, scar: this.tScar, pour: cold ? 1 : 0, bend: cold ? [0, 0, 0, o.q.base] : [.55 * q * (.4 + o.q.move / (o.spin * .35 + o.q.move + 1)), .15 * q, .5 * o.time / o.lapse, o.q.base], core: [R, o.top], map: this.map ? 1 : 0, sun: SUN, rim: o.rim, px: [this.W / 2, this.H / 2], full: this.winds ? 1 : 0,
+      sky: [o.q.base, 130, o.time, 2.4 * R / max(8, o.top)], ring: [min(1, max(0, (S - .42) / .22)), many, this.orbit, .3 * R], soil: blend(soils[0], soils[1], f), steps: this.fine > .6 ? 44 : 30, hide: this.winds ? 0 : 1, murk: this.winds ? .2 : 1 };
     // the mark on the ground: clean what has just come in, then keep the larger of old and new
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fScar); gl.viewport(0, 0, 512, 512); const px = 512 / (2 * o.rim), lead = Math.floor((o.gone + o.rim) * px), was = this.lead ?? lead; gl.enable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); for (let x = max(was + 1, lead - 511); x <= lead + 1; x++) { gl.scissor(((x % 512) + 512) % 512, 0, 1, 512); gl.clear(gl.COLOR_BUFFER_BIT); } gl.disable(gl.SCISSOR_TEST); this.lead = lead + 1;
     gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE); this.use(P.scar, V); gl.bindVertexArray(this.vQuad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.blendEquation(gl.FUNC_ADD); gl.disable(gl.BLEND);
     // land, things, strokes of air
-    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fMany); gl.viewport(0, 0, this.W, this.H); gl.enable(gl.DEPTH_TEST); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); this.use(P.land, V); gl.bindVertexArray(this.vLand); gl.drawArrays(gl.TRIANGLES, 0, this.discN);
+    this.open(); this.use(P.land, V); gl.bindVertexArray(this.vLand); gl.drawArrays(gl.TRIANGLES, 0, this.discN);
     for (const [k, what, n] of [["tree", 1, MANY], ["house", 2, MANY], ["bit", 3, this.loose.length]]) { this.use(P.thing, { ...V, what }); gl.bindVertexArray(this.meshes[k].v); gl.drawArraysInstanced(gl.TRIANGLES, 0, this.meshes[k].n, n); }
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); this.use(P.air, V); gl.bindVertexArray(this.vAir); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 18, AIRS); gl.depthMask(true); gl.disable(gl.BLEND);
-    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.fMany); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.fScene); gl.blitFramebuffer(0, 0, this.W, this.H, 0, 0, this.W, this.H, gl.COLOR_BUFFER_BIT, gl.NEAREST); gl.blitFramebuffer(0, 0, this.W, this.H, 0, 0, this.W, this.H, gl.DEPTH_BUFFER_BIT, gl.NEAREST); gl.disable(gl.DEPTH_TEST);
-    // cloud and dust, then both together on the page
-    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fHaze); gl.viewport(0, 0, this.w2, this.h2); gl.clear(gl.COLOR_BUFFER_BIT); gl.bindVertexArray(this.vQuad); this.use(P.mist, V); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.canvas.width, this.canvas.height); gl.clear(gl.COLOR_BUFFER_BIT); this.use(P.last, V); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); this.took = performance.now() - start;
+    this.close(P.mist, V); this.took = performance.now() - start;
   }
 }
