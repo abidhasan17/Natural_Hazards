@@ -78,7 +78,7 @@ Then open <http://localhost:8000>.
 
 ## Put it online with GitHub Pages
 
-Settings > Pages > Build and deployment > Source: *Deploy from a branch*. Choose the branch and `/ (root)`, then Save. The address will be <https://abidhasan17.github.io/Natural_Hazards/>.
+[Settings > Pages](https://github.com/abidhasan17/Natural_Hazards/settings/pages) > Build and deployment > Source: *Deploy from a branch*. Choose the branch and `/ (root)`, then press Save. The first build can take ten minutes. The address will be <https://abidhasan17.github.io/Natural_Hazards/>.
 
 ## Rebuild the data
 
