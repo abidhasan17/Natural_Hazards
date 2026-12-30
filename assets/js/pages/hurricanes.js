@@ -5,6 +5,7 @@ import { yearPicker } from "../yearpicker.js";
 import { plot, columns, ranked, heat } from "../plots.js";
 import { scaleKey } from "../parts.js";
 import { REFS } from "../refs.js";
+import { stateOfTheArt } from "../research.js";
 
 export default async function hurricanes(room) {
   suggestUnit("kt");
@@ -110,6 +111,7 @@ export default async function hurricanes(room) {
   room.append(el("section", { class: "band", style: { "padding-top": "0" } }, el("h2", {}, "All seasons together"), el("div", { class: "plots", style: { "margin-top": "20px" } }, ace.fig, cal.fig, top.fig, shore.fig, fast.fig, rec.fig)));
   redraw();
 
+  await stateOfTheArt(room, "hurricanes");
   lossSection(room, all, losses, lossOf);
 }
 

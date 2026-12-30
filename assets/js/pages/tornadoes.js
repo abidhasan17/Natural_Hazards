@@ -7,7 +7,9 @@ import { efKey, cells } from "../parts.js";
 import { yearPicker } from "../yearpicker.js";
 import { ChartMap, COUNTRY, drawTracks, nearestTrack } from "../trackmap.js";
 import { REFS } from "../refs.js";
+import { stateOfTheArt } from "../research.js";
 import { Passing } from "../scene/passing.js";
+import { tornadoLab } from "../labs/tornado.js";
 
 export default async function tornadoes(room) {
   suggestUnit("mph");
@@ -45,16 +47,18 @@ export default async function tornadoes(room) {
   room.append(el("section", { class: "band" },
     el("div", { class: "row between" },
       el("div", {}, el("h1", {}, "Tornadoes"),
-        el("p", { class: "prose", style: { "margin-top": "10px" } }, `${count(T.n)} tornadoes in the United States since ${T.first}, the strongest at the bottom of each column. Pick a year to open it.`)),
+        el("p", { class: "prose", style: { "margin-top": "10px" } }, `${count(T.n)} tornadoes in the United States since ${T.first}, the strongest at the bottom of each column. Pick a year to open it.`), el("p", { style: { "margin-top": "14px" } }, el("button", { class: "burgee plain", type: "button", id: "to-lab" }, "Make a tornado"))),
       finder(T, names, title)),
     el("div", { class: "row between", style: { "margin-top": "22px" } }, el("div", { class: "row" }, el("label", { class: "field", for: "tor-state" }, "State", where), strength), efKey()),
     picker.box, el("div", { class: "readout" }, yr, facts, open),
     el("p", { class: "note", style: { "margin-top": "12px" } }, "The rise in weak tornadoes is mostly better watching: more people, phones and radar. To compare years, use EF1 and stronger. Ratings before February 2007 are on the older F scale; the two were matched so that a rating means the same damage. This record covers the United States only. ", el("a", { href: "#sources" }, "Why not the world?"))));
   picker.show();
 
+  const lab = tornadoLab(room); room.querySelector("#to-lab").addEventListener("click", () => lab.scrollIntoView({ behavior: calm() ? "auto" : "smooth" }));
   sceneBand(room);
   seasonBand(room, T, title);
   statistics();
+  await stateOfTheArt(room, "tornadoes");
   if (losses) lossBand(room, T, losses, title);
 
   // --- combined statistics ---------------------------------------------------------------------------------
@@ -127,7 +131,7 @@ const PLACE = { "Mobile/Trailer Home": "Mobile home", "Permanent Home": "House",
 /** The tornado and the house, playing by itself: first a strong one, then others. */
 function sceneBand(room) {
   const stage = el("div", { class: "stage low", role: "img", "aria-label": "Animation of a tornado passing a house" }), runs = [{ gust: 183, r: 150, off: 130 }, { gust: 123, r: 70, off: 60 }, { gust: 210, r: 220, off: 40 }]; let k = 0;
-  room.append(el("section", { class: "band", style: { "padding-top": "0" } }, el("div", { class: "row between", style: { "margin-bottom": "10px" } }, el("div", {}, el("h2", {}, "A tornado passes a house"), el("p", { class: "prose", style: { "margin-top": "8px" } }, "Drawn at true scale from the wind model behind every tornado page. Parts of the house go at the winds of the EF scale.")), el("a", { class: "burgee", href: "#tornado-house" }, "Set your own tornado")), stage));
+  room.append(el("section", { class: "band", }, el("div", { class: "row between", style: { "margin-bottom": "10px" } }, el("div", {}, el("h2", {}, "A tornado passes a house"), el("p", { class: "prose", style: { "margin-top": "8px" } }, "Drawn at true scale from the wind model behind every tornado page. Parts of the house go at the winds of the EF scale.")), el("a", { class: "burgee", href: "#tornado-house" }, "Open it")), stage));
   const s = new Passing(stage, runs[0], { turnable: false, dist: 44, onend: () => setTimeout(() => { k = (k + 1) % runs.length; s.change(runs[k]); s.play(); }, 2500) });
   if (calm()) s.runTo(-14); else s.play();
 }

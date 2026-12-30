@@ -8,6 +8,7 @@ import { cells, figure, giveFile } from "../parts.js";
 import { ChartMap } from "../map.js";
 import { localLayers } from "../local.js";
 import { REFS, cite } from "../refs.js";
+import { stateOfTheArt } from "../research.js";
 import { MONTHS } from "./tornado-year.js";
 
 export default async function record(room, name) {
@@ -55,6 +56,7 @@ async function all(room, H, R) {
   again.push(() => { box.replaceChildren(el("div", { class: "records" }, H.records.map(([h, v, text, test]) => { const top = some(i => v(R, i) > 0 && (!test || test(R, i))).sort((a, b) => v(R, b) - v(R, a)).slice(0, 7); return top.length ? el("div", {}, el("h4", {}, h), el("ol", {}, top.map(i => el("li", {}, el("a", { href: R.href(i) }, /\b(1[89]|20)\d\d\b/.test(R.title(i)) ? R.title(i) : `${R.title(i)}, ${R.date(i).getUTCFullYear()}`), el("b", {}, text(R, i)))))) : null; }))); rec.sub(H.recordNote ?? `Top seven ${here()}.`); });
   room.append(el("section", { class: "band" }, el("h2", {}, "All years together"), el("div", { class: "plots", style: { "margin-top": "20px" } }, figs)));
   again.forEach(f => f()); on(window, "unit", () => { picker.show(); again.forEach(f => f()); });
+  await stateOfTheArt(room, H.path);
   const losses = await loadIf("data/other-losses.json", null); const band = losses?.[H.path] && lossBand(H, R, losses[H.path], losses.refs); if (band) room.append(band);
   room.append(el("section", { class: "band" }, el("h2", {}, "Sources"), el("ol", { class: "refs", style: { "margin-top": "12px" } }, H.refs.map(k => el("li", {}, cite(REFS[k]))))));
 }
