@@ -1,38 +1,32 @@
 // Front page: the list of hazards on the land, the moving figure over the water.
 
-import { el, fit, ink, on, load, keepDrawn, pageSignal, calm, allStorms, count } from "../state.js";
+import { el, fit, ink, on, load, keepDrawn, pageSignal, calm } from "../state.js";
 import { FLOWS, INKS, N } from "../flows.js";
 import { roseLines } from "../glyphs.js";
 
-// flow: figure to show. data: where the record will come from.
+// flow: figure to show. extent: what the record holds.
 const HAZARDS = [
-  { name: "Hurricanes", flow: "hurricane", href: "#hurricanes", open: "Open the hurricane record", extent: "Every tropical cyclone on record, worldwide.", figure: "Spiral bands drawn in at the surface, an eyewall, and outflow turning the other way aloft." },
-  { name: "Tornadoes", flow: "tornado", href: "#tornadoes", open: "Open the tornado record", extent: "Every tornado on record in the United States since 1950.", figure: "More swirl widens the core until it breaks into several smaller vortices." },
-  { name: "Thunderstorm winds", flow: "downburst", data: "Planned from the NOAA Storm Events Database.", figure: "A downburst: air falls, hits the ground and spreads, with a roll at its leading edge." },
-  { name: "Floods", flow: "flood", data: "Planned from the NOAA Storm Events Database and FEMA flood claims.", figure: "A river leaving its banks as the stage rises." },
-  { name: "Wildfires", flow: "wildfire", data: "Planned from NASA FIRMS active-fire data.", figure: "A fire front, tallest where it runs with the wind." },
-  { name: "Winter storms", flow: "winter", data: "Planned from the NOAA Storm Events Database.", figure: "Snow carried by a gusting wind." },
-  { name: "Earthquakes", flow: "earthquake", data: "Planned from the USGS earthquake catalog.", figure: "Surface waves: each point of ground moves in a small ellipse." },
-  { name: "Tsunamis", flow: "tsunami", data: "Planned from the NOAA NCEI tsunami database.", figure: "A low, long wave that grows as the water gets shallow." },
-  { name: "Volcanic eruptions", flow: "volcano", data: "Planned from the Smithsonian Global Volcanism Program.", figure: "An ash column that spreads where it stops rising." },
+  { name: "Hurricanes", flow: "hurricane", href: "#hurricanes", extent: "Every tropical cyclone on record, worldwide: tracks, wind fields, satellite pictures, losses.", figure: "Spiral bands drawn in at the surface, an eyewall, and outflow turning the other way aloft." },
+  { name: "Tornadoes", flow: "tornado", href: "#tornadoes", extent: "Every tornado in the United States since 1950: tracks, damage surveys, radar, a wind model.", figure: "More swirl widens the core until it breaks into several smaller vortices." },
+  { name: "Thunderstorm winds", flow: "downburst", href: "#storm-winds", extent: "Every report of damaging thunderstorm wind in the United States since 1955, day by day.", figure: "A downburst: air falls, hits the ground and spreads, with a roll at its leading edge." },
+  { name: "Floods", flow: "flood", href: "#floods", extent: "Floods in the United States since 1996, what flood insurance paid, and what a foot of water does.", figure: "A river leaving its banks as the stage rises." },
+  { name: "Winter storms", flow: "winter", href: "#winter-storms", extent: "Snowstorms since 1900 by NOAA's snowfall index, ice storms since 1996, and ice on power lines.", figure: "Snow carried by a gusting wind." },
+  { name: "Wildfires", flow: "wildfire", href: "#wildfires", extent: "Wildfires in the United States since 1910: outlines, daily satellite pictures, and how wind drives a fire.", figure: "A fire front, tallest where it runs with the wind." },
+  { name: "Earthquakes", flow: "earthquake", href: "#earthquakes", extent: "Every earthquake of magnitude 6 or more since 1900, worldwide: shaking, aftershocks, deaths and damage.", figure: "Surface waves: each point of ground moves in a small ellipse." },
+  { name: "Tsunamis", flow: "tsunami", extent: "Not open yet.", figure: "A low, long wave that grows as the water gets shallow." },
+  { name: "Volcanic eruptions", flow: "volcano", extent: "Not open yet.", figure: "An ash column that spreads where it stops rising." },
 ];
 
 export default async function hazards(room) {
   const canvas = el("canvas", { "aria-hidden": "true" }), chart = el("canvas", { "aria-hidden": "true" }), turn = el("div", { class: "turn", title: "Drag to turn" });
   const knob = el("input", { type: "range", id: "knob", min: 0, max: 1, step: 0.01 }), knobName = el("span"), caption = el("p", { class: "note" });
-  const items = HAZARDS.map((h, i) => {
-    const li = el("li", { class: h.href ? null : "shut" });
-    const show = () => pick(i);
-    if (h.href) li.append(el("a", { href: h.href, onpointerenter: show, onfocus: show }, el("span", { class: "nm" }, h.name)), h.line = el("span", { class: "ds" }, h.extent), el("a", { class: "burgee", href: h.href, onfocus: show }, h.open));
-    else li.append(el("button", { type: "button", onpointerenter: show, onfocus: show, onclick: show }, el("span", { class: "nm" }, h.name)), el("span", { class: "ds" }, "Not open yet. " + h.data));
-    return li;
-  });
+  const line = el("p", { class: "ds" }), open = el("a", { class: "burgee" });
+  const items = HAZARDS.map((h, i) => { const show = () => pick(i), nm = el("span", { class: "nm" }, h.name); return el("li", { class: h.href ? null : "shut" }, h.href ? el("a", { href: h.href, onpointerenter: show, onfocus: show }, nm) : el("button", { type: "button", onpointerenter: show, onfocus: show, onclick: show }, nm)); });
   const hero = el("section", { class: "hero" }, chart, canvas, turn,
-    el("div", { class: "hazards" }, el("h1", {}, "Pick a natural hazard"), el("ul", {}, items)),
+    el("div", { class: "hazards" }, el("h1", {}, "Pick a natural hazard"), el("ul", {}, items), el("div", { class: "about" }, line, open)),
     el("div", { class: "figcap" }, el("label", { class: "slide", for: "knob" }, knobName, knob), caption));
   room.append(hero);
 
-  allStorms().then(all => { HAZARDS[0].line.textContent = `${count(all.length)} tropical cyclones worldwide, ${all[0].season} to ${all.now}: tracks, wind fields, satellite pictures, losses and insurance.`; }).catch(() => {});
 
   // --- figure ------------------------------------------------------------------------------------
   let now = 0, was = 0, since = -9, yaw = 0.5, spin = 0, t = 40, knobs = HAZARDS.map(h => FLOWS[h.flow].slider[1]);
@@ -42,7 +36,7 @@ export default async function hazards(room) {
     items.forEach((li, k) => li.classList.toggle("on", k === i));
     if (calm()) { since = -9; frame.once = true; }
   }
-  function label() { const h = HAZARDS[now]; knobName.textContent = FLOWS[h.flow].slider[0]; knob.value = knobs[now]; caption.textContent = h.figure; }
+  function label() { const h = HAZARDS[now]; line.textContent = h.extent; open.hidden = !h.href; if (h.href) { open.href = h.href; open.textContent = `Open ${h.name.toLowerCase()}`; } knobName.textContent = FLOWS[h.flow].slider[0]; knob.value = knobs[now]; caption.textContent = h.figure; }
   items[0].classList.add("on"); label();
   knob.addEventListener("input", () => { knobs[now] = +knob.value; frame.once = true; });
   let grab = null;

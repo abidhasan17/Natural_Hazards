@@ -5,12 +5,13 @@ const ROUTES = [
   [/^(?:hazards)?$/, "hazards"],
   [/^hurricanes$/, "hurricanes"],
   [/^hurricanes-(\d{4})$/, "season"],
-  [/^storm-([0-9a-z]+)$/, "storm"],
+  [/^storm-(\d[0-9a-z]+)$/, "storm"],
   [/^tornadoes$/, "tornadoes"],
   [/^tornadoes-(\d{4})$/, "tornado-year"],
   [/^tornadoes-(\d{8})$/, "tornado-day"],
   [/^tornado-house$/, "house"],
   [/^tornado-(\d+(?:n\d+)?)$/, "tornado"],
+  [/^((?:storm-winds|floods|winter-storms|wildfires|earthquakes|tsunamis|eruptions)(?:-\d{4})?|(?:wind|flood|snow|fire|quake|tsunami|eruption)-[0-9a-z_-]+)$/, "record"],
   [/^site$/, "site"],
   [/^site-tornadoes$/, "site-tornadoes"],
   [/^sources$/, "sources"],
@@ -19,14 +20,19 @@ const ROUTES = [
 /** Which link in the masthead a page belongs to. */
 const HOME = { season: "hurricanes", storm: "hurricanes", "tornado-year": "tornadoes", "tornado-day": "tornadoes", tornado: "tornadoes", house: "tornadoes", "site-tornadoes": "site" };
 
+const NAMES = { hurricanes: "Hurricanes", tornadoes: "Tornadoes", "storm-winds": "Thunderstorm winds", floods: "Floods", "winter-storms": "Winter storms", wildfires: "Wildfires", earthquakes: "Earthquakes", tsunamis: "Tsunamis", eruptions: "Volcanic eruptions" };
+const ONE = { wind: "storm-winds", flood: "floods", snow: "winter-storms", fire: "wildfires", quake: "earthquakes", tsunami: "tsunamis", eruption: "eruptions" };
+
 let visit = 0;
 async function go() {
   const name = location.hash.slice(1), mine = ++visit;
   const hit = ROUTES.map(([re, page]) => [name.match(re), page]).find(([m]) => m);
   const page = hit ? hit[1] : "hazards";
   leavePage(); tip(null);
+  // The masthead names the hazard you are in; the front page lists them all.
+  const home = page === "record" ? Object.keys(NAMES).find(h => name.startsWith(h)) ?? ONE[name.split("-")[0]] : HOME[page] ?? page, here = document.getElementById("nav-hazard"); here.hidden = !NAMES[home]; if (NAMES[home]) { here.textContent = NAMES[home]; here.href = "#" + home; }
   for (const a of document.querySelectorAll(".mast nav a")) {
-    a.hash.slice(1) === (HOME[page] ?? page) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+    a.hash.slice(1) === home ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   }
   try {
     const module = await import(`./pages/${page}.js`);

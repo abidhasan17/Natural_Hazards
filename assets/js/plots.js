@@ -69,8 +69,8 @@ const cap = (x, y, w, h, r) => `M${x} ${y + h}V${y + r}q0 ${-r} ${r} ${-r}h${w -
 export const text = (v, x, y, anchor = "start", extra = {}) => s("text", { x, y, "text-anchor": anchor, ...extra }, String(v));
 
 /** Ranked horizontal bars as HTML rows: name, bar, value at the tip. */
-export function ranked(body, get, { color = "var(--ts)", label = "" } = {}) {
-  const box = el("ol", { class: "ranked", "aria-label": label }); body.append(box);
+export function ranked(body, get, { color = "var(--ts)", label = "", roomy = false } = {}) {
+  const box = el("ol", { class: roomy ? "ranked roomy" : "ranked", "aria-label": label }); body.append(box);
   const draw = () => {
     const rows = get(), max = Math.max(...rows.map(r => r.v));
     box.replaceChildren(...rows.map(r => el("li", {

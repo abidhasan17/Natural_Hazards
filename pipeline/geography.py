@@ -313,9 +313,17 @@ def radar_sites():
     print("radars.json", len(out), "radars")
 
 
+def county_shapes():
+    """Counties as shapes to fill, for the maps of floods and winter storms: the Census file without names."""
+    t = atlas("us-atlas", "counties-10m")
+    some = [{"type": g["type"], "id": g["id"], "arcs": g["arcs"]} for g in t["objects"]["counties"]["geometries"] if "arcs" in g]
+    write_json(DATA / "map-county-shapes.json", {"type": "Topology", "transform": t["transform"], "arcs": t["arcs"], "objects": {"counties": {"type": "GeometryCollection", "geometries": some}}})
+
+
 if __name__ == "__main__":
     DATA.mkdir(exist_ok=True)
     local_map()
+    county_shapes()
     radar_sites()
     hero_map()
     world_map()

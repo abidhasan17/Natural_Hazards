@@ -11,13 +11,13 @@ export function yearPicker({ years, start, label, height, top, column, said, hre
   const first = years[0], last = years.at(-1), canvas = el("canvas", { "aria-hidden": "true" });
   const box = el("div", { class: "years", tabindex: "0", role: "slider", "aria-label": label, "aria-valuemin": first, "aria-valuemax": last, style: { height } }, canvas);
   let year = start;
-  const geometry = () => { const W = canvas.clientWidth, l = 40; return { W, l, slot: (W - l) / years.length }; };
+  const geometry = () => { const W = canvas.clientWidth, l = top() > 9999 ? 54 : 40; return { W, l, slot: (W - l) / years.length }; };
   const draw = () => {
     const [g, W, H] = fit(canvas), { l, slot } = geometry(), base = H - 24;
     const unit = Math.min(unitMax, (base - 16) / Math.max(1, top())), w = Math.max(1, slot - (slot > 4 ? 1.4 : 0.5));
     g.clearRect(0, 0, W, H);
     g.font = `500 12.5px "National Park", sans-serif`; g.fillStyle = ink("ink"); g.textAlign = "right"; g.textBaseline = "middle";
-    const every = [1, 2, 5, 10, 25, 50, 100, 200, 500, 1000].find(s => s * unit > 34) ?? 1000;
+    const every = [1, 2, 5, 10, 25, 50, 100, 200, 500, 1000, 2000, 5000, 10000].find(s => s * unit > 34) ?? 20000;
     g.strokeStyle = ink("ink", 0.16);
     for (let v = every; v * unit < base - 6; v += every) { const y = Math.round(base - v * unit) + 0.5; g.beginPath(); g.moveTo(l, y); g.lineTo(W, y); g.stroke(); g.fillText(v.toLocaleString("en-US"), l - 7, y); }
     let tall = 0;
@@ -41,5 +41,5 @@ export function yearPicker({ years, start, label, height, top, column, said, hre
     if (d) { e.preventDefault(); year = clamp(year + d); show(); } else if (e.key === "Enter") location.hash = href(year);
   });
   keepDrawn(box, draw, { unit: false });
-  return { box, show, draw, get year() { return year; } };
+  return { box, show, draw, step(d) { year = clamp(year + d); show(); }, get year() { return year; } };
 }

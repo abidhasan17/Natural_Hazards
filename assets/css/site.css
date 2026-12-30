@@ -134,6 +134,10 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 24px; border: 0; bo
 .block dd small { font-size: 0.92rem; font-weight: 500; }
 .block dd + dd { font: 400 0.88rem/1.35 var(--sign); color: var(--muted); margin-top: 4px; }
 
+.halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 30px; }
+.swatches { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.92rem; }
+.swatches li { display: flex; align-items: center; gap: 7px; }
+.swatches i { width: 15px; height: 15px; border: 1.2px solid var(--ink); }
 .scalebar { width: 330px; max-width: 100%; font-size: 0.82rem; }
 .scalebar > div:first-child { display: grid; grid-template-columns: repeat(7, 1fr); border: 1.5px solid var(--ink); }
 .scalebar .cell { text-align: center; font-weight: 700; line-height: 1.35; padding-top: 1px; }
@@ -175,15 +179,14 @@ details > summary:hover { text-decoration: underline; text-underline-offset: 0.2
 .hazards { position: relative; width: min(41vw, 540px); margin-left: var(--gutter); padding: 34px 0 30px; }
 .hazards h1 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); margin-bottom: 16px; }
 .hazards ul { list-style: none; }
-.hazards li button, .hazards li a:not(.burgee) { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 5px 0 6px; cursor: pointer; color: var(--ink); text-decoration: none; }
+.hazards li button, .hazards li a:not(.burgee) { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 3px 0 4px; cursor: pointer; color: var(--ink); text-decoration: none; }
 .hazards .nm { display: inline-block; font-size: clamp(1.45rem, 2.5vw, 2.05rem); font-weight: 600; line-height: 1.16; border-bottom: 3px solid transparent; }
 .hazards li button:hover .nm, .hazards li a:hover .nm { border-color: var(--ink); }
 .hazards li.on .nm { border-color: var(--flag); font-weight: 800; }
-.hazards .ds { display: block; font-size: 0.95rem; line-height: 1.4; }
 .hazards li.shut .nm { font-weight: 400; }
 .hazards li.shut.on .nm { font-weight: 600; }
-.hazards li.shut .ds { display: none; }
-.hazards li.on .ds { display: block; max-width: 20.5rem; }
+.hazards .about { margin-top: 14px; min-height: 104px; max-width: 19rem; }
+.hazards .ds { font-size: 0.98rem; line-height: 1.42; }
 .hazards .burgee { margin: 8px 0 6px; }
 .figcap { position: absolute; right: var(--gutter); bottom: 22px; width: min(330px, 40vw); }
 .figcap .slide { margin-bottom: 6px; }
@@ -221,6 +224,7 @@ details > summary:hover { text-decoration: underline; text-underline-offset: 0.2
 
 .ranked { list-style: none; display: grid; gap: 7px; }
 .ranked li { display: grid; grid-template-columns: minmax(7.5em, 26%) 1fr; gap: 12px; align-items: center; font-size: 0.96rem; }
+.ranked.roomy li { grid-template-columns: minmax(9em, 42%) 1fr; }
 .ranked a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent); }
 .ranked a:hover { color: var(--magenta); }
 .lane { display: flex; align-items: center; gap: 8px; }
@@ -233,7 +237,8 @@ details > summary:hover { text-decoration: underline; text-underline-offset: 0.2
 .records h4 { margin: 0 0 4px; font-size: 1rem; font-weight: 700; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
 .records ol { list-style: none; }
 .records li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--hair); }
-.records b { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.records li > a { min-width: 0; overflow-wrap: anywhere; }
+.records b { flex: none; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* --- season ------------------------------------------------------------------------ */
 .titleyear { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
@@ -311,7 +316,7 @@ details > summary:hover { text-decoration: underline; text-underline-offset: 0.2
   .bench { grid-template-columns: minmax(0, 1fr); row-gap: 26px; }
   .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px 34px; }
   .panel + .panel { margin-top: 0; }
-  .plots { grid-template-columns: minmax(0, 1fr); }
+  .plots, .halves { grid-template-columns: minmax(0, 1fr); }
   .plot, .plot.wide, .plot.third { grid-column: auto; }
   .records { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
 }

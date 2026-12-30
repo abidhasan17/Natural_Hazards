@@ -1,4 +1,4 @@
-// The radar section of a tornado page: scans of the nearest radar while the tornado was down.
+// The radar section of a tornado or wind page: scans of the nearest radar around the time of the event.
 
 import { el, on, wind, count, ink, pageSignal, metric, tip, strong, UNITS, state, unitName, speed, compass, latlon } from "../state.js";
 import { ChartMap } from "../map.js";
@@ -26,7 +26,7 @@ function read(key, progress) {
  * passage: the tornado's Passage; start: touchdown in minutes since 1950; sites: data/radars.json.
  * kept: scans that ship with the site for this tornado, [{when, ...}] or null.
  */
-export function radarSection({ passage, start, sites, title, kept }) {
+export function radarSection({ passage, start, sites, title, kept, what = "tornado" }) {
   const mid = passage.spot(passage.km / 2), first = dateOf(start), last = dateOf(start + passage.minutes);
   const near = Object.entries(sites).map(([id, [name, st, lat, lon]]) => ({ id, name: `${name}, ${st}`, lat, lon, km: polar(lat, lon, mid.lat, mid.lon).ground / 1000 })).filter(s => s.km < REACH).sort((a, b) => a.km - b.km).slice(0, 4);
   if (first < Date.UTC(1991, 5, 1) || !near.length) return null;
@@ -56,7 +56,7 @@ export function radarSection({ passage, start, sites, title, kept }) {
   function show() {
     const p = scan && spotNow(), c = scan && found(), g = (k, v) => v && [el("dt", {}, k), el("dd", {}, v)];
     if (scan) { const q = polar(scan.lat, scan.lon, p.lat, p.lon), b = beam(q.ground, (scan.vel ?? scan.ref).elev);
-      facts.replaceChildren(...[g("Scan of the lowest tilt", (scan.vel ?? scan.ref).start.toISOString().slice(11, 19) + " UTC"), g("Tornado", p.minutes < 0 ? "not down yet" : p.minutes > passage.minutes ? "gone" : "on the ground"), g("Radar", `${long(q.ground)} to the ${compass(q.az + 180)}`), g("Beam over the tornado", tall(b.height) + " up"),
+      facts.replaceChildren(...[g("Scan of the lowest tilt", (scan.vel ?? scan.ref).start.toISOString().slice(11, 19) + " UTC"), what === "tornado" && g("Tornado", p.minutes < 0 ? "not down yet" : p.minutes > passage.minutes ? "gone" : "on the ground"), g("Radar", `${long(q.ground)} to the ${compass(q.az + 180)}`), g(`Beam over the ${what}`, tall(b.height) + " up"),
         c && g("Strongest toward", wind(-c.toward / KT)), c && g("Strongest away", wind(c.away / KT)), c && g("Rotational velocity", wind(c.rotation / KT)), c && g("Between the two", long(c.apart) === "0 km" || c.apart < 1609 ? (metric() ? `${count(c.apart)} m` : `${count(c.apart * 1.09361)} yd`) : long(c.apart))].filter(Boolean).flat()); }
     about.textContent = PRODUCT[product][1]; legend(); repaint();
   }
@@ -92,8 +92,8 @@ export function radarSection({ passage, start, sites, title, kept }) {
   new IntersectionObserver((e, me) => { if (e[0].isIntersecting) { me.disconnect(); open(site, true); } }, { rootMargin: "200px" }).observe(chart);
   on(window, "unit", show); on(window, "theme", show);
   return el("section", { class: "band" }, el("h2", {}, "Radar"),
-    el("div", { class: "sitehead", style: { "margin-top": "8px" } }, el("p", { class: "prose" }, "What the weather radar saw. Each scan comes straight from NOAA's archive into your browser, a few megabytes at a time, and is drawn gate by gate. The ring marks where the record puts the tornado at that moment."),
+    el("div", { class: "sitehead", style: { "margin-top": "8px" } }, el("p", { class: "prose" }, "What the weather radar saw. Each scan comes straight from NOAA's archive into your browser, a few megabytes at a time, and is drawn gate by gate. ", what === "tornado" ? "The ring marks where the record puts the tornado at that moment." : "The ring marks the place of the strongest measured gust."),
       el("div", { class: "row" }, el("label", { class: "field", for: "radar-site" }, "Radar", chosen), pick)),
     el("div", { class: "bench" }, el("div", {}, chart, el("div", { class: "player" }, play, el("label", { class: "slide" }, slider), out)),
-      el("div", { class: "panels" }, el("div", { class: "panel" }, el("h3", {}, "At the tornado"), facts), el("div", { class: "panel" }, scale, about, el("p", { class: "note" }, "Rotational velocity is half the difference between the strongest wind toward and away within 3 km of the ring, unfolded and measured here without quality control. The beam is wide and high above the ground, so the wind in the tornado itself is stronger.")))));
+      el("div", { class: "panels" }, el("div", { class: "panel" }, el("h3", {}, `At the ${what}`), facts), el("div", { class: "panel" }, scale, about, el("p", { class: "note" }, what !== "tornado" ? "The beam is wide and passes high above the ground, so the wind at the surface differs: look for a broad patch of strong wind behind the leading edge of the storm. Unfolded and measured here without quality control." : "Rotational velocity is half the difference between the strongest wind toward and away within 3 km of the ring, unfolded and measured here without quality control. The beam is wide and high above the ground, so the wind in the tornado itself is stronger.")))));
 }
