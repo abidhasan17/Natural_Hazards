@@ -6,15 +6,15 @@ import { roseLines } from "../glyphs.js";
 
 // flow: figure to show. extent: what the record holds.
 const HAZARDS = [
-  { name: "Hurricanes", flow: "hurricane", href: "#hurricanes", extent: "Every tropical cyclone on record, worldwide: tracks, wind fields, satellite pictures, losses.", figure: "Spiral bands drawn in at the surface, an eyewall, and outflow turning the other way aloft." },
-  { name: "Tornadoes", flow: "tornado", href: "#tornadoes", extent: "Every tornado in the United States since 1950: tracks, damage surveys, radar, a wind model.", figure: "More swirl widens the core until it breaks into several smaller vortices." },
-  { name: "Thunderstorm winds", flow: "downburst", href: "#storm-winds", extent: "Every report of damaging thunderstorm wind in the United States since 1955, day by day.", figure: "A downburst: air falls, hits the ground and spreads, with a roll at its leading edge." },
-  { name: "Floods", flow: "flood", href: "#floods", extent: "Floods in the United States since 1996, what flood insurance paid, and what a foot of water does.", figure: "A river leaving its banks as the stage rises." },
-  { name: "Winter storms", flow: "winter", href: "#winter-storms", extent: "Snowstorms since 1900 by NOAA's snowfall index, ice storms since 1996, and ice on power lines.", figure: "Snow carried by a gusting wind." },
-  { name: "Wildfires", flow: "wildfire", href: "#wildfires", extent: "Wildfires in the United States since 1910: outlines, daily satellite pictures, and how wind drives a fire.", figure: "A fire front, tallest where it runs with the wind." },
-  { name: "Earthquakes", flow: "earthquake", href: "#earthquakes", extent: "Every earthquake of magnitude 6 or more since 1900, worldwide: shaking, aftershocks, deaths and damage.", figure: "Surface waves: each point of ground moves in a small ellipse." },
-  { name: "Tsunamis", flow: "tsunami", href: "#tsunamis", extent: "Tsunamis worldwide since 1700: heights on shore, travel times over the seafloor, and a wave you can start anywhere.", figure: "A low, long wave that grows as the water gets shallow." },
-  { name: "Volcanic eruptions", flow: "volcano", href: "#eruptions", extent: "Every confirmed eruption since 1700, worldwide: size, deaths, satellite pictures, and where the wind takes the ash.", figure: "An ash column that spreads where it stops rising." },
+  { name: "Hurricanes", flow: "hurricane", href: "#hurricanes", extent: "Every tropical cyclone on record, worldwide: tracks, wind fields, satellite pictures, losses. And one to build yourself.", figure: "Spiral bands drawn in at the surface, an eyewall, and outflow turning the other way aloft." },
+  { name: "Tornadoes", flow: "tornado", href: "#tornadoes", extent: "Every tornado in the United States since 1950: tracks, damage surveys, radar. And one to make yourself.", figure: "More swirl widens the core until it breaks into several smaller vortices." },
+  { name: "Thunderstorm winds", flow: "downburst", href: "#storm-winds", extent: "Every report of damaging thunderstorm wind in the United States since 1955, day by day. And a downburst to drop.", figure: "A downburst: air falls, hits the ground and spreads, with a roll at its leading edge." },
+  { name: "Floods", flow: "flood", href: "#floods", extent: "Floods in the United States since 1996, what flood insurance paid, what a foot of water does. And a valley to flood.", figure: "A river leaving its banks as the stage rises." },
+  { name: "Winter storms", flow: "winter", href: "#winter-storms", extent: "Snowstorms since 1900 by NOAA's snowfall index, ice storms since 1996, ice on power lines. And snow to catch with a fence.", figure: "Snow carried by a gusting wind." },
+  { name: "Wildfires", flow: "wildfire", href: "#wildfires", extent: "Wildfires in the United States since 1910: outlines, daily satellite pictures, how wind drives a fire. And one to light and to stop.", figure: "A fire front, tallest where it runs with the wind." },
+  { name: "Earthquakes", flow: "earthquake", href: "#earthquakes", extent: "Every earthquake of magnitude 6 or more since 1900, worldwide: shaking, aftershocks, deaths and damage. And a basin to shake.", figure: "Surface waves: each point of ground moves in a small ellipse." },
+  { name: "Tsunamis", flow: "tsunami", href: "#tsunamis", extent: "Tsunamis worldwide since 1700: heights on shore, travel times over the seafloor, a wave you can start anywhere. And a town to defend from one.", figure: "A low, long wave that grows as the water gets shallow." },
+  { name: "Volcanic eruptions", flow: "volcano", href: "#eruptions", extent: "Every confirmed eruption since 1700, worldwide: size, deaths, satellite pictures, where the wind takes the ash. And a volcano to set off.", figure: "An ash column that spreads where it stops rising." },
 ];
 
 export default async function hazards(room) {

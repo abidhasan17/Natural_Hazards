@@ -6,6 +6,7 @@ import { plot, columns, ranked, heat } from "../plots.js";
 import { scaleKey } from "../parts.js";
 import { REFS } from "../refs.js";
 import { stateOfTheArt } from "../research.js";
+import { labOf } from "../labs/index.js";
 
 export default async function hurricanes(room) {
   suggestUnit("kt");
@@ -42,17 +43,18 @@ export default async function hurricanes(room) {
   const basins = el("fieldset", { class: "cells" }, el("legend", { class: "hush" }, "Part of the world"),
     ["all", ...Object.keys(BASIN)].map((b, i) => el("label", {}, el("input", { type: "radio", name: "basin", id: "basin-" + b, value: b, checked: !i, onchange: () => { basin = b; gather(); picker.show(); redraw(); } }), el("span", {}, b === "all" ? "World" : BASIN[b]))));
 
+  const lab = labOf("hurricanes");
   room.append(el("section", { class: "band" },
     el("div", { class: "row between" },
       el("div", {}, el("h1", {}, "Hurricanes, typhoons and cyclones"),
-        el("p", { class: "prose", style: { "margin-top": "10px" } }, `Each mark is one storm, ${count(all.filter(s => s.w == null || s.w >= 34).length)} of them since ${first}, the strongest at the bottom. Pick a year to open its season.`)),
+        el("p", { class: "prose", style: { "margin-top": "10px" } }, `Each mark is one storm, ${count(all.filter(s => s.w == null || s.w >= 34).length)} of them since ${first}, the strongest at the bottom. Pick a year to open its season.`), el("p", { style: { "margin-top": "14px" } }, lab.button)),
       finder(all)),
     el("div", { class: "row between", style: { "margin-top": "22px" } }, basins, scaleKey()),
     picker.box,
     el("div", { class: "readout" }, yr, facts, open),
     el("p", { class: "note", style: { "margin-top": "12px" } }, "Gray marks are storms with a track but no wind on record. Before satellites, storms that stayed at sea were often missed, so early counts are too low; by how much is still debated (", el("a", { href: REFS.undercount.url }, "Landsea and others 2010"), ").")));
 
-  picker.show();
+  picker.show(); room.append(lab.box);
 
   // --- combined statistics -----------------------------------------------------------------------------
   const SAT = 1980, full = all.now - 1, span = full - SAT + 1;          // complete seasons with satellite cover
@@ -108,7 +110,7 @@ export default async function hurricanes(room) {
     recBox.replaceChildren(el("div", { class: "records" }, lists.map(([h, v, f]) => el("div", {}, el("h4", {}, h), el("ol", {}, v.map(s => el("li", {}, el("a", { href: "#" + slug(s.sid) }, `${s.name || "Unnamed"} ${s.season}`), el("b", {}, f(s)))))))));
     rec.sub(`Top five ${where()} in the whole record. Values from before aircraft and satellites are the least certain.`);
   });
-  room.append(el("section", { class: "band", style: { "padding-top": "0" } }, el("h2", {}, "All seasons together"), el("div", { class: "plots", style: { "margin-top": "20px" } }, ace.fig, cal.fig, top.fig, shore.fig, fast.fig, rec.fig)));
+  room.append(el("section", { class: "band" }, el("h2", {}, "All seasons together"), el("div", { class: "plots", style: { "margin-top": "20px" } }, ace.fig, cal.fig, top.fig, shore.fig, fast.fig, rec.fig)));
   redraw();
 
   await stateOfTheArt(room, "hurricanes");

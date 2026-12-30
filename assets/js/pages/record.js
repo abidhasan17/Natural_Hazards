@@ -9,6 +9,7 @@ import { ChartMap } from "../map.js";
 import { localLayers } from "../local.js";
 import { REFS, cite } from "../refs.js";
 import { stateOfTheArt } from "../research.js";
+import { labOf } from "../labs/index.js";
 import { MONTHS } from "./tornado-year.js";
 
 export default async function record(room, name) {
@@ -35,11 +36,12 @@ async function all(room, H, R) {
   const picker = yearPicker({ years, start: R.last, label: "Year", height: "clamp(210px, 25vw, 320px)", href: y => `${H.path}-${y}`, unitMax: H.tall ?? 26, top: () => Math.max(1, ...years.map(y => from(y, least))),
     column(g, y, x, w, base, unit) { let up = 0; for (let r = K - 1; r >= least; r--) { const h = (tally.get(y)?.[r + 1] ?? 0) * unit; if (!h) continue; g.fillStyle = ink(tokenOf(H, r)); g.fillRect(x, base - up - h, w, Math.max(0.4, h - (h > 3 ? 0.8 : 0))); up += h; } return up; },
     said(y) { const list = R.year(y).filter(i => R.in(i, where)), f = H.readout(R, list, from(y, least)); yr.textContent = nameOf(H, y); open.textContent = `Open ${nameOf(H, y)}`; open.href = `#${H.path}-${y}`; facts.replaceChildren(...f.map(pair)); return `${nameOf(H, y)}: ${f.map(q => q[1] + " " + q[0]).join(", ")}`; } });
+  const lab = labOf(H.path);
   room.append(el("section", { class: "band" },
-    el("div", { class: "row between" }, el("div", {}, el("h1", {}, H.name), el("p", { class: "prose", style: { "margin-top": "10px" } }, H.lead(R))), finder(H, R)),
+    el("div", { class: "row between" }, el("div", {}, el("h1", {}, H.name), el("p", { class: "prose", style: { "margin-top": "10px" } }, H.lead(R)), el("p", { style: { "margin-top": "14px" } }, lab.button)), finder(H, R)),
     el("div", { class: "row between", style: { "margin-top": "22px" } }, el("div", { class: "row" }, placeSelect("rec-place", H, R, every, v => { where = v; gather(); picker.show(); again.forEach(f => f()); }), H.least && cells("rec-least", "Weakest to show", H.least, -1, v => { least = v; picker.show(); })), H.key?.() ?? classKey(H)),
     picker.box, el("div", { class: "readout" }, yr, years.length > 150 && el("span", { class: "row", style: { gap: "4px" } }, [-1, 1].map(d => el("button", { class: "key", type: "button", "aria-label": d < 0 ? "Year before" : "Year after", onclick: () => picker.step(d) }, d < 0 ? "‹" : "›"))), facts, open), el("p", { class: "note", style: { "margin-top": "12px" } }, H.note(R))));
-  picker.show();
+  picker.show(); room.append(lab.box);
   const tool = await H.tool?.(room); if (tool) room.append(tool);
   if (H.dot) room.append(century(H, R, years));
 

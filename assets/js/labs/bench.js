@@ -1,7 +1,7 @@
 // Everything around one of the pictures you can play with: the stage with its drag and zoom, the play
 // button, panels of controls, figures, charts, and the words on how it works. A lab brings the physics.
 
-import { el, on, calm, keepDrawn, pageSignal, metric, count, wind } from "../state.js";
+import { el, on, calm, keepDrawn, pageSignal, metric, count, wind, fit, ink } from "../state.js";
 import { REFS, cite } from "../refs.js";
 
 const { min, max, round } = Math, YARD = 0.9144;
@@ -15,6 +15,16 @@ export const nice = (span, n) => { const p = 10 ** Math.floor(Math.log10(span / 
 export function slider(id, name, lo, hi, step, get, set, say, { up = v => v, down = v => v } = {}) {
   const i = el("input", { type: "range", id, min: down(lo), max: down(hi), step }), v = el("output", { for: id }), show = () => { i.value = down(get()); v.value = say(get()); };
   i.addEventListener("input", () => { set(up(+i.value)); show(); }); show(); on(window, "unit", show); return { show, node: el("label", { class: "slide", for: id }, el("span", {}, name + ", ", v), i) };
+}
+
+/** Wind at one place over time, with arrows that blow with it; ahead is to the right. past: [{ t, v, d: [ahead, to the left] }]. span: time shown at least, line: one across every so many, end: name of the end,
+    said: the caption, long and short, limits: [[speed, color]]. */
+export function windTrace(canvas, past, { span, line, end, said, limits = [] }) {
+  const [g, W, H] = fit(canvas); if (!W) return; const L = 48, T = 8, h = H - T - 24, w = W - L - 8, SPAN = max(span, past.at(-1)?.t ?? 0), most = max(20, ...past.map(p => p.v)), hi = most * 1.14, x = t => L + t / SPAN * w, y = v => T + h - v / hi * h, run = (f, tone, wide) => { g.strokeStyle = tone; g.lineWidth = wide; g.beginPath(); f(); g.stroke(); };
+  g.clearRect(0, 0, W, H); g.fillStyle = ink("water"); g.fillRect(L, T, w, h); g.lineJoin = "round"; run(() => { for (let q = line; q < SPAN; q += line) { g.moveTo(x(q), T); g.lineTo(x(q), T + h); } }, ink("hair"), 1); for (const [v, tone] of limits) if (v < hi) run(() => { g.moveTo(L, y(v)); g.lineTo(L + w, y(v)); }, tone, 1.5);
+  run(() => past.forEach((p, i) => i ? g.lineTo(x(p.t), y(p.v)) : g.moveTo(x(p.t), y(p.v))), ink("flag"), 2.4); const every = max(1, round(past.length / (w / 32)));
+  run(() => past.forEach((p, i) => { if (i % every) return; const [a, b] = p.d, X = x(p.t), Y = T + 13; g.moveTo(X - 7 * a, Y + 7 * b); g.lineTo(X + 7 * a, Y - 7 * b); g.lineTo(X + 7 * a - 4 * (a * 0.8 - b * 0.6), Y - 7 * b + 4 * (b * 0.8 + a * 0.6)); }), ink("ink", 0.7), 1.2); run(() => g.rect(L, T, w, h), ink("ink", 0.8), 1);
+  g.font = `500 13px ${FONT}`; g.fillStyle = ink("muted"); g.textAlign = "right"; g.fillText(wind(most / KT, true), L - 6, y(most) + 4); g.fillText("0", L - 6, T + h); const name = end(SPAN); g.fillText(name, L + w, H - 6); g.textAlign = "left"; g.fillText(g.measureText(said[0]).width + g.measureText(name).width + 16 < w ? said[0] : said[1], L, H - 6);
 }
 
 export function bench(room, { title, lead, look = "buff", View, args = [], label, start = 0, panels, more = [], below = [], how = [], refs = [], step, paint, charts, every = 5, dial, tap, hold, tilt, turn, near = [0.3, 1.7] }) {
@@ -42,7 +52,7 @@ export function bench(room, { title, lead, look = "buff", View, args = [], label
   // --- the clock ------------------------------------------------------------------------------------------------
   const size = () => { const r = min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.width !== round(w * r) || canvas.height !== round(h * r)) { canvas.width = round(w * r); canvas.height = round(h * r); } return w > 0 && h > 0; };
   const show = dt => { if (view && size()) paint(view, dt, canvas.width, canvas.height); }, say = () => { const t = dial?.() ?? []; lines.forEach((l, i) => { l.textContent = t[i] ?? ""; }); }, all = dt => { charts?.(dt, clock); say(); };
-  const gone = pageSignal(); let last = performance.now(), away = true, mean = 16, n = 0, since = 0; const watch = new IntersectionObserver(e => { away = !e.some(x => x.isIntersecting); last = performance.now(); }, { rootMargin: "80px" }); watch.observe(section); gone.addEventListener("abort", () => watch.disconnect());
+  const gone = pageSignal(); let last = performance.now(), away = true, mean = 16, n = 0, since = 0; const watch = new IntersectionObserver(e => { away = !e.some(x => x.isIntersecting); last = performance.now(); }, { rootMargin: "80px" }); watch.observe(section); gone.addEventListener("abort", () => { watch.disconnect(); view?.gl.getExtension("WEBGL_lose_context")?.loseContext(); });      // a browser keeps only so many of these pictures alive
   const tick = now => {
     if (gone.aborted) return; requestAnimationFrame(tick); const raw = now - last, dt = min(0.05, raw / 1000); last = now; if (away || document.hidden || !playing && stale <= 0) return;
     if (raw < 400) { mean += (raw - mean) * 0.05; if (view && ++since > 60 && mean > 30 && view.fine > 0.2) { view.fine *= 0.6; since = 0; } }        // a slow machine gets a coarser mist
