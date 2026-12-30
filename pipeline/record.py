@@ -1,4 +1,6 @@
-"""One file format for every hazard that is a list of events: an overview file and one file a year."""
+"""One file format for every hazard that is a list of events: an overview file, and the longer entries in files by year, decade or all in one."""
+import json
+
 import numpy as np
 import pandas as pd
 
@@ -39,18 +41,22 @@ def save(key, events, source, through, **more):
            "dead": col("dead"), "hurt": col("hurt"), "usd": col("usd"), "ins": col("ins"), "name": [e.get("name") or "" for e in events], **more}
     if any(e.get("loose") for e in events):                    # 1: only the month is known, 2: only the year
         out["loose"] = col("loose")
+    # Few and short entries go into one file, middling ones into one a decade: hundreds of tiny files help nobody.
+    weight = sum(len(json.dumps(e["page"], ensure_ascii=False)) for e in events if e.get("page"))
+    out["pages"] = "all" if weight < 1e6 else "decade" if weight < 4e6 else "year"
+    shelf = {"all": lambda y: "all", "decade": lambda y: f"{y // 10 * 10}s", "year": lambda y: y}[out["pages"]]
     write_json(DATA / f"{key}.json", out)
     years = {}
     for e in events:
         if e.get("page"):
-            years.setdefault(e["t"].year, {})[str(e["id"])] = e["page"]
+            years.setdefault(shelf(e["t"].year), {})[str(e["id"])] = e["page"]
     folder, size = DATA / key, 0
     for old in folder.glob("*.json"):
         old.unlink()
     for y, pages in years.items():
         write_json(folder / f"{y}.json", pages)
         size += (folder / f"{y}.json").stat().st_size
-    print(f"{key}: {len(events)} events, overview {(DATA / f'{key}.json').stat().st_size / 1e6:.2f} MB, {len(years)} year files {size / 1e6:.1f} MB", flush=True)
+    print(f"{key}: {len(events)} events, overview {(DATA / f'{key}.json').stat().st_size / 1e6:.2f} MB, {len(years)} files of entries by {out['pages']}, {size / 1e6:.1f} MB", flush=True)
 
 
 def cut(text, most):

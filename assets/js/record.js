@@ -37,7 +37,8 @@ export function openRecord(H) {
   return kept.get(H.path);
 }
 /** The longer entry of one event: texts, tables. */
-export const pageOf = (R, i) => load(`data/${R.H.path}/${R.date(i).getUTCFullYear()}.json`).then(f => f[R.id[i]] ?? {}).catch(() => ({}));
+const shelf = (R, y) => R.pages === "all" ? "all" : R.pages === "decade" ? `${Math.floor(y / 10) * 10}s` : y;
+export const pageOf = (R, i) => load(`data/${R.H.path}/${shelf(R, R.date(i).getUTCFullYear())}.json`).then(f => f[R.id[i]] ?? {}).catch(() => ({}));
 
 export const tokenOf = (H, k) => k < 0 ? "td" : H.classes[k].token;
 /** Days an event lasted, as text: "4 July 2025" or "4 to 7 July 2025". */
