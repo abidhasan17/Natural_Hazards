@@ -1,8 +1,18 @@
 # Natural Hazards Record
 
-An open record of natural hazards for the wind engineering community. Pick a hazard, a year and a storm, and see its track, wind field, satellite, radar and aerial pictures, losses and insurance, with the source of every number.
+An open record of natural hazards for the wind engineering community. Pick a hazard, a year and an event, and see its path, wind field, satellite, radar and aerial pictures, losses and insurance, with the source of every number.
 
-Two hazards are open: **hurricanes** worldwide since 1842 and **tornadoes** in the United States since 1950. Thunderstorm winds, floods, wildfires and the rest are listed on the front page and will follow.
+| Hazard | Where | Since | Entries |
+|---|---|---|---|
+| Hurricanes | worldwide | 1842 | 13,307 storms |
+| Tornadoes | United States | 1950 | 74,604 |
+| Thunderstorm winds | United States | 1955 | 562,053 reports on 15,809 days |
+| Floods | United States | 1996 | 5,787 |
+| Winter storms | United States, east of the Rockies | 1900 | 642 |
+| Wildfires | United States | 1910 | 20,709 |
+| Earthquakes | worldwide | 1900 | 15,502 |
+| Tsunamis | worldwide | 1700 | 1,549 |
+| Volcanic eruptions | worldwide | 1700 | 6,008 |
 
 ## Hurricanes
 
@@ -21,6 +31,18 @@ Two hazards are open: **hurricanes** worldwide since 1842 and **tornadoes** in t
 - **Radar.** For tornadoes since 1991 the page reads the original NEXRAD files from NOAA's archive in your browser: velocity, reflectivity and debris, scan by scan, with the rotation measured at the tornado.
 - **Pictures.** Aerial photos and satellite pairs of the damage path, and every clear Landsat and Sentinel-2 pass since 2013.
 - **A tornado passes a house.** The wind model drawn from the ground at true scale. Parts of the house fail at the winds of the Enhanced Fujita scale, listed beside the winds surveyors gave for 37,867 real houses.
+
+## The other seven hazards
+
+Each has a chart to pick a year from, a map you can play through the years, a page for every year and every event, statistics, records, losses, and one thing to try out:
+
+- **Thunderstorm winds.** Every report since 1955, measured gusts, radar. *Try:* a downburst passes a building, with the wind against height and against time beside an ordinary wind.
+- **Floods.** What the weather offices wrote, the counties hit, and what flood insurance paid there. *Try:* what a foot of water does to a house, from 178,096 insurance claims.
+- **Winter storms.** NOAA's snowfall index since 1900, ice storms since 1996. *Try:* ice and wind on a power line.
+- **Wildfires.** Outlines of the fires, measured gusts of the first two days, daily satellite pictures with the burning spots. *Try:* a fire driven by the wind toward a town.
+- **Earthquakes.** Lines of equal shaking, felt reports, people exposed and aftershocks, read live from USGS. *Try:* which of three buildings the ground picks.
+- **Tsunamis.** Heights on shore and the wave crossing the real seafloor. *Try:* start a wave anywhere.
+- **Volcanic eruptions.** Every eruption since 1700, ash and sulfur dioxide from space. *Try:* where the wind takes the ash.
 
 **Check a site** lists every hurricane or tornado that came near a place, and how often that happens.
 
@@ -68,6 +90,23 @@ python pipeline/tornado_losses.py       # outbreak costs and insured losses
 python pipeline/tornado_pictures.py     # aerial crops and satellite pairs
 ```
 
+The other hazards, in this order:
+
+```bash
+python pipeline/storm_events.py         # NOAA Storm Events for wind, flood, snow and fire, about 600 MB read
+python pipeline/winds.py                # thunderstorm winds
+python pipeline/floods.py               # floods; needs raw/NfipClaimsV3.parquet, which losses.py downloads
+python pipeline/winter.py               # snow and ice storms
+python pipeline/fires.py                # wildfires
+python pipeline/quakes.py               # earthquakes
+python pipeline/sea.py                  # depth of the sea, for tsunami travel times
+python pipeline/tsunamis.py             # tsunamis, after quakes.py
+python pipeline/eruptions.py            # volcanic eruptions
+python pipeline/other_losses.py         # costs, federal aid and insured losses, last
+```
+
+To refresh one of them, delete its files in `raw/` (`stormevents/`, `spc_wind.zip`, `fires_*`, `usgs_quakes_*`, `hazel_*`, `gvp_*`) and run its script again.
+
 To refresh the tracks, delete `raw/ibtracs.ALL.v04r01.csv` and run `tracks.py` again. To refresh the tornadoes, delete `raw/spc_tornadoes.csv` and `raw/dat_lines.json` and run the first four tornado scripts again. Once a year the Storm Prediction Center adds a year to its file name; change it at the top of `tornadoes.py`.
 
 | Folder | What it holds |
@@ -75,13 +114,15 @@ To refresh the tracks, delete `raw/ibtracs.ALL.v04r01.csv` and run `tracks.py` a
 | `assets/js` | the website; `vortex.js` and `twister.js` are the two wind models on their own |
 | `assets/js/radar` | reads and draws NEXRAD Level II files, no library needed |
 | `assets/js/scene` | the tornado and the house |
+| `assets/js/hazards` | one file for each of the other seven hazards: what it shows and its tool |
+| `assets/js/sea.js` | tsunami travel times, on its own |
 | `data` | what the website reads, written by the pipeline |
 | `pipeline` | Python scripts that make `data` and the pictures |
 | `pipeline/curated` | tables typed by hand, each row with its source |
 
 ### Add a loss figure
 
-Add the source to `pipeline/curated/refs.csv` (tornadoes: `tornado_refs.csv`), the figure to `losses.csv` (`tornado_losses.csv`), and run `losses.py` (`tornado_losses.py`). The script stops if the storm or the source is not found.
+Add the source to `pipeline/curated/refs.csv` (tornadoes: `tornado_refs.csv`, other hazards: `insured_refs.csv`), the figure to `losses.csv` (`tornado_losses.csv`, `insured.csv`), and run `losses.py` (`tornado_losses.py`, `other_losses.py`). The script stops if the storm or the source is not found.
 
 ## Sources
 
@@ -92,6 +133,14 @@ Add the source to `pipeline/curated/refs.csv` (tornadoes: `tornado_refs.csv`), t
 | Survey texts, damage, victims | NOAA NCEI, [Storm Events Database](https://www.ncei.noaa.gov/products/storm-events-database) | public domain |
 | Surveyed track lines, damage points, photos | NOAA National Weather Service, [Damage Assessment Toolkit](https://services.dat.noaa.gov/arcgis/rest/services/nws_damageassessmenttoolkit/DamageViewer/FeatureServer), points and photos read live | public domain, preliminary data |
 | Radar | NEXRAD Level II, [doi:10.7289/V5W9574V](https://doi.org/10.7289/V5W9574V), read live from the archive on AWS | open, please cite |
+| Thunderstorm wind reports | NOAA Storm Prediction Center, [Severe Weather Database](https://www.spc.noaa.gov/wcm/) | public domain |
+| Snowstorms | NOAA NCEI Regional Snowfall Index, [doi:10.25921/r2cd-th81](https://doi.org/10.25921/r2cd-th81) | public, please cite |
+| Wildfires | [National Interagency Fire Center](https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/InterAgencyFirePerimeterHistory_All_Years_View/FeatureServer): fire perimeters, incidents, situation reports | public |
+| Earthquakes | USGS ComCat, [doi:10.5066/F7MS3QZH](https://doi.org/10.5066/F7MS3QZH), ShakeMap, PAGER and Did You Feel It read live | public domain |
+| Deaths and damage by earthquakes, tsunamis, eruptions | NOAA NCEI, [doi:10.7289/V5TD9V7K](https://doi.org/10.7289/V5TD9V7K), [doi:10.7289/V5PN93H7](https://doi.org/10.7289/V5PN93H7), [doi:10.7289/V5JW8BSH](https://doi.org/10.7289/V5JW8BSH) | public, please cite |
+| Eruptions | Smithsonian Global Volcanism Program, Volcanoes of the World, [doi:10.5479/si.GVP.VOTW5-2026.5.4](https://doi.org/10.5479/si.GVP.VOTW5-2026.5.4) | please cite |
+| Depth of the sea | NOAA NCEI ETOPO 2022, [doi:10.25921/fd45-gt74](https://doi.org/10.25921/fd45-gt74) | public, please cite |
+| Federal disaster aid | OpenFEMA Disaster Declarations Summaries, FEMA Web Disaster Summaries | OpenFEMA terms |
 | Infrared pictures | GridSat-B1 CDR, NOAA NCEI, [doi:10.7289/V59P2ZKR](https://doi.org/10.7289/V59P2ZKR) | no constraints |
 | True-color and 30 m pictures | NASA GIBS, loaded live | open, acknowledged on the site |
 | 10 m satellite pairs | [Sentinel-2 on AWS](https://registry.opendata.aws/sentinel-2-l2a-cogs/) | open; contains modified Copernicus Sentinel data |
@@ -126,3 +175,15 @@ The full reference list, with the papers behind the wind models, is on the site'
 - Which tornado a damage point belongs to is decided here: the nearest path of that day.
 - The radar reader was compared with Py-ART on nine files from 1991 to 2026: every gate is identical, and more than 99.9% of velocities are unfolded the same way.
 - 27.4% of the tornadoes of 1950 to 2005 came at night, with 39.8% of the deaths. Ashley and others (2008) found 27.3% and 39.3%.
+
+**The other hazards**
+
+- Thunderstorm winds, floods, winter storms and wildfires cover the United States only. No open worldwide lists of the same kind were found that may be passed on.
+- Most thunderstorm wind speeds are estimates. The rise of the totals is better reporting.
+- 112 wind gusts that were typed in as knots although the report says miles per hour are corrected.
+- Damage in Storm Events is a quick estimate, often blank and often far below the final cost. Where NOAA later published a total cost, the event page shows that instead.
+- Storm Events gives wildfires no position. Its reports are joined to a fire by the first fire named in the text, in the same state and year. Forecast zones repeat the same deaths, so equal numbers count once.
+- About half of the wildfires have no date beyond the year.
+- Earthquakes of magnitude 6 are far from complete before about 1950.
+- Tsunami travel times come from the depth of the sea alone. Against 1,824 arrivals measured more than three hours away in 81 tsunamis, half are within 4 percent and four in five within 10.
+- The downburst (Vicroy 1991), the fire (Cruz and Alexander 2019), the swaying buildings, the iced line and the falling ash are simple models to learn from. Do not use them for design.

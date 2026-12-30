@@ -19,9 +19,38 @@ const DATA = {
     ["Ground from space, 30 m, April 2013 on, read live", "Harmonized Landsat and Sentinel-2", "NASA Global Imagery Browse Services", "Open, with the acknowledgement below."],
     ["Ground from space, 10 m pairs", "Sentinel-2 Level-2A", "European Union, Copernicus; copy on Amazon Web Services", "Free and open, with the notice \"Contains modified Copernicus Sentinel data\" and the year."],
     ["Town names on local maps", "GeoNames", "geonames.org", "Creative Commons Attribution 4.0."]],
-  Both: [
+  "Thunderstorm winds": [
+    ["Reports of damaging wind, 1955 on", "Severe Weather Database, wind", "NOAA Storm Prediction Center", "Public domain, U.S. Government work."],
+    ["Texts, deaths, damage, 1996 on", "Storm Events Database", NCEI, "Public domain, U.S. Government work."],
+    ["Radar, read live", "NEXRAD Level II", "NOAA National Weather Service; archive on Amazon Web Services kept by Unidata", "Open. NOAA asks for a citation."]],
+  Floods: [
+    ["Floods, texts, deaths, damage, 1996 on", "Storm Events Database", NCEI, "Public domain, U.S. Government work."],
+    ["Insurance paid, depth of water, 1978 on", "FIMA NFIP Redacted Claims, version 3", "Federal Emergency Management Agency", "Public under the OpenFEMA terms."]],
+  "Winter storms": [
+    ["Snowstorms and their index, 1900 on", "Regional Snowfall Index", NCEI, "Public. NOAA asks for a citation."],
+    ["Ice storms, texts, deaths, damage, 1996 on", "Storm Events Database", NCEI, "Public domain, U.S. Government work."]],
+  Wildfires: [
+    ["Outlines, 1910 on", "Interagency Fire Perimeter History; WFIGS perimeters", "National Interagency Fire Center", "Public, U.S. Government work."],
+    ["Day of discovery, cause, cost of fighting, 2014 on", "WFIGS incident locations", "National Interagency Fire Center", "Public, U.S. Government work."],
+    ["First day in the national report, 2004 on", "Incident Management Situation Reports", "National Interagency Coordination Center", "Public, U.S. Government work."],
+    ["Texts, deaths, damage, measured gusts, 1996 on", "Storm Events Database", NCEI, "Public domain, U.S. Government work."],
+    ["Smoke and burning spots, 2000 on, read live", "MODIS and VIIRS true color and active fires", "NASA Global Imagery Browse Services", "Open, with the acknowledgement below."]],
+  Earthquakes: [
+    ["Time, place, depth, magnitude, 1900 on", "ANSS Comprehensive Catalog (ComCat)", "U.S. Geological Survey", "Public domain, U.S. Government work."],
+    ["Shaking, felt reports, people exposed, aftershocks, texts, read live", "ShakeMap, Did You Feel It, PAGER, ComCat", "U.S. Geological Survey", "Public domain, U.S. Government work."],
+    ["Deaths, houses, damage", "Global Significant Earthquake Database", NCEI, "Public. NOAA asks for a citation."]],
+  Tsunamis: [
+    ["Events, heights on shore, arrival times, deaths, damage", "Global Historical Tsunami Database", NCEI, "Public. NOAA asks for a citation."],
+    ["Depth of the sea", "ETOPO 2022", NCEI, "Public. NOAA asks for a citation."]],
+  "Volcanic eruptions": [
+    ["Eruptions, explosivity index, volcanoes", "Volcanoes of the World", "Smithsonian Institution, Global Volcanism Program", "Open for use with the citation below."],
+    ["Deaths, their causes, damage", "Global Significant Volcanic Eruptions Database", NCEI, "Public. NOAA asks for a citation."],
+    ["Sulfur dioxide, 2005 on, read live", "OMI and OMPS sulfur dioxide", "NASA Global Imagery Browse Services", "Open, with the acknowledgement below."]],
+  "Several hazards": [
     ["Aerial pictures of the damage", "Emergency Response Imagery", "NOAA National Geodetic Survey", "Public domain, U.S. Government work."],
     ["Total cost and deaths, United States, 1980 to 2024", "Billion-Dollar Weather and Climate Disasters", NCEI, "Public. Retired by NOAA in 2025, so 2024 is the last year."],
+    ["Government aid, 1998 on", "Disaster Declarations Summaries; FEMA Web Disaster Summaries", "Federal Emergency Management Agency", "Public under the OpenFEMA terms."],
+    ["City names on world maps", "GeoNames", "geonames.org", "Creative Commons Attribution 4.0."],
     ["Coastlines and borders", "Natural Earth; U.S. Census states and counties", "naturalearthdata.com; census.gov", "Public domain."],
     ["Lettering", "National Park; Charis SIL", "The National Park Project Authors; SIL International", "SIL Open Font License 1.1."]],
 };
@@ -41,17 +70,47 @@ const TORNADO = [
   ["Radar sees the storm, not the tornado", "The lowest beam passes a few hundred meters to a few kilometers above the ground and is hundreds of meters wide. Velocities are unfolded in your browser the way Py-ART does it; in nine test files, 1991 to 2026, every gate was read the same and more than 99.9% unfolded the same."],
   ["Why not the world?", "No other country has an open record this complete with tracks. Canada's verified tornadoes are open too, but not in here yet. Europe's (the ESWD) may not be passed on; ask the European Severe Storms Laboratory. The Tornado Archive (Maas and others 2024) shows more than 100,000 tornadoes worldwide on one map. The deadliest tornado known struck Bangladesh on 26 April 1989 and killed an estimated 1,300 people (WMO 2017)."]];
 
+const OTHER = {
+  "Thunderstorm winds": [
+    ["Reports, not a wind record", "Most speeds are estimates from damage or by eye. Since 2006 the list says which gusts were measured. More spotters, phones and houses bring more reports, so the totals grow without more wind."],
+    ["Corrections", "112 gusts were typed in as knots although the report says miles per hour; they are corrected. One gust measured inside a tornado is left out. A day runs from 12 to 12 UTC."],
+    ["The downburst on the page is a model", "Vicroy's (1991) formulas, with the storm's motion added at every height. They were checked here against the balance of mass they are built on. A real downburst grows, fades and gusts; do not design with it."]],
+  Floods: [
+    ["One entry is one office's report", "A large storm appears once for the area of each weather office. Damage is NOAA's quick estimate and often far below the final cost."],
+    ["Insurance paid", "Claims to the National Flood Insurance Program with a loss in the same counties and days. Homes without flood insurance and private policies are not in the file."],
+    ["Depth and damage", "From 178,096 claims for single-family houses, 2012 to 2026, that give the water mark inside the house. FEMA measures it from the lowest ground beside the house, not from the floor. The older depth field mixes feet and inches and is not used. Houses without damage are missing, so losses at small depths come out too high."],
+    ["Why only the United States?", "The world list of the Dartmouth Flood Observatory was not at its address when this was built. EM-DAT, the best known list of disasters worldwide, is free for research, but its terms forbid passing the data on: see emdat.be."]],
+  "Winter storms": [
+    ["The index", "NOAA's Regional Snowfall Index weighs the area and the people under each depth of snow, with other depths for each of six regions east of the Rockies. The West is not ranked. A storm carries the category of its worst region."],
+    ["Ice", "The index knows only snow. Ice storms come from NOAA Storm Events since 1996 and are listed when they did real damage or reached far. Deaths are the direct ones; traffic and cold kill more."]],
+  Wildfires: [
+    ["Outlines", "Drawn by the agencies that fought the fires. Several may draw the same fire: outlines of one year that cover each other for more than half are taken as one. Before the 1980s many fires are missing, and about half of all entries have no date beyond the year."],
+    ["Deaths and damage", "NOAA's reports have no position. They are joined by the first fire named in the text, in the same state and year. Its forecast zones repeat the same numbers, so equal numbers count once. A few tolls come from official lists instead, named on the page."],
+    ["Cost of fighting", "The last estimate in the incident list, often not the final one. One entry of 800 million dollars for a small fire was left out."]],
+  Earthquakes: [
+    ["What the catalog misses", "Around 1900 few stations recorded, so most earthquakes of magnitude 6 are missing. The magnitudes of old ones are later estimates."],
+    ["Deaths and damage", "From NOAA, joined to the USGS catalog by time, place and magnitude: 2,286 entries found their partner. The 1,006 without one that did harm are kept on their own. Deaths include tsunamis, landslides and fires. Sources differ widely for some, Haiti in 2010 above all."],
+    ["Lines of shaking", "Read from USGS ShakeMap. Where there is none, dashed circles show what is usual for the magnitude and depth, after Allen, Wald and Worden (2012). That is an average, and soft ground can shake far more."]],
+  Tsunamis: [
+    ["Which ones", "Events since 1700 that NOAA calls probable or definite. Heights come from surveys, tide gauges and eyewitnesses and are not all measured the same way."],
+    ["Travel times", "Computed here from the depth of the sea alone, starting from one point. Against 1,824 arrivals measured more than three hours away in 81 tsunamis, half are within 4 percent and four in five within 10. Close to a long fault the wave comes earlier than computed."]],
+  "Volcanic eruptions": [
+    ["Counting", "An eruption counts in the year it began. The Smithsonian's confirmed eruptions are listed; doubtful ones are not. The index is unknown for some and a rough grade for most."],
+    ["Deaths", "From NOAA, joined by volcano and time. They include tsunamis, mudflows long after, and famine."],
+    ["Ash in the wind", "Smooth balls falling through a standard atmosphere and a made-up jet stream. Real ash clumps together and falls sooner."]] };
+
 export default async function sources(room) {
-  const [all, a, b, T] = await Promise.all([allStorms(), loadIf("data/losses.json", { refs: {} }), loadIf("data/tornado-losses.json", { refs: {} }), loadIf("data/tornadoes.json", null)]);
-  const reports = [...Object.values(a.refs ?? {}), ...Object.values(b.refs ?? {})];
+  const [all, a, b, T, c] = await Promise.all([allStorms(), loadIf("data/losses.json", { refs: {} }), loadIf("data/tornado-losses.json", { refs: {} }), loadIf("data/tornadoes.json", null), loadIf("data/other-losses.json", { refs: {} })]);
+  const reports = [...Object.values(a.refs ?? {}), ...Object.values(b.refs ?? {}), ...Object.values(c.refs ?? {})];
   const table = rows => el("div", { class: "scroll" }, el("table", {}, el("thead", {}, el("tr", {}, ["What", "Dataset", "Who keeps it", "Terms"].map(h => el("th", { scope: "col" }, h)))), el("tbody", {}, rows.map(r => el("tr", {}, r.map((v, i) => el("td", { style: { width: ["27%", "25%", "24%", "24%"][i], ...(i === 1 ? { "font-weight": 600 } : {}) } }, v)))))));
   const notes = list => el("div", { class: "plots", style: { "margin-top": "18px" } }, list.map(([h, t]) => el("div", { class: "plot" }, el("h3", {}, h), el("p", { class: "prose" }, t))));
   room.append(
     el("section", { class: "band" }, el("h1", {}, "Sources"),
       el("p", { class: "prose", style: { margin: "10px 0 6px" } }, `Nothing here is original data. Hurricane tracks run through ${all.through}${T ? `, tornadoes through ${T.through}` : ""}. If you use a number or a picture from this site in your work, cite the source listed for it, not this site.`),
-      Object.entries(DATA).flatMap(([h, rows]) => [el("h2", { style: { margin: "26px 0 6px" } }, h), table(rows)])),
+      Object.entries(DATA).map(([h, rows], k) => el("details", { open: k < 2, style: { "margin-top": "16px" } }, el("summary", { style: { "font-size": "1.3rem", "font-weight": 700, "margin-bottom": "4px" } }, h), table(rows)))),
     el("section", { class: "band blue" }, el("h2", {}, "How to read the hurricane numbers"), notes(HURRICANE)),
     el("section", { class: "band buff" }, el("h2", {}, "How to read the tornado numbers"), notes(TORNADO)),
+    el("section", { class: "band blue" }, el("h2", {}, "How to read the other hazards"), Object.entries(OTHER).map(([h, list]) => el("details", { style: { "margin-top": "12px" } }, el("summary", { style: { "font-size": "1.15rem", "font-weight": 700 } }, h), notes(list)))),
     el("section", { class: "band" }, el("h2", {}, "References"), el("ol", { class: "refs", style: { "margin-top": "12px" } }, Object.values(REFS).map(r => el("li", {}, cite(r)))),
       reports.length ? [el("h3", { style: { margin: "24px 0 8px" } }, "Reports behind single loss figures"), el("ol", { class: "refs" }, reports.map(r => el("li", {}, r.text + " ", el("a", { href: r.url }, r.url))))] : null));
 }

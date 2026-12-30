@@ -312,7 +312,7 @@ def main():
     fixed = {}
     for r in pd.read_csv(CURATED / "fire_links.csv").itertuples():
         y, p = r.fire.split(" ", 1)
-        fixed[r.episode] = next(q for q in byyear[int(y)] if p in {q["p"], *q["also"]})
+        fixed[r.episode] = max((q for q in fires if q["y"] == int(y) and p in {q["p"], *q["also"]}), key=lambda q: q["acres"])
     size_of = lambda text: [float(v.replace(",", "")) for v in re.findall(r"\b(\d[\d,]{2,9})[ -]acre", text)]
     for r in d.itertuples():
         near = lambda q: q.get("t") is None or -20 <= (r.b - q["t"]).days <= 120
@@ -354,10 +354,11 @@ def main():
         return total
 
     # Fires NOAA wrote about that are not in the outlines: kept when someone died or it cost half a million dollars.
+    known = pd.read_csv(CURATED / "fire_names.csv").set_index("episode")["name"].to_dict()
     episodes = defaultdict(list)
     for r in left:
         episodes[(r.EPISODE_ID, r.state)].append(r)
-    stop = {"THE", "A", "RED FLAG", "THIS", "STRUCTURE", "GRASS", "BRUSH", "STATE", "COUNTY", "VOLUNTEER", "LOCAL", "FOREST", "SERVICE", "HOUSE", "NATIONAL", "ONE", "LARGE", "CAL", "ANOTHER", "TEXAS", "CITY", "RURAL"}
+    stop = {"MASSIVE", "WILDLAND", "THE", "A", "RED FLAG", "THIS", "STRUCTURE", "GRASS", "BRUSH", "STATE", "COUNTY", "VOLUNTEER", "LOCAL", "FOREST", "SERVICE", "HOUSE", "NATIONAL", "ONE", "LARGE", "CAL", "ANOTHER", "TEXAS", "CITY", "RURAL"}
     lone = 0
     for (ep, state), rs in episodes.items():
         n = account(rs)
@@ -367,7 +368,14 @@ def main():
         zone = Counter(r.CZ_NAME.title() for r in rs).most_common(1)[0][0]
         name = found.most_common(1)[0][0].strip() if found else ""
         acres = [v for r in rs for v in size_of(r.text)]
-        q = {"y": rs[0].b.year, "name": re.sub(r" Fire$", "", name) or zone, "said": nice(name) if name else f"Fire in {zone}", "p": plain(name), "acres": max(acres) if acres else None, "g": None, "irwin": "", "also": set(), "x": None, "yy": None, "state": state, "fips": int(rs[0].fips) or None, "t": min(r.b for r in rs), "end": max(r.e for r in rs), "ep": int(ep)}
+        # The same fire under another spelling, or without its name: same state and year, and the same size within 3 percent.
+        twins = {id(q): q for q in byyear[rs[0].b.year] if q["state"] == state and any(v >= 1000 and abs(v / q["acres"] - 1) < 0.03 for v in acres) or q["state"] == state and name and like(plain(name), q["p"])}
+        if len(twins) == 1:
+            q = next(iter(twins.values()))
+            told[id(q)] += rs
+            joined["storm reports joined by size or spelling"] += len(rs)
+            continue
+        q = {"y": rs[0].b.year, "name": re.sub(r" Fire$", "", name) or zone, "said": known.get(int(ep)) or (nice(name) if name else f"Fire in {zone}"), "p": plain(name), "acres": max(acres) if acres else None, "g": None, "irwin": "", "also": set(), "x": None, "yy": None, "state": state, "fips": int(rs[0].fips) or None, "t": min(r.b for r in rs), "end": max(r.e for r in rs), "ep": int(ep)}
         told[id(q)] = rs
         fires.append(q)
         lone += 1
@@ -410,6 +418,7 @@ def main():
     tolls = {(int(r.year), r.fire): r for r in pd.read_csv(CURATED / "fire_deaths.csv").itertuples()}
     found = set()
     events, used = [], Counter()
+    # One small fire has 800 million dollars on file for fighting it, a slip: more than 50,000 an acre is left out.
     for q in fires:
         rs = told.get(id(q), [])
         n = account(rs) if rs else {}
@@ -454,7 +463,7 @@ def main():
             page["wind"] = wind
         end = q.get("end")
         events.append({"id": key if used[key] == 1 else f"{key}-{used[key]}", "t": t, "loose": loose, "end": end if end is not None and t < end < t + pd.Timedelta(days=300) and not loose else None, "a": q["yy"], "o": q["x"], "k": k, "v": acres, "s": [q["state"] or "Unknown"],
-                       "dead": n.get("dead", 0), "hurt": n.get("hurt", 0), "usd": n.get("usd", 0), "cause": {"Natural": "n", "Human": "h"}.get(q.get("cause"), "-"), "cost": q["cost"] if 1000 <= (q.get("cost") or 0) < max(5e7, 5e4 * (acres or 0)) else 0,   # one small fire has 800 million on file, a slip "name": said, "page": {k: v for k, v in page.items() if v}})
+                       "dead": n.get("dead", 0), "hurt": n.get("hurt", 0), "usd": n.get("usd", 0), "cause": {"Natural": "n", "Human": "h"}.get(q.get("cause"), "-"), "cost": q["cost"] if 1000 <= (q.get("cost") or 0) < max(5e7, 5e4 * (acres or 0)) else 0, "name": said, "page": {k: v for k, v in page.items() if v}})
     events = [e for e in events if e["t"].year >= FIRST]
     events.sort(key=lambda e: (e["t"], str(e["id"])))
     from record import sparse

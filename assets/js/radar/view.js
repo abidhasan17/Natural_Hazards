@@ -72,6 +72,7 @@ export function radarSection({ passage, start, sites, title, kept, what = "torna
   const play = el("button", { class: "burgee", type: "button", onclick: () => { playing = !playing; play.textContent = playing ? "Pause" : "Play the scans"; if (playing) next(); } }, "Play the scans");
   const note = t => { said.hidden = !t; said.textContent = t; };
   async function go(k) {
+    if (!scans[k]) return false;                                         // the list is not here yet, or never came
     const mine = ++ticket; at = k; slider.value = k; out.value = scans[k].when.toISOString().slice(11, 16) + " UTC";
     if (!cache.has(scans[k].key)) { note("Reading the scan"); try { cache.set(scans[k].key, scans[k].ready ?? await read(scans[k].key, got => { if (mine === ticket) note(`Reading the scan, ${(got / 1e6).toFixed(1)} MB`); })); } catch { if (mine === ticket) { note("This scan did not load"); halt(); } return false; } }
     if (mine !== ticket || pageSignal().aborted) return false;
