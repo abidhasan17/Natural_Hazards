@@ -200,7 +200,7 @@ def world_map():
     for _, rings in polygons(atlas("world-atlas", "land-50m"), "land"):
         for r in rings:
             s = simplify(r, 0.03)
-            if s is not None and s[:, 1].max() > -62:
+            if s is not None:
                 land.append(steps(s, unit).ravel().tolist())
     lines = [simplify(a, 0.03) for a in interior_borders(atlas("world-atlas", "countries-50m"), "countries")]
     borders = [steps(a, unit).ravel().tolist() for a in lines if a is not None]
@@ -210,7 +210,7 @@ def world_map():
 
 def detail_map():
     """
-    Finer coast for storm pages, 1:10m, between 55 S and 62 N. Little-endian:
+    Finer coast for maps seen from close by, 1:10m; the small islands of the far north and south are left out. Little-endian:
         uint32 rings, uint32 border lines, then for each line
         uint32 count, int32 x0, int32 y0, (count - 1) pairs of int16 steps, 0.002 deg units
     Steps too long for int16 are split.
@@ -219,9 +219,10 @@ def detail_map():
     rings = []
     for _, group in polygons(atlas("world-atlas", "land-10m"), "land"):
         for r in group:
-            if r[:, 1].max() < -55 or r[:, 1].min() > 62:
+            far = r[:, 1].max() < -56 or r[:, 1].min() > 62            # few people and few storms: less detail
+            if far and np.ptp(r[:, 0]) * np.ptp(r[:, 1]) < 0.02:
                 continue
-            s = simplify(r, 0.006)
+            s = simplify(r, 0.02 if far else 0.006)
             if s is not None:
                 rings.append(s)
     lines = [LineString(a).simplify(0.006).coords[:] for a in
@@ -320,6 +321,18 @@ def county_shapes():
     write_json(DATA / "map-county-shapes.json", {"type": "Topology", "transform": t["transform"], "arcs": t["arcs"], "objects": {"counties": {"type": "GeometryCollection", "geometries": some}}})
 
 
+def cities():
+    """Cities of 100,000 people or more, for the maps of earthquakes, tsunamis and eruptions."""
+    out = []
+    for line in open(towns_file(), encoding="utf-8"):
+        c = line.rstrip("\n").split("\t")
+        if c[6] == "P" and c[7] not in ("PPLX", "PPLH", "PPLQ", "PPLW") and int(c[14] or 0) >= 100_000:
+            out.append((int(c[14]), c[1], float(c[4]), float(c[5])))
+    out.sort(reverse=True)
+    write_json(DATA / "map-cities.json", {"source": "GeoNames, CC BY 4.0", "name": [c[1] for c in out], "lat": [round(c[2] * 100) for c in out], "lon": [round(c[3] * 100) for c in out], "people": [round(c[0] / 1000) for c in out]})
+    print(len(out), "cities")
+
+
 if __name__ == "__main__":
     DATA.mkdir(exist_ok=True)
     local_map()
@@ -328,3 +341,4 @@ if __name__ == "__main__":
     hero_map()
     world_map()
     detail_map()
+    cities()

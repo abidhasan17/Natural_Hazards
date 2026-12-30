@@ -13,8 +13,8 @@ const HAZARDS = [
   { name: "Winter storms", flow: "winter", href: "#winter-storms", extent: "Snowstorms since 1900 by NOAA's snowfall index, ice storms since 1996, and ice on power lines.", figure: "Snow carried by a gusting wind." },
   { name: "Wildfires", flow: "wildfire", href: "#wildfires", extent: "Wildfires in the United States since 1910: outlines, daily satellite pictures, and how wind drives a fire.", figure: "A fire front, tallest where it runs with the wind." },
   { name: "Earthquakes", flow: "earthquake", href: "#earthquakes", extent: "Every earthquake of magnitude 6 or more since 1900, worldwide: shaking, aftershocks, deaths and damage.", figure: "Surface waves: each point of ground moves in a small ellipse." },
-  { name: "Tsunamis", flow: "tsunami", extent: "Not open yet.", figure: "A low, long wave that grows as the water gets shallow." },
-  { name: "Volcanic eruptions", flow: "volcano", extent: "Not open yet.", figure: "An ash column that spreads where it stops rising." },
+  { name: "Tsunamis", flow: "tsunami", href: "#tsunamis", extent: "Tsunamis worldwide since 1700: heights on shore, travel times over the seafloor, and a wave you can start anywhere.", figure: "A low, long wave that grows as the water gets shallow." },
+  { name: "Volcanic eruptions", flow: "volcano", href: "#eruptions", extent: "Every confirmed eruption since 1700, worldwide: size, deaths, satellite pictures, and where the wind takes the ash.", figure: "An ash column that spreads where it stops rising." },
 ];
 
 export default async function hazards(room) {

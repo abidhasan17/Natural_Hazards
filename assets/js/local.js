@@ -11,6 +11,19 @@ const countyLines = () => lines ??= load("data/map-counties.json").then(d => d.l
 }));
 const townList = () => towns ??= load("data/map-towns.json").then(d => d.name.map((name, i) => ({ name, lat: d.lat[i] / 1000, lon: d.lon[i] / 1000, people: d.people[i] * 100 })));
 
+/** Names of cities of 100,000 people or more anywhere on Earth, once the map is close enough. Returns a function to call from over(). */
+export function cityNames(ready, from = 9) {
+  let list = []; load("data/map-cities.json").then(d => { list = d.name.map((name, i) => ({ name, lat: d.lat[i] / 100, lon: d.lon[i] / 100, people: d.people[i] })); ready(); }).catch(() => {});
+  return (g, map) => {
+    if (map.k < from) return; const s = map.seen, taken = [], room = Math.max(8, map.W * map.H / 42000); let shown = 0; g.save(); g.textAlign = "left"; g.textBaseline = "middle"; g.lineJoin = "round";
+    for (const p of list) {
+      if (shown >= room) break; if (p.lat < s.s || p.lat > s.n) continue; const x = map.x(p.lon), y = map.y(p.lat); if (x < 22 || x > map.W - 60 || y < 20 || y > map.H - 20) continue;
+      g.font = `${p.people > 1000 ? 600 : 500} ${p.people > 1000 ? 13.5 : 12}px "National Park", sans-serif`; const w = g.measureText(p.name).width; if (taken.some(b => x - 5 < b[2] && x + w + 10 > b[0] && y - 9 < b[3] && y + 9 > b[1])) continue; taken.push([x - 5, y - 9, x + w + 10, y + 9]);
+      g.lineWidth = 3; g.strokeStyle = ink("land", 0.9); g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fillStyle = ink("ink"); g.fill(); g.strokeText(p.name, x + 6, y + 0.5); g.fillText(p.name, x + 6, y + 0.5); shown++;
+    } g.restore();
+  };
+}
+
 /** Loads what is needed, then calls ready(). Give the result's under() and over() to a ChartMap. */
 export function localLayers(ready) {
   let borders = [], places = [], names = [];

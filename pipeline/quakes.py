@@ -8,6 +8,7 @@ Earthquakes worldwide since 1900: magnitude 6 or more, and smaller ones that did
      entry without a partner is kept when somebody died, houses fell or the damage was more than limited.
 Shaking, reports and aftershocks are not stored: the page of an earthquake reads them from USGS.
 """
+import json
 import re
 
 import numpy as np
@@ -75,6 +76,7 @@ def main():
         name = known.get(r.id, name[:1].upper() + name[1:])
         events.append({"id": r.id, "t": r.t, "a": r.latitude, "o": r.longitude, "k": sum(r.mag >= s for s in SIZE), "v": r.mag, "depth": None if r.depth != r.depth else round(r.depth), "s": [land.at(r.longitude, r.latitude) or "Open ocean"], "dead": dead,
                        "hurt": num(q, "injuriesTotal") if q else 0, "usd": num(q, "damageMillionsDollarsTotal") * 1e6 if q else 0, "name": name, "page": harm(q) if q else None})
+    link = {int(q.id): u["id"].iloc[q.u] for q in named.values()}         # NOAA's number -> address on the site, for the tsunami pages
     lone = 0
     for q in n[n["u"] < 0].itertuples():
         if not (num(q, "deathsTotal") or num(q, "housesDestroyedTotal") or num(q, "damageAmountOrderTotal") >= 2 or num(q, "deathsAmountOrderTotal")):
@@ -84,9 +86,11 @@ def main():
         x, y, m = q.longitude, q.latitude, q.eqMagnitude
         events.append({"id": f"n{q.id}", "t": t, "loose": 0 if has("day") else 1 if has("month") else 2, "a": y if y == y else None, "o": x if x == x else None, "k": -1 if m != m else sum(m >= s for s in SIZE), "v": None if m != m else m, "depth": None if q.eqDepth != q.eqDepth else round(q.eqDepth),
                        "s": [land.at(x, y) or "Open ocean"] if x == x and y == y else [place(q.country, 1)], "dead": num(q, "deathsTotal"), "hurt": num(q, "injuriesTotal"), "usd": num(q, "damageMillionsDollarsTotal") * 1e6, "name": place(q.locationName), "page": harm(q)})
+        link[int(q.id)] = f"n{q.id}"
         lone += 1
     events.sort(key=lambda e: (e["t"], str(e["id"])))
     save("earthquakes", events, "USGS ComCat, NOAA NCEI Global Significant Earthquake Database", max(e["t"] for e in events), depth=[e["depth"] for e in events])
+    (RAW / "quake_links.json").write_text(json.dumps(link))
     print(f"{len(u)} of USGS, {int((n['u'] >= 0).sum())} joined with NOAA, {lone} only in NOAA's list")
     big = n[(n["eqMagnitude"] >= 6.1)]
     print(f"joined of NOAA's magnitude 6.1 and more: {(big['u'] >= 0).mean():.1%}")
