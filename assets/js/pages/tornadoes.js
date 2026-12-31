@@ -1,6 +1,6 @@
 // All tornadoes: the year picker, a search, the season on a map, and the combined statistics.
 
-import { loadIf, el, on, efInk, EF_TOKEN, efName, EF_WORD, windMph, unitName, count, money, month, far, across, suggestUnit, calm, tip, strong, ink } from "../state.js";
+import { loadIf, el, on, efInk, EF_TOKEN, efName, EF_WORD, windMph, unitName, count, money, month, far, across, suggestUnit, calm, tip, strong, ink, breath } from "../state.js";
 import { allTornadoes, counties, placeName, slug, range, inState, dayOf, dayDate, daySlug, tornadoTip, dateOf, DAY, darkness } from "../twisters.js";
 import { plot, columns, ranked, heat, spreads } from "../plots.js";
 import { efKey, cells } from "../parts.js";
@@ -9,7 +9,7 @@ import { ChartMap, COUNTRY, drawTracks, nearestTrack } from "../trackmap.js";
 import { REFS } from "../refs.js";
 import { stateOfTheArt } from "../research.js";
 import { Passing } from "../scene/passing.js";
-import { tornadoLab } from "../labs/tornado.js";
+import { labOf } from "../labs/index.js";
 
 export default async function tornadoes(room) {
   suggestUnit("mph");
@@ -44,19 +44,20 @@ export default async function tornadoes(room) {
     } });
   const where = el("select", { id: "tor-state", onchange: e => { state = +e.target.value; gather(); picker.show(); redraw(); } }, el("option", { value: -1 }, "All states"), T.states.map((n, k) => [n, k]).sort((a, b) => a[0].localeCompare(b[0])).map(([n, k]) => el("option", { value: k }, n)));
   const strength = cells("tor-least", "Weakest rating to show", [[-1, "All"], [1, "EF1+"], [2, "EF2+"], [3, "EF3+"], [4, "EF4+"]], -1, v => { least = v; gather(); picker.show(); });
+  const lab = labOf("tornadoes");
   room.append(el("section", { class: "band" },
     el("div", { class: "row between" },
       el("div", {}, el("h1", {}, "Tornadoes"),
-        el("p", { class: "prose", style: { "margin-top": "10px" } }, `${count(T.n)} tornadoes in the United States since ${T.first}, the strongest at the bottom of each column. Pick a year to open it.`), el("p", { style: { "margin-top": "14px" } }, el("button", { class: "burgee plain", type: "button", id: "to-lab" }, "Make a tornado"))),
+        el("p", { class: "prose", style: { "margin-top": "10px" } }, `${count(T.n)} tornadoes in the United States since ${T.first}, the strongest at the bottom of each column. Pick a year to open it.`), el("p", { style: { "margin-top": "14px" } }, lab.button)),
       finder(T, names, title)),
     el("div", { class: "row between", style: { "margin-top": "22px" } }, el("div", { class: "row" }, el("label", { class: "field", for: "tor-state" }, "State", where), strength), efKey()),
     picker.box, el("div", { class: "readout" }, yr, facts, open),
     el("p", { class: "note", style: { "margin-top": "12px" } }, "The rise in weak tornadoes is mostly better watching: more people, phones and radar. To compare years, use EF1 and stronger. Ratings before February 2007 are on the older F scale; the two were matched so that a rating means the same damage. This record covers the United States only. ", el("a", { href: "#sources" }, "Why not the world?"))));
   picker.show();
 
-  const lab = tornadoLab(room); room.querySelector("#to-lab").addEventListener("click", () => lab.scrollIntoView({ behavior: calm() ? "auto" : "smooth" }));
+  room.append(lab.box); await breath(room);
   sceneBand(room);
-  seasonBand(room, T, title);
+  seasonBand(room, T, title); await breath(room);
   statistics();
   await stateOfTheArt(room, "tornadoes");
   if (losses) lossBand(room, T, losses, title);

@@ -241,7 +241,7 @@ details > summary:hover { text-decoration: underline; text-underline-offset: 0.2
 .records b { flex: none; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* --- season ------------------------------------------------------------------------ */
-.titleyear { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.titleyear { display: flex; align-items: center; gap: 16px; }
 .titleyear .key { text-decoration: none; color: var(--ink); }
 .player { display: flex; align-items: center; gap: 16px; margin-top: 10px; flex-wrap: wrap; }
 .player .slide { flex: 1 1 300px; }

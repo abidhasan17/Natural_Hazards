@@ -1,0 +1,22 @@
+report,field,value,why,source
+4976,dead,2,The record has 12000 deaths and 2 people displaced. The two numbers had changed places.,
+4976,out,12000,,
+4418,dead,13,The record has 4000 deaths and 13 people displaced. The two numbers had changed places.,
+4418,out,4000,,
+2759,dead,0,The record has 2000 deaths. The National Hurricane Center knew of none due to Beta.,https://www.nhc.noaa.gov/data/tcr/AL272005_Beta.pdf
+3382,dead,,"The record has 2400 deaths. That is the toll of all floods in India from June to September 2008, not of this one.",https://en.wikipedia.org/wiki/2008_Indian_floods
+1675,dead,,"The record has 3600 deaths and nobody displaced. Newspapers of the time speak of 24 dead in Mwanza, so the number is left out.",https://libraryrepository.udsm.ac.tz/items/d99eaa11-e6d4-44d4-a4d0-ca33325a7119
+1818,out,,"The record has 27 million people displaced, far more than live in Nicaragua. The number is left out.",
+3422,out,,"The record has 1.2 million people displaced, more than live in Guyana. The number is left out.",
+275,out,,"The record has 196 deaths and 532000 people displaced, more than live in New Caledonia. Both numbers are left out.",
+275,dead,,,
+3799,begin,2011-04-01,"The record begins it in April 2010, 418 days before its end. Its neighbors in the numbering are of April 2011.",
+1383,cause,3,The record calls it an extra-tropical cyclone. It was a tropical one.,
+1195,skip,,,
+1313,note,,"The record has these floods twice. The shorter entry, 1195, is left out.",
+1400,skip,,,
+1398,note,,"The record has this flood twice. The shorter entry, 1400, is left out.",
+2150,skip,,,
+2119,dead,32,"The record has this flood twice, with 23 and 32 deaths. The larger number is shown and entry 2150 left out.",
+1141,skip,,,
+1210,note,,"The record has this flood twice. Entry 1141, with the lower numbers, is left out.",

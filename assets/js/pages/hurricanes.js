@@ -1,6 +1,6 @@
 // All seasons: the year picker, a name search, and the combined statistics.
 
-import { allStorms, loadIf, el, on, classInk, classOf, CLASS, BASIN, title, slug, wind, unitName, speed, count, money, month, suggestUnit } from "../state.js";
+import { allStorms, loadIf, el, on, classInk, classOf, CLASS, BASIN, title, slug, wind, unitName, speed, count, money, month, suggestUnit, breath } from "../state.js";
 import { yearPicker } from "../yearpicker.js";
 import { plot, columns, ranked, heat } from "../plots.js";
 import { scaleKey } from "../parts.js";
@@ -54,7 +54,7 @@ export default async function hurricanes(room) {
     el("div", { class: "readout" }, yr, facts, open),
     el("p", { class: "note", style: { "margin-top": "12px" } }, "Gray marks are storms with a track but no wind on record. Before satellites, storms that stayed at sea were often missed, so early counts are too low; by how much is still debated (", el("a", { href: REFS.undercount.url }, "Landsea and others 2010"), ").")));
 
-  picker.show(); room.append(lab.box);
+  picker.show(); room.append(lab.box); await breath(room);
 
   // --- combined statistics -----------------------------------------------------------------------------
   const SAT = 1980, full = all.now - 1, span = full - SAT + 1;          // complete seasons with satellite cover

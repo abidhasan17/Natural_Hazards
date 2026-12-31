@@ -1,6 +1,6 @@
 // Pages of a hazard that is a list of events: all years, one year, one event. The hazard itself is in ../hazards.
 
-import { loadIf, el, on, ink, count, money, day, suggestUnit, tip, calm } from "../state.js";
+import { loadIf, el, on, ink, count, money, day, suggestUnit, tip, calm, breath } from "../state.js";
 import { hazardOf, openRecord, pageOf, tokenOf, span, badge, classKey, drawDots, nearestDot, dotTip, around, dateAt, minuteAt } from "../record.js";
 import { yearPicker } from "../yearpicker.js";
 import { plot, columns, ranked } from "../plots.js";
@@ -20,7 +20,7 @@ export default async function record(room, name) {
 }
 const none = (room, h, text, H) => { room.append(el("section", { class: "band" }, el("h1", {}, h), el("p", { class: "prose", style: { "margin-top": "12px" } }, text, el("a", { href: "#" + H.path }, "Pick a year"), "."))); };
 const nameOf = (H, y) => H.yearName?.(y) ?? String(y);
-const heading = (H, y) => H.yearName ? `${H.name}, ${H.yearName(y)}` : `${H.name} of ${y}`;
+const heading = (H, y) => H.yearHead ? H.yearHead(y) : H.yearName ? `${H.name}, ${H.yearName(y)}` : `${H.name} of ${y}`;
 const placeSelect = (id, H, R, list, change) => el("label", { class: "field", for: id }, H.placeWord, el("select", { id, onchange: e => change(+e.target.value) }, el("option", { value: -1 }, H.allPlaces),
   [...new Set(list.flatMap(i => [R.s[i], ...(R.also.get(i) ?? [])]))].filter(k => R.places[k]).map(k => [R.places[k], k]).sort((a, b) => a[0].localeCompare(b[0])).map(([n, k]) => el("option", { value: k }, n))));
 
@@ -36,14 +36,14 @@ async function all(room, H, R) {
   const picker = yearPicker({ years, start: R.last, label: "Year", height: "clamp(210px, 25vw, 320px)", href: y => `${H.path}-${y}`, unitMax: H.tall ?? 26, top: () => Math.max(1, ...years.map(y => from(y, least))),
     column(g, y, x, w, base, unit) { let up = 0; for (let r = K - 1; r >= least; r--) { const h = (tally.get(y)?.[r + 1] ?? 0) * unit; if (!h) continue; g.fillStyle = ink(tokenOf(H, r)); g.fillRect(x, base - up - h, w, Math.max(0.4, h - (h > 3 ? 0.8 : 0))); up += h; } return up; },
     said(y) { const list = R.year(y).filter(i => R.in(i, where)), f = H.readout(R, list, from(y, least)); yr.textContent = nameOf(H, y); open.textContent = `Open ${nameOf(H, y)}`; open.href = `#${H.path}-${y}`; facts.replaceChildren(...f.map(pair)); return `${nameOf(H, y)}: ${f.map(q => q[1] + " " + q[0]).join(", ")}`; } });
-  const lab = labOf(H.path);
+  const lab = labOf(H.lab ?? H.path);
   room.append(el("section", { class: "band" },
-    el("div", { class: "row between" }, el("div", {}, el("h1", {}, H.name), el("p", { class: "prose", style: { "margin-top": "10px" } }, H.lead(R)), el("p", { style: { "margin-top": "14px" } }, lab.button)), finder(H, R)),
+    el("div", { class: "row between" }, el("div", {}, el("h1", {}, H.head ?? H.name), el("p", { class: "prose", style: { "margin-top": "10px" } }, H.lead(R)), el("div", { class: "row", style: { "margin-top": "14px" } }, H.views && cells("rec-view", "Which record", H.views, H.path, v => { location.hash = v; }), lab.button)), finder(H, R)),
     el("div", { class: "row between", style: { "margin-top": "22px" } }, el("div", { class: "row" }, placeSelect("rec-place", H, R, every, v => { where = v; gather(); picker.show(); again.forEach(f => f()); }), H.least && cells("rec-least", "Weakest to show", H.least, -1, v => { least = v; picker.show(); })), H.key?.() ?? classKey(H)),
     picker.box, el("div", { class: "readout" }, yr, years.length > 150 && el("span", { class: "row", style: { gap: "4px" } }, [-1, 1].map(d => el("button", { class: "key", type: "button", "aria-label": d < 0 ? "Year before" : "Year after", onclick: () => picker.step(d) }, d < 0 ? "‹" : "›"))), facts, open), el("p", { class: "note", style: { "margin-top": "12px" } }, H.note(R))));
-  picker.show(); room.append(lab.box);
+  picker.show(); room.append(lab.box); await breath(room);
   const tool = await H.tool?.(room); if (tool) room.append(tool);
-  if (H.dot) room.append(century(H, R, years));
+  if (H.dot) room.append(century(H, R, years)); await breath(room);
 
   // all years together
   const here = () => where < 0 ? H.whole : `in ${R.places[where]}`, api = { R, H, some, here, years, again, full: new Date(R.through + "T00:00Z").getUTCMonth() === 11 ? R.last : R.last - 1 }, figs = [];
@@ -58,7 +58,7 @@ async function all(room, H, R) {
   again.push(() => { box.replaceChildren(el("div", { class: "records" }, H.records.map(([h, v, text, test]) => { const top = some(i => v(R, i) > 0 && (!test || test(R, i))).sort((a, b) => v(R, b) - v(R, a)).slice(0, 7); return top.length ? el("div", {}, el("h4", {}, h), el("ol", {}, top.map(i => el("li", {}, el("a", { href: R.href(i) }, /\b(1[89]|20)\d\d\b/.test(R.title(i)) ? R.title(i) : `${R.title(i)}, ${R.date(i).getUTCFullYear()}`), el("b", {}, text(R, i)))))) : null; }))); rec.sub(H.recordNote ?? `Top seven ${here()}.`); });
   room.append(el("section", { class: "band" }, el("h2", {}, "All years together"), el("div", { class: "plots", style: { "margin-top": "20px" } }, figs)));
   again.forEach(f => f()); on(window, "unit", () => { picker.show(); again.forEach(f => f()); });
-  await stateOfTheArt(room, H.path);
+  await stateOfTheArt(room, H.lab ?? H.path);
   const losses = await loadIf("data/other-losses.json", null); const band = losses?.[H.path] && lossBand(H, R, losses[H.path], losses.refs); if (band) room.append(band);
   room.append(el("section", { class: "band" }, el("h2", {}, "Sources"), el("ol", { class: "refs", style: { "margin-top": "12px" } }, H.refs.map(k => el("li", {}, cite(REFS[k]))))));
 }
@@ -79,7 +79,7 @@ function finder(H, R) {
   const paint = () => [...list.children].forEach((li, i) => li.setAttribute("aria-selected", i === at)), close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); at = -1; }, go = i => { location.hash = R.href(i); };
   input.addEventListener("input", () => {
     const words = input.value.trim().toLowerCase().split(/[\s,]+/).filter(Boolean); if (words.join("").length < 3) return close();
-    text ??= R.name.map((n, i) => ` ${n} ${[R.s[i], ...(R.also.get(i) ?? [])].map(k => R.places[k]).join(" ")}`.toLowerCase().replace(/[(),.]/g, " ")); const y = words.filter(w => /^\d{4}$/.test(w)).map(Number)[0], rest = words.filter(w => !/^\d+$/.test(w)); hits = [];
+    text ??= R.name.map((n, i) => ` ${n} ${R.town?.[i] ?? ""} ${[R.s[i], ...(R.also.get(i) ?? [])].map(k => R.places[k]).join(" ")}`.toLowerCase().replace(/[(),.]/g, " ")); const y = words.filter(w => /^\d{4}$/.test(w)).map(Number)[0], rest = words.filter(w => !/^\d+$/.test(w)); hits = [];
     for (let i = 0; i < R.n; i++) if ((!y || R.date(i).getUTCFullYear() === y) && rest.every(w => text[i].includes(" " + w))) hits.push(i);
     const score = i => R.k[i] * 50 + Math.log10(1 + R.dead[i]) * 60 + Math.log10(1 + R.usd[i]) * 6; hits = hits.sort((p, q) => score(q) - score(p)).slice(0, 14);
     list.replaceChildren(...(hits.length ? hits.map(i => el("li", { role: "option", onpointerdown: e => { e.preventDefault(); go(i); } }, R.title(i), el("small", {}, R.when(i)))) : [el("li", {}, "Nothing found")])); list.hidden = false; input.setAttribute("aria-expanded", "true"); at = hits.length ? 0 : -1; paint();

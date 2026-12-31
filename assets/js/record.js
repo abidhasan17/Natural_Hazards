@@ -9,7 +9,7 @@ export const minuteAt = d => (d - EPOCH) / 60000;
 export const COUNTRY = { w: -125.2, e: -66.4, s: 23.6, n: 49.8 }, WORLD = { w: -30, e: 329, s: -58, n: 72 };
 
 /** Hazards by the word their addresses begin with: floods, floods-2011 and flood-204934 all lead to one file. */
-const WORDS = { "storm-winds": "winds", wind: "winds", floods: "floods", flood: "floods", "winter-storms": "winter", snow: "winter", wildfires: "fires", fire: "fires", earthquakes: "quakes", quake: "quakes", tsunamis: "tsunamis", tsunami: "tsunamis", eruptions: "eruptions", eruption: "eruptions" };
+const WORDS = { "storm-winds": "winds", wind: "winds", floods: "floods", flood: "floods", "world-floods": "worldfloods", "world-flood": "worldfloods", "winter-storms": "winter", snow: "winter", wildfires: "fires", fire: "fires", earthquakes: "quakes", quake: "quakes", tsunamis: "tsunamis", tsunami: "tsunamis", eruptions: "eruptions", eruption: "eruptions" };
 export async function hazardOf(name) {
   const word = Object.keys(WORDS).filter(w => name === w || name.startsWith(w + "-")).sort((a, b) => b.length - a.length)[0], H = (await import(`./hazards/${WORDS[word]}.js`)).default;
   return { H, rest: name.slice(word.length + 1), single: word === H.one };
@@ -37,8 +37,8 @@ export function openRecord(H) {
   return kept.get(H.path);
 }
 /** The longer entry of one event: texts, tables. */
-const shelf = (R, y) => R.pages === "all" ? "all" : R.pages === "decade" ? `${Math.floor(y / 10) * 10}s` : y;
-export const pageOf = (R, i) => load(`data/${R.H.path}/${shelf(R, R.date(i).getUTCFullYear())}.json`).then(f => f[R.id[i]] ?? {}).catch(() => ({}));
+export const shelfOf = (R, y) => R.pages === "all" ? "all" : R.pages === "decade" ? `${Math.floor(y / 10) * 10}s` : y;
+export const pageOf = (R, i) => load(`data/${R.H.path}/${shelfOf(R, R.date(i).getUTCFullYear())}.json`).then(f => f[R.id[i]] ?? {}).catch(() => ({}));
 
 export const tokenOf = (H, k) => k < 0 ? "td" : H.classes[k].token;
 /** Days an event lasted, as text: "4 July 2025" or "4 to 7 July 2025". */

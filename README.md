@@ -7,7 +7,8 @@ An open record of natural hazards for the wind engineering community. Pick a haz
 | Hurricanes | worldwide | 1842 | 13,307 storms |
 | Tornadoes | United States | 1950 | 74,604 |
 | Thunderstorm winds | United States | 1955 | 562,053 reports on 15,809 days |
-| Floods | United States | 1996 | 5,787 |
+| Floods | worldwide | 1985 | 5,494 |
+| Floods in detail | United States | 1996 | 5,787 |
 | Winter storms | United States, east of the Rockies | 1900 | 642 |
 | Wildfires | United States | 1910 | 20,709 |
 | Earthquakes | worldwide | 1900 | 15,502 |
@@ -57,7 +58,7 @@ Every hazard page ends its statistics with recent research: field work, laborato
 Each has a chart to pick a year from, a map you can play through the years, a page for every year and every event, statistics, records, losses, and one thing to try out:
 
 - **Thunderstorm winds.** Every report since 1955, measured gusts, radar. *Try:* a downburst passes a building, with the wind against height and against time beside an ordinary wind.
-- **Floods.** What the weather offices wrote, the counties hit, and what flood insurance paid there. *Try:* what a foot of water does to a house, from 178,096 insurance claims.
+- **Floods.** Worldwide with the land they reached, the people who had to leave, the cyclone that brought them, and satellite pictures in which water is blue. In the United States also what the weather offices wrote, the counties hit, and what flood insurance paid there. *Try:* what a foot of water does to a house, from 178,096 insurance claims.
 - **Winter storms.** NOAA's snowfall index since 1900, ice storms since 1996. *Try:* ice and wind on a power line.
 - **Wildfires.** Outlines of the fires, measured gusts of the first two days, daily satellite pictures with the burning spots. *Try:* a fire driven by the wind toward a town.
 - **Earthquakes.** Lines of equal shaking, felt reports, people exposed and aftershocks, read live from USGS. *Try:* which of three buildings the ground picks.
@@ -115,7 +116,8 @@ The other hazards, in this order:
 ```bash
 python pipeline/storm_events.py         # NOAA Storm Events for wind, flood, snow and fire, about 600 MB read
 python pipeline/winds.py                # thunderstorm winds
-python pipeline/floods.py               # floods; needs raw/NfipClaimsV3.parquet, which losses.py downloads
+python pipeline/floods.py               # floods in the United States; needs raw/NfipClaimsV3.parquet, which losses.py downloads
+python pipeline/world_floods.py         # floods worldwide; after tracks.py, for the cyclones that brought them
 python pipeline/winter.py               # snow and ice storms
 python pipeline/fires.py                # wildfires
 python pipeline/quakes.py               # earthquakes
@@ -165,6 +167,7 @@ Add the source to `pipeline/curated/refs.csv` (tornadoes: `tornado_refs.csv`, ot
 | Surveyed track lines, damage points, photos | NOAA National Weather Service, [Damage Assessment Toolkit](https://services.dat.noaa.gov/arcgis/rest/services/nws_damageassessmenttoolkit/DamageViewer/FeatureServer), points and photos read live | public domain, preliminary data |
 | Radar | NEXRAD Level II, [doi:10.7289/V5W9574V](https://doi.org/10.7289/V5W9574V), read live from the archive on AWS | open, please cite |
 | Thunderstorm wind reports | NOAA Storm Prediction Center, [Severe Weather Database](https://www.spc.noaa.gov/wcm/) | public domain |
+| Floods worldwide | DFO - Flood Observatory, Global Flood Records 0.9.0, [doi:10.5281/zenodo.19288170](https://doi.org/10.5281/zenodo.19288170) | CC0, please cite |
 | Snowstorms | NOAA NCEI Regional Snowfall Index, [doi:10.25921/r2cd-th81](https://doi.org/10.25921/r2cd-th81) | public, please cite |
 | Wildfires | [National Interagency Fire Center](https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/InterAgencyFirePerimeterHistory_All_Years_View/FeatureServer): fire perimeters, incidents, situation reports | public |
 | Earthquakes | USGS ComCat, [doi:10.5066/F7MS3QZH](https://doi.org/10.5066/F7MS3QZH), ShakeMap, PAGER and Did You Feel It read live | public domain |
@@ -216,7 +219,9 @@ The full reference list, with the papers behind the wind models, is on the site'
 
 **The other hazards**
 
-- Thunderstorm winds, floods, winter storms and wildfires cover the United States only. No open worldwide lists of the same kind were found that may be passed on.
+- Thunderstorm winds, winter storms and wildfires cover the United States only. No open worldwide lists of the same kind were found that may be passed on.
+- Deaths and people displaced in the worldwide floods are those of the news at the time. Later counts can be far from them. Clear slips are corrected in `pipeline/curated/world_flood_fixes.csv`, each with its reason.
+- The outlines of the last 381 flood reports sat three reports too far along on the observatory's site in December 2026. `world_floods.py` puts them back by comparing the area of each outline with the area on file, and stops doing so once the site is right.
 - Most thunderstorm wind speeds are estimates. The rise of the totals is better reporting.
 - 112 wind gusts that were typed in as knots although the report says miles per hour are corrected.
 - Damage in Storm Events is a quick estimate, often blank and often far below the final cost. Where NOAA later published a total cost, the event page shows that instead.

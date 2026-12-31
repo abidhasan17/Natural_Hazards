@@ -3,6 +3,7 @@
 import { el, calm } from "../state.js";
 
 const LABS = {
+  tornadoes: ["Make a tornado", () => import("./tornado.js").then(m => m.tornadoLab)],
   hurricanes: ["Build a hurricane", () => import("./hurricane.js").then(m => m.hurricaneLab)],
   "storm-winds": ["Drop a downburst", () => import("./burst.js").then(m => m.burstLab)],
   floods: ["Flood a valley", () => import("./flood.js").then(m => m.floodLab)],

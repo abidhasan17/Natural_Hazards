@@ -88,6 +88,8 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repaint);
 new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
 export const classInk = (c, alpha) => ink(c < 0 ? "none" : CLASS[c], alpha);
+/** Let the browser show what is there before a page goes on building. A page that has been left stops here for good. */
+export const breath = room => new Promise(go => { const on = () => { if (room.isConnected) go(); }; document.hidden ? setTimeout(on) : requestAnimationFrame(() => setTimeout(on)); });
 export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // --- data ------------------------------------------------------------------------------------

@@ -18,7 +18,7 @@ const AVERAGING = { one: ["1-min", 1, "1-minute mean"], ten: ["10-min", 0.93, "1
 export default async function storm(room, id) {
   const all = await allStorms(), s = all.byId.get(id);
   if (!s) { room.append(el("div", { class: "band" }, el("h1", {}, "No such storm"), el("p", { class: "prose" }, "The link does not match any storm in IBTrACS. ", el("a", { href: "#hurricanes" }, "Pick a year"), " or search by name."))); return; }
-  const [file, images, losses] = await Promise.all([load(`data/seasons/${s.season}.json`), loadIf("data/images.json", {}), loadIf("data/losses.json", { storms: {}, refs: {} })]);
+  const [file, images, losses, floods] = await Promise.all([load(`data/seasons/${s.season}.json`), loadIf("data/images.json", {}), loadIf("data/losses.json", { storms: {}, refs: {} }), s.season >= 1984 ? loadIf("data/storm-floods.json", {}) : {}]);
   const rec = file.storms.find(r => r.sid === s.sid), track = new Track(rec), loss = losses.storms[s.sid];
   const south = track.lat[0] < 0, cls = rec.w.map(classOf);
   const peakHour = s.at ?? track.t[Math.floor(track.n / 2)];
@@ -253,7 +253,7 @@ export default async function storm(room, id) {
     s.w && el("section", { class: "band blue" }, el("h2", {}, "Wind at a site"),
       el("div", { class: "sitehead" }, el("p", { class: "prose" }, "Click anywhere on the chart, or type a position, to stand an anemometer there. The history comes from the wind model above, at 10 m over open water. Land roughness, terrain and rainbands are not in it, so use it to compare sites and timing, not for design."),
       el("div", { class: "row" }, el("label", { class: "field", for: "site-lat" }, "Latitude", latIn), el("label", { class: "field", for: "site-lon" }, "Longitude", lonIn), average, saveSite)), siteFacts, el("div", { style: { "margin-top": "16px" } }, siteChart)),
-    pictures({ images, s, track }), lossBand(s, loss, losses), sourceBand(s, rec, track, images, loss, losses));
+    pictures({ images, s, track }), lossBand(s, loss, losses, floods[s.sid]), sourceBand(s, rec, track, images, loss, losses));
 
   keepDrawn(trace, drawTrace); keepDrawn(radial, refresh); keepDrawn(siteChart, () => site && measure());
   if (s.w) { const f = hard ?? track.at(peakHour); place(+(f.lat + (hard ? 0 : 0.3)).toFixed(3), +((((f.lon + (hard ? 0 : 0.3)) + 540) % 360) - 180).toFixed(3)); }
@@ -287,7 +287,7 @@ const STAGE = { XX: "Not given", MD: "Monsoon depression", HR: "Hurricane",  TD:
 /** WMO agency in IBTrACS -> name, averaging period of its winds. */
 const AGENCY = { hurdat_atl: ["U.S. National Hurricane Center", "1-minute"], hurdat_epa: ["U.S. National Hurricane Center", "1-minute"], atcf: ["U.S. National Hurricane Center", "1-minute"], cphc: ["Central Pacific Hurricane Center", "1-minute"], tokyo: ["Japan Meteorological Agency", "10-minute"], newdelhi: ["India Meteorological Department", "3-minute"], reunion: ["Météo-France, La Réunion", "10-minute"], bom: ["Bureau of Meteorology, Australia", "10-minute"], nadi: ["Fiji Meteorological Service", "10-minute"], wellington: ["MetService, New Zealand", "10-minute"] };
 
-function lossBand(s, loss, losses) {
+function lossBand(s, loss, losses, floods) {
   const rows = [];
   const link = (t, u) => u ? el("a", { href: u }, t) : t;
   if (loss?.us) {
@@ -296,6 +296,7 @@ function lossBand(s, loss, losses) {
   }
   for (const r of loss?.rows ?? []) rows.push([r.what, r.value, r.area, r.note, link(losses.refs[r.ref]?.short ?? r.ref, losses.refs[r.ref]?.url)]);
   if (loss?.nfip) rows.push(["Flood insurance", money(loss.nfip.paid), "United States", `${count(loss.nfip.claims)} paid claims, ${money(loss.nfip.paid / loss.nfip.claims)} on average. National Flood Insurance Program only`, link("OpenFEMA NFIP claims", "https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3")]);
+  for (const [id, where, dead, out] of floods ?? []) rows.push(["Deaths in the flood", dead < 0 ? "Not known" : dead ? count(dead) : "None on file", el("a", { href: `#world-flood-${id}` }, where), `${out ? `${count(out)} people displaced. ` : ""}As the news had it at the time. Final counts can be far from it`, link("DFO Flood Observatory", "https://doi.org/10.5281/zenodo.19288170")]);
   return el("section", { class: "band buff" }, el("h2", {}, "Losses and insurance"),
     rows.length ? el("div", { class: "scroll" }, el("table", {}, el("thead", {}, el("tr", {}, ["What", "Amount", "Where", "What it covers", "Source"].map(h => el("th", { scope: "col" }, h)))), el("tbody", {}, rows.map(r => el("tr", {}, r.map((v, i) => el("td", { style: i === 1 ? { "font-weight": 600, "white-space": "nowrap" } : null }, v)))))))
       : el("p", { class: "prose" }, "The sources used here give no loss figure for this storm. That is a gap in the record, not a statement that there was no loss. If you know a citable source, add it to ", el("code", {}, "pipeline/curated/losses.csv"), " on GitHub."));

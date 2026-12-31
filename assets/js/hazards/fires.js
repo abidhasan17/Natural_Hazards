@@ -1,5 +1,6 @@
 // Wildfires in the United States: outlines and incidents of the National Interagency Fire Center, stories and losses from NOAA.
 
+import { rings, trace, within } from "../shapes.js";
 import { load, el, fit, ink, count, money, day, metric, windMph, tip, strong, on, keepDrawn, calm, pageSignal, latlon } from "../state.js";
 import { COUNTRY, dateAt, drawDots, tokenOf, dotTip } from "../record.js";
 import { ChartMap } from "../map.js";
@@ -14,9 +15,6 @@ const FROM = [0, 5000, 25000, 100000, 500000], TOKEN = ["ts", "c1", "c2", "c3", 
 const round = v => +v.toPrecision(v < 100 ? 2 : 3), land = (v, bare) => metric() ? `${count(v * KM2 < 10 ? v * KM2 : round(v * KM2))}${bare ? "" : " km²"}` : `${count(v)}${bare ? "" : " acres"}`;
 const cost = (R, i) => (R.fought ??= new Map(R.cost)).get(i) ?? 0, sum = (R, list, k) => list.reduce((s, i) => s + (R[k][i] ?? 0), 0);
 /** Outline rings of a page entry as [[lon, lat], ...]. */
-const rings = o => (o ?? []).map(r => { const out = []; let x = 0, y = 0; for (let k = 0; k < r.length; k += 2) out.push([(x += r[k]) / 1000, (y += r[k + 1]) / 1000]); return out; });
-const trace = (m, rs) => { const p = new Path2D(); for (const r of rs) { r.forEach(([o, a], k) => k ? p.lineTo(m.x(o), m.y(a)) : p.moveTo(m.x(o), m.y(a))); p.closePath(); } return p; };
-const within = (rs, o, a) => rs.some(r => { let hit = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > a !== r[j][1] > a && o < (r[j][0] - r[i][0]) * (a - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) hit = !hit; return hit; });
 
 export default {
   path: "wildfires", one: "fire", word: "fire", unit: "mph", name: "Wildfires", many: "fires", home: COUNTRY, placeWord: "State", allPlaces: "All states", whole: "in the United States", example: "Camp 2018, Lahaina, Big Burn", deathsFrom: 1996, deaths: "Direct deaths since 1996",

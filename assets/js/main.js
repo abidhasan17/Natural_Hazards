@@ -11,7 +11,7 @@ const ROUTES = [
   [/^tornadoes-(\d{8})$/, "tornado-day"],
   [/^tornado-house$/, "house"],
   [/^tornado-(\d+(?:n\d+)?)$/, "tornado"],
-  [/^((?:storm-winds|floods|winter-storms|wildfires|earthquakes|tsunamis|eruptions)(?:-\d{4})?|(?:wind|flood|snow|fire|quake|tsunami|eruption)-[0-9a-z_-]+)$/, "record"],
+  [/^((?:storm-winds|floods|world-floods|winter-storms|wildfires|earthquakes|tsunamis|eruptions)(?:-\d{4})?|(?:wind|flood|world-flood|snow|fire|quake|tsunami|eruption)-[0-9a-z_-]+)$/, "record"],
   [/^site$/, "site"],
   [/^site-tornadoes$/, "site-tornadoes"],
   [/^sources$/, "sources"],
@@ -20,8 +20,8 @@ const ROUTES = [
 /** Which link in the masthead a page belongs to. */
 const HOME = { season: "hurricanes", storm: "hurricanes", "tornado-year": "tornadoes", "tornado-day": "tornadoes", tornado: "tornadoes", house: "tornadoes", "site-tornadoes": "site" };
 
-const NAMES = { hurricanes: "Hurricanes", tornadoes: "Tornadoes", "storm-winds": "Thunderstorm winds", floods: "Floods", "winter-storms": "Winter storms", wildfires: "Wildfires", earthquakes: "Earthquakes", tsunamis: "Tsunamis", eruptions: "Volcanic eruptions" };
-const ONE = { wind: "storm-winds", flood: "floods", snow: "winter-storms", fire: "wildfires", quake: "earthquakes", tsunami: "tsunamis", eruption: "eruptions" };
+const NAMES = { hurricanes: "Hurricanes", tornadoes: "Tornadoes", "storm-winds": "Thunderstorm winds", floods: "Floods", "world-floods": "Floods", "winter-storms": "Winter storms", wildfires: "Wildfires", earthquakes: "Earthquakes", tsunamis: "Tsunamis", eruptions: "Volcanic eruptions" };
+const ONE = { wind: "storm-winds", flood: "floods", world: "world-floods", snow: "winter-storms", fire: "wildfires", quake: "earthquakes", tsunami: "tsunamis", eruption: "eruptions" };
 
 let visit = 0;
 async function go() {

@@ -24,8 +24,9 @@ const DATA = {
     ["Texts, deaths, damage, 1996 on", "Storm Events Database", NCEI, "Public domain, U.S. Government work."],
     ["Radar, read live", "NEXRAD Level II", "NOAA National Weather Service; archive on Amazon Web Services kept by Unidata", "Open. NOAA asks for a citation."]],
   Floods: [
-    ["Floods, texts, deaths, damage, 1996 on", "Storm Events Database", NCEI, "Public domain, U.S. Government work."],
-    ["Insurance paid, depth of water, 1978 on", "FIMA NFIP Redacted Claims, version 3", "Federal Emergency Management Agency", "Public under the OpenFEMA terms."]],
+    ["Floods worldwide, 1985 to 2023: outlines, deaths, people displaced, causes", "Global Flood Records, version 0.9.0", "DFO - Flood Observatory, University of Colorado", "Public domain (CC0). The observatory asks for a citation."],
+    ["United States: floods, texts, deaths, damage, 1996 on", "Storm Events Database", NCEI, "Public domain, U.S. Government work."],
+    ["United States: insurance paid, depth of water, 1978 on", "FIMA NFIP Redacted Claims, version 3", "Federal Emergency Management Agency", "Public under the OpenFEMA terms."]],
   "Winter storms": [
     ["Snowstorms and their index, 1900 on", "Regional Snowfall Index", NCEI, "Public. NOAA asks for a citation."],
     ["Ice storms, texts, deaths, damage, 1996 on", "Storm Events Database", NCEI, "Public domain, U.S. Government work."]],
@@ -76,10 +77,13 @@ const OTHER = {
     ["Corrections", "112 gusts were typed in as knots although the report says miles per hour; they are corrected. One gust measured inside a tornado is left out. A day runs from 12 to 12 UTC."],
     ["The downburst on the page is a model", "Vicroy's (1991) formulas, with the storm's motion added at every height. They were checked here against the balance of mass they are built on. A real downburst grows, fades and gusts; do not design with it."]],
   Floods: [
-    ["One entry is one office's report", "A large storm appears once for the area of each weather office. Damage is NOAA's quick estimate and often far below the final cost."],
+    ["United States: one entry is one office's report", "A large storm appears once for the area of each weather office. Damage is NOAA's quick estimate and often far below the final cost."],
     ["Insurance paid", "Claims to the National Flood Insurance Program with a loss in the same counties and days. Homes without flood insurance and private policies are not in the file."],
     ["Depth and damage", "From 178,096 claims for single-family houses, 2012 to 2026, that give the water mark inside the house. FEMA measures it from the lowest ground beside the house, not from the floor. The older depth field mixes feet and inches and is not used. Houses without damage are missing, so losses at small depths come out too high."],
-    ["Why only the United States?", "The world list of the Dartmouth Flood Observatory was not at its address when this was built. EM-DAT, the best known list of disasters worldwide, is free for research, but its terms forbid passing the data on: see emdat.be."]],
+    ["The world list", "The observatory reads the news for large floods. Deaths and people displaced are the numbers of that time, and later counts can be far from them: it has 1,053 deaths for Katrina and 1,000 for Pakistan in 2022. How many floods a year has depends on what the news wrote, so do not read a trend from it. The outline is the area inside which flooding was reported, not the water itself."],
+    ["What was corrected in it", "Clear slips only, each with its reason on the page of the flood and in pipeline/curated/world_flood_fixes.csv: numbers that had changed places, a toll of a whole monsoon season filed under one week, more people displaced than live in the country, four floods filed twice. In December 2026 the outlines of the last 381 reports sat three reports too far along on the observatory's site. The area on file tells which belongs to which, so they are put back here. Tsunamis are left out."],
+    ["Floods and cyclones", "A flood is linked to a cyclone when the record names it, or when it was the only one of 34 kt or more that came within one degree of the outline at the time. Others that passed within about 250 km are named as close by."],
+    ["Damage worldwide", "EM-DAT, the best known list of disasters worldwide, is free for research, but its terms forbid passing the data on: see emdat.be."]],
   "Winter storms": [
     ["The index", "NOAA's Regional Snowfall Index weighs the area and the people under each depth of snow, with other depths for each of six regions east of the Rockies. The West is not ranked. A storm carries the category of its worst region."],
     ["Ice", "The index knows only snow. Ice storms come from NOAA Storm Events since 1996 and are listed when they did real damage or reached far. Deaths are the direct ones; traffic and cold kill more."]],
