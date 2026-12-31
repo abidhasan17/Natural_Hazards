@@ -1,7 +1,7 @@
 // Snow in the wind: how much of it moves, and where it stays.
 //
-// Wind of more than about 7.5 m/s at 10 m picks up fresh dry snow. How much it can carry grows with the
-// 3.8th power of the wind (Tabler). Where something shelters the ground it can carry less, and drops the rest.
+// Dry snow starts to move at 7.7 m/s 10 m up, the mean of what Li and Pomeroy (1997) found on the Canadian prairies;
+// most cases lay between 4 and 11. How much the wind can carry grows with its 3.8th power (Tabler). Where something shelters the ground it can carry less, and drops the rest.
 //
 // The final shape of a drift is not worked out here. Behind a half-open fence of height H it is the one
 // Tabler (1980) measured: 30 H long, 1.2 H deep at most, 19.3 H2 in the cross-section. As the drift
@@ -9,7 +9,7 @@
 // walls and trees are choices made here, in the manner of what one sees.
 
 const { min, max, floor, hypot, cos, sin, exp, sqrt, abs } = Math;
-export const START = 7.5, DENSE = 350;                                      // m/s; kg/m3 of drifted snow
+export const START = 7.7, DENSE = 350;                                      // m/s; kg/m3 of drifted snow
 /** Snow that a wind can carry over open ground, kg per meter of width and second. */
 export const carry = u => u > START ? u ** 3.8 / 233847 : 0;
 
