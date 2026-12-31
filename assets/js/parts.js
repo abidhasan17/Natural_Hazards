@@ -1,6 +1,6 @@
 // Pieces of page that more than one page uses.
 
-import { el, CLASS, CLASS_SHORT, CLASS_NAME, LIMITS, limits, unitName, on, EF_LIMITS, EF_WORD, efToken, windMph } from "./state.js";
+import { el, CLASS, CLASS_SHORT, CLASS_NAME, LIMITS, limits, unitName, on, EF_LIMITS, EF_WORD, efToken, efTop, windMph } from "./state.js";
 
 /** The Saffir-Simpson scale as a bar: classes in the cells, lower limits on the joints. */
 export function scaleKey() {
@@ -15,13 +15,13 @@ export function scaleKey() {
   fill(); on(window, "unit", fill);
   return bar;
 }
-/** The Enhanced Fujita scale the same way. Below 65 mph there is no rating; "?" is a tornado nobody could rate. */
-export function efKey() {
-  const cells = [-1, 0, 1, 2, 3, 4, 5].map(r => el("span", { class: "cell", title: r < 0 ? "Not rated: it hit nothing that shows its strength" : `EF${r}, ${EF_WORD[r]}`, style: { background: `var(--${efToken(r)})`, color: LIGHT_TEXT[r + 1] } }, r < 0 ? "?" : `EF${r}`));
-  const marks = EF_LIMITS.map((_, i) => el("span", { style: { left: `${(i + 1) / 7 * 100}%` } })), bar = el("div", { class: "scalebar ef", role: "img" }, el("div", {}, cells), el("div", { class: "marks" }, marks));
+/** The Enhanced Fujita scale the same way. Below its first class there is no rating; "?" is a tornado nobody could rate, which Canada does not have. */
+export function efKey(open = true) {
+  const cells = [-1, 0, 1, 2, 3, 4, 5].slice(open ? 0 : 1).map(r => el("span", { class: "cell", title: r < 0 ? "Not rated: it hit nothing that shows its strength" : `EF${r}, ${EF_WORD[r]}`, style: { background: `var(--${efToken(r)})`, color: LIGHT_TEXT[r + 1] } }, r < 0 ? "?" : `EF${r}`));
+  const marks = EF_LIMITS.map((_, i) => el("span", { style: { left: `${open ? (i + 1) / 7 * 100 : i / 6 * 100}%` } })), bar = el("div", { class: "scalebar ef", role: "img" }, el("div", {}, cells), el("div", { class: "marks" }, marks));
   const fill = () => {
-    marks.forEach((m, i) => { m.textContent = i === 5 ? `${windMph(200, true)}+ ${unitName()}` : windMph(EF_LIMITS[i], true); });     // EF5 is "over 200 mph"
-    bar.setAttribute("aria-label", `Color key, 3-second gust estimated from damage. ${EF_LIMITS.map((v, r) => r === 5 ? `EF5 over ${windMph(200)}` : `EF${r} from ${windMph(v)}`).join(", ")}`);
+    marks.forEach((m, i) => { m.textContent = i === 5 ? `${windMph(efTop(), true)}+ ${unitName()}` : windMph(EF_LIMITS[i], true); });     // EF5 is "over 200 mph"
+    bar.setAttribute("aria-label", `Color key, 3-second gust estimated from damage. ${EF_LIMITS.map((v, r) => r === 5 ? `EF5 from ${windMph(efTop())}` : `EF${r} from ${windMph(v)}`).join(", ")}`);
   };
   fill(); on(window, "unit", fill);
   return bar;

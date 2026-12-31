@@ -50,12 +50,14 @@ export function bench(room, { title, lead, look = "buff", View, args = [], label
   }
 
   // --- the clock ------------------------------------------------------------------------------------------------
-  const size = () => { const r = min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.width !== round(w * r) || canvas.height !== round(h * r)) { canvas.width = round(w * r); canvas.height = round(h * r); } return w > 0 && h > 0; };
+  const size = () => { const r = min(devicePixelRatio || 1, 2) * coarse, w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.width !== round(w * r) || canvas.height !== round(h * r)) { canvas.width = round(w * r); canvas.height = round(h * r); } return w > 0 && h > 0; };
   const show = dt => { if (view && size()) paint(view, dt, canvas.width, canvas.height); }, say = () => { const t = dial?.() ?? []; lines.forEach((l, i) => { l.textContent = t[i] ?? ""; }); }, all = dt => { charts?.(dt, clock); say(); };
-  const gone = pageSignal(); let last = performance.now(), away = true, mean = 16, n = 0, since = 0; const watch = new IntersectionObserver(e => { away = !e.some(x => x.isIntersecting); last = performance.now(); }, { rootMargin: "80px" }); watch.observe(section); gone.addEventListener("abort", () => { watch.disconnect(); view?.gl.getExtension("WEBGL_lose_context")?.loseContext(); });      // a browser keeps only so many of these pictures alive
+  const gone = pageSignal(); let last = performance.now(), away = true, mean = 16, n = 0, since = 0, slow = 0, coarse = 1, ups = 0; const full = view?.fine ?? 1, watch = new IntersectionObserver(e => { away = !e.some(x => x.isIntersecting); last = performance.now(); slow = 0; }); watch.observe(section); gone.addEventListener("abort", () => { watch.disconnect(); view?.gl.getExtension("WEBGL_lose_context")?.loseContext(); });      // a browser keeps only so many of these pictures alive
   const tick = now => {
     if (gone.aborted) return; requestAnimationFrame(tick); const raw = max(0, now - last), dt = min(0.05, raw / 1000); last = now; if (away || document.hidden || !playing && stale <= 0) return;
     if (raw < 400) { mean += (raw - mean) * 0.05; if (view && ++since > 60 && mean > 30 && view.fine > 0.2) { view.fine *= 0.6; since = 0; } }        // a slow machine gets a coarser mist
+    slow = raw > 90 ? slow + 1 : 0; if (view && slow > 2 && (view.fine > 0.2 || coarse > 0.5)) { slow = since = 0; mean = max(mean, 60); if (view.fine > 0.2) view.fine = max(0.2, view.fine * 0.45); else coarse *= 0.7; }        // a very slow one gets it at once, and then a coarser picture
+    if (view && mean < 20 && since > 90 && ups < 3 && (coarse < 1 || view.fine < full)) { ups++; since = 0; if (coarse < 1) coarse = min(1, coarse / 0.7); else view.fine = min(full, view.fine / 0.45); }        // it was only a stutter
     stale--; step(playing ? dt : 0, clock, mean > 30); if (playing) clock += dt; show(playing ? dt : 0); if (++n % every === 0 || !playing) all(playing ? dt * every : 0);
   };
   if (calm()) { for (let i = 0; i < start; i++) step(1 / 30, clock, false); once(4); } requestAnimationFrame(tick);

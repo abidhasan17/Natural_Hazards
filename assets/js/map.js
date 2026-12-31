@@ -2,7 +2,7 @@
 // black and white frame that GMT users will know. Equirectangular, true to scale at one
 // parallel, so satellite pictures on a lat/lon grid drop straight onto it.
 
-import { ink, fit, el, load, keepDrawn, metric } from "./state.js";
+import { ink, fit, el, load, loadIf, keepDrawn, metric } from "./state.js";
 
 let worldFile, detailFile;
 
@@ -17,8 +17,8 @@ function boxed(x, y) {
   for (let i = 0; i < x.length; i++) { w = Math.min(w, x[i]); e = Math.max(e, x[i]); s = Math.min(s, y[i]); n = Math.max(n, y[i]); }
   return { x, y, w, e, s, n };
 }
-export const world = () => worldFile ??= load("data/map-world.json").then(d => ({
-  land: d.land.map(r => unwindSteps(r, d.unit)), borders: d.borders.map(r => unwindSteps(r, d.unit)) }));
+export const world = () => worldFile ??= Promise.all([load("data/map-world.json"), loadIf("data/map-lakes.json", { lakes: [] })]).then(([d, l]) => ({
+  land: d.land.map(r => unwindSteps(r, d.unit)), borders: d.borders.map(r => unwindSteps(r, d.unit)), lakes: l.lakes.flatMap(q => q.map(r => unwindSteps(r, l.unit))) }));
 
 /** The finer coast, fetched only when a map is zoomed in. Layout: pipeline/geography.py. */
 const detail = () => detailFile ??= load("data/map-detail.bin", "bytes").then(buf => {
@@ -35,8 +35,8 @@ const detail = () => detailFile ??= load("data/map-detail.bin", "bytes").then(bu
   return out;
 });
 
-const STEPS = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 30, 60];
-const degree = (v, pos, neg) => `${+Math.abs(v).toFixed(2)}°${v === 0 || Math.abs(v) === 180 ? "" : v > 0 ? pos : neg}`;
+const STEPS = [0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 30, 60];
+const degree = (v, pos, neg) => `${+Math.abs(v).toFixed(4)}°${v === 0 || Math.abs(v) === 180 ? "" : v > 0 ? pos : neg}`;
 
 export class ChartMap {
   /**
@@ -204,9 +204,12 @@ export class ChartMap {
         }
       }
       g.fillStyle = ink("land"); g.fill(land);
+      // Lakes, with the same lines inside their shores. An island in a lake is a second ring, so every other ring is land.
+      const lakes = this.path(this.geo.lakes.filter(r => (r.e - r.w) * this.c * (r.n - r.s) * this.k * this.k > 110), true); g.fillStyle = ink("water"); g.fill(lakes, "evenodd");
+      if (!quick) { const s = Math.min(1, 0.32 + this.k / 34) * 0.7; g.save(); g.clip(lakes, "evenodd"); for (const [w, tone] of [[13, "line"], [11, "water"], [6, "line"], [3.6, "water"]]) { g.strokeStyle = ink(tone); g.lineWidth = w * s; g.stroke(lakes); } g.restore(); }
       this.hooks.under?.(g, this);
       g.strokeStyle = ink("land-edge", 0.75); g.lineWidth = 0.7; g.stroke(this.path(src.borders, false));
-      g.strokeStyle = this.photo ? "rgba(255,255,255,0.8)" : ink("ink"); g.lineWidth = this.photo ? 1 : Math.min(1, 0.45 + this.k / 40); g.stroke(land);
+      g.strokeStyle = this.photo ? "rgba(255,255,255,0.8)" : ink("ink"); g.lineWidth = this.photo ? 1 : Math.min(1, 0.45 + this.k / 40); g.stroke(land); if (!this.photo) { g.strokeStyle = ink("ink", Math.min(0.85, 0.35 + this.k / 120)); g.lineWidth *= 0.8; } g.stroke(lakes);
     }
     g.restore();
     this.neatline(g, W, H, m);
@@ -250,12 +253,12 @@ export class ChartMap {
   }
   /** A bar of a round length, bottom left. */
   drawRuler(g) {
-    const m = this.inner, per = this.k / (metric() ? 111.195 : 69.093), want = 120 / per;
+    const m = this.inner, near = this.k > 24000, [one, unit] = near ? metric() ? [111195, "m"] : [111195 / 0.9144, "yd"] : metric() ? [111.195, "km"] : [69.093, "mi"], per = this.k / one, want = 120 / per;         // near: meters or yards
     const p = 10 ** Math.floor(Math.log10(want)), v = [5, 2, 1].find(q => q * p <= want) * p, w = v * per, x = m.l + 20, y = this.H - m.b - 22;
     g.fillStyle = ink("water", 0.82); g.fillRect(x - 8, y - 20, w + 16, 32);
     g.fillStyle = ink("ink"); for (let i = 0; i < 4; i++) { g.fillStyle = ink(i % 2 ? "water" : "ink"); g.fillRect(x + i * w / 4, y, w / 4, 5); }
     g.strokeStyle = g.fillStyle = ink("ink"); g.lineWidth = 1; g.strokeRect(x, y, w, 5);
-    g.font = `600 12px "National Park", sans-serif`; g.textBaseline = "alphabetic"; g.textAlign = "center"; g.fillText(`${+v.toPrecision(2)} ${metric() ? "km" : "mi"}`, x + w / 2, y - 5);
+    g.font = `600 12px "National Park", sans-serif`; g.textBaseline = "alphabetic"; g.textAlign = "center"; g.fillText(`${+v.toPrecision(2)} ${unit}`, x + w / 2, y - 5);
   }
   /** Redraw only what sits on top of the chart. */
   paint() {

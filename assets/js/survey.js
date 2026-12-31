@@ -1,19 +1,29 @@
-// Damage points of the National Weather Service: each one a building or a tree a surveyor looked at,
-// with the degree of damage and the wind it stands for. Read live from the Damage Assessment Toolkit.
+// Damage points of a survey: each one a building or a tree a surveyor looked at, with the degree of damage and the wind it
+// stands for. Read live from the Damage Assessment Toolkit of the National Weather Service, in Canada from the server of the
+// Northern Tornadoes Project.
 
 import { el, on, fit, keepDrawn, ink, efInk, efName, EF_LIMITS, windMph, speed, unitName, far, metric, count, tip, strong } from "./state.js";
 import { dateOf } from "./twisters.js";
 import { Passage, history, MPH, YARD } from "./twister.js";
 import { figure, giveFile } from "./parts.js";
 import { ticks } from "./plots.js";
+import { KINDS } from "./canada.js";
 
 const LAYER = "https://services.dat.noaa.gov/arcgis/rest/services/nws_damageassessmenttoolkit/DamageViewer/FeatureServer/0/";
+const NTP = "https://services.arcgis.com/rGKxabTU9mcXMw7k/arcgis/rest/services/Tornado_Damage_Survey_For_Event_Maps/FeatureServer/0/";
+/** What the section says about each source. */
+const SAY = {
+  us: { who: "the National Weather Service", none: "The survey service of the National Weather Service holds no damage points for this tornado.", csv: "NOAA National Weather Service, Damage Assessment Toolkit", photo: "NOAA National Weather Service surveys, shown from its server",
+    note: known => ["NOAA National Weather Service, Damage Assessment Toolkit, read live (", el("a", { href: "https://apps.dat.noaa.gov/StormDamage/DamageViewer/" }, "official viewer"), "). The service calls these data preliminary. It does not say which tornado a point is from; here each goes to the nearest path of the day. A tree or a shed can only show so much wind, so most points lie below the strongest gust.", known ? "" : " This survey has no track line, so the track here is a rough one and the points are not compared with the model."] },
+  ca: { who: "the Northern Tornadoes Project", none: "The project's server no longer has the points of this tornado.", csv: "Northern Tornadoes Project, Western University, not for commercial use", photo: "Northern Tornadoes Project, Western University, shown from its server",
+    note: known => ["Northern Tornadoes Project, Western University, read live from its server (", el("a", { href: "https://ntpopendata-westernu.opendata.arcgis.com/" }, "open data site"), "). These are the values entered in the field. The project weighs them against each other for its rating, so single points can lie above the wind it gives. Which tornado a point belongs to was worked out here from place, date and the name the surveyor typed. A tree or a shed can only show so much wind.", known ? "" : " This tornado has no surveyed track line, so the points are not compared with the model."] },
+};
 const PAGE = 2000, FIRST = 2008, KT_PER_MPH = 0.868976;
 /** Photos above this size wait for a click. Surveyors upload them as they come from the camera. */
 const big = () => navigator.connection?.saveData ? 0.4e6 : 3.2e6;
 
-async function ask(what, params) {
-  const r = await fetch(LAYER + what + "?" + new URLSearchParams({ f: "json", ...params })), j = await r.json();
+async function ask(what, params, base = LAYER) {
+  const r = await fetch(base + what + "?" + new URLSearchParams({ f: "json", ...params })), j = await r.json();
   if (!r.ok || j.error) throw new Error(j.error?.message ?? r.status);
   return j;
 }
@@ -43,6 +53,14 @@ export async function damagePoints(T, i, pass, file, known) {
     const a = f.attributes, lat = f.geometry.y, lon = f.geometry.x, n = pass.nearest(lat, lon);
     return { id: a.objectid, lat, lon, s: n.s, d: n.d * 1000, left: n.left, di: a.damage, what: kind(a.damage_txt), dod: a.dod, seen: a.dod_txt, tag: a.efscale ?? "", r: /^EF[0-5]/.test(a.efscale) ? +a.efscale[2] : -1, mph: parseInt(a.windspeed) || 0, note: /^\s*(none|null|n\/a)?\s*$/i.test(a.comments ?? "") ? "" : a.comments.trim() };
   }).filter(p => p.d <= limit && !closer((p.lon - lo[0]) * c, (p.lat - la[0]) * 111195, p.d)).sort((a, b) => a.r - b.r);
+}
+/** Points of a Canadian tornado. The pipeline has worked out which are its own; rec.pts holds their numbers as [from, to]. */
+async function canadianPoints(rec, pass) {
+  const j = await ask("query", { where: rec.pts.map(([a, b]) => a === b ? `objectid=${a}` : `objectid BETWEEN ${a} AND ${b}`).join(" OR "), outFields: "objectid,DI,DOD,DODLabel,WindSpeed,EF", outSR: 4326, resultRecordCount: 1000 }, NTP);
+  return j.features.filter(f => f.geometry).map(f => {
+    const a = f.attributes, lat = f.geometry.y, lon = f.geometry.x, n = pass.nearest(lat, lon), seen = (a.DODLabel ?? "").replace(/^\s*\d+\s*-\s*/, "").replace(/\s+/g, " ").trim();
+    return { id: a.objectid, lat, lon, s: n.s, d: n.d * 1000, left: n.left, di: a.DI, what: KINDS[a.DI] ?? "Something else", dod: parseInt(a.DOD) || null, seen: /^Describe the DOD/.test(seen) ? "" : seen, tag: a.EF ?? "", r: /^EF[0-5]/.test(a.EF) ? +a.EF[2] : -1, mph: a.WindSpeed >= 80 ? a.WindSpeed / 1.609344 : 0, note: "" };
+  }).sort((a, b) => a.r - b.r);
 }
 const slugId = id => id > 0 ? String(id) : `${Math.floor(-id / 1e6)}n${-id % 1e6}`;
 
@@ -77,20 +95,20 @@ export function modelGusts(points, pass, rules) {
 /**
  * Section of the tornado page. place(lat, lon) puts the anemometer somewhere; ready(points) hands the points to the chart.
  */
-export function surveySection({ T, i, pass, file, known, title, rules, place, ready, slug }) {
-  if (T.y[i] < FIRST) return null;
-  const body = el("div", {}, el("p", { class: "note", role: "status" }, "Asking the National Weather Service for the points of this tornado ...")), room = el("section", { class: "band" }, el("h2", {}, "Damage points"), body);
-  damagePoints(T, i, pass, file, known).then(points => {
+export function surveySection({ T, i, pass, file, rec, known, title, rules, place, ready, slug }) {
+  const ca = T.land.key === "ca", say = SAY[T.land.key]; if (ca ? !rec.pts : T.y[i] < FIRST) return null;
+  const body = el("div", {}, el("p", { class: "note", role: "status" }, `Asking ${say.who} for the points of this tornado ...`)), room = el("section", { class: "band" }, el("h2", {}, "Damage points"), body);
+  (ca ? canadianPoints(rec, pass) : damagePoints(T, i, pass, file, known)).then(points => {
     if (!room.isConnected) return;
-    if (!points.length) { body.replaceChildren(el("p", { class: "note", style: { "margin-top": "8px" } }, "The survey service of the National Weather Service holds no damage points for this tornado.")); return; }
-    if (known) modelGusts(points, pass, rules()); fill(body, points, { pass, title, place, slug, known }); ready(points);
-  }).catch(() => { if (room.isConnected) body.replaceChildren(el("p", { class: "note", style: { "margin-top": "8px" } }, "The survey service of the National Weather Service does not answer right now. Everything else on this page works without it.")); });
+    if (!points.length) { body.replaceChildren(el("p", { class: "note", style: { "margin-top": "8px" } }, say.none)); return; }
+    if (known) modelGusts(points, pass, rules()); fill(body, points, { pass, title, place, slug, known, say, base: ca ? NTP : LAYER }); ready(points);
+  }).catch(() => { if (room.isConnected) body.replaceChildren(el("p", { class: "note", style: { "margin-top": "8px" } }, `The survey service of ${say.who} does not answer right now. Everything else on this page works without it.`)); });
   return room;
 }
 
 const middle = v => { const q = [...v].sort((a, b) => a - b); return q.length ? q[Math.floor(q.length / 2)] : 0; };
 
-function fill(body, points, { pass, title, place, slug, known }) {
+function fill(body, points, { pass, title, place, slug, known, say, base }) {
   const winds = points.filter(p => p.mph > 0), best = winds.reduce((a, p) => !a || p.mph > a.mph ? p : a, null), kinds = new Map(); for (const p of points) kinds.set(p.what, [...(kinds.get(p.what) ?? []), p]);
   const order = [...kinds].sort((a, b) => b[1].length - a[1].length), off = known ? winds.map(p => p.model - p.mph) : [], typical = middle(off), half = off.filter(v => Math.abs(v) <= 20).length;
   const strip = el("dl", { class: "block" }), facts = () => strip.replaceChildren(...[
@@ -114,33 +132,33 @@ function fill(body, points, { pass, title, place, slug, known }) {
 
   // --- what was hit ------------------------------------------------------------------------------------
   const rows = el("tbody"), list = () => rows.replaceChildren(...order.map(([name, some]) => { const w = some.filter(p => p.mph), top = w.reduce((a, p) => !a || p.mph > a.mph ? p : a, null) ?? some[0]; return el("tr", {}, el("td", {}, name || "Not said"), el("td", { class: "r" }, count(some.length)), el("td", { class: "r" }, w.length ? windMph(middle(w.map(p => p.mph))) : ""), el("td", { class: "r" }, el("b", {}, top.mph ? windMph(top.mph) : "")), el("td", {}, top.seen ?? "")); }));
-  const csv = () => [`# ${title}. NOAA National Weather Service, Damage Assessment Toolkit, read ${new Date().toISOString().slice(0, 10)}. Preliminary data. model_gust_mph is from this site, not from the survey.`,
+  const csv = () => [`# ${title}. ${say.csv}, read ${new Date().toISOString().slice(0, 10)}. Preliminary data. model_gust_mph is from this site, not from the survey.`,
     "id,lat,lon,km_from_touchdown,m_left_of_path,damage_indicator,kind,degree,degree_text,rating,wind_mph,model_gust_mph,comment",
-    ...points.map(p => [p.id, p.lat.toFixed(5), p.lon.toFixed(5), p.s.toFixed(3), Math.round(p.left), p.di ?? "", p.what, p.dod ?? "", p.seen ?? "", p.tag, p.mph || "", p.model?.toFixed(0) ?? "", p.note].map(v => /[",\n]/.test(v) ? `"${String(v).replaceAll('"', '""').replace(/\s+/g, " ")}"` : v).join())].join("\n");
+    ...points.map(p => [p.id, p.lat.toFixed(5), p.lon.toFixed(5), p.s.toFixed(3), Math.round(p.left), p.di ?? "", p.what, p.dod ?? "", p.seen ?? "", p.tag, p.mph ? +p.mph.toFixed(1) : "", p.model?.toFixed(0) ?? "", p.note].map(v => /[",\n]/.test(v) ? `"${String(v).replaceAll('"', '""').replace(/\s+/g, " ")}"` : v).join())].join("\n");
 
   const shots = el("div");
   body.replaceChildren(
     el("p", { class: "prose", style: { margin: "8px 0 16px" } }, "Each dot is something a surveyor looked at, mostly houses and trees. From what it was and how badly it was hit, the Enhanced Fujita scale gives a wind. The line is the strongest gust the model above uses. Click a dot to put the anemometer there."), strip, el("div", { style: { "margin-top": "16px" } }, plot),
     el("details", { style: { "margin-top": "10px" } }, el("summary", {}, "What was hit"), el("div", { class: "scroll" }, el("table", {}, el("thead", {}, el("tr", {}, [["Kind", 0], ["Points", 1], ["Middle wind", 1], ["Strongest", 1], ["Worst damage", 0]].map(([h, r]) => el("th", { scope: "col", class: r ? "r" : null }, h)))), rows))), shots,
     el("div", { class: "actions" }, el("button", { class: "burgee", type: "button", onclick: e => giveFile(`${slug}-damage-points.csv`, csv(), e.target) }, "Save the points as CSV")),
-    el("p", { class: "note", style: { "margin-top": "12px" } }, "NOAA National Weather Service, Damage Assessment Toolkit, read live (", el("a", { href: "https://apps.dat.noaa.gov/StormDamage/DamageViewer/" }, "official viewer"), "). The service calls these data preliminary. It does not say which tornado a point is from; here each goes to the nearest path of the day. A tree or a shed can only show so much wind, so most points lie below the strongest gust.", known ? "" : " This survey has no track line, so the track here is a rough one and the points are not compared with the model."));
-  facts(); list(); keepDrawn(plot, draw); on(window, "unit", () => { facts(); list(); }); photos(shots, points);
+    el("p", { class: "note", style: { "margin-top": "12px" } }, say.note(known)));
+  facts(); list(); keepDrawn(plot, draw); on(window, "unit", () => { facts(); list(); }); photos(shots, points, base, say.photo);
 }
 
 /** Photos of the worst damage: small ones at once, large ones when asked for. */
-async function photos(box, points) {
+async function photos(box, points, base, credit) {
   const worst = points.filter(p => p.r >= 0 || p.mph).sort((a, b) => b.mph - a.mph || b.r - a.r).slice(0, 90), by = new Map(worst.map(p => [p.id, p])); let groups;
-  try { groups = (await ask("queryAttachments", { objectIds: worst.map(p => p.id).join() })).attachmentGroups ?? []; } catch { return; }
+  try { groups = (await ask("queryAttachments", { objectIds: worst.map(p => p.id).join() }, base)).attachmentGroups ?? []; } catch { return; }
   const all = groups.map(q => { const pics = q.attachmentInfos.filter(a => /^image\/(jpeg|png|webp)/.test(a.contentType)), small = pics.find(a => /^thumb/.test(a.name)), full = pics.filter(a => a !== small).sort((a, b) => a.size - b.size)[0]; return full && { p: by.get(q.parentObjectId), full, small }; }).filter(Boolean).sort((a, b) => b.p.mph - a.p.mph);
   // not six pictures of the same thing: a kind and degree of damage comes back only after the others
   const seen = new Map(), line = all.map(q => { const k = `${q.p.di}/${q.p.dod}`, n = seen.get(k) ?? 0; seen.set(k, n + 1); return [n, q]; }).sort((a, b) => a[0] - b[0]).map(v => v[1]); if (!line.length || !box.isConnected) return;
   const grid = el("div", { class: "shots", style: { "margin-top": "20px" } }), more = el("button", { class: "burgee plain", type: "button", onclick: () => show(6) }, "More photos"); let n = 0;
-  const url = (q, a) => `${LAYER}${q.p.id}/attachments/${a.id}`;
+  const url = (q, a) => `${base}${q.p.id}/attachments/${a.id}`;
   const one = q => {
     const say = `${q.p.what}: ${q.p.seen ?? ""}`, pic = src => el("img", { src, alt: say, loading: "lazy", decoding: "async", style: { width: "100%", "aspect-ratio": "4 / 3", "object-fit": "cover" } }), light = q.small ?? (q.full.size < big() ? q.full : null);
     const frame = light ? el("a", { href: url(q, q.full) }, pic(url(q, light))) : el("button", { class: "hold", type: "button", onclick: e => e.currentTarget.replaceWith(el("a", { href: url(q, q.full) }, pic(url(q, q.full)))) }, `Load photo, ${(q.full.size / 1e6).toFixed(1)} MB`);
     return el("figure", { class: "third" }, frame, el("figcaption", {}, el("b", {}, q.p.what), el("br"), `${q.p.seen ?? ""}${q.p.mph ? `, ${windMph(q.p.mph)}` : ""}.`));
   };
   const show = k => { grid.append(...line.slice(n, n + k).map(one)); n += k; more.hidden = n >= line.length; };
-  show(3); box.append(grid, el("div", { class: "actions" }, more), el("p", { class: "note", style: { "margin-top": "8px" } }, `Photos of ${count(line.length)} of the ${count(worst.length)} worst points: NOAA National Weather Service surveys, shown from its server.`));
+  show(3); box.append(grid, el("div", { class: "actions" }, more), el("p", { class: "note", style: { "margin-top": "8px" } }, `Photos of ${count(line.length)} of the ${count(worst.length)} worst points: ${credit}.`));
 }

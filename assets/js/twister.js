@@ -10,7 +10,8 @@
 // core and fades with f outside, because the air far out does not travel with the tornado.
 // And the strongest gust runs along the recorded track, so the center of the vortex is a
 // little to its left. Against 9,933 surveyed damage points of 168 tornadoes this matched
-// better than putting the middle of the damage strip, or the center, on the track.
+// better than putting the middle of the damage strip, or the center, on the track. Against 3,317 Canadian
+// points of 125 tornadoes, which it was not fitted to, it is 23 km/h too high in the middle.
 //
 // The core radius R is not observed. It is found from the width of the damage path, taken as
 // the strip where gusts reach 65 mph, the bottom of the EF scale.

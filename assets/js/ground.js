@@ -7,9 +7,9 @@ import { cells } from "./parts.js";
 const GIBS = "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi";
 const layer = { L30: "HLS_L30_Nadir_BRDF_Adjusted_Reflectance", S30: "HLS_S30_Nadir_BRDF_Adjusted_Reflectance" };
 
-/** Section with every picture there is, or null. images: entries of data/tornado-images.json for this tornado. */
-export function groundPictures({ T, i, pass, images, title }) {
-  const figs = (images ?? []).map(p => p.before ? pair(p) : single(p));
+/** Section with every picture there is, or null. images: entries of data/tornado-images.json for this tornado. more: figures made elsewhere, to come first. */
+export function groundPictures({ T, i, pass, images, title, more = [] }) {
+  const figs = [...more, ...(images ?? []).map(p => p.before ? pair(p) : single(p))];
   if (T.y[i] >= 2013 && dateOf(T.t[i]) > Date.UTC(2013, 3, 15) && pass.km > 1) { const mid = pass.spot((pass.top.s0 + pass.top.s1) / 2); figs.push(passes({ lat: mid.lat, lon: mid.lon, half: Math.min(0.16, Math.max(0.045, pass.km / 111 * 0.6)), date: dateOf(T.t[i]), title, text: "Slide through the clear days before and after, around the strongest part of the track. A path shows best in forest; in farmland it often does not show at all." })); }
   return figs.length ? el("section", { class: "band" }, el("h2", {}, "Pictures"), el("div", { class: "shots", style: { "margin-top": "18px" } }, figs)) : null;
 }

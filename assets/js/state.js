@@ -36,12 +36,20 @@ export const windMph = (mph, bare) => wind(mph / UNITS.mph.k, bare);
 
 // --- Enhanced Fujita ratings, -1 for a tornado that was not rated ------------------------------
 
-export const EF_FROM = 30024360;                   // 1 February 2007 in minutes since 1950: ratings are EF from here, F before
-export const EF_LIMITS = [65, 86, 111, 136, 166, 201];                  // lowest 3-second gust, mph
+export const EF_FROM = 30024360;                   // 1 February 2007 in minutes since 1950: U.S. ratings are EF from here, F before
+const LIMIT = { us: [65, 86, 111, 136, 166, 201], ca: [90, 135, 180, 225, 270, 315].map(v => v / 1.609344) };
+/** Lowest 3-second gust of each class in mph. Canada sets its classes in steps of 5 km/h. */
+export let EF_LIMITS = LIMIT.us;
+/** The classes of a country for this page. The router goes back to the American ones before every page. */
+export const useScale = land => { EF_LIMITS = LIMIT[land]; };
+/** "86 to 110 mph", "over 200 mph", or "315 km/h or more" as Canada puts it. */
+export const efRange = r => { const ca = EF_LIMITS === LIMIT.ca; return r < 5 ? `${windMph(EF_LIMITS[r], true)} to ${windMph(EF_LIMITS[r + 1] - (ca ? 5 / 1.609344 : 1))}` : ca ? `${windMph(EF_LIMITS[5])} or more` : `Over ${windMph(200)}`; };
+/** Where the fifth class begins: "over 200 mph" in the U.S. */
+export const efTop = () => EF_LIMITS === LIMIT.ca ? EF_LIMITS[5] : 200;
 export const EF_TOKEN = ["ts", "c1", "c2", "c3", "c4", "c5"];
 export const efToken = r => r < 0 ? "td" : EF_TOKEN[r];
 export const efInk = (r, alpha) => ink(efToken(r), alpha);
-export const efName = (r, minute = EF_FROM) => r < 0 ? "Unrated" : (minute >= EF_FROM ? "EF" : "F") + r;
+export const efName = (r, minute = EF_FROM, from = EF_FROM) => r < 0 ? "Unrated" : (minute >= from ? "EF" : "F") + r;
 export const EF_WORD = ["light damage", "moderate damage", "considerable damage", "severe damage", "devastating damage", "incredible damage"];
 
 // --- Saffir-Simpson classes, from the 1-minute wind ---------------------------------------

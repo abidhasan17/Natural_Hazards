@@ -2,12 +2,20 @@
 
 import { el, fit, ink, keepDrawn } from "./state.js";
 
+/** Slanted lines over years nobody has published, with a few words, one below the other where it is narrow. */
+export function hatched(g, x, y, w, h, words) {
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.strokeStyle = ink("ink", 0.17); g.lineWidth = 1; g.beginPath(); for (let k = -h; k < w; k += 7) { g.moveTo(x + k, y + h); g.lineTo(x + k + h, y); } g.stroke(); g.restore();
+  g.font = `500 12.5px "National Park", sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 5; g.lineJoin = "round"; g.strokeStyle = ink("water"); g.fillStyle = ink("muted");
+  const lines = g.measureText(words).width < w - 8 ? [words] : words.split(" "); lines.forEach((t, k) => { const at = y + h / 2 + (k - (lines.length - 1) / 2) * 15; g.strokeText(t, x + w / 2, at); g.fillText(t, x + w / 2, at); });
+}
+
 /**
  * years: every year in a row. top(): the tallest column in its own count.
  * column(g, year, x, width, base, unit): paints one year upward from base, `unit` px per count; returns its height in px.
  * said(year): called when the year changes; returns the text for screen readers. href(year): page to open.
+ * gap: [first, last] year without a record, and the words to say so.
  */
-export function yearPicker({ years, start, label, height, top, column, said, href, unitMax = 11 }) {
+export function yearPicker({ years, start, label, height, top, column, said, href, unitMax = 11, gap }) {
   const first = years[0], last = years.at(-1), canvas = el("canvas", { "aria-hidden": "true" });
   const box = el("div", { class: "years", tabindex: "0", role: "slider", "aria-label": label, "aria-valuemin": first, "aria-valuemax": last, style: { height } }, canvas);
   let year = start;
@@ -20,6 +28,7 @@ export function yearPicker({ years, start, label, height, top, column, said, hre
     const every = [1, 2, 5, 10, 25, 50, 100, 200, 500, 1000, 2000, 5000, 10000].find(s => s * unit > 34) ?? 20000;
     g.strokeStyle = ink("ink", 0.16);
     for (let v = every; v * unit < base - 6; v += every) { const y = Math.round(base - v * unit) + 0.5; g.beginPath(); g.moveTo(l, y); g.lineTo(W, y); g.stroke(); g.fillText(v.toLocaleString("en-US"), l - 7, y); }
+    if (gap) hatched(g, l + (gap[0] - first) * slot, 12, (gap[1] - gap[0] + 1) * slot, base - 12, gap[2]);
     let tall = 0;
     years.forEach((y, i) => { const h = column(g, y, l + i * slot, w, base, unit); if (y === year) tall = h; });
     g.strokeStyle = ink("ink"); g.lineWidth = 1.5; g.beginPath(); g.moveTo(l, base + 0.5); g.lineTo(W, base + 0.5); g.stroke();

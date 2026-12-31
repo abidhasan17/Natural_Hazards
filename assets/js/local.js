@@ -24,10 +24,10 @@ export function cityNames(ready, from = 9) {
   };
 }
 
-/** Loads what is needed, then calls ready(). Give the result's under() and over() to a ChartMap. */
-export function localLayers(ready) {
+/** Loads what is needed, then calls ready(). Give the result's under() and over() to a ChartMap. lines: with the counties, which only the U.S. has here. */
+export function localLayers(ready, lines = true) {
   let borders = [], places = [], names = [];
-  Promise.all([countyLines(), townList(), counties()]).then(([b, t, n]) => { borders = b; places = t; names = [...n.values()]; ready(); }).catch(() => {});
+  Promise.all([lines ? countyLines() : [], townList(), lines ? counties() : new Map()]).then(([b, t, n]) => { borders = b; places = t; names = [...n.values()]; ready(); }).catch(() => {});
   return {
     /** Under the coast line: county borders. */
     under(g, map) {

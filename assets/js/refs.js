@@ -23,6 +23,12 @@ export const REFS = {
   harper: { text: "Harper, B. A., J. D. Kepert and J. D. Ginger, 2010: Guidelines for converting between various wind averaging periods in tropical cyclone conditions. World Meteorological Organization, WMO/TD-No. 1555.", url: "https://www.systemsengineeringaustralia.com.au/download/WMO_TC_Wind_Averaging_27_Aug_2010.pdf" },
 
   // tornadoes
+  eccc: { text: "Environment and Climate Change Canada, 2016: Canadian National Tornado Database: Verified Events (1980-2009). Open Government Licence - Canada.", url: "https://open.canada.ca/data/en/dataset/f314a39f-009d-430b-97b9-d6e0cae22340" },
+  ntp: { text: "Northern Tornadoes Project, Western University: Event summaries, damage tracks, damage surveys and aerial photographs, 2017 onward. CC BY-NC 4.0.", url: "https://ntpopendata-westernu.opendata.arcgis.com/" },
+  sills2020: { text: "Sills, D. M. L., G. A. Kopp, L. Elliott and Coauthors, 2020: The Northern Tornadoes Project: Uncovering Canada\u2019s true tornado climatology. Bulletin of the American Meteorological Society, 101 (12), E2113\u2013E2132.", url: doi("10.1175/BAMS-D-20-0012.1") },
+  kunkel: { text: "Kunkel, J., J. Hanesiak and D. Sills, 2023: The hunt for missing tornadoes: Using satellite imagery to detect and document historical tornado damage in Canadian forests. Journal of Applied Meteorology and Climatology, 62 (2), 139\u2013154.", url: doi("10.1175/JAMC-D-22-0070.1") },
+  sills2026: { text: "Sills, D. M. L., L. Elliott, A. L. Jaffe and Coauthors, 2026: An updated national tornado climatology for Canada. Atmosphere-Ocean, 64 (4), 283\u2013295.", url: doi("10.1080/07055900.2026.2668542") },
+  cefscale: { text: "Northern Tornadoes Project, 2025: Enhanced Fujita scale, damage indicators and degrees of damage (Canadian implementation), revision 3c, after Environment and Climate Change Canada, 2013.", url: "https://www.uwo.ca/ntp/docs/EFscale_DI-DOD-Guide_Revision3c_12Nov2025.pdf" },
   spcList: { text: "NOAA Storm Prediction Center: Severe Weather Database, U.S. tornadoes 1950 onward.", url: "https://www.spc.noaa.gov/wcm/" },
   stormEvents: { text: "NOAA National Centers for Environmental Information: Storm Events Database.", url: "https://www.ncei.noaa.gov/products/storm-events-database" },
   agee: { text: "Agee, E., and S. Childs, 2014: Adjustments in tornado counts, F-scale intensity, and path width for assessing significant tornado destruction. Journal of Applied Meteorology and Climatology, 53 (6), 1494–1505.", url: doi("10.1175/JAMC-D-13-0235.1") },

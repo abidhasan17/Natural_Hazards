@@ -1,4 +1,4 @@
-import { state, setUnit, leavePage, el, tip } from "./state.js";
+import { state, setUnit, leavePage, useScale, el, tip } from "./state.js";
 
 const view = document.getElementById("view");
 const ROUTES = [
@@ -11,6 +11,10 @@ const ROUTES = [
   [/^tornadoes-(\d{8})$/, "tornado-day"],
   [/^tornado-house$/, "house"],
   [/^tornado-(\d+(?:n\d+)?)$/, "tornado"],
+  [/^canada-(tornadoes)$/, "tornadoes", "ca"],
+  [/^canada-tornadoes-(\d{4})$/, "tornado-year", "ca"],
+  [/^canada-tornadoes-(\d{8})$/, "tornado-day", "ca"],
+  [/^canada-tornado-(\d+(?:n\d+)?)$/, "tornado", "ca"],
   [/^((?:storm-winds|floods|world-floods|winter-storms|wildfires|earthquakes|tsunamis|eruptions)(?:-\d{4})?|(?:wind|flood|world-flood|snow|fire|quake|tsunami|eruption)-[0-9a-z_-]+)$/, "record"],
   [/^site$/, "site"],
   [/^site-tornadoes$/, "site-tornadoes"],
@@ -26,9 +30,9 @@ const ONE = { wind: "storm-winds", flood: "floods", world: "world-floods", snow:
 let visit = 0;
 async function go() {
   const name = location.hash.slice(1), mine = ++visit;
-  const hit = ROUTES.map(([re, page]) => [name.match(re), page]).find(([m]) => m);
+  const hit = ROUTES.map(([re, page, land]) => [name.match(re), page, land]).find(([m]) => m);
   const page = hit ? hit[1] : "hazards";
-  leavePage(); tip(null);
+  leavePage(); tip(null); useScale("us");
   // The masthead names the hazard you are in; the front page lists them all.
   const home = page === "record" ? Object.keys(NAMES).find(h => name.startsWith(h)) ?? ONE[name.split("-")[0]] : HOME[page] ?? page, here = document.getElementById("nav-hazard"); here.hidden = !NAMES[home]; if (NAMES[home]) { here.textContent = NAMES[home]; here.href = "#" + home; }
   for (const a of document.querySelectorAll(".mast nav a")) {
@@ -39,7 +43,7 @@ async function go() {
     if (mine !== visit) return;
     const room = el("div");
     view.replaceChildren(room); if (name) scrollTo(0, 0);                            // now, not when all is built: someone may have scrolled by then
-    await module.default(room, hit?.[0]?.[1]);
+    await module.default(room, hit?.[0]?.[1], hit?.[2]);
     if (mine !== visit) return;
     const head = view.querySelector("h1")?.textContent;
     document.title = page === "hazards" || !head ? "Natural Hazards Record" : `${head}${page === "storm" ? " " + (view.querySelector("[data-year]")?.dataset.year ?? "") : ""} | Natural Hazards Record`;

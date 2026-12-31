@@ -2,7 +2,8 @@
 Land, country names and the base map.
 
 Outlines are Natural Earth (public domain) and U.S. Census state boundaries,
-taken from the npm packages world-atlas 2.0.2 and us-atlas 3.0.1.
+taken from the npm packages world-atlas 2.0.2 and us-atlas 3.0.1. Provinces of Canada:
+Natural Earth 1:10m from its public copy on AWS.
 
     python pipeline/geography.py     # rebuilds data/map-world.json, data/map-detail.bin
 """
@@ -11,6 +12,7 @@ import json
 import re
 import struct
 import tarfile
+import zipfile
 
 import numpy as np
 import requests
@@ -18,13 +20,14 @@ from shapely import STRtree
 from shapely.geometry import LineString, Point, Polygon, shape
 from shapely.ops import unary_union
 
-from common import DATA, RAW, write_json
+from common import DATA, RAW, download, write_json
 
 PACKAGES = {
     "world-atlas": "https://registry.npmjs.org/world-atlas/-/world-atlas-2.0.2.tgz",
     "us-atlas": "https://registry.npmjs.org/us-atlas/-/us-atlas-3.0.1.tgz",
     "cities-with-1000": "https://registry.npmjs.org/cities-with-1000/-/cities-with-1000-1.0.4.tgz",
 }
+NATURAL_EARTH = "https://naturalearth.s3.amazonaws.com/"
 RADARS = "https://www.ncei.noaa.gov/access/homr/file/nexrad-stations.txt"
 DEG_KM = 111.2
 
@@ -50,6 +53,30 @@ def towns_file():
         with tarfile.open(fileobj=io.BytesIO(tgz.content)) as tar:
             path.write_bytes(tar.extractfile("package/cities1000.txt").read())
     return path
+
+
+def natural_earth(name, folder="10m_cultural"):
+    """[(record, [line or ring as an array of lon, lat, ...]), ...] of a Natural Earth layer. Reads the two files of a shapefile by hand."""
+    with zipfile.ZipFile(download(f"{NATURAL_EARTH}{folder}/{name}.zip", RAW / "atlas" / "ne" / f"{name}.zip")) as z:
+        shp, dbf = z.read(name + ".shp"), z.read(name + ".dbf")
+    n, head, size = struct.unpack("<IHH", dbf[4:12])
+    fields, at, p = [], 1, 32
+    while dbf[p] != 0x0D:
+        fields.append((dbf[p:p + 11].split(b"\0")[0].decode(), at, dbf[p + 16]))
+        at, p = at + dbf[p + 16], p + 32
+    out, p = [], 100
+    for k in range(n):
+        row = dbf[head + k * size:head + (k + 1) * size]
+        (length,), kind = struct.unpack(">I", shp[p + 4:p + 8]), struct.unpack("<I", shp[p + 8:p + 12])[0]
+        lines = []
+        if kind:
+            parts, points = struct.unpack("<II", shp[p + 44:p + 52])
+            first = [*struct.unpack(f"<{parts}I", shp[p + 52:p + 52 + 4 * parts]), points]
+            xy = np.frombuffer(shp, "<f8", 2 * points, p + 52 + 4 * parts).reshape(-1, 2)
+            lines = [xy[a:b] for a, b in zip(first, first[1:])]
+        out.append(({f: row[a:a + w].decode("utf-8", "replace").strip("\0 ") for f, a, w in fields}, lines))
+        p += 8 + 2 * length
+    return out
 
 
 def decode_arcs(topo):
@@ -158,6 +185,27 @@ class PlaceFinder:
         return best / seg.length, p.y, (p.x + 180) % 360 - 180
 
 
+class Provinces:
+    """Provinces and territories of Canada: which one a place is in, and their area without the large lakes."""
+
+    def __init__(self):
+        self.shape, self.area = {}, {}
+        for row, rings in natural_earth("ne_10m_admin_1_states_provinces_lakes"):
+            if row["adm0_a3"] != "CAN":
+                continue
+            turn = lambda r: float(np.sum((r[1:, 0] - r[:-1, 0]) * (r[1:, 1] + r[:-1, 1])))             # over 0: clockwise, which is land
+            land, holes = [Polygon(r).buffer(0) for r in rings if turn(r) > 0], [Polygon(r).buffer(0) for r in rings if turn(r) <= 0]
+            self.shape[row["name_en"]] = unary_union(land).difference(unary_union(holes))
+            lon, sin = [np.radians(r[:, 0]) for r in rings], [np.sin(np.radians(r[:, 1])) for r in rings]
+            self.area[row["name_en"]] = sum(float(np.sum((x[1:] - x[:-1]) * (y[1:] + y[:-1])) / 2) for x, y in zip(lon, sin)) * 6371.0 ** 2
+        self.names = list(self.shape)
+        self.tree = STRtree(list(self.shape.values()))
+
+    def at(self, lat, lon):
+        """The province under a place, or the nearest one for a place on the water."""
+        return self.names[int(self.tree.nearest(Point(lon, lat)))]
+
+
 def _coords(geom):
     if hasattr(geom, "geoms"):
         return [c for g in geom.geoms for c in _coords(g)]
@@ -227,7 +275,8 @@ def detail_map():
                 rings.append(s)
     lines = [LineString(a).simplify(0.006).coords[:] for a in
              interior_borders(atlas("world-atlas", "countries-10m"), "countries")
-             + interior_borders(atlas("us-atlas", "states-10m"), "states")]
+             + interior_borders(atlas("us-atlas", "states-10m"), "states")
+             + [r for row, some in natural_earth("ne_10m_admin_1_states_provinces_lines") if row["ADM0_A3"] == "CAN" for r in some]]
     with open(DATA / "map-detail.bin", "wb") as f:
         f.write(struct.pack("<II", len(rings), len(lines)))
         for xy in rings + lines:
@@ -245,6 +294,25 @@ def detail_map():
             f.write(np.array(fine, "<i2").tobytes())
     print("map-detail.bin", len(rings), "rings,", len(lines), "borders,",
           round((DATA / "map-detail.bin").stat().st_size / 1e6, 2), "MB")
+
+
+def lakes():
+    """Lakes of 100 km2 or more, 1:10m, largest first. Some are in the file twice, as a whole and as a bay, so all are merged."""
+    unit, turn = 0.004, lambda r: float(np.sum((r[1:, 0] - r[:-1, 0]) * (r[1:, 1] + r[:-1, 1])))             # over 0: clockwise, which is water here
+    water = []
+    for row, rings in natural_earth("ne_10m_lakes", "10m_physical"):
+        islands = unary_union([Polygon(r).buffer(0) for r in rings if turn(r) <= 0 and len(r) > 3])
+        water += [Polygon(r).buffer(0).difference(islands) for r in rings if turn(r) > 0 and len(r) > 3]
+    whole, out = unary_union(water), []
+    for p in getattr(whole, "geoms", [whole]):
+        area = p.area * DEG_KM ** 2 * np.cos(np.radians(p.centroid.y))
+        if area < 100:
+            continue
+        some = [simplify(np.array(r.coords), 0.004 if area < 20000 else 0.008) for r in [p.exterior, *(r for r in p.interiors if r.length > 0.12)]]
+        out.append((area, [steps(q, unit).ravel().tolist() for q in some if q is not None]))
+    out.sort(key=lambda q: -q[0])
+    write_json(DATA / "map-lakes.json", {"source": "Natural Earth 1:10m, public domain", "unit": unit, "lakes": [q[1] for q in out]})
+    print("map-lakes.json", len(out), "lakes, the largest", [round(q[0]) for q in out[:8]], "km2;", sum(len(r) // 2 for q in out for r in q[1]), "points,", round((DATA / "map-lakes.json").stat().st_size / 1e6, 2), "MB")
 
 
 def hero_map():
@@ -341,4 +409,5 @@ if __name__ == "__main__":
     hero_map()
     world_map()
     detail_map()
+    lakes()
     cities()

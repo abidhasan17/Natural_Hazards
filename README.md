@@ -6,6 +6,7 @@ An open record of natural hazards for the wind engineering community. Pick a haz
 |---|---|---|---|
 | Hurricanes | worldwide | 1842 | 13,307 storms |
 | Tornadoes | United States | 1950 | 74,604 |
+| Tornadoes | Canada | 1980 to 2009, and 2017 on | 2,788 |
 | Thunderstorm winds | United States | 1955 | 562,053 reports on 15,809 days |
 | Floods | worldwide | 1985 | 5,494 |
 | Floods in detail | United States | 1996 | 5,787 |
@@ -25,12 +26,13 @@ An open record of natural hazards for the wind engineering community. Pick a haz
 
 ## Tornadoes
 
-- **Every tornado since 1950.** More than 74,000, by year, state and rating, and the season moving across the country month by month.
-- **Day page.** An outbreak played on a map, with what the weather offices wrote.
+- **Every American tornado since 1950.** More than 74,000, by year, state and rating, and the season moving across the country month by month.
+- **Canada.** 2,788 tornadoes on the same kinds of pages, with surveyed tracks, winds and texts since 2017. A chart shows what the search for fallen trees in satellite pictures added.
+- **Day page.** An outbreak played on a map, across the border too, with what the weather offices or survey teams wrote.
 - **Tornado page.** The track (for most recent tornadoes the line the surveyors drew), a model wind field that travels with it, and the gust, direction and pressure at any spot, with three vortex models you can adjust. Survey text, victims by place, losses.
-- **Damage points.** Every building and tree the National Weather Service surveyed, with its degree of damage, wind and photo, beside the gust the model has at the same place. Saved as CSV.
+- **Damage points.** Every building and tree the National Weather Service or the Northern Tornadoes Project surveyed, with its degree of damage, wind and photo, beside the gust the model has at the same place. Saved as CSV.
 - **Radar.** For tornadoes since 1991 the page reads the original NEXRAD files from NOAA's archive in your browser: velocity, reflectivity and debris, scan by scan, with the rotation measured at the tornado.
-- **Pictures.** Aerial photos and satellite pairs of the damage path, and every clear Landsat and Sentinel-2 pass since 2013.
+- **Pictures.** Aerial photos and satellite pairs of the damage path (for 86 Canadian tornadoes the photo lies under the track on the chart, down to single trees), and every clear Landsat and Sentinel-2 pass since 2013.
 - **A tornado passes a house.** The wind model drawn from the ground at true scale. Parts of the house fail at the winds of the Enhanced Fujita scale, listed beside the winds surveyors gave for 37,867 real houses.
 
 ## Simulations you can play with
@@ -51,7 +53,7 @@ Below each picture, *How it works, and what it leaves out* names the equations, 
 
 ## State of the art
 
-Every hazard page ends its statistics with recent research: field work, laboratories, computer models, data and design, 155 papers in all, each with what it found in one line, and three questions that are still open. `pipeline/research.py` compares every title, first author and year with the Crossref record of the DOI and stops if one does not match.
+Every hazard page ends its statistics with recent research: field work, laboratories, computer models, data and design, 159 papers in all, each with what it found in one line, and three questions that are still open. `pipeline/research.py` compares every title, first author and year with the Crossref record of the DOI and stops if one does not match.
 
 ## The other seven hazards
 
@@ -88,7 +90,7 @@ pip install -r pipeline/requirements.txt
 ```
 
 ```bash
-python pipeline/geography.py            # coastlines, borders, counties, towns, radar sites
+python pipeline/geography.py            # coastlines, lakes, borders, counties, towns, radar sites
 ```
 
 Hurricanes:
@@ -109,6 +111,7 @@ python pipeline/tornado_survey.py       # how surveyors used the Enhanced Fujita
 python pipeline/tornadoes.py            # joins Storm Events, the Storm Prediction Center list and the surveyed track lines
 python pipeline/tornado_losses.py       # outbreak costs and insured losses
 python pipeline/tornado_pictures.py     # aerial crops and satellite pairs
+python pipeline/canada_tornadoes.py     # Canada, all of it: lists, tracks, damage points, aerial photos, losses
 ```
 
 The other hazards, in this order:
@@ -135,7 +138,7 @@ python pipeline/research.py             # checks curated/research.csv against Cr
 
 To refresh one of them, delete its files in `raw/` (`stormevents/`, `spc_wind.zip`, `fires_*`, `usgs_quakes_*`, `hazel_*`, `gvp_*`) and run its script again.
 
-To refresh the tracks, delete `raw/ibtracs.ALL.v04r01.csv` and run `tracks.py` again. To refresh the tornadoes, delete `raw/spc_tornadoes.csv` and `raw/dat_lines.json` and run the first four tornado scripts again. Once a year the Storm Prediction Center adds a year to its file name; change it at the top of `tornadoes.py`.
+To refresh the tracks, delete `raw/ibtracs.ALL.v04r01.csv` and run `tracks.py` again. To refresh the tornadoes, delete `raw/spc_tornadoes.csv` and `raw/dat_lines.json` and run the first four tornado scripts again. Once a year the Storm Prediction Center adds a year to its file name; change it at the top of `tornadoes.py`. For Canada delete `raw/canada/ntp-*.json` and run `canada_tornadoes.py`.
 
 | Folder | What it holds |
 |---|---|
@@ -163,6 +166,8 @@ Add the source to `pipeline/curated/refs.csv` (tornadoes: `tornado_refs.csv`, ot
 |---|---|---|
 | Hurricane tracks, winds, pressures, radii | IBTrACS v04r01, NOAA NCEI, [doi:10.25921/82ty-9e16](https://doi.org/10.25921/82ty-9e16) | public, please cite |
 | Tornado tracks and ratings | NOAA Storm Prediction Center, [Severe Weather Database](https://www.spc.noaa.gov/wcm/) | public domain |
+| Tornadoes in Canada, 1980 to 2009 | Environment and Climate Change Canada, [Canadian National Tornado Database](https://open.canada.ca/data/en/dataset/f314a39f-009d-430b-97b9-d6e0cae22340) | Open Government Licence - Canada |
+| Tornadoes in Canada, 2017 on | [Northern Tornadoes Project](https://ntpopendata-westernu.opendata.arcgis.com/), Western University; damage points and photos read live | **CC BY-NC 4.0: not for commercial use** |
 | Survey texts, damage, victims | NOAA NCEI, [Storm Events Database](https://www.ncei.noaa.gov/products/storm-events-database) | public domain |
 | Surveyed track lines, damage points, photos | NOAA National Weather Service, [Damage Assessment Toolkit](https://services.dat.noaa.gov/arcgis/rest/services/nws_damageassessmenttoolkit/DamageViewer/FeatureServer), points and photos read live | public domain, preliminary data |
 | Radar | NEXRAD Level II, [doi:10.7289/V5W9574V](https://doi.org/10.7289/V5W9574V), read live from the archive on AWS | open, please cite |
@@ -181,7 +186,7 @@ Add the source to `pipeline/curated/refs.csv` (tornadoes: `tornado_refs.csv`, ot
 | Aerial photos | [NOAA Emergency Response Imagery](https://registry.opendata.aws/noaa-eri/) | public domain |
 | Cost and deaths, United States | NOAA NCEI Billion-Dollar Disasters, [doi:10.25921/stkw-7w73](https://doi.org/10.25921/stkw-7w73) | public, ended with 2024 |
 | Flood insurance | OpenFEMA NFIP Redacted Claims v3 | OpenFEMA terms |
-| Coasts, borders, counties | Natural Earth; U.S. Census | public domain |
+| Coasts, lakes, borders, provinces, counties | Natural Earth; U.S. Census | public domain |
 | Towns | [GeoNames](https://www.geonames.org/) | CC BY 4.0 |
 
 This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).
@@ -206,7 +211,11 @@ The full reference list, with the papers behind the wind models, is on the site'
 - For more than 10,800 tornadoes since 2007 the track is the line the surveyors drew. The other tracks are straight lines between the points on record.
 - Storm Events holds wrong positions for several hundred tornadoes of 2001 and 2003 to 2006, and misses many of 1993 to 1995. The Storm Prediction Center list is used for those.
 - The wind on tornado pages is a round model vortex made to fit the rating, the forward speed and the path width. The core radius, the fading of the forward speed outside the core and the place of the center are assumptions. Tested on 9,933 surveyed damage points of 168 random tornadoes since 2014 (EF1 or stronger, 3 miles or longer), it is 2 mph too high in the middle, misses a point by 21 mph on average, and has 58% of them within 20 mph. Within one tornado it hardly tells which points were hit harder (correlation 0.17). Do not use it for design.
+- In Canada the same model runs too high: 23 km/h (14 mph) in the middle against 3,317 surveyed points of 125 tornadoes, with a mean miss of 36 km/h and 49% of the points within 32 km/h. It was fitted to American surveys and is used in Canada unchanged.
 - Which tornado a damage point belongs to is decided here: the nearest path of that day.
+- Canada's tornadoes since 2017 (`data/canada-tornadoes.json` and `data/canada-tornado/2017.json` and later) come from the Northern Tornadoes Project and stay under its license, CC BY-NC 4.0. Give it credit, and do not use them commercially without asking ntp@uwo.ca.
+- Canada has no open list for 2010 to 2016. Do not compare the years before with those after: the project looks for fallen trees in satellite pictures, and Ontario and Quebec have four and eight times as many tornadoes of EF1 or stronger since.
+- `canada_tornadoes.py` corrects 80 times and two path lengths of the government's list, and the page of each tornado says what was changed. Tested against the government's fact sheet: tornadoes by rating, deaths, injuries, damage, path length, busiest day and month all agree.
 - The radar reader was compared with Py-ART on nine files from 1991 to 2026: every gate is identical, and more than 99.9% of velocities are unfolded the same way.
 - 27.4% of the tornadoes of 1950 to 2005 came at night, with 39.8% of the deaths. Ashley and others (2008) found 27.3% and 39.3%.
 

@@ -34,7 +34,7 @@ export function plot(heading, sub, { size = "", source, table } = {}) {
  * Columns over a numeric axis, stacked when a datum has several parts.
  * get(): [{x, parts: [[value, cssColor], ...], tip: [line, ...]}]
  */
-export function columns(body, get, { height = 230, xTicks, xName = String, yName = String, reference, label = "" }) {
+export function columns(body, get, { height = 230, xTicks, xName = String, yName = String, reference, label = "", gap }) {
   const svg = s("svg", { role: "img", "aria-label": label }); body.append(svg);
   const draw = () => {
     const data = get(), W = body.clientWidth, H = height, l = 40, b = 24, t = 12;
@@ -44,6 +44,11 @@ export function columns(body, get, { height = 230, xTicks, xName = String, yName
     const x0 = data[0].x, n = data.at(-1).x - x0 + (data[1] ? data[1].x - data[0].x : 1), slot = (W - l) / (n / (data[1] ? data[1].x - data[0].x : 1));
     const x = v => l + (v - x0) / n * (W - l), y = v => H - b - v / ys.at(-1) * (H - b - t), w = Math.min(24, Math.max(1, slot - (slot > 5 ? 2 : 0.8)));
     for (const v of ys) svg.append(s("line", { x1: l, x2: W, y1: y(v), y2: y(v), class: v ? "gr" : "ax" }), text(yName(v), l - 7, y(v) + 4, "end"));
+    if (gap) {                                                               // [first, last, words]: nothing is known here, which is not the same as nothing
+      const a = x(gap[0]), wide = (gap[1] - gap[0] + 1) * slot, id = "gap" + Math.random().toString(36).slice(2, 8), lines = wide < 100 ? gap[2].split(" ") : [gap[2]];
+      const pat = s("pattern", { id, width: 7, height: 7, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }); pat.append(s("line", { x1: 0, x2: 0, y1: 0, y2: 7, stroke: "var(--ink)", "stroke-opacity": 0.3, "stroke-width": 1 }));
+      svg.append(pat, s("rect", { x: a, y: t, width: wide, height: H - b - t, fill: `url(#${id})` })); lines.forEach((w, k) => svg.append(text(w, a + wide / 2, t + (H - b - t) / 2 + (k - (lines.length - 1) / 2) * 15 + 4, "middle", { class: "halo" })));
+    }
     for (const d of data) {
       let up = 0; const cx = x(d.x) + (slot - w) / 2;
       const g = s("g");
