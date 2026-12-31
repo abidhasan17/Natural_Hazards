@@ -11,7 +11,7 @@ export default async function tornadoYear(room, year, land = "us") {
   const [T, names] = await Promise.all([allTornadoes(land), ca ? null : counties()]), { days, land: { many } } = T, called = `Tornadoes of ${year}${ca ? ", Canada" : ""}`, ef = (r, t) => efName(r, t, T.land.from);
   const crumb = el("p", { class: "crumb" }, el("a", { href: "#" + many }, "All years")), step = (y, name, mark) => y >= T.first && y <= T.last ? el("a", { class: "key", href: `#${many}-${y}`, "aria-label": `${name}, ${y}` }, mark) : null, heads = el("div", { class: "titleyear" }, step(year - 1, "Previous year", "‹"), el("h1", {}, called), step(year + 1, "Next year", "›"));
   if (year < T.first || year > T.last) { room.append(el("section", { class: "band" }, el("h1", {}, called), el("p", { class: "prose", style: { "margin-top": "12px" } }, `The record runs from ${T.first} to ${T.last}. `, el("a", { href: "#" + many }, "Pick another year"), "."))); return; }
-  if (!T.from.has(year)) { room.append(el("section", { class: "band" }, crumb, heads, noRecord())); return; }
+  if (!T.from.has(year)) { room.append(el("header", { class: "lead" }, crumb, heads), el("section", { class: "band" }, noRecord())); return; }
   const [first, end] = range(T, year), all = Array.from({ length: end - first }, (_, k) => first + k), title = i => placeName(T, i, names);
   const start = Date.UTC(year, 0, 1), day0 = dayOf(T.t[first]), sum = (list, key) => list.reduce((s, i) => s + T[key][i], 0);
   let state = -1, least = -1, clock = Infinity, playing = 0, lit = -1, some = all, drawn = all;
@@ -73,8 +73,8 @@ export default async function tornadoYear(room, year, land = "us") {
   function filter() { some = all.filter(i => inState(T, i, state) && T.r[i] >= least); rows = 60; upto(); drawDays(); table(); strip.refresh(); strip.sub(`Red: ${ef(3, t1)} and stronger. Amber: ${ef(1, t1)} and ${ef(2, t1)}. Blue: weaker${ca ? "" : " or not rated"}. Click a day to open it.`); }
 
   room.append(
-    el("section", { class: "band" }, crumb, heads,
-      el("div", { style: { margin: "16px 0 22px" } }, figures), el("div", { class: "row between", style: { "margin-bottom": "12px" } }, el("div", { class: "row" }, el("label", { class: "field", for: "year-state" }, T.land.area, where), strength), efKey(!ca)),
+    el("header", { class: "lead" }, crumb, heads), el("section", { class: "band" },
+      el("div", { style: { margin: "0 0 24px" } }, figures), el("div", { class: "row between", style: { "margin-bottom": "12px" } }, el("div", { class: "row" }, el("label", { class: "field", for: "year-state" }, T.land.area, where), strength), efKey(!ca)),
       chart, el("div", { class: "player" }, play, el("label", { class: "slide" }, slider), out),
       el("p", { class: "note", style: { "margin-top": "10px" } }, notes(T, year)), el("div", { class: "plots", style: { "margin-top": "26px" } }, strip.fig)),
     el("section", { class: "band", style: { "padding-top": "0" } }, el("h2", {}, "Tornadoes of the year"), el("p", { class: "note" }, ca ? `Press a heading to sort.${COLS.length > 6 ? " Damage is in Canadian dollars of the year; an empty cell means that nothing is on file, which is the case for most." : " No damage figures are on file for this year."}` : "Press a heading to sort. Damage is a NOAA estimate for property, in dollars of the year; an empty cell means no estimate.", !ca && year < 1996 ? " Before 1996 it is only a class, so a range is shown." : ""), list, more));

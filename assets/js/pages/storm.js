@@ -78,7 +78,7 @@ export default async function storm(room, id) {
 
   function dots(g, pts) {
     // Open circle at 00 UTC with the date, the way tracking charts are kept.
-    g.font = `600 12.5px "National Park", sans-serif`; g.textBaseline = "middle"; g.textAlign = "left"; g.lineJoin = "round";
+    g.font = `600 13.5px "Sofia Sans", sans-serif`; g.textBaseline = "middle"; g.textAlign = "left"; g.lineJoin = "round";
     let lx = -99, ly = -99;
     track.t.forEach((h, i) => {
       const d = track.date(h); if (d.getUTCHours() || d.getUTCMinutes() || !pts[i]) return;
@@ -102,7 +102,7 @@ export default async function storm(room, id) {
     const { grid, nx, ny, b, tint } = peak, X = i => map.x(b.w) + i / (nx - 1) * (b.e - b.w) * map.k * map.c, Y = j => map.y(b.n) + j / (ny - 1) * (b.n - b.s) * map.k;
     g.imageSmoothingEnabled = true; g.drawImage(tint, X(-0.5), Y(-0.5), X(nx - 0.5) - X(-0.5), Y(ny - 0.5) - Y(-0.5));
     const shown = limits();
-    g.font = `700 12.5px "National Park", sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+    g.font = `700 13.5px "Sofia Sans", sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
     peak.lines.forEach((lines, n) => {
       g.strokeStyle = classInk(n + 1); g.lineWidth = n ? 1.8 : 1.3;
       for (const l of lines) { g.beginPath(); l.forEach(([i, j], k) => k ? g.lineTo(X(i), Y(j)) : g.moveTo(X(i), Y(j))); g.stroke(); }
@@ -111,7 +111,7 @@ export default async function storm(room, id) {
     });
   }
   function drawSite(g) {
-    const x = map.x(site.lon), y = map.y(site.lat), r = site.now, m = ink("magenta");
+    const x = map.x(site.lon), y = map.y(site.lat), r = site.now, m = ink("aurora");
     g.lineWidth = 5; g.strokeStyle = ink("water", 0.9); const cross = () => { g.beginPath(); g.moveTo(x - 11, y); g.lineTo(x + 11, y); g.moveTo(x, y - 11); g.lineTo(x, y + 11); g.stroke(); };
     cross(); g.lineWidth = 2; g.strokeStyle = m; cross(); g.beginPath(); g.arc(x, y, 5.5, 0, 7); g.stroke();
     if (r) barb(g, x, y, r.kt, r.from, 36, south, m);
@@ -146,7 +146,7 @@ export default async function storm(room, id) {
   const clockOut = el("output", { for: "hour" });
   const drawTrace = () => {
     const [g, W, H] = fit(trace), l = 46, r = 8, b = H - 4, top = Math.max(70, ...rec.w.filter(v => v != null)) * 1.12, X = h => l + h / track.end * (W - l - r), Y = kt => b - kt / top * (b - 6);
-    g.clearRect(0, 0, W, H); g.font = `500 12px "National Park", sans-serif`; g.textAlign = "right"; g.textBaseline = "middle";
+    g.clearRect(0, 0, W, H); g.font = `500 13px "Sofia Sans", sans-serif`; g.textAlign = "right"; g.textBaseline = "middle";
     const names = limits();
     LIMITS.forEach((lim, i) => { if (lim > top || (i % 2 && i !== 1)) return; g.strokeStyle = ink("ink", 0.16); g.lineWidth = 1; g.beginPath(); g.moveTo(l, Math.round(Y(lim)) + 0.5); g.lineTo(W - r, Math.round(Y(lim)) + 0.5); g.stroke(); g.fillStyle = ink("ink"); g.fillText(names[i], l - 7, Y(lim)); });
     for (let i = 0; i < track.n - 1; i++) {
@@ -156,7 +156,7 @@ export default async function storm(room, id) {
     g.strokeStyle = ink("ink"); g.lineWidth = 1.5; g.beginPath(); g.moveTo(l, b + 0.5); g.lineTo(W - r, b + 0.5); g.stroke();
     g.textAlign = "center"; g.fillStyle = ink("ink");
     for (const f of falls) { const x = X(f.t); g.beginPath(); g.moveTo(x - 5, 2); g.lineTo(x + 5, 2); g.lineTo(x, 11); g.fill(); }
-    const x = X(clock); g.strokeStyle = ink("magenta"); g.lineWidth = 2; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, b); g.stroke();
+    const x = X(clock); g.strokeStyle = ink("aurora"); g.lineWidth = 2; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, b); g.stroke();
   };
   const grab = e => { const c = trace.getBoundingClientRect(); setClock((e.clientX - c.left - 46) / (c.width - 54) * track.end); };
   traceBox.addEventListener("pointerdown", e => { traceBox.setPointerCapture(e.pointerId); halt(); grab(e); });
@@ -185,7 +185,7 @@ export default async function storm(room, id) {
   function setClock(h) { clock = Math.min(track.end, Math.max(0, h)); refresh(); }
   function drawRadial(now, o) {
     const [g, W, H] = fit(radial), l = 34, b = H - 34, far = 400, X = km => l + km / far * (W - l - 6), rowsMax = Math.max(80, (o ? o.vs / KT : 60) * 1.15), Y = kt => b - kt / rowsMax * (b - 8);
-    g.clearRect(0, 0, W, H); g.font = `500 12px "National Park", sans-serif`; g.fillStyle = ink("ink"); g.textBaseline = "middle"; g.textAlign = "right"; g.lineWidth = 1;
+    g.clearRect(0, 0, W, H); g.font = `500 13px "Sofia Sans", sans-serif`; g.fillStyle = ink("ink"); g.textBaseline = "middle"; g.textAlign = "right"; g.lineWidth = 1;
     for (const v of ticks(speed(rowsMax), 4)) { const y = Y(v / speed(1)); if (y < 4) continue; g.strokeStyle = ink("ink", v ? 0.16 : 1); g.beginPath(); g.moveTo(l, y); g.lineTo(W, y); g.stroke(); g.fillText(v, l - 6, y); }
     g.textAlign = "center"; for (const km of [0, 100, 200, 300, 400]) g.fillText(km, Math.min(W - 12, X(km)), b + 13); g.fillText("km from the center", (l + W) / 2, b + 28);
     if (!o) return;
@@ -223,9 +223,9 @@ export default async function storm(room, id) {
     if (!site?.rows?.length) { const [g, W, H] = fit(siteChart); g.clearRect(0, 0, W, H); return; }
     const [g, W, H] = fit(siteChart), [h0, h1] = windowOf(), r = site.rows.filter(q => q.h >= h0 && q.h <= h1), l = 40, b = H - 74, X = h => l + (h - h0) / (h1 - h0) * (W - l - 8);
     const ys = ticks(Math.max(...r.map(q => speed(q.kt))) * 1.04, 4), Y = v => b - v / ys.at(-1) * (b - 10);
-    g.clearRect(0, 0, W, H); g.font = `500 12px "National Park", sans-serif`; g.textBaseline = "middle"; g.textAlign = "right"; g.lineWidth = 1;
+    g.clearRect(0, 0, W, H); g.font = `500 13px "Sofia Sans", sans-serif`; g.textBaseline = "middle"; g.textAlign = "right"; g.lineWidth = 1;
     for (const v of ys) { g.strokeStyle = ink("ink", v ? 0.18 : 1); g.beginPath(); g.moveTo(l, Math.round(Y(v)) + 0.5); g.lineTo(W - 8, Math.round(Y(v)) + 0.5); g.stroke(); g.fillStyle = ink("ink"); g.fillText(v, l - 7, Y(v)); }
-    g.strokeStyle = ink("magenta"); g.lineWidth = 2.2; g.lineJoin = "round"; g.beginPath(); r.forEach((q, i) => i ? g.lineTo(X(q.h), Y(speed(q.kt))) : g.moveTo(X(q.h), Y(speed(q.kt)))); g.stroke();
+    g.strokeStyle = ink("aurora"); g.lineWidth = 2.2; g.lineJoin = "round"; g.beginPath(); r.forEach((q, i) => i ? g.lineTo(X(q.h), Y(speed(q.kt))) : g.moveTo(X(q.h), Y(speed(q.kt)))); g.stroke();
     const gap = Math.max(1, Math.ceil((h1 - h0) / ((W - l) / 34)));
     for (const q of r) { const hh = Math.round(q.h * 6) / 6; if (Math.abs(hh - Math.round(hh)) > 1e-6 || Math.round(hh) % gap) continue; barb(g, X(q.h), b + 32, q.kt, q.from, 23, south, ink("ink")); }
     g.fillStyle = ink("ink"); g.textAlign = "center";
@@ -240,10 +240,11 @@ export default async function storm(room, id) {
   const hasIr = !!infrared.nearest(images, s, track.date(peakHour)), hasNasa = track.t0 >= Date.UTC(2000, 1, 24);
   const back = el("fieldset", { class: "cells" }, el("legend", { class: "hush" }, "Background"), [["chart", "Chart"], hasIr && ["ir", "Infrared"], hasNasa && ["nasa", "NASA daily"]].filter(Boolean).map(([k, n], i) => el("label", {}, el("input", { type: "radio", name: "back", id: "back-" + k, value: k, checked: !i, onchange: () => { backdrop = k; photo = null; note.hidden = true; map.photo = false; if (k === "ir" && !infrared.frame(images, s, track.date(clock))) setClock((infrared.nearest(images, s, track.date(clock)) - track.t0) / 3600e3); k === "chart" ? map.draw() : loadPhoto(); } }), el("span", {}, n))));
   room.append(
-    el("section", { class: "band" },
+    el("header", { class: "lead" },
       el("p", { class: "crumb" }, el("a", { href: "#hurricanes" }, "All years"), " / ", el("a", { href: `#hurricanes-${s.season}` }, `${s.season} season`)),
       el("div", { class: "row", style: { "align-items": "center", gap: "14px" } }, el("h1", { "data-year": s.season }, title(s)), flag),
-      el("p", { style: { margin: "6px 0 18px", "font-size": "1.12rem" } }, `${BASIN[s.basin]}, ${dateRange(track.t0, track.date(track.end))}`), figures, remarks(rec),
+      el("p", { class: "when" }, `${BASIN[s.basin]}, ${dateRange(track.t0, track.date(track.end))}`)),
+    el("section", { class: "band" }, figures, remarks(rec),
       el("div", { class: "row between", style: { margin: "24px 0 12px" } }, back, scaleKey()),
       el("div", { class: "bench" },
         el("div", {}, chart, s.w && el("div", { class: "layers" }, tickbox("lay-wind", "Moving wind field", "streaks", () => { streaks.on = layers.streaks; if (!streaks.on) streaks.clear(); }), tickbox("lay-peak", "Highest wind of the passage", "contours", () => layers.contours && !peak && peakWind()), rec.r34 && tickbox("lay-radii", "Reported radii of 34, 50 and 64 kt", "radii")),

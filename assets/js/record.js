@@ -48,7 +48,7 @@ export function span(R, i) {
   return a.getUTCFullYear() !== b.getUTCFullYear() ? `${day(a)} to ${day(b)}` : a.getUTCMonth() !== b.getUTCMonth() ? `${day(a, false)} to ${day(b)}` : `${a.getUTCDate()} to ${day(b)}`;
 }
 export const badge = (H, k, mark) => { const c = H.classes[k]; return el("span", { class: "pill", style: { background: `var(--${tokenOf(H, k)})`, color: textOn(tokenOf(H, k)) } }, mark ?? c?.short ?? "?"); };
-export const textOn = t => ["td", "c1", "c2", "land-edge"].includes(t) ? "#15181b" : t === "c5" ? "light-dark(#fff, #15181b)" : "#fff";
+export const textOn = t => ["c1", "c2", "c3", "c4", "c5", "land-edge"].includes(t) ? "#0b1b18" : "#fff";
 
 /** Color key: one swatch for each class. */
 export function classKey(H) {
@@ -60,7 +60,7 @@ export function drawDots(g, m, R, list, { alpha = 0.9, grow = 0 } = {}) {
   const s = m.seen, wide = s.e - s.w;
   for (const i of [...list].sort((a, b) => R.k[a] - R.k[b])) {
     if (R.a[i] == null || R.a[i] < s.s || R.a[i] > s.n) continue; const x = m.x(R.o[i]); if (wide < 340 && (x < -9 || x > m.W + 9)) continue;
-    g.beginPath(); g.arc(x, m.y(R.a[i]), R.H.dot(R, i) + grow, 0, 7); g.fillStyle = ink(tokenOf(R.H, R.k[i]), alpha); g.fill(); g.lineWidth = grow ? 2 : 0.8; g.strokeStyle = grow ? ink("magenta") : ink("ink", 0.55 * alpha); g.stroke();
+    g.beginPath(); g.arc(x, m.y(R.a[i]), R.H.dot(R, i) + grow, 0, 7); g.fillStyle = ink(tokenOf(R.H, R.k[i]), alpha); g.fill(); g.lineWidth = grow ? 2 : 0.8; g.strokeStyle = grow ? ink("aurora") : ink("ink", 0.55 * alpha); g.stroke();
   }
 }
 export function nearestDot(m, R, list, [px, py], reach = 12) {

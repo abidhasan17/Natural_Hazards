@@ -29,8 +29,8 @@ export class Closeup {
     const k = W / 2 / this.half, x = W / 2, y = H / 2; g.strokeStyle = ink("ink", 0.55); g.lineWidth = 1.2; g.setLineDash([5, 4]); g.beginPath(); g.arc(x, y, this.o.r * k, 0, 7); g.stroke(); g.setLineDash([]);
     const a = this.half * 0.93 * k, tx = x + ch * a, ty = y - sh * a; g.lineWidth = 1.6; g.strokeStyle = g.fillStyle = ink("ink"); g.beginPath(); g.moveTo(x - ch * a, y + sh * a); g.lineTo(tx, ty); g.stroke(); g.beginPath(); g.moveTo(tx + ch * 7, ty - sh * 7); g.lineTo(tx - sh * 5, ty - ch * 5); g.lineTo(tx + sh * 5, ty + ch * 5); g.fill();
     const unit = metric() ? 1 : 0.9144, want = this.half * 0.55 / unit, p = 10 ** Math.floor(Math.log10(want)), v = [5, 2, 1].find(m => m * p <= want) * p, w = v * unit * k;
-    g.fillRect(12, H - 16, w, 4); g.font = `600 12px "National Park", sans-serif`; g.textAlign = "left"; g.fillText(`${count(v)} ${metric() ? "m" : "yd"}`, 12, H - 22);
-    if (this.site) { const sx = x + (this.site[0] * ch - this.site[1] * sh) * k, sy = y - (this.site[0] * sh + this.site[1] * ch) * k; if (Math.abs(sx - x) < W / 2 && Math.abs(sy - y) < H / 2) { g.strokeStyle = ink("magenta"); g.lineWidth = 2.2; g.beginPath(); g.moveTo(sx - 8, sy); g.lineTo(sx + 8, sy); g.moveTo(sx, sy - 8); g.lineTo(sx, sy + 8); g.stroke(); } }
+    g.fillRect(12, H - 16, w, 4); g.font = `600 13px "Sofia Sans", sans-serif`; g.textAlign = "left"; g.fillText(`${count(v)} ${metric() ? "m" : "yd"}`, 12, H - 22);
+    if (this.site) { const sx = x + (this.site[0] * ch - this.site[1] * sh) * k, sy = y - (this.site[0] * sh + this.site[1] * ch) * k; if (Math.abs(sx - x) < W / 2 && Math.abs(sy - y) < H / 2) { g.strokeStyle = ink("aurora"); g.lineWidth = 2.2; g.beginPath(); g.moveTo(sx - 8, sy); g.lineTo(sx + 8, sy); g.moveTo(sx, sy - 8); g.lineTo(sx, sy + 8); g.stroke(); } }
   }
   step(seconds) {
     if (!this.o) return; const [g, W, H] = fit(this.front), k = W / 2 / this.half, dt = Math.min(0.05, seconds) * PACE, ch = Math.cos(this.heading), sh = Math.sin(this.heading), paths = [0, 1, 2, 3, 4, 5, 6].map(() => new Path2D());

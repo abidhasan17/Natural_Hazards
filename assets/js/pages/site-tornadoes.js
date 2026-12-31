@@ -38,7 +38,7 @@ export default async function siteTornadoes(room) {
     over(g, m) {
       const x = m.x(here.lon), y = m.y(here.lat), r = radius / KM * m.k, some = LANDS.map(T => [T, hits.filter(h => h.T === T).map(h => h.i)]); for (const [T, v] of some) drawTracks(g, m, T, v, { width: 2.4, alpha: lit ? 0.35 : 0.95 }); if (lit) drawTracks(g, m, lit.T, [lit.i], { width: 4.6, halo: true });
       if (m.k > 45) layers.over(g, m, some.flatMap(([T, v]) => clearOf(m, T, v, 3)));
-      g.beginPath(); g.ellipse(x, y, r / Math.cos(here.lat * Math.PI / 180) * m.c, r, 0, 0, 7); g.lineWidth = 4; g.strokeStyle = ink("water", 0.85); g.stroke(); g.lineWidth = 2; g.strokeStyle = ink("magenta"); g.stroke(); g.beginPath(); g.moveTo(x - 9, y); g.lineTo(x + 9, y); g.moveTo(x, y - 9); g.lineTo(x, y + 9); g.stroke();
+      g.beginPath(); g.ellipse(x, y, r / Math.cos(here.lat * Math.PI / 180) * m.c, r, 0, 0, 7); g.lineWidth = 4; g.strokeStyle = ink("water", 0.85); g.stroke(); g.lineWidth = 2; g.strokeStyle = ink("aurora"); g.stroke(); g.beginPath(); g.moveTo(x - 9, y); g.lineTo(x + 9, y); g.moveTo(x, y - 9); g.lineTo(x, y + 9); g.stroke();
     },
     tap(a, b) { move(a, b); },
   }, { label: "Tornadoes near the site", limit: 2500, ruler: true });
@@ -99,8 +99,9 @@ export default async function siteTornadoes(room) {
 
   const save = el("button", { class: "burgee", type: "button", onclick: e => giveFile(`tornadoes-near-${here.lat.toFixed(2)}_${here.lon.toFixed(2)}.csv`, [`# Tornadoes within ${radius} km of ${latlon(here.lat, here.lon)}, from ${since} on. United States: Storm Prediction Center and NOAA Storm Events`, ...(hits.some(h => h.T === CA) ? ["# Canada: until 2009 Environment and Climate Change Canada (Open Government Licence - Canada), since 2017 Northern Tornadoes Project (CC BY-NC 4.0, not for commercial use); no open list for 2010 to 2016"] : []), "id,touchdown_utc,place,rating,closest_km,path_mi,width_yd,deaths,heading_deg,path_inside_km", ...hits.map(h => [h, h.T]).map(([h, T]) => [slug(T, h.i), T.sharp[h.i] ? dateOf(T.t[h.i]).toISOString().slice(0, 16) + "Z" : dateOf(T.t[h.i]).toISOString().slice(0, 10), `"${title(h)}"`, T.r[h.i] < 0 ? "unknown" : rated(T, h.i), h.near.toFixed(2), T.l[h.i].toFixed(1), Math.round(T.w[h.i]), T.dead[h.i], h.dir == null ? "" : Math.round(h.dir), h.inside.toFixed(2)].join(","))].join("\n"), e.target) }, "Save the list as CSV");
   room.append(
-    el("section", { class: "band" }, el("h1", {}, "Check a site"), siteSwitch("tornadoes"),
-      el("p", { class: "prose", style: { margin: "14px 0 18px" } }, "Click the chart or type a position in the United States or Canada to see every tornado on record that passed nearby, and a plain estimate of how often one hits the site itself. It opens on Moore, Oklahoma. Canada's record starts in 1980 and has no open entries for 2010 to 2016; the estimate allows for that."),
+    el("header", { class: "lead" }, el("h1", {}, "Check a site"), siteSwitch("tornadoes"),
+      el("p", { class: "prose" }, "Click the chart or type a position in the United States or Canada to see every tornado on record that passed nearby, and a plain estimate of how often one hits the site itself. It opens on Moore, Oklahoma. Canada's record starts in 1980 and has no open entries for 2010 to 2016; the estimate allows for that.")),
+    el("section", { class: "band" },
       el("div", { class: "row", style: { "margin-bottom": "18px" } }, el("label", { class: "field", for: "tat-lat" }, "Latitude", latIn), el("label", { class: "field", for: "tat-lon" }, "Longitude", lonIn), el("label", { class: "field", for: "tat-since" }, "Count from", from), el("label", { class: "slide", for: "tat-reach", style: { flex: "1 1 200px", "max-width": "300px" } }, el("span", {}, "Within ", reachOut), reachIn), cells("tat-least", "Weakest rating to show", [[-1, "All"], [1, "EF1+"], [2, "EF2+"], [3, "EF3+"]], -1, v => { least = v; search(); })),
       facts, el("div", { class: "row between", style: { margin: "18px 0 10px" } }, el("span"), efKey()), chart),
     el("section", { class: "band blue" }, el("div", { class: "plots" }, chance.fig, how.fig),

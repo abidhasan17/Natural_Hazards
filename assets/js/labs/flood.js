@@ -31,7 +31,7 @@ export function floodLab(room) {
   for (let a = 0; a < 13; a++) for (let b = 0; b < 6; b++) { const x = -236 + a * 45 + 7 * (seed() - 0.5), y = bend(x * 0.4 + 40) - 128 - b * 44 + 6 * (seed() - 0.5); if (a === 6 || seed() < 0.1 || hypot(x, y) > R * 0.93 || y > bend(x) - 98) continue; houses.push({ x, y, size: 25 + 5 * seed(), seed: seed(), kind: 2, fall: 0, k: at(x, y), wet: 0 }); }
   while (trees.length < 520) { const x = (seed() * 2 - 1) * R, y = (seed() * 2 - 1) * R, d = y - bend(x); if (hypot(x, y) > R * 0.97 || abs(d) < 42 || d < 0 && d > -400 && seed() < 0.93 || d > 0 && d < 120 && seed() < 0.8 || houses.some(h => hypot(h.x - x, h.y - y) < 26)) continue; trees.push({ x, y, size: 26 + 22 * seed(), seed: seed(), kind: 1 }); }
   for (const h of houses) { h.cells = [h.k]; const x = round((h.x + R) / DX), y = round((h.y + R) / DX); for (const [a, b] of [[1, 0], [0, 1], [1, 1]]) h.cells.push((y + b) * N + x + a); for (const k of h.cells) w.b[k] = max(w.b[k], base[k] + 5); }
-  const pole = { x: gaugeAt[0], y: gaugeAt[1], size: 5, tall: 46, seed: 0, kind: 3, way: 0, dye: [0.75, 0.1, 0.5, 1] }, shown = new Float32Array(N * N);
+  const pole = { x: gaugeAt[0], y: gaugeAt[1], size: 5, tall: 46, seed: 0, kind: 3, way: 0, dye: [1, 0.38, 0.35, 1] }, shown = new Float32Array(N * N);
 
   // --- controls ---------------------------------------------------------------------------------------------
   const river = slider("fl-q", "River", 150, 4500, 10, () => Q, v => { Q = v; B?.once(20); }, flow);

@@ -55,8 +55,15 @@ const DATA = {
     ["Government aid, 1998 on", "Disaster Declarations Summaries; FEMA Web Disaster Summaries", "Federal Emergency Management Agency", "Public under the OpenFEMA terms."],
     ["City names on world maps", "GeoNames", "geonames.org", "Creative Commons Attribution 4.0."],
     ["Coastlines and borders", "Natural Earth; U.S. Census states and counties", "naturalearthdata.com; census.gov", "Public domain."],
-    ["Lettering", "National Park; Charis SIL", "The National Park Project Authors; SIL International", "SIL Open Font License 1.1."]],
+    ["Lettering", "Sofia Sans, Sofia Sans Extra Condensed", "The Sofia Sans Project Authors", "SIL Open Font License 1.1."]],
+  "The fjord behind the pages": [
+    ["Shape of the land", "Digital terrain model of Norway, from the Terrain Tiles on AWS", "Kartverket, the Norwegian Mapping Authority; tiles by Mapzen", "© Kartverket, Creative Commons Attribution 4.0."],
+    ["Colors, forest and snow", "Sentinel-2, 12 July 2021", "European Union, Copernicus program", "Contains modified Copernicus Sentinel data 2021."]],
 };
+const LAND = [
+  ["A real place", "It is the Geirangerfjord and the Sunnylvsfjord in western Norway, 62° north. The shape of the land comes from the Norwegian elevation model, with a height about every 10 meters. The colors of rock and heath, and where forest and snow are, come from a satellite picture of a cloudless July day."],
+  ["Computed, not photographed", "Each view was rendered by path tracing in Blender: light is followed from the sun and the sky through leaves, off rock and over the water, as it would travel. What is finer than the data is invented: the kinds of trees and where each one stands, cracks and ledges in the rock, clouds and mist. The snow of the winter view is added, too. Houses, roads and ships are missing. The sun stands only where it can stand at this latitude."],
+  ["Why it moves", "The page gets sunlight, sky light, lightning, distances and the mirror image in the water as separate pictures and adds them up on your graphics card. So clouds can throw shadows, your pointer too, waves can bend the mirror image, and a sunny day can turn into a night with thunder. If your system asks for less motion, the picture stands still."]];
 const HURRICANE = [
   ["Wind speeds are 1-minute means", "Categories, rankings and colors use the U.S. best track: 1-minute mean, 10 m, open exposure. Japan, Australia, Fiji, New Zealand and La Réunion report 10-minute means, which are lower for the same storm, so their peaks are shown beside the U.S. value. For about 500 storms the U.S. record has little or no wind; those use the responsible agency's winds, with 10-minute means divided by 0.93, and their pages say so. Over the sea, a 1-minute wind times 0.93 gives a 10-minute wind and times 1.11 a 3-second gust (Harper and others 2010)."],
   ["Old records are incomplete", "Before aircraft reconnaissance and satellites, a storm was recorded if a ship or a coast met it. Counts and peak winds from those years are more likely too low than too high. To compare seasons, use 1980 onward."],
@@ -122,13 +129,15 @@ export default async function sources(room) {
   const table = rows => el("div", { class: "scroll" }, el("table", {}, el("thead", {}, el("tr", {}, ["What", "Dataset", "Who keeps it", "Terms"].map(h => el("th", { scope: "col" }, h)))), el("tbody", {}, rows.map(r => el("tr", {}, r.map((v, i) => el("td", { style: { width: ["27%", "25%", "24%", "24%"][i], ...(i === 1 ? { "font-weight": 600 } : {}) } }, v)))))));
   const notes = list => el("div", { class: "plots", style: { "margin-top": "18px" } }, list.map(([h, t]) => el("div", { class: "plot" }, el("h3", {}, h), el("p", { class: "prose" }, t))));
   room.append(
-    el("section", { class: "band" }, el("h1", {}, "Sources"),
-      el("p", { class: "prose", style: { margin: "10px 0 6px" } }, `Nothing here is original data. Hurricane tracks run through ${all.through}${T ? `, American tornadoes through ${T.through}` : ""}. If you use a number or a picture from this site in your work, cite the source listed for it, not this site.`),
+    el("header", { class: "lead" }, el("h1", {}, "Sources"),
+      el("p", { class: "prose" }, `Nothing here is original data. Hurricane tracks run through ${all.through}${T ? `, American tornadoes through ${T.through}` : ""}. If you use a number or a picture from this site in your work, cite the source listed for it, not this site.`)),
+    el("section", { class: "band" },
       Object.entries(DATA).map(([h, rows], k) => el("details", { open: k < 2, style: { "margin-top": "16px" } }, el("summary", { style: { "font-size": "1.3rem", "font-weight": 700, "margin-bottom": "4px" } }, h), table(rows)))),
     el("section", { class: "band blue" }, el("h2", {}, "How to read the hurricane numbers"), notes(HURRICANE)),
     el("section", { class: "band buff" }, el("h2", {}, "How to read the tornado numbers"), notes(TORNADO)),
     el("section", { class: "band blue" }, el("h2", {}, "How to read the other hazards"), Object.entries(OTHER).map(([h, list]) => el("details", { style: { "margin-top": "12px" } }, el("summary", { style: { "font-size": "1.15rem", "font-weight": 700 } }, h), notes(list)))),
     el("section", { class: "band buff" }, el("h2", {}, "How to read the simulations and the research"), notes(LABS)),
+    el("section", { class: "band blue" }, el("h2", {}, "The fjord behind the pages"), notes(LAND)),
     el("section", { class: "band" }, el("h2", {}, "References"), el("ol", { class: "refs", style: { "margin-top": "12px" } }, Object.values(REFS).map(r => el("li", {}, cite(r)))),
       reports.length ? [el("h3", { style: { margin: "24px 0 8px" } }, "Reports behind single loss figures"), el("ol", { class: "refs" }, reports.map(r => el("li", {}, r.text + " ", el("a", { href: r.url }, r.url))))] : null));
 }

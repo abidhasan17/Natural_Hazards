@@ -46,13 +46,13 @@ export default async function tornadoes(room, _, land = "us") {
   const where = el("select", { id: "tor-state", onchange: e => { state = +e.target.value; gather(); picker.show(); redraw(); } }, el("option", { value: -1 }, T.land.all), T.states.map((n, k) => [n, k]).sort((a, b) => a[0].localeCompare(b[0])).map(([n, k]) => el("option", { value: k }, n)));
   const strength = cells("tor-least", "Weakest rating to show", [[-1, "All"], [1, "EF1+"], [2, "EF2+"], [3, "EF3+"], [4, "EF4+"]], -1, v => { least = v; gather(); picker.show(); });
   const lab = labOf("tornadoes");
-  room.append(el("section", { class: "band" },
+  room.append(el("header", { class: "lead" },
     el("div", { class: "row between" },
       el("div", {}, el("h1", {}, `Tornadoes ${T.land.where}`),
-        el("p", { class: "prose", style: { "margin-top": "10px" } }, ca ? `${count(T.n)} tornadoes from ${T.first} to 2009 and since 2017, the strongest at the bottom of each column. Pick a year to open it.` : `${count(T.n)} tornadoes since ${T.first}, the strongest at the bottom of each column. Pick a year to open it.`),
+        el("p", { class: "prose" }, ca ? `${count(T.n)} tornadoes from ${T.first} to 2009 and since 2017, the strongest at the bottom of each column. Pick a year to open it.` : `${count(T.n)} tornadoes since ${T.first}, the strongest at the bottom of each column. Pick a year to open it.`),
         el("div", { class: "row", style: { "margin-top": "14px" } }, cells("tor-land", "Which record", [["tornadoes", "United States, since 1950"], ["canada-tornadoes", "Canada, since 1980"]], many, v => { location.hash = v; }), lab.button)),
-      finder(T, names, title)),
-    el("div", { class: "row between", style: { "margin-top": "22px" } }, el("div", { class: "row" }, el("label", { class: "field", for: "tor-state" }, T.land.area, where), strength), efKey(!ca)),
+      finder(T, names, title))), el("section", { class: "band" },
+    el("div", { class: "row between" }, el("div", { class: "row" }, el("label", { class: "field", for: "tor-state" }, T.land.area, where), strength), efKey(!ca)),
     picker.box, el("div", { class: "readout" }, yr, facts, open),
     el("p", { class: "note", style: { "margin-top": "12px" } }, ca ? ["Until 2009 this is the list of Environment and Climate Change Canada, from 2017 on that of the Northern Tornadoes Project at Western University. Do not compare the two: the project looks for fallen trees in satellite pictures and finds tornadoes nobody saw (see \u201cWhat satellites added\u201d below). Ratings until 2009 are on the F scale, later ones on Canada's version of the EF scale. ", el("a", { href: "#sources" }, "About the two lists")]
       : ["The rise in weak tornadoes is mostly better watching: more people, phones and radar. To compare years, use EF1 and stronger. Ratings before February 2007 are on the older F scale; the two were matched so that a rating means the same damage. ", el("a", { href: "#sources" }, "Why not the world?")])));

@@ -69,6 +69,15 @@ Each has a chart to pick a year from, a map you can play through the years, a pa
 
 **Check a site** lists every hurricane or tornado that came near a place, and how often that happens.
 
+## The fjord behind the pages
+
+Every page stands in front of the Geirangerfjord in Norway. Each hazard has its own view, weather and light: morning over the bend for hurricanes, snow for winter storms, a low evening sun for wildfires. The pointer is a cloud, and *Night storm* at the top turns day into a night with rain and lightning.
+
+- **The land is real.** Its shape comes from the Norwegian elevation model, its colors, forest and snow from a cloudless Sentinel-2 picture of July 2021.
+- **The pictures are computed.** Each view is path traced in Blender: light is followed from the sun and the sky through single leaves, off the rock and over the water. What is finer than the data is invented: the kinds and places of the trees, cracks in the rock, clouds, and the snow of the winter view. Houses, roads and ships are missing. The sun stands only where it can at 62° north.
+- **They move.** Sunlight, sky light, lightning, distances and the mirror image in the water are separate pictures that the browser adds up. So clouds throw shadows, waves bend the mirror image, and scrolling flies from view to view through fog.
+- **They step back.** A view is loaded when you get to it: 0.7 to 1.6 MB on a large screen, about 0.2 MB on a phone, which gets an upright part of the picture. Slow machines draw fewer pixels, and while a simulation runs the fjord slows down. If your system asks for less motion, it stands still. Without WebGL 2 there is a still picture.
+
 ## Look at it on your computer
 
 The site is plain HTML, CSS and JavaScript. There is nothing to build, but the browser needs a web server to read the data files:
@@ -136,6 +145,24 @@ The research sections:
 python pipeline/research.py             # checks curated/research.csv against Crossref
 ```
 
+The fjord behind the pages needs Python 3.13, because Blender comes as a Python package:
+
+```bash
+pip install bpy==5.3.1 numba numpy pillow rasterio scipy
+```
+
+```bash
+cd pipeline/fjord
+python elevation.py                     # height of the land, from the Terrain Tiles on AWS
+python surface.py                       # color, forest and snow, from Sentinel-2
+python trees.py                         # 13 trees and shrubs, leaf by leaf
+python waves.py                         # the wave field for the water
+python view.py hurricanes 2560 1440 36 sun,sky,flash,data    # one view, about 11 minutes on 4 cores
+python pack.py hurricanes               # turns it into the files the page loads
+```
+
+`views.json` holds the nine views: where the camera stands, the sun, the clouds. `python suns.py NAME` shows a view under twenty possible suns in a few seconds, and `CROP=0.1,0.3,0.4,0.6 python view.py NAME 2560 1440 24 both` renders a cut-out. `node pipeline/fjord/stills.cjs` saves the still pictures.
+
 To refresh one of them, delete its files in `raw/` (`stormevents/`, `spc_wind.zip`, `fires_*`, `usgs_quakes_*`, `hazel_*`, `gvp_*`) and run its script again.
 
 To refresh the tracks, delete `raw/ibtracs.ALL.v04r01.csv` and run `tracks.py` again. To refresh the tornadoes, delete `raw/spc_tornadoes.csv` and `raw/dat_lines.json` and run the first four tornado scripts again. Once a year the Storm Prediction Center adds a year to its file name; change it at the top of `tornadoes.py`. For Canada delete `raw/canada/ntp-*.json` and run `canada_tornadoes.py`.
@@ -143,6 +170,8 @@ To refresh the tracks, delete `raw/ibtracs.ALL.v04r01.csv` and run `tracks.py` a
 | Folder | What it holds |
 |---|---|
 | `assets/js` | the website; `vortex.js` and `twister.js` are the two wind models on their own |
+| `assets/js/fjord` | the fjord and the cloud: `living.js` puts the layers together, `land.js` flies between the views, `cloud.js` is the pointer, `weather.js` rain and lightning |
+| `assets/fjord` | the pictures of the fjord, in layers; `small` is half the size, `tall` the upright part for phones |
 | `assets/js/radar` | reads and draws NEXRAD Level II files, no library needed |
 | `assets/js/scene` | the tornado and the house |
 | `assets/js/labs` | the simulations. The solvers stand on their own: `chamber.js` (tornado), `inflow.js` and `cyclone.js` (hurricane), `pour.js` (downburst), `shallow.js` (water), `spread.js` (fire), `membrane.js` (ground), `lava.js`, `drift.js` (snow). `world.js`, `whirl3d.js` and `storm3d.js` draw |
@@ -150,6 +179,7 @@ To refresh the tracks, delete `raw/ibtracs.ALL.v04r01.csv` and run `tracks.py` a
 | `assets/js/sea.js` | tsunami travel times, on its own |
 | `data` | what the website reads, written by the pipeline |
 | `pipeline` | Python scripts that make `data` and the pictures |
+| `pipeline/fjord` | elevation, satellite colors, trees, rock, clouds and light of the fjord |
 | `pipeline/curated` | tables typed by hand, each row with its source |
 
 ### Add a paper
@@ -188,6 +218,9 @@ Add the source to `pipeline/curated/refs.csv` (tornadoes: `tornado_refs.csv`, ot
 | Flood insurance | OpenFEMA NFIP Redacted Claims v3 | OpenFEMA terms |
 | Coasts, lakes, borders, provinces, counties | Natural Earth; U.S. Census | public domain |
 | Towns | [GeoNames](https://www.geonames.org/) | CC BY 4.0 |
+| Shape of the fjord | [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles); Norway: © Kartverket | CC BY 4.0 |
+| Colors, forest and snow of the fjord | [Sentinel-2 on AWS](https://registry.opendata.aws/sentinel-2-l2a-cogs/), 12 July 2021 | contains modified Copernicus Sentinel data 2021 |
+| Lettering | Sofia Sans, The Sofia Sans Project Authors | SIL Open Font License 1.1 |
 
 This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).
 

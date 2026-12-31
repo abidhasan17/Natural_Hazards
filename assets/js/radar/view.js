@@ -41,7 +41,7 @@ export function radarSection({ passage, start, sites, title, kept, what = "torna
       const pts = passage.path.map(([a, o]) => [m.x(o), m.y(a)]), line = () => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.stroke(); };
       layers.over(g, m); g.lineCap = g.lineJoin = "round"; g.strokeStyle = ink("water", 0.9); g.lineWidth = 5; line(); g.strokeStyle = ink("ink"); g.lineWidth = 2; line();
       const p = spotNow(), x = m.x(p.lon), y = m.y(p.lat), r = Math.max(9, 3000 / 111195 * m.k);
-      g.lineWidth = 4.5; g.strokeStyle = ink("water", 0.9); g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.lineWidth = 2; g.strokeStyle = ink("magenta"); g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+      g.lineWidth = 4.5; g.strokeStyle = ink("water", 0.9); g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.lineWidth = 2; g.strokeStyle = ink("aurora"); g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
       const c = scan && product === "vel" && found(); if (c) for (const q of c.at) { const [a, o] = placeOf(scan, q.az, q.range, scan.vel.elev), u = m.x(o), v = m.y(a); g.fillStyle = q === c.at[0] ? `rgb(${color("vel", -55)})` : `rgb(${color("vel", 55)})`; g.strokeStyle = "#fff"; g.lineWidth = 1.6; g.beginPath(); g.arc(u, v, 4.5, 0, 7); g.fill(); g.stroke(); }
     },
     hover(lat, lon, e, p) { if (!p || !scan) return tip(null); const q = valueAt(scan, product, lat, lon); if (!q) return tip(null); tip(e, strong(q.folded ? "Out of range" : reading(q.v)), `Beam ${tall(q.height)} above the radar, ${long(q.ground)} away`); },
@@ -64,7 +64,7 @@ export function radarSection({ passage, start, sites, title, kept, what = "torna
     const r = Math.min(devicePixelRatio || 1, 2), W = scale.clientWidth, H = 38; if (!W) return; scale.width = W * r; scale.height = H * r; const g = scale.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0);
     const [lo, hi] = [RAMP[product][0][0], RAMP[product].at(-1)[0]]; for (let x = 0; x < W; x++) { g.fillStyle = `rgb(${color(product, lo + (hi - lo) * x / W)})`; g.fillRect(x, 0, 1.5, 15); } g.strokeStyle = ink("ink"); g.lineWidth = 1.5; g.strokeRect(0.75, 0.75, W - 1.5, 14);
     const marks = product === "vel" ? [-60, -30, 0, 30, 60].map(v => [v, Math.round(speed(Math.abs(v) / KT))]) : product === "ref" ? [10, 25, 40, 55, 70].map(v => [v, v]) : [0.3, 0.5, 0.7, 0.9].map(v => [v, v]);
-    g.font = `500 12px "National Park", sans-serif`; g.fillStyle = ink("ink"); g.textAlign = "center"; marks.forEach(([v, t], k) => { const end = k === marks.length - 1, unit = product === "vel" ? " " + unitName() : product === "ref" ? " dBZ" : ""; g.textAlign = end ? "right" : "center"; g.fillText(end ? t + unit : t, end ? W : (v - lo) / (hi - lo) * W, 30); });
+    g.font = `500 13px "Sofia Sans", sans-serif`; g.fillStyle = ink("ink"); g.textAlign = "center"; marks.forEach(([v, t], k) => { const end = k === marks.length - 1, unit = product === "vel" ? " " + unitName() : product === "ref" ? " dBZ" : ""; g.textAlign = end ? "right" : "center"; g.fillText(end ? t + unit : t, end ? W : (v - lo) / (hi - lo) * W, 30); });
   }
 
   // --- scans -----------------------------------------------------------------------------------------------------

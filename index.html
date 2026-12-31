@@ -4,36 +4,41 @@
 <meta charset="utf-8">
 <title>Natural Hazards Record</title>
 <meta name="claude:search" content="An open record of natural hazards for wind engineers: hurricanes, tornadoes, thunderstorm winds, floods, winter storms, wildfires, earthquakes, tsunamis and volcanic eruptions. Pick a hazard, then a year, then an event, and see its path, wind field, satellite, radar and aerial images, losses and insurance, with the source of every number.">
-<meta name="description" content="Hurricanes, earthquakes, tsunamis and eruptions worldwide; tornadoes, thunderstorm winds, floods, winter storms and wildfires in the United States. Maps, satellite and radar pictures, losses and insurance, with the source of every number.">
+<meta name="description" content="Hurricanes, floods, earthquakes, tsunamis and eruptions worldwide; tornadoes in the United States and Canada; thunderstorm winds, winter storms and wildfires in the United States. Maps, satellite and radar pictures, losses and insurance, with the source of every number.">
+<meta property="og:title" content="Natural Hazards Record">
+<meta property="og:description" content="Hurricanes, floods, earthquakes, tsunamis and eruptions worldwide; tornadoes in the United States and Canada; thunderstorm winds, winter storms and wildfires in the United States. Maps, satellite and radar pictures, losses and insurance, with the source of every number.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abidhasan17.github.io/Natural_Hazards/">
+<meta property="og:image" content="https://abidhasan17.github.io/Natural_Hazards/assets/fjord/tornadoes.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1b18">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="assets/img/flag.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Sofia-Sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Sofia-Sans-Extra-Condensed.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
+<div id="land" aria-hidden="true"></div>
 <button class="skip" id="skip" type="button">Skip to content</button>
 <header class="mast">
-  <a class="mark" href="#hazards">
-    <svg viewBox="0 0 22 32" aria-hidden="true"><path class="staff" d="M2 1v30"/><path class="flag" d="M3 2h15v13H3zM3 17h15v13H3z"/><path class="eye" d="M8 6.3h5v4.4H8zM8 21.3h5v4.4H8z"/></svg>
-    <span>Natural Hazards Record</span>
-  </a>
+  <a class="mark" href="#hazards">Natural Hazards Record</a>
   <nav aria-label="Main">
     <a href="#hazards">Hazards</a>
     <a id="nav-hazard" hidden></a>
     <a href="#site">Check a site</a>
     <a href="#sources">Sources</a>
   </nav>
-  <fieldset class="cells units" id="units">
+  <fieldset class="units" id="units">
     <legend class="hush">Wind speed unit</legend>
     <label><input type="radio" name="unit" value="kt" id="unit-kt"><span>kt</span></label>
     <label><input type="radio" name="unit" value="mph" id="unit-mph"><span>mph</span></label>
     <label><input type="radio" name="unit" value="ms" id="unit-ms"><span>m/s</span></label>
     <label><input type="radio" name="unit" value="kmh" id="unit-kmh"><span>km/h</span></label>
   </fieldset>
+  <button type="button" id="dusk">Night storm</button>
 </header>
-<div class="neatline" aria-hidden="true"></div>
 <main id="view" tabindex="-1"><p class="wait">Loading the record.</p></main>
-<div class="neatline" aria-hidden="true"></div>
 <footer class="foot">
   <p>For research and teaching. This is a historical record, not a warning service. For a storm that is active now, go to the <a href="https://www.nhc.noaa.gov/">U.S. National Hurricane Center</a>, the <a href="https://www.weather.gov/">National Weather Service</a> or the weather service of your country.</p>
   <p>Every dataset, its license and how to cite it are on the <a href="#sources">sources page</a>. Code and data tables are on <a href="https://github.com/abidhasan17/Natural_Hazards">GitHub</a>; corrections are welcome there.</p>

@@ -47,15 +47,15 @@ export class Passing {
     const line = (x0, y0, x1, y1) => { let was = false; for (let i = 0; i <= 14; i++) { cam.put(x0 + (x1 - x0) * i / 14, y0 + (y1 - y0) * i / 14, 0, p); if (p[2] < 1) { was = false; continue; } was ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); was = true; } };
     funnel.drawCloud(g, cam, c, t); g.save(); g.beginPath(); g.rect(0, sky, W, H - sky); g.clip();
     for (const [far, step, tone] of [[1000, 100, 0.28], [100, 20, 0.32]]) { g.strokeStyle = ink("land-edge", tone); g.lineWidth = 1; g.beginPath(); for (let v = -far; v <= far; v += step) { line(v, -far, v, far); line(-far, v, far, v); } g.stroke(); }
-    g.strokeStyle = ink("magenta", 0.9); g.lineWidth = 1.6; g.setLineDash([9, 6]); g.beginPath(); line(-1300, q.off, 900, q.off); g.stroke(); g.setLineDash([]); g.restore();
+    g.strokeStyle = ink("aurora", 0.9); g.lineWidth = 1.6; g.setLineDash([9, 6]); g.beginPath(); line(-1300, q.off, 900, q.off); g.stroke(); g.setLineDash([]); g.restore();
     g.strokeStyle = ink("ink", 0.7); g.lineWidth = 1; g.beginPath(); g.moveTo(0, sky + 0.5); g.lineTo(W, sky + 0.5); g.stroke();
     const beyond = Math.hypot(c[0] - cam.eye[0], c[1] - cam.eye[1]) > Math.hypot(cam.eye[0], cam.eye[1]), all = () => { funnel.draw(g, cam, c, t); funnel.drawSheath(g, cam, c, t); funnel.drawDust(g, cam, c); };
     if (beyond) all(); this.house.draw(g, cam); if (!beyond) all(); this.dial(g, W);
   }
   dial(g, W) {
-    const slim = W < 700, far = Math.hypot(...this.center), rate = this.pace, say = (s, y, font) => { g.font = font; g.strokeText(s, 20, y); g.fillText(s, 20, y); }, small = `500 14px "National Park", sans-serif`;
+    const slim = W < 700, far = Math.hypot(...this.center), rate = this.pace, say = (s, y, font) => { g.font = font; g.strokeText(s, 20, y); g.fillText(s, 20, y); }, small = `500 15px "Sofia Sans", sans-serif`;
     g.textAlign = "left"; g.textBaseline = "alphabetic"; g.lineWidth = 5; g.lineJoin = "round"; g.strokeStyle = ink("water", 0.9); g.fillStyle = ink("ink");
-    say(wind(this.here() / KT), slim ? 38 : 48, `700 ${slim ? 26 : 34}px "National Park", sans-serif`); say(`gust at the house, tornado ${metric() ? count(far) + " m" : count(far / YARD) + " yd"} away`, slim ? 58 : 70, small);
+    say(wind(this.here() / KT), slim ? 38 : 48, `700 ${slim ? 26 : 34}px "Sofia Sans", sans-serif`); say(`gust at the house, tornado ${metric() ? count(far) + " m" : count(far / YARD) + " yd"} away`, slim ? 58 : 70, small);
     say(this.playing ? rate > 1.05 ? `${rate.toFixed(0)} times real speed` : this.slow < 1 ? "quarter speed" : "real speed" : this.t <= this.from + 0.01 ? "press play" : "paused", slim ? 77 : 90, small);
   }
   listen() {

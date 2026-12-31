@@ -5,7 +5,7 @@ import { el, on, calm, keepDrawn, pageSignal, metric, count, wind, fit, ink } fr
 import { REFS, cite } from "../refs.js";
 
 const { min, max, round } = Math, YARD = 0.9144;
-export const KT = 0.514444, FONT = `"National Park", sans-serif`;
+export const KT = 0.514444, FONT = `"Sofia Sans", sans-serif`;
 export const flat = m => metric() ? `${count(m)} m` : `${count(m / YARD)} yd`, tall = m => metric() ? `${count(m)} m` : `${count(m / 0.3048)} ft`, gust = v => wind(v / KT), miles = m => metric() ? `${(m / 1000).toFixed(m < 1e4 ? 1 : 0)} km` : `${(m / 1609.344).toFixed(m < 1.6e4 ? 1 : 0)} mi`;
 export const inch = m => metric() ? (m < 1 ? `${count(m * 100)} cm` : `${m.toFixed(1)} m`) : m < 0.6 ? `${(m / 0.0254).toFixed(m < 0.05 ? 1 : 0)} in` : `${(m / 0.3048).toFixed(1)} ft`;
 /** A round step for an axis: about n of them in a span. */

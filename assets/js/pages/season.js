@@ -52,10 +52,10 @@ export default async function season(room, year) {
   const dateOut = el("output", { for: "clock" });
   const list = el("table", { class: "storms" });
   room.append(
-    el("section", { class: "band" },
+    el("header", { class: "lead" },
       el("p", { class: "crumb" }, el("a", { href: "#hurricanes" }, "All years")),
-      el("div", { class: "titleyear" }, step(at - 1, "Previous season", "‹"), el("h1", {}, `${year} season`), step(at + 1, "Next season", "›")),
-      el("div", { style: { margin: "16px 0 22px" } }, figures),
+      el("div", { class: "titleyear" }, step(at - 1, "Previous season", "‹"), el("h1", {}, `${year} season`), step(at + 1, "Next season", "›"))),
+    el("section", { class: "band" }, el("div", { style: { margin: "0 0 24px" } }, figures),
       el("div", { class: "row between", style: { "margin-bottom": "12px" } }, basins, scaleKey()),
       chart,
       el("div", { class: "player" }, play, el("label", { class: "slide" }, slider), dateOut),
@@ -102,7 +102,7 @@ export default async function season(room, year) {
   }
   function label(g, s, i) {
     const [x, y] = spot(s, i);
-    g.font = `600 13px "National Park", sans-serif`; g.textBaseline = "middle"; g.textAlign = "left";
+    g.font = `600 14px "Sofia Sans", sans-serif`; g.textBaseline = "middle"; g.textAlign = "left";
     g.lineWidth = 4; g.lineJoin = "round"; g.strokeStyle = ink("water"); g.fillStyle = ink("ink");
     const t = s.name || "Unnamed"; g.strokeText(t, x + 13, y - 11); g.fillText(t, x + 13, y - 11);
   }

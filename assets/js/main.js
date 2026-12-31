@@ -1,4 +1,5 @@
 import { state, setUnit, leavePage, useScale, el, tip } from "./state.js";
+import * as land from "./fjord/land.js";
 
 const view = document.getElementById("view");
 const ROUTES = [
@@ -27,6 +28,9 @@ const HOME = { season: "hurricanes", storm: "hurricanes", "tornado-year": "torna
 const NAMES = { hurricanes: "Hurricanes", tornadoes: "Tornadoes", "storm-winds": "Thunderstorm winds", floods: "Floods", "world-floods": "Floods", "winter-storms": "Winter storms", wildfires: "Wildfires", earthquakes: "Earthquakes", tsunamis: "Tsunamis", eruptions: "Volcanic eruptions" };
 const ONE = { wind: "storm-winds", flood: "floods", world: "world-floods", snow: "winter-storms", fire: "wildfires", quake: "earthquakes", tsunami: "tsunamis", eruption: "eruptions" };
 
+/** The view of the fjord behind the pages of each hazard. */
+const VIEW = { hurricanes: "hurricanes", tornadoes: "tornadoes", "storm-winds": "winds", floods: "floods", "world-floods": "floods", "winter-storms": "winter", wildfires: "fires", earthquakes: "quakes", tsunamis: "tsunamis", eruptions: "eruptions", site: "hurricanes", sources: "tsunamis" };
+
 let visit = 0;
 async function go() {
   const name = location.hash.slice(1), mine = ++visit;
@@ -38,6 +42,7 @@ async function go() {
   for (const a of document.querySelectorAll(".mast nav a")) {
     a.hash.slice(1) === home ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   }
+  if (page !== "hazards") land.show(VIEW[home] ?? "hurricanes");
   try {
     const module = await import(`./pages/${page}.js`);
     if (mine !== visit) return;
@@ -59,5 +64,6 @@ const boxes = [...document.querySelectorAll("#units input")], mark = () => boxes
 for (const box of boxes) box.addEventListener("change", () => setUnit(box.value));
 mark(); addEventListener("unit", mark);
 document.getElementById("skip").addEventListener("click", () => view.focus());
+const dusk = document.getElementById("dusk"), say = () => { dusk.textContent = land.isNight() ? "Daylight" : "Night storm"; }; dusk.addEventListener("click", () => { land.setNight(!land.isNight()); say(); }); say();
 addEventListener("hashchange", go);
-go();
+go().then(land.start, land.start);

@@ -5,7 +5,7 @@ import { el, fit, ink, keepDrawn } from "./state.js";
 /** Slanted lines over years nobody has published, with a few words, one below the other where it is narrow. */
 export function hatched(g, x, y, w, h, words) {
   g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.strokeStyle = ink("ink", 0.17); g.lineWidth = 1; g.beginPath(); for (let k = -h; k < w; k += 7) { g.moveTo(x + k, y + h); g.lineTo(x + k + h, y); } g.stroke(); g.restore();
-  g.font = `500 12.5px "National Park", sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 5; g.lineJoin = "round"; g.strokeStyle = ink("water"); g.fillStyle = ink("muted");
+  g.font = `500 13.5px "Sofia Sans", sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 5; g.lineJoin = "round"; g.strokeStyle = ink("water"); g.fillStyle = ink("muted");
   const lines = g.measureText(words).width < w - 8 ? [words] : words.split(" "); lines.forEach((t, k) => { const at = y + h / 2 + (k - (lines.length - 1) / 2) * 15; g.strokeText(t, x + w / 2, at); g.fillText(t, x + w / 2, at); });
 }
 
@@ -24,7 +24,7 @@ export function yearPicker({ years, start, label, height, top, column, said, hre
     const [g, W, H] = fit(canvas), { l, slot } = geometry(), base = H - 24;
     const unit = Math.min(unitMax, (base - 16) / Math.max(1, top())), w = Math.max(1, slot - (slot > 4 ? 1.4 : 0.5));
     g.clearRect(0, 0, W, H);
-    g.font = `500 12.5px "National Park", sans-serif`; g.fillStyle = ink("ink"); g.textAlign = "right"; g.textBaseline = "middle";
+    g.font = `500 13.5px "Sofia Sans", sans-serif`; g.fillStyle = ink("ink"); g.textAlign = "right"; g.textBaseline = "middle";
     const every = [1, 2, 5, 10, 25, 50, 100, 200, 500, 1000, 2000, 5000, 10000].find(s => s * unit > 34) ?? 20000;
     g.strokeStyle = ink("ink", 0.16);
     for (let v = every; v * unit < base - 6; v += every) { const y = Math.round(base - v * unit) + 0.5; g.beginPath(); g.moveTo(l, y); g.lineTo(W, y); g.stroke(); g.fillText(v.toLocaleString("en-US"), l - 7, y); }
@@ -36,9 +36,9 @@ export function yearPicker({ years, start, label, height, top, column, said, hre
     const each = [10, 20, 50].find(s => s * slot > 44) ?? 50;
     years.forEach((y, i) => { if (y % each === 0) { const x = l + (i + 0.5) * slot; g.fillRect(x - 0.6, base, 1.2, 5); if (Math.abs(y - year) * slot > 48) g.fillText(y, x, base + 15); } });
     const x = l + (year - first + 0.5) * slot, up = base - tall - 7;
-    g.fillStyle = g.strokeStyle = ink("magenta"); g.lineWidth = 1.5;
+    g.fillStyle = g.strokeStyle = ink("aurora"); g.lineWidth = 1.5;
     g.strokeRect(x - slot / 2 - 2.5, up, slot + 4.5, base - up + 2);
-    g.font = `700 13.5px "National Park", sans-serif`; g.fillText(year, Math.min(W - 16, Math.max(l + 14, x)), base + 15);
+    g.font = `700 14.5px "Sofia Sans", sans-serif`; g.fillText(year, Math.min(W - 16, Math.max(l + 14, x)), base + 15);
   };
   const show = () => { box.setAttribute("aria-valuenow", year); box.setAttribute("aria-valuetext", said(year)); draw(); };
   const clamp = y => Math.min(last, Math.max(first, y));

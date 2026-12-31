@@ -80,7 +80,7 @@ export function tornadoTip(e, T, i, title) {
 }
 
 /** Small filled label with the rating. */
-export const badge = (T, i) => { const r = T.r[i]; return el("span", { class: "pill", style: { background: `var(--${efToken(r)})`, color: r < 0 || r === 1 || r === 2 ? "#15181b" : r === 5 ? "light-dark(#fff, #15181b)" : "#fff" } }, r < 0 ? "?" : rated(T, i)); };
+export const badge = (T, i) => { const r = T.r[i]; return el("span", { class: "pill", style: { background: `var(--${efToken(r)})`, color: r < 1 ? "#fff" : "#0b1b18" } }, r < 0 ? "?" : rated(T, i)); };
 
 /** 1 for each tornado that touched down between sunset and sunrise, where the time is known. Low-precision solar position, good to a minute or two. */
 export function darkness(T) {

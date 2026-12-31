@@ -140,7 +140,7 @@ export class Stage3D extends Painter {
     });
   }
   /** What each kind of ground gives to the air. */
-  soils(C) { const { night, paper, brown, wood, td, ink: I } = C, page = rgb("water"); return { water: night ? blend(td, I, .5) : blend(td, page, .55), farm: blend(blend(brown, rgb("c2"), .2), night ? I : paper, .24), town: blend(blend(brown, td, .45), night ? I : page, .16), forest: blend(wood, night ? I : brown, .4) }; }
+  soils(C) { const { night, paper, brown, wood, td, ink: I } = C, page = rgb("water"); return { water: night ? blend(td, I, .5) : blend(td, page, .55), farm: blend(blend(brown, [.72, .46, .26], .3), night ? I : paper, .24), town: blend(blend(brown, td, .45), night ? I : page, .16), forest: blend(wood, night ? I : brown, .4) }; }
   /** Upload the solved flow and draw one picture. */
   draw(o, dt, w, h) {
     if (this.lost) return; const { gl, P } = this, { nr, nz, g, u, w: up, rc, top, cold } = o.air, p = cold ?? o.air.p, U = nr + 1, start = performance.now(); this.fit(w, h); this.F ??= new Uint16Array(nr * nz * 4); this.Dv ??= new Uint16Array(nr * nz); const far = cold ? 0 : p[Math.floor(nz * .62) * nr + nr - 1];

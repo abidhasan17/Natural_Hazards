@@ -88,11 +88,11 @@ export class Painter {
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fHaze); gl.viewport(0, 0, this.w2, this.h2); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.bindVertexArray(this.vQuad); if (mist) { this.use(mist, { ...vals, deep: this.tDeep, N: this.tN, grain: this.grain = ((this.grain ?? 0) + .618034) % 1 }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.canvas.width, this.canvas.height); gl.clear(gl.COLOR_BUFFER_BIT); this.use(this.pLast, { scene: this.tScene, haze: this.tHaze }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
-  /** Colors of the page, by day and by night. */
+  /** Colors of the models: meadow, forest, rock and water like in the fjord behind the page; ratings as in the charts. */
   colors() {
-    const T = rgb, paper = T("water"), night = paper[0] < .4, I = T("ink"), dark = night ? T("water") : I, water = T("ts"), brown = T("land-edge"), wood = blend(blend(brown, water, night ? .5 : .42), dark, night ? .25 : .08), td = T("td");
-    return { night: night ? 1 : 0, paper: night ? blend(T("land"), I, .22) : paper, land: night ? blend(T("land"), brown, .3) : T("land"), brown, wood, sea: blend(T("shoal"), water, night ? .35 : .42), foam: night ? blend(I, water, .2) : paper, road: night ? blend(paper, td, .55) : blend(paper, td, .5), dark, scale: ["ts", "c1", "c2", "c3", "c4", "c5"].flatMap(T), calm_: T("muted"), roofs: [T("c3"), td, brown, T("c2")].flatMap(c => blend(blend(c, brown, .4), dark, night ? .3 : .12)),
-      lit: night ? blend(td, I, .55) : blend(td, paper, .74), shut: night ? blend(td, paper, .5) : blend(td, I, .52), td, ink: I };
+    const h = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255), T = rgb, brown = h("#8c7c5c"), dark = h("#0c1d18"), td = h("#7d8a88");
+    return { night: 1, paper: h("#6f8468"), land: h("#5d7848"), brown, wood: h("#2f5233"), sea: h("#1d5661"), foam: h("#dcebe4"), road: h("#8f948b"), dark, scale: ["ts", "c1", "c2", "c3", "c4", "c5"].flatMap(T), calm_: T("muted"),
+      roofs: ["#9c4a35", "#67767a", "#7d6c4e", "#b38a4e"].flatMap(h), lit: h("#dfe7e1"), shut: h("#54656a"), td, ink: T("ink"), mark: T("flag") };
   }
 }
 /** Light from the upper left, for everything. */

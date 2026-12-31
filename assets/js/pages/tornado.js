@@ -56,7 +56,7 @@ export default async function tornado(room, id, land = "us") {
       layers.over(g, m, [[x - 16, y - 16, x + 16, y + 16], ...pts.slice(1).flatMap((q, k) => { const p = pts[k], n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 12); return Array.from({ length: n + 1 }, (_, j) => { const u = p[0] + (q[0] - p[0]) * j / n, v = p[1] + (q[1] - p[1]) * j / n; return [u - 5, v - 5, u + 5, v + 5]; }); })]);
       g.lineCap = g.lineJoin = "round"; for (const [c, w] of [[ink("water", 0.9), 4.4], [ink("ink"), 1.7]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); pts.forEach((p, k) => k ? g.lineTo(...p) : g.moveTo(...p)); g.lineTo(pts.at(-1)[0] + 0.01, pts.at(-1)[1]); g.stroke(); }
       if (show.points && points.length) drawPoints(g, m, points, dot);
-      if (site) { const sx = m.x(site.lon), sy = m.y(site.lat); for (const [c, w] of [[ink("water", 0.9), 5], [ink("magenta"), 2]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(sx - 11, sy); g.lineTo(sx + 11, sy); g.moveTo(sx, sy - 11); g.lineTo(sx, sy + 11); g.stroke(); } g.beginPath(); g.arc(sx, sy, 5.5, 0, 7); g.stroke(); }
+      if (site) { const sx = m.x(site.lon), sy = m.y(site.lat); for (const [c, w] of [[ink("water", 0.9), 5], [ink("aurora"), 2]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(sx - 11, sy); g.lineTo(sx + 11, sy); g.moveTo(sx, sy - 11); g.lineTo(sx, sy + 11); g.stroke(); } g.beginPath(); g.arc(sx, sy, 5.5, 0, 7); g.stroke(); }
       cyclone(g, x, y, 8, { fill: efInk(now.leg.r), paper: ink("water"), turn: spin });
     },
     hover(a, o, e, p) { const q = p && show.points ? pointAt(map, points, p) : null; if (q !== dot) { dot = q; map.paint(); } q ? pointTip(e, q) : tip(null); },
@@ -84,10 +84,10 @@ export default async function tornado(room, id, land = "us") {
   const play = el("button", { class: "burgee", type: "button", onclick: () => { playing = !playing; if (playing && clock >= pass.minutes) clock = 0; play.textContent = playing ? "Pause" : "Play"; } }, "Play"), halt = () => { playing = false; play.textContent = "Play"; };
   function drawTrace() {
     const [g, W, H] = fit(trace), l = 60, b = H - 20, topV = Math.max(210, ...pass.legs.map(q => rules.gust ?? q.gust)) * 1.08, X = s => l + s / Math.max(pass.km, 1e-6) * (W - l - 8), Y = v => b - v / topV * (b - 6);
-    g.clearRect(0, 0, W, H); g.font = `500 12px "National Park", sans-serif`; g.textBaseline = "middle"; g.textAlign = "right"; g.lineWidth = 1;
+    g.clearRect(0, 0, W, H); g.font = `500 13px "Sofia Sans", sans-serif`; g.textBaseline = "middle"; g.textAlign = "right"; g.lineWidth = 1;
     for (const v of [EF_LIMITS[0], EF_LIMITS[3], EF_LIMITS[5]]) { g.strokeStyle = ink("ink", 0.16); g.beginPath(); g.moveTo(l, Math.round(Y(v)) + 0.5); g.lineTo(W - 8, Math.round(Y(v)) + 0.5); g.stroke(); g.fillStyle = ink("ink"); g.fillText(windMph(v, true), l - 7, Y(v)); }
     for (const q of pass.legs) { const v = rules.gust ?? q.gust; g.fillStyle = efInk(ratingOf(v * MPH)); g.fillRect(X(q.s0), Y(v), Math.max(1.5, X(q.s1) - X(q.s0) - 1), b - Y(v)); if (q.name && X(q.s1) - X(q.s0) > g.measureText(q.name).width + 8) { g.textAlign = "center"; g.fillStyle = ink("ink"); g.fillText(q.name.replace(/ (County|Parish)$/, ""), (X(q.s0) + X(q.s1)) / 2, b + 11); g.textAlign = "right"; } }
-    g.strokeStyle = ink("ink"); g.lineWidth = 1.5; g.beginPath(); g.moveTo(l, b + 0.5); g.lineTo(W - 8, b + 0.5); g.stroke(); const x = X(pass.sAt(clock)); g.strokeStyle = ink("magenta"); g.lineWidth = 2; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, b); g.stroke();
+    g.strokeStyle = ink("ink"); g.lineWidth = 1.5; g.beginPath(); g.moveTo(l, b + 0.5); g.lineTo(W - 8, b + 0.5); g.stroke(); const x = X(pass.sAt(clock)); g.strokeStyle = ink("aurora"); g.lineWidth = 2; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, b); g.stroke();
   }
   const grab = e => { const c = trace.getBoundingClientRect(); setClock((e.clientX - c.left - 60) / (c.width - 68) * pass.minutes); };
   traceBox.addEventListener("pointerdown", e => { traceBox.setPointerCapture(e.pointerId); halt(); grab(e); }); traceBox.addEventListener("pointermove", e => e.buttons && grab(e)); slider.addEventListener("input", () => { halt(); setClock(+slider.value); });
@@ -137,9 +137,10 @@ export default async function tornado(room, id, land = "us") {
   }
   const radar = T.sharp[i] ? radarSection({ passage: pass, start: T.t[i], sites: radars.sites, title }) : null;             // without a time there is nothing to look for
   room.append(
-    el("section", { class: "band" }, el("p", { class: "crumb" }, el("a", { href: "#" + many }, "All years"), " / ", el("a", { href: `#${many}-${year}` }, `Tornadoes of ${year}${ca ? ", Canada" : ""}`), " / ", el("a", { href: "#" + sameDay }, "The whole day")),
+    el("header", { class: "lead" }, el("p", { class: "crumb" }, el("a", { href: "#" + many }, "All years"), " / ", el("a", { href: `#${many}-${year}` }, `Tornadoes of ${year}${ca ? ", Canada" : ""}`), " / ", el("a", { href: "#" + sameDay }, "The whole day")),
       el("div", { class: "row", style: { "align-items": "center", gap: "14px" } }, el("h1", { "data-year": year }, title), el("span", { class: "big" }, badge(T, i))),
-      el("p", { style: { margin: "6px 0 18px", "font-size": "1.12rem" } }, ca ? canada.when(T, i, rec) : `${when}, ${local} (${utc}). ${states.length > 1 ? "Crossed " + states.slice(0, -1).join(", ") + " and " + states.at(-1) + "." : ""}`), figures, ca ? canada.remarks(T, i, pass, rec) : remarks(T, i, pass, year, rec),
+      el("p", { class: "when" }, ca ? canada.when(T, i, rec) : `${when}, ${local} (${utc}). ${states.length > 1 ? "Crossed " + states.slice(0, -1).join(", ") + " and " + states.at(-1) + "." : ""}`)),
+    el("section", { class: "band" }, figures, ca ? canada.remarks(T, i, pass, rec) : remarks(T, i, pass, year, rec),
       el("div", { class: "row between", style: { margin: "24px 0 12px" } }, layerRow, efKey(!ca)),
       el("div", { class: "bench" }, el("div", {}, chart, pass.km > 0.3 && [traceBox, el("div", { class: "player", style: { "margin-top": "2px" } }, play, el("label", { class: "slide" }, slider), out)]),
         el("div", { class: "panels" }, el("div", { class: "panel" }, el("h3", {}, "Close up"), close.box, el("p", { class: "note", style: { "margin-top": "6px" } }, `Wind over the ground in the model, ${PACE} times real speed. Dashed: the core. The line shows the way it moves.`)), el("div", { class: "panel" }, el("h3", {}, "At this moment"), gauges)))),

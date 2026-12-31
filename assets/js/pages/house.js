@@ -18,8 +18,9 @@ export default async function house(room) {
   const strip = el("dl", { class: "block" }), list = el("tbody"), slider = el("input", { type: "range", id: "pass-time", min: 0, max: 1, step: "any", "aria-label": "Time" });
   const play = el("button", { class: "burgee", type: "button", onclick: () => { s.playing ? s.pause() : s.play(); label(); } }, "Play"), label = () => { play.textContent = s.playing ? "Pause" : "Play"; };
   room.append(
-    el("section", { class: "band", style: { "padding-bottom": "26px" } }, el("p", { class: "crumb" }, el("a", { href: "#tornadoes" }, "Tornadoes")), el("h1", {}, "A tornado passes a house"),
-      el("p", { class: "prose", style: { margin: "10px 0 18px" } }, given?.made ? "This is the tornado you made, drawn at true scale with the simpler wind model of the tornado pages. " : given ? `This is the model tornado of ${given.title}, at the spot you picked, drawn at true scale. ` : "The wind model of the tornado pages, drawn from the ground at true scale. ", "Each part of the house fails at a wind drawn from the ranges of the Enhanced Fujita scale. Drag the picture to look around."), stage));
+    el("header", { class: "lead" }, el("p", { class: "crumb" }, el("a", { href: "#tornadoes" }, "Tornadoes")), el("h1", {}, "A tornado passes a house"),
+      el("p", { class: "prose" }, given?.made ? "This is the tornado you made, drawn at true scale with the simpler wind model of the tornado pages. " : given ? `This is the model tornado of ${given.title}, at the spot you picked, drawn at true scale. ` : "The wind model of the tornado pages, drawn from the ground at true scale. ", "Each part of the house fails at a wind drawn from the ranges of the Enhanced Fujita scale. Drag the picture to look around.")),
+    el("section", { class: "band" }, stage));
   const s = new Passing(stage, Object.fromEntries(Object.entries(given ?? {}).filter(([k, v]) => v != null && k !== "title" && k !== "made")), { onframe: () => { slider.value = s.t; if (++frames % 6 === 0) chart(); if (s.house.worst > told + 1) table(); }, onend: () => { label(); chart(); table(); } }); let frames = 0, told = -9;
   stage.runTo = t => s.runTo(t);
 

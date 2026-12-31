@@ -212,7 +212,7 @@ export class ChartMap {
       g.strokeStyle = this.photo ? "rgba(255,255,255,0.8)" : ink("ink"); g.lineWidth = this.photo ? 1 : Math.min(1, 0.45 + this.k / 40); g.stroke(land); if (!this.photo) { g.strokeStyle = ink("ink", Math.min(0.85, 0.35 + this.k / 120)); g.lineWidth *= 0.8; } g.stroke(lakes);
     }
     g.restore();
-    this.neatline(g, W, H, m);
+    this.frame(g, W, H, m);
     this.paint();
   }
   graticule(g, W, H, m) {
@@ -226,22 +226,14 @@ export class ChartMap {
     g.stroke();
     this.span = { w, e, s, n };
   }
-  neatline(g, W, H, m) {
-    const { w, e, s, n } = this.span, step = this.step, half = step / 2, B = 6;
-    const dark = ink("ink"), pale = ink("water"), r = W - m.r, b = H - m.b;
-    g.font = `500 12px "National Park", sans-serif`; g.textBaseline = "middle";
-    const bar = (i, x0, y0, dx, dy) => { g.fillStyle = i % 2 ? pale : dark; g.fillRect(x0, y0, dx, dy); };
-    for (let i = Math.floor(w / half); i * half < e; i++) {
-      const x0 = Math.max(m.l, this.xAt(i * half, 0)), x1 = Math.min(r, this.xAt((i + 1) * half, 0));
-      if (x1 > x0) { bar(Math.abs(i), x0, m.t, x1 - x0, B); bar(Math.abs(i), x0, b - B, x1 - x0, B); }
-    }
-    for (let i = Math.floor(s / half); i * half < n; i++) {
-      const y1 = Math.min(b, this.y(i * half)), y0 = Math.max(m.t, this.y((i + 1) * half));
-      if (y1 > y0) { bar(Math.abs(i), m.l, y0, B, y1 - y0); bar(Math.abs(i), r - B, y0, B, y1 - y0); }
-    }
-    g.strokeStyle = dark; g.lineWidth = 1.2;
-    g.strokeRect(m.l, m.t, r - m.l, b - m.t); g.strokeRect(m.l + B, m.t + B, r - m.l - 2 * B, b - m.t - 2 * B);
-    g.fillStyle = dark; g.textAlign = "center";
+  /** A thin frame with ticks at the round degrees, longer ones where the degrees are written. */
+  frame(g, W, H, m) {
+    const { w, e, s, n } = this.span, step = this.step, half = step / 2, ink1 = ink("ink"), r = W - m.r, b = H - m.b;
+    g.font = `500 13px "Sofia Sans", sans-serif`; g.textBaseline = "middle"; g.strokeStyle = ink("ink", 0.8); g.lineWidth = 1.4; g.beginPath();
+    for (let i = Math.ceil(w / half); i * half <= e; i++) { const x = this.xAt(i * half, 0), k = i % 2 ? 4 : 8; if (x > m.l + 1 && x < r - 1) { g.moveTo(x, m.t); g.lineTo(x, m.t + k); g.moveTo(x, b); g.lineTo(x, b - k); } }
+    for (let i = Math.ceil(s / half); i * half <= n; i++) { const y = this.y(i * half), k = i % 2 ? 4 : 8; if (y > m.t + 1 && y < b - 1) { g.moveTo(m.l, y); g.lineTo(m.l + k, y); g.moveTo(r, y); g.lineTo(r - k, y); } }
+    g.stroke(); g.strokeStyle = ink("ink", 0.45); g.lineWidth = 1; g.strokeRect(m.l + 0.5, m.t + 0.5, r - m.l - 1, b - m.t - 1);
+    g.fillStyle = ink1; g.textAlign = "center";
     for (let v = Math.ceil(w / step) * step; v <= e; v += step) {
       const x = this.xAt(v, 0); if (x < m.l + 16 || x > r - 16) continue;
       g.fillText(degree(((v + 540) % 360 + 360) % 360 - 180, "E", "W"), x, b + 14);
@@ -258,7 +250,7 @@ export class ChartMap {
     g.fillStyle = ink("water", 0.82); g.fillRect(x - 8, y - 20, w + 16, 32);
     g.fillStyle = ink("ink"); for (let i = 0; i < 4; i++) { g.fillStyle = ink(i % 2 ? "water" : "ink"); g.fillRect(x + i * w / 4, y, w / 4, 5); }
     g.strokeStyle = g.fillStyle = ink("ink"); g.lineWidth = 1; g.strokeRect(x, y, w, 5);
-    g.font = `600 12px "National Park", sans-serif`; g.textBaseline = "alphabetic"; g.textAlign = "center"; g.fillText(`${+v.toPrecision(2)} ${unit}`, x + w / 2, y - 5);
+    g.font = `600 13px "Sofia Sans", sans-serif`; g.textBaseline = "alphabetic"; g.textAlign = "center"; g.fillText(`${+v.toPrecision(2)} ${unit}`, x + w / 2, y - 5);
   }
   /** Redraw only what sits on top of the chart. */
   paint() {

@@ -77,7 +77,7 @@ export function drawPoints(g, map, points, lit) {
     for (const p of points) if (p.lon > s.w && p.lon < s.e && p.lat > s.s && p.lat < s.n) { q.beginPath(); q.arc(map.x(p.lon), map.y(p.lat), r, 0, 7); q.fillStyle = efInk(p.r); q.fill(); q.stroke(); }
   }
   g.save(); g.resetTransform(); g.drawImage(layer.canvas, 0, 0); g.restore();
-  if (lit) { g.beginPath(); g.arc(map.x(lit.lon), map.y(lit.lat), r + 2.5, 0, 7); g.fillStyle = efInk(lit.r); g.fill(); g.lineWidth = 2; g.strokeStyle = ink("magenta"); g.stroke(); }
+  if (lit) { g.beginPath(); g.arc(map.x(lit.lon), map.y(lit.lat), r + 2.5, 0, 7); g.fillStyle = efInk(lit.r); g.fill(); g.lineWidth = 2; g.strokeStyle = ink("aurora"); g.stroke(); }
 }
 export const pointAt = (map, points, [x, y]) => { let best = 81, hit = null; for (const p of points) { const d = (map.x(p.lon) - x) ** 2 + (map.y(p.lat) - y) ** 2; if (d < best) { best = d; hit = p; } } return hit; };
 
@@ -119,12 +119,12 @@ function fill(body, points, { pass, title, place, slug, known, say, base }) {
   const plot = el("canvas", { style: { width: "100%", height: "290px", cursor: "crosshair" }, role: "img", "aria-label": `Wind at ${winds.length} damage points along the path` }); let lit = null, seat = () => [0, 0];
   const draw = () => {
     const [g, W, H] = fit(plot), l = 46, a0 = 14, b = H - 34, top = Math.max(...winds.map(p => p.mph), ...pass.legs.map(q => q.gust), 100) * 1.06, ys = ticks(speed(top * KT_PER_MPH), 5), Y = mph => b - speed(mph * KT_PER_MPH) / ys.at(-1) * (b - a0), X = s => l + s / Math.max(pass.km, 0.01) * (W - l - 14); seat = p => [X(p.s), Y(p.mph)];
-    g.clearRect(0, 0, W, H); g.font = `500 12px "National Park", sans-serif`; g.textBaseline = "middle"; g.lineWidth = 1;
+    g.clearRect(0, 0, W, H); g.font = `500 13px "Sofia Sans", sans-serif`; g.textBaseline = "middle"; g.lineWidth = 1;
     EF_LIMITS.forEach((v, r) => { const y1 = Math.max(a0, Y(EF_LIMITS[r + 1] ?? 999)), y0 = Y(v); if (y0 <= a0) return; g.fillStyle = efInk(r, 0.13); g.fillRect(l, y1, W - l - 14, y0 - y1); });
     g.textAlign = "right"; for (const v of ys) { const y = Math.round(b - v / ys.at(-1) * (b - a0)) + 0.5; g.strokeStyle = ink("ink", v ? 0.16 : 1); g.beginPath(); g.moveTo(l, y); g.lineTo(W - 14, y); g.stroke(); g.fillStyle = ink("ink"); g.fillText(v, l - 8, y); }
     g.textAlign = "center"; const miles = metric() ? pass.km : pass.km / 1.609344, xs = ticks(miles, Math.max(3, Math.floor(W / 130))); for (const v of xs) if (v <= miles * 1.001) g.fillText(v || "touchdown", Math.max(l + (v ? 0 : 20), X(v * (metric() ? 1 : 1.609344))), b + 15); g.textAlign = "right"; g.fillText(metric() ? "km along the path" : "miles along the path", W - 14, b + 28); g.textAlign = "left"; g.fillText(`Wind, ${unitName()}`, l + 4, a0 - 5);
     g.strokeStyle = ink("ink"); g.lineWidth = 2; for (const q of pass.legs) { g.beginPath(); g.moveTo(X(q.s0), Y(q.gust)); g.lineTo(X(q.s1), Y(q.gust)); g.stroke(); }
-    for (const p of winds) { const [x, y] = seat(p); g.beginPath(); g.arc(x, y, p === lit ? 7 : 4, 0, 7); g.fillStyle = efInk(p.r); g.fill(); g.lineWidth = p === lit ? 2.5 : 1; g.strokeStyle = p === lit ? ink("magenta") : ink("water"); g.stroke(); }
+    for (const p of winds) { const [x, y] = seat(p); g.beginPath(); g.arc(x, y, p === lit ? 7 : 4, 0, 7); g.fillStyle = efInk(p.r); g.fill(); g.lineWidth = p === lit ? 2.5 : 1; g.strokeStyle = p === lit ? ink("aurora") : ink("water"); g.stroke(); }
   };
   const under = e => { const c = plot.getBoundingClientRect(), x = e.clientX - c.left, y = e.clientY - c.top; let d = 200, hit = null; for (const p of winds) { const [a, b] = seat(p), q = (a - x) ** 2 + (b - y) ** 2; if (q < d) { d = q; hit = p; } } return hit; };
   plot.addEventListener("pointermove", e => { const p = under(e); if (p !== lit) { lit = p; draw(); } p ? pointTip(e, p) : tip(null); }); plot.addEventListener("pointerleave", () => { lit = null; tip(null); draw(); });

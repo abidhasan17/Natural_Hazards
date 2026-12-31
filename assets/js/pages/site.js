@@ -35,7 +35,7 @@ export default async function site(room) {
       const cap = hits.length > 260 ? hits.slice(0, 260) : hits;
       for (const h of [...cap].reverse()) line(g, h);
       if (lit) line(g, lit, 4);
-      g.beginPath(); g.ellipse(x, y, r / Math.cos(here.lat * Math.PI / 180) * map.c, r, 0, 0, 7); g.lineWidth = 4; g.strokeStyle = ink("water", 0.85); g.stroke(); g.lineWidth = 2; g.strokeStyle = ink("magenta"); g.stroke();
+      g.beginPath(); g.ellipse(x, y, r / Math.cos(here.lat * Math.PI / 180) * map.c, r, 0, 0, 7); g.lineWidth = 4; g.strokeStyle = ink("water", 0.85); g.stroke(); g.lineWidth = 2; g.strokeStyle = ink("aurora"); g.stroke();
       g.beginPath(); g.moveTo(x - 9, y); g.lineTo(x + 9, y); g.moveTo(x, y - 9); g.lineTo(x, y + 9); g.stroke();
     },
     tap(a, b) { move(a, b); },
@@ -107,7 +107,7 @@ export default async function site(room) {
     const W = rose.body.clientWidth, H = 250, cx = W / 2, cy = H / 2, R = 100, v = sectors(), top = Math.max(1, ...v); drawing.replaceChildren(); drawing.setAttribute("viewBox", `0 0 ${W} ${H}`); drawing.setAttribute("height", H);
     const at = (deg, r) => [cx + r * Math.sin(deg * Math.PI / 180), cy - r * Math.cos(deg * Math.PI / 180)];
     for (const f of [0.5, 1]) drawing.append(svg("circle", { cx, cy, r: R * f, fill: "none", class: "gr" }), text(Math.round(top * f * 10) / 10, cx + 4, cy - R * f - 3));
-    for (let i = 0; i < 36; i++) { const a = at(i * 10, R + 4), b = at(i * 10, R + (i % 9 ? 8 : 12)); drawing.append(svg("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "var(--magenta)" })); }
+    for (let i = 0; i < 36; i++) { const a = at(i * 10, R + 4), b = at(i * 10, R + (i % 9 ? 8 : 12)); drawing.append(svg("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "var(--aurora)" })); }
     ["N", "E", "S", "W"].forEach((t, i) => { const p = at(i * 90, R + 20); if (i) drawing.append(text(t, p[0], p[1] + 4, "middle")); });
     drawing.append(text("N", ...at(0, R + 15), "middle"));
     v.forEach((k, i) => { if (!k) return; const r = R * k / top, a = at(i * 22.5 - 10, r), b = at(i * 22.5 + 10, r);
@@ -119,8 +119,9 @@ export default async function site(room) {
 
   const save = el("button", { class: "burgee", type: "button", onclick: e => giveFile(`storms-near-${here.lat.toFixed(2)}_${here.lon.toFixed(2)}.csv`, [`# IBTrACS v04r01 storms within ${radius} km of ${latlon(here.lat, here.lon)}, ${since} to ${last}`, "sid,name,season,closest_utc,closest_km,peak_kt_in_reach,heading_deg", ...hits.map(h => [h.s.sid, h.s.name, h.s.season, h.when.toISOString().slice(0, 13) + "Z", h.near.toFixed(1), h.w == null ? "" : Math.round(h.w), Math.round(h.dir)].join(","))].join("\n"), e.target) }, "Save the list as CSV");
   room.append(
-    el("section", { class: "band" }, el("h1", {}, "Check a site"), siteSwitch("hurricanes"),
-      el("p", { class: "prose", style: { margin: "14px 0 18px" } }, "Click the chart or type a position to see every storm that passed nearby, how strong it was at the time and how often that happens. It opens on Lake Charles, Louisiana."),
+    el("header", { class: "lead" }, el("h1", {}, "Check a site"), siteSwitch("hurricanes"),
+      el("p", { class: "prose" }, "Click the chart or type a position to see every storm that passed nearby, how strong it was at the time and how often that happens. It opens on Lake Charles, Louisiana.")),
+    el("section", { class: "band" },
       el("div", { class: "row", style: { "margin-bottom": "18px" } }, el("label", { class: "field", for: "at-lat" }, "Latitude", latIn), el("label", { class: "field", for: "at-lon" }, "Longitude", lonIn), el("label", { class: "field", for: "since" }, "Count from", from), el("label", { class: "slide", for: "reach", style: { flex: "1 1 240px", "max-width": "360px" } }, el("span", {}, "Within ", reachOut), reach), scaleKey()),
       facts, el("div", { style: { "margin-top": "18px" } }, chart),
       el("p", { class: "note", style: { "margin-top": "10px" } }, "Rates are plain counts divided by years. With few storms they are rough, and records before 1980 miss storms in most basins. They are not design return periods; use your building code for those.")),

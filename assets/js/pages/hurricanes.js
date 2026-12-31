@@ -44,12 +44,12 @@ export default async function hurricanes(room) {
     ["all", ...Object.keys(BASIN)].map((b, i) => el("label", {}, el("input", { type: "radio", name: "basin", id: "basin-" + b, value: b, checked: !i, onchange: () => { basin = b; gather(); picker.show(); redraw(); } }), el("span", {}, b === "all" ? "World" : BASIN[b]))));
 
   const lab = labOf("hurricanes");
-  room.append(el("section", { class: "band" },
+  room.append(el("header", { class: "lead" },
     el("div", { class: "row between" },
       el("div", {}, el("h1", {}, "Hurricanes, typhoons and cyclones"),
-        el("p", { class: "prose", style: { "margin-top": "10px" } }, `Each mark is one storm, ${count(all.filter(s => s.w == null || s.w >= 34).length)} of them since ${first}, the strongest at the bottom. Pick a year to open its season.`), el("p", { style: { "margin-top": "14px" } }, lab.button)),
-      finder(all)),
-    el("div", { class: "row between", style: { "margin-top": "22px" } }, basins, scaleKey()),
+        el("p", { class: "prose" }, `Each mark is one storm, ${count(all.filter(s => s.w == null || s.w >= 34).length)} of them since ${first}, the strongest at the bottom. Pick a year to open its season.`), el("p", { style: { "margin-top": "14px" } }, lab.button)),
+      finder(all))), el("section", { class: "band" },
+    el("div", { class: "row between" }, basins, scaleKey()),
     picker.box,
     el("div", { class: "readout" }, yr, facts, open),
     el("p", { class: "note", style: { "margin-top": "12px" } }, "Gray marks are storms with a track but no wind on record. Before satellites, storms that stayed at sea were often missed, so early counts are too low; by how much is still debated (", el("a", { href: REFS.undercount.url }, "Landsea and others 2010"), ").")));
@@ -79,7 +79,7 @@ export default async function hurricanes(room) {
     const v = Array(12).fill(0); for (const s of all) if (s.basin === b && s.season >= SAT && s.season <= full && s.w >= 34) v[+s.start.slice(5, 7) - 1]++;
     return { name: BASIN[b], v: v.map(n => n / span), tip: m => [`${BASIN[b]}, ${month(m)}`, `${(v[m] / span).toFixed(1)} storms a year`, `${v[m]} from ${SAT} to ${full}`] }; });
   const drawCal = heat(cal.body, calendar, { cols: "JFMAMJJASOND".split(""), label: "Storms per year by month and basin" });
-  again.push(() => { drawCal(); cal.sub(`Mean number of storms of 34 kt or more that began in each month, ${SAT} to ${full}. Darker is more.`); cal.refresh(); });
+  again.push(() => { drawCal(); cal.sub(`Mean number of storms of 34 kt or more that began in each month, ${SAT} to ${full}. Brighter is more.`); cal.refresh(); });
 
   const top = plot("How strong they get", "", { table: () => [[`Peak wind, ${unitName()}`, "Storms", "Share at or above"], bins().map(b => [Math.round(speed(b.x)), b.n, (100 * b.above).toFixed(1) + "%"])] });
   const bins = () => { const v = modern().filter(s => s.w >= 35), out = []; for (let x = 35; x <= 185; x += 5) { const n = v.filter(s => s.w >= x && s.w < x + 5).length; out.push({ x, n, above: v.filter(s => s.w >= x).length / v.length }); } while (out.length && !out.at(-1).n) out.pop(); return out; };

@@ -35,7 +35,7 @@ export function cells(name, legend, choices, picked, change) {
 export const figure = (dt, dd, note) => dd == null ? null : el("div", {}, el("dt", {}, dt), el("dd", {}, dd), note && el("dd", {}, note));
 
 /** Text on each class color, dark or light, whichever reads better. */
-export const LIGHT_TEXT = ["#15181b", "#fff", "#15181b", "#15181b", "#fff", "#fff", "light-dark(#fff, #15181b)"];
+export const LIGHT_TEXT = ["#fff", "#fff", "#0b1b18", "#0b1b18", "#0b1b18", "#0b1b18", "#0b1b18"];
 
 /** Small satellite picture from the season's contact sheet. Blank square when there is none. */
 export function thumb(images, s, size) {
