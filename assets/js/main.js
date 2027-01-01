@@ -1,5 +1,6 @@
 import { state, setUnit, leavePage, useScale, el, tip } from "./state.js";
 import * as land from "./fjord/land.js";
+import * as device from "./device.js";
 
 const view = document.getElementById("view");
 const ROUTES = [
@@ -20,6 +21,7 @@ const ROUTES = [
   [/^site$/, "site"],
   [/^site-tornadoes$/, "site-tornadoes"],
   [/^sources$/, "sources"],
+  [/^app$/, "app"],
 ];
 
 /** Which link in the masthead a page belongs to. */
@@ -29,7 +31,7 @@ const NAMES = { hurricanes: "Hurricanes", tornadoes: "Tornadoes", "storm-winds":
 const ONE = { wind: "storm-winds", flood: "floods", world: "world-floods", snow: "winter-storms", fire: "wildfires", quake: "earthquakes", tsunami: "tsunamis", eruption: "eruptions" };
 
 /** The view of the fjord behind the pages of each hazard. */
-const VIEW = { hurricanes: "hurricanes", tornadoes: "tornadoes", "storm-winds": "winds", floods: "floods", "world-floods": "floods", "winter-storms": "winter", wildfires: "fires", earthquakes: "quakes", tsunamis: "tsunamis", eruptions: "eruptions", site: "hurricanes", sources: "tsunamis" };
+const VIEW = { hurricanes: "hurricanes", tornadoes: "tornadoes", "storm-winds": "winds", floods: "floods", "world-floods": "floods", "winter-storms": "winter", wildfires: "fires", earthquakes: "quakes", tsunamis: "tsunamis", eruptions: "eruptions", site: "hurricanes", sources: "tsunamis", app: "winds" };
 
 let visit = 0;
 async function go() {
@@ -55,7 +57,8 @@ async function go() {
   } catch (err) {
     if (mine !== visit) return;
     console.error(err);
-    view.replaceChildren(el("div", { class: "band" }, el("h1", {}, "This page did not load"),
+    if (!navigator.onLine) view.replaceChildren(el("div", { class: "band" }, el("h1", {}, "Not on this device yet"), el("p", { class: "prose" }, "There is no network, and this page was not opened here before. With a network it loads by itself. To have a whole hazard with you, keep it on the ", el("a", { href: "#app" }, "app page"), ".")));
+    else view.replaceChildren(el("div", { class: "band" }, el("h1", {}, "This page did not load"),
       el("p", { class: "prose" }, "The data file could not be read. Check your connection and reload. If it keeps happening, please open an issue on GitHub with this message: " + err.message)));
   }
 }
@@ -67,4 +70,5 @@ document.getElementById("skip").addEventListener("click", () => view.focus());
 const dusk = document.getElementById("dusk"), say = () => { dusk.textContent = land.isNight() ? "Daylight" : "Night storm"; }; dusk.addEventListener("click", () => { land.setNight(!land.isNight()); say(); }); say();
 const hold = document.getElementById("hold"), tell = () => { hold.textContent = land.isStill() ? "Let it move" : "Hold it still"; hold.hidden = matchMedia("(prefers-reduced-motion: reduce)").matches; }; hold.addEventListener("click", () => land.setStill(!land.isStill())); addEventListener("fjord-still", tell); tell();
 addEventListener("hashchange", go);
-go().then(land.start, land.start);
+const back = document.getElementById("back"); back.hidden = !device.asApp; back.addEventListener("click", () => history.back());                // the window of the app has no button for it
+go().then(land.start, land.start).then(device.start, device.start);

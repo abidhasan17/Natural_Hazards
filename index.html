@@ -14,6 +14,11 @@
 <meta name="theme-color" content="#0b1b18">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/app/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Hazards">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preload" href="assets/fonts/Sofia-Sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Sofia-Sans-Extra-Condensed.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
@@ -23,6 +28,7 @@
 <button class="skip" id="skip" type="button">Skip to content</button>
 <header class="mast">
   <a class="mark" href="#hazards">Natural Hazards Record</a>
+  <button type="button" id="back" hidden>Back</button>
   <nav aria-label="Main">
     <a href="#hazards">Hazards</a>
     <a id="nav-hazard" hidden></a>
@@ -43,6 +49,7 @@
   <p>For research and teaching. This is a historical record, not a warning service. For a storm that is active now, go to the <a href="https://www.nhc.noaa.gov/">U.S. National Hurricane Center</a>, the <a href="https://www.weather.gov/">National Weather Service</a> or the weather service of your country.</p>
   <p>Every dataset, its license and how to cite it are on the <a href="#sources">sources page</a>. Code and data tables are on <a href="https://github.com/abidhasan17/Natural_Hazards">GitHub</a>; corrections are welcome there.</p>
   <p>The landscape is the Geirangerfjord in Norway, rendered from open data. <button type="button" id="hold">Hold it still</button></p>
+  <p>Also on your phone or computer as an app that works without a network: <a href="#app">how to install it</a>.</p>
 </footer>
 <script type="module" src="assets/js/main.js"></script>
 </body>

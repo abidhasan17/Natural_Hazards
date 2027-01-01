@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "Natural Hazards Record",
+  "short_name": "Hazards",
+  "description": "Hurricanes, tornadoes, floods, earthquakes and five more hazards: every event on record with its map, pictures and losses. Works without a network.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1b18",
+  "theme_color": "#0b1b18",
+  "categories": ["weather", "education", "science"],
+  "icons": [
+    { "src": "assets/img/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Hurricanes", "url": "./#hurricanes" },
+    { "name": "Tornadoes", "url": "./#tornadoes" },
+    { "name": "Thunderstorm winds", "url": "./#storm-winds" },
+    { "name": "Check a site", "url": "./#site" }
+  ]
+}

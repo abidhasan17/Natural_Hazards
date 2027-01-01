@@ -89,10 +89,11 @@ button, input, select { font: inherit; color: inherit; }
 .front .mast { position: fixed; }
 .mark { font: 900 1.9rem/1 var(--loud); color: var(--ink); text-decoration: none; margin-right: auto; padding: 8px 0; }
 .mast nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
-.mast nav a, #dusk { color: var(--ink); text-decoration: underline transparent 3px; text-underline-offset: 7px; padding: 10px 0; }
+.mast nav a, #dusk, #back { color: var(--ink); text-decoration: underline transparent 3px; text-underline-offset: 7px; padding: 10px 0; }
 .mast nav a:hover, .mast nav a[aria-current] { text-decoration-color: currentColor; }
-#dusk { background: none; border: 0; cursor: pointer; text-decoration: underline 1px; }
-#dusk:hover { text-decoration-thickness: 3px; }
+#dusk, #back { background: none; border: 0; cursor: pointer; text-decoration: underline 1px; }
+#dusk:hover, #back:hover { text-decoration-thickness: 3px; }
+#back { color: var(--aurora); }
 .units { border: 0; display: flex; gap: 0 2px; }
 .units label { position: relative; cursor: pointer; }
 .units input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
@@ -193,6 +194,17 @@ table { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
 th { text-align: left; font-weight: 600; font-size: 0.9rem; color: var(--muted); vertical-align: bottom; padding: 6px 12px 6px 0; }
 td { padding: 8px 12px 8px 0; border-top: 1px solid rgb(232 242 223 / 0.17); vertical-align: top; }
 th.r, td.r { text-align: right; }
+.packs td { vertical-align: middle; }
+.packs th:last-child, .packs td:last-child { padding-left: 24px; width: 34%; }
+.packs .player { margin: 0; }
+@media (max-width: 640px) {
+  .packs thead { display: none; }
+  .packs tr { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; padding: 12px 0; border-top: 1px solid rgb(232 242 223 / 0.17); }
+  .packs td, .packs td:last-child { border: 0; padding: 0; width: auto; }
+  .packs td:first-child { flex: 1 1 100%; }
+  .packs td[data-l]::before { content: attr(data-l) " "; color: var(--muted); }
+  .packs td:last-child { margin-left: auto; }
+}
 .scroll { overflow-x: auto; }
 details > summary { cursor: pointer; color: var(--aurora); font-weight: 600; padding: 8px 0; width: fit-content; }
 details > summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
@@ -370,7 +382,7 @@ details > summary:hover { text-decoration: underline; text-underline-offset: 0.2
   .mast { gap: 0 16px; padding-top: 8px; justify-content: flex-start; }
   .mark { width: 100%; padding: 6px 0 0; font-size: 1.7rem; }
   .mast nav { gap: 0 16px; }
-  .mast nav a, #dusk, .units span { padding-block: 8px; }
+  .mast nav a, #dusk, #back, .units span { padding-block: 8px; }
   .units { margin-left: auto; }
   .lead { padding-top: 190px; }
   .index { display: none; }
@@ -388,7 +400,7 @@ details > summary:hover { text-decoration: underline; text-underline-offset: 0.2
 /* A phone held sideways: only the word and the way in. */
 @media (max-height: 540px) { .index, .say p { display: none; } .say { padding-bottom: 14px; } .lead { padding-top: 120px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-@media print { .mast nav, .units, .zoom, .player, .actions, .foot, #land, #dusk { display: none; } :root { --plate: #0b1b18; } }
+@media print { .mast nav, .units, .zoom, .player, .actions, .foot, #land, #dusk, #back { display: none; } :root { --plate: #0b1b18; } }
 
 .foot { display: grid; gap: 8px 48px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); margin-top: 60px; padding: 30px var(--gutter) 44px; font-size: 0.97rem; line-height: 1.5; background: rgb(6 17 14 / 0.86); }
 .front .foot { margin-top: 0; }

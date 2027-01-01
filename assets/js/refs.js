@@ -11,7 +11,7 @@ export const REFS = {
   undercount: { text: "Landsea, C. W., G. A. Vecchi, L. Bengtsson and T. R. Knutson, 2010: Impact of duration thresholds on Atlantic tropical cyclone counts. Journal of Climate, 23, 2508–2519.", url: doi("10.1175/2009JCLI3034.1") },
   gridsat: { text: "Knapp, K. R., and NOAA CDR Program, 2014: NOAA Climate Data Record (CDR) of Gridded Satellite Data from ISCCP B1 (GridSat-B1) Infrared Channel Brightness Temperature, Version 2. NOAA National Centers for Environmental Information.", url: doi("10.7289/V59P2ZKR") },
   gridsatPaper: { text: "Knapp, K. R., and Coauthors, 2011: Globally gridded satellite observations for climate studies. Bulletin of the American Meteorological Society, 92, 893–907.", url: doi("10.1175/2011BAMS3039.1") },
-  gibs: { text: "Daily true-color imagery: we acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).", url: "https://www.earthdata.nasa.gov/gibs" },
+  gibs: { text: "Daily true-color imagery: we acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).", url: "https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api" },
   eri: { text: "NOAA Emergency Response Imagery. National Geodetic Survey, Remote Sensing Division. Registry of Open Data on AWS.", url: "https://registry.opendata.aws/noaa-eri/" },
   ncei: { text: "NOAA National Centers for Environmental Information, 2025: U.S. Billion-Dollar Weather and Climate Disasters.", url: doi("10.25921/stkw-7w73") },
   dfo: { text: "DFO - Flood Observatory, 2026: Global Flood Records, version 0.9.0, January 1985 to December 2023 [data set]. University of Colorado.", url: doi("10.5281/zenodo.19288170") },
@@ -95,7 +95,7 @@ export const REFS = {
   archive: { text: "Maas, M., T. Supinie, A. Berrington, S. Emmerson, A. Aidala and M. Gavan, 2024: The Tornado Archive: Compiling and visualizing a worldwide, digitized tornado database. Bulletin of the American Meteorological Society, 105 (7), E1137–E1152.", url: doi("10.1175/BAMS-D-23-0123.1") },
   wmoDeaths: { text: "World Meteorological Organization, 2017: WMO determines highest death tolls from tropical cyclones, tornadoes, lightning and hailstorms.", url: "https://www.preventionweb.net/news/wmo-determines-highest-death-tolls-tropical-cyclones-tornadoes-lightning-and-hailstorms" },
   geonames: { text: "GeoNames geographical database, places of 1,000 people or more. Creative Commons Attribution 4.0.", url: "https://www.geonames.org/" },
-  hls: { text: "Harmonized Landsat and Sentinel-2 surface reflectance, 30 m, served by NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).", url: "https://www.earthdata.nasa.gov/gibs" },
+  hls: { text: "Harmonized Landsat and Sentinel-2 surface reflectance, 30 m, served by NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).", url: "https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api" },
   sentinel: { text: "Contains modified Copernicus Sentinel data. Sentinel-2 Level-2A, read from the Registry of Open Data on AWS.", url: "https://registry.opendata.aws/sentinel-2-l2a-cogs/" },
 };
 export const cite = r => [r.text + " ", el("a", { href: r.url }, r.url.replace("https://doi.org/", "doi:"))];

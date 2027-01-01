@@ -69,6 +69,12 @@ Each has a chart to pick a year from, a map you can play through the years, a pa
 
 **Check a site** lists every hurricane or tornado that came near a place, and how often that happens.
 
+## As an app
+
+The site [installs on phones and computers](https://abidhasan17.github.io/Natural_Hazards/#app) like any other app. It gets its own icon and window and opens without a network: the pages you saw last, and every hazard you choose to keep, from 0.3 MB for the tornadoes of Canada to 16 MB for those of the United States. What agencies serve live (NASA's daily pictures, radar, damage points, shaking) still needs a network.
+
+An app made of this record has to stay free and without ads: the Canadian tornadoes since 2017 are licensed for non-commercial use only.
+
 ## The fjord behind the pages
 
 Every page stands in front of the Geirangerfjord in Norway. Each hazard has its own view, weather and light: morning over the bend for hurricanes, snow for winter storms, a low evening sun for wildfires. The pointer is a cloud, and *Night storm* at the top turns day into a night with rain and lightning.
@@ -167,8 +173,17 @@ To refresh one of them, delete its files in `raw/` (`stormevents/`, `spc_wind.zi
 
 To refresh the tracks, delete `raw/ibtracs.ALL.v04r01.csv` and run `tracks.py` again. To refresh the tornadoes, delete `raw/spc_tornadoes.csv` and `raw/dat_lines.json` and run the first four tornado scripts again. Once a year the Storm Prediction Center adds a year to its file name; change it at the top of `tornadoes.py`. For Canada delete `raw/canada/ntp-*.json` and run `canada_tornadoes.py`.
 
+After any change, of code or data:
+
+```bash
+python pipeline/app.py                  # tells installed apps that there is something new
+```
+
+It writes the list of files and a version number into `sw.js`, and the sizes into `data/offline.json`. Without it the site still shows the newest state, but an installed app without a network keeps the one before.
+
 | Folder | What it holds |
 |---|---|
+| `sw.js`, `manifest.webmanifest` | the app: what works without a network, its name and icons |
 | `assets/js` | the website; `vortex.js` and `twister.js` are the two wind models on their own |
 | `assets/js/fjord` | the fjord and the cloud: `living.js` puts the layers together, `land.js` flies between the views, `cloud.js` is the pointer, `weather.js` rain and lightning |
 | `assets/fjord` | the pictures of the fjord, in layers; `small` is half the size, `tall` the upright part for phones |
