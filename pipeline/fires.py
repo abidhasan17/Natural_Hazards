@@ -9,14 +9,17 @@ Wildfires of 1,000 acres or more in the United States: outlines, dates, causes, 
   2. The interagency list of incidents, from 2014: day of discovery, cause, cost of fighting the fire.
   3. The national situation reports, 2004 to 2025: the first day a fire was reported, for fires without 2.
   4. NOAA Storm Events since 1996: deaths, injuries, damage, the story, and gusts measured in those days.
-     Its reports have no position. They are joined by the fire's name in the text, in the same state and year.
-Older fires often have no date beyond the year.
+     Its reports have no position. They are joined by the fire's name in the text, in the same state and year,
+     and only if the county or the weather office of the report is where the fire is.
+Older fires often have no date beyond the year. Days are those of the place, not UTC.
 """
 import json
 import re
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+
+from difflib import SequenceMatcher
 
 import numpy as np
 import pandas as pd
@@ -28,6 +31,7 @@ from common import CURATED, DATA, RAW
 from floods import rows
 from record import cut, save
 from tornadoes import clean
+from winter import WORDS, counties
 
 SERVICE = "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/"
 LAYERS = {
@@ -43,6 +47,11 @@ WHO = {"FIRE", "COMPLEX", "WILDFIRE", "WF", "WFU", "RX", "THE"}
 MPH = 1.15078
 TYPED = {"117C35A0-AC83-4A49-9A72-7528261653F5": 13500}              # Mile 31, Florida 2023: 135,000 acres in the list, 13,500 in the report of the weather office
 RENAME = {"HARRIS 2": "Harris", "CERRO GRAN": "Cerro Grande"}         # as the fires are known, not as the files have them
+REGION = re.compile(r"^(INLAND|EMPIRE|(NORTH|SOUTH|EAST|WEST|CENTRAL)[A-Z]*( [A-Z]+)?|[A-Z]+ (COUNTY|VALLEY|MOUNTAINS?))$")      # the weather of a region, not a fire
+GENERIC = set("THE A AN THIS THAT THESE THOSE ANOTHER ONE TWO THREE FOUR FIVE SEVERAL MANY NUMEROUS SOME BOTH ALL OTHER LARGE SMALL LARGER LARGEST MASSIVE INTENSE FINAL ELEVATED EXTREME CRITICAL WIND DRIVEN GRASS BRUSH WILDLAND RURAL FOREST STATE NATIONAL LOCAL COUNTY VOLUNTEER FIRST SECOND RED FLAG STRUCTURE HOUSE LIGHTNING ON IN AT OF AND AS WHEN AFTER WHILE DURING NEW OLD ACTIVE PRESCRIBED INTERAGENCY NAMED".split())
+ZONES = {"Alaska": "America/Anchorage", "Hawaii": "Pacific/Honolulu", "Arizona": "America/Phoenix", **dict.fromkeys(["California", "Nevada", "Oregon", "Washington"], "America/Los_Angeles"), **dict.fromkeys(["Colorado", "Idaho", "Montana", "New Mexico", "Utah", "Wyoming"], "America/Denver"),
+         **dict.fromkeys(["Alabama", "Arkansas", "Illinois", "Iowa", "Kansas", "Louisiana", "Minnesota", "Mississippi", "Missouri", "Nebraska", "North Dakota", "Oklahoma", "South Dakota", "Tennessee", "Texas", "Wisconsin"], "America/Chicago")}      # the clock of most of the state; all others: Eastern
+COSTS = re.compile(r"costs? (of|to) (the |this |these )?(resources|fire ?fight|fight|contain|suppress|control|bring|fire\b)|suppression costs?|costs? (is|was|were|are) (\w+ )?(estimated|calculated|assessed)|resources (necessary|needed|used|to fight)|no (structures|homes|buildings)[a-z ]{0,14} (were|was) (lost|loss|burned|destroyed|damaged|threatened)", re.I)      # some offices file the cost of fighting a fire as its damage
 COMMON = set("COUNTY VALLEY MOUNTAIN MOUNTAINS RIVER CREEK CANYON LAKE NORTH SOUTH EAST WEST CENTRAL SPRINGS RANCH STATE FOREST HIGHWAY RIDGE COLUMBIA HILLS BRUSH GRASS POWER LINE POWERLINE LIGHTNING SUMMIT DESERT PARK MESA RIVERSIDE LAGUNA TRACE WINDY TRAIL ROCKY SAGE BLACK WHITE GREEN SMOKE FLAT CROSSING MILE BORDER CENTER HORSE WATER STATION RAILROAD AIRPORT CORNER MEADOW INTERSTATE SUNSET DIVIDE GRAND POINT INDIAN SIERRA CLEAR ANTELOPE CARSON STORM CAMP TEXAS".split())
 
 
@@ -85,7 +94,7 @@ def bare(name):
 
 
 def nameless(p):
-    return not p or not re.search(r"[A-Z]{3}|\d", p) or bool(re.match(r"^(UNNAMED|UNKNOWN|NO NAME|NONE|N A|NOT NAMED|UNK|NULL|NEW|FIRE \d+|\d{1,4})\b", p))
+    return not p or not re.search(r"[A-Z]{3}|\d", p) or bool(re.match(r"^(UNNAMED|UNKNOWN|NO NAME|NONE|N A|NOT NAMED|UNK|NULL|NEW)\b|^[\d ]+$", p))
 
 
 def nice(name):
@@ -95,6 +104,49 @@ def nice(name):
     s = re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), re.sub(r"\b(Of|The|And|At|On|In)\b", lambda m: m.group(1).lower(), s))
     s = re.sub(r"\s+(fire|wildfire|wf|fires)$", "", s[:1].upper() + s[1:], flags=re.I)
     return re.sub(r"\bcomplex$", "complex", s, flags=re.I) if re.search(r"complex$", s, re.I) else s + " fire"
+
+
+def spelled(text):
+    """The text as single words with a blank on each side, capitals kept."""
+    return " " + re.sub(r"[^A-Za-z0-9]+", " ", str(text)).strip() + " "
+
+
+def calls(said, up, p):
+    """Where a report calls a fire by its name: 'the Old Fire', not 'a week old fire', and not 'Cougar Creek Fire' for the Creek fire. -1: nowhere."""
+    best = -1
+    for w in ("FIRE", "WILDFIRE", "COMPLEX", "BLAZE"):
+        k = up.find(f" {p} {w}")
+        while k >= 0:
+            name, before = said[k + 1:k + 1 + len(p)].split(), said[:k].split()[-1:]
+            longer = before and before[0][0].isupper() and len(p.split()) == 1 and before[0].upper() not in GENERIC and not before[0].isdigit()
+            if all(q[0].isupper() or q[0].isdigit() for q in name) and not longer:
+                best = k if best < 0 else min(best, k)
+                break
+            k = up.find(f" {p} {w}", k + 1)
+    return best
+
+
+CALLED = re.compile(r"((?:(?<= )[A-Z0-9][A-Za-z0-9]* ){1,4})(?:[Ww]ild ?)?(?:[Ff]ire|[Cc]omplex|FIRE|COMPLEX)\b(?! (?i:departments?|dept|districts?|rescue|marshal|weather|protection|stations?|chiefs?|authority|danger|services?|information|behavior|offic\w+|conditions|manage\w+|crews?|fight\w+|lines?|trucks?|engines?|code|potential|season|activity|threat|risk|hazard)\b)")
+
+
+def names_in(text):
+    """Fires called by name in a report, in order: 'Deer' from 'The Deer Fire was man-caused'."""
+    said = " " + re.sub(r"[^A-Za-z0-9|]+", " ", re.sub(r"[.;:!?()]+(?=\s|$)|[\n|]", " | ", str(text).replace("'", "")))      # a name does not run over the end of a sentence
+    found = []
+    for m in CALLED.finditer(said):
+        words = m[1].split()
+        called = words[0].upper() == "THE"
+        while words and words[0].upper() in GENERIC:
+            words.pop(0)
+        if words and (words[-1].upper() not in GENERIC | {"CAL", "FS", "US"} or len(words) > 1 and words[-1] == "Lightning") and (re.search(r"[A-Za-z]{2}", " ".join(words)) or called):
+            found.append(" ".join(words) + (" complex" if m[0].lower().endswith("complex") else ""))
+    return found
+
+
+def others(text, p):
+    """Names of other fires in the text, apart from spellings of this one."""
+    tight = lambda v: re.sub(r"COMPLEX$|[^A-Z0-9]", "", v.upper())
+    return [n for n in names_in(text) if re.search(r"[A-Za-z]{2}", n) and p not in plain(n) and SequenceMatcher(None, tight(n), tight(p)).ratio() < 0.6]
 
 
 def shape(rings):
@@ -129,8 +181,20 @@ class Counties:
         st = pd.read_csv(CURATED / "states.csv")
         self.state = dict(zip(st["fips"], st["name"]))
 
+        self.polys = defaultdict(list)
+        for c, p in zip(self.codes, polys):
+            self.polys[c].append(p)
+
     def at(self, x, y):
         return self.codes[int(self.tree.nearest(Point(x, y)))]
+
+    def all(self, points):
+        """States of many points at once."""
+        return {self.state.get(self.codes[j] // 1000) for j in self.tree.nearest(shapely.points(points))} - {None}
+
+    def far(self, fips, g):
+        """Degrees between a county and a fire."""
+        return min((p.distance(g) for p in self.polys.get(fips, [])), default=0)
 
 
 # ---- one entry per fire ----------------------------------------------------------------------------------------
@@ -289,14 +353,12 @@ def main():
     for q in fires:
         if "t" in q or nameless(q["p"]):
             continue
-        best = None
+        some = []
         for p, v in names.get(q["y"], []):
             if like(p, q["p"]) or any(like(p, o) for o in q["also"]):
-                for t, x, y, size in v:
-                    if np.hypot((x - q["x"]) * np.cos(np.radians(y)), y - q["yy"]) < 1.2 and (best is None or t < best):
-                        best = t
-        if best is not None:
-            q["t"], q["reported"] = best, True
+                some += [(q["g"].distance(Point(x, y)) if q["g"] is not None else np.hypot(x - q["x"], y - q["yy"]), t) for t, x, y, size in v]
+        if some and min(some)[0] < 0.8:                            # of several fires of one name the closest, and the first report of it
+            q["t"], q["reported"], q["asis"] = min(t for off, t in some if off < min(some)[0] + 0.15), True, True
             joined["dated by the first national report"] += 1
     # Fires of those reports that nobody drew: mostly the plains, 2004 to 2013.
     for y in range(2004, 2014):
@@ -308,7 +370,7 @@ def main():
             size, at = max(r[3] for r in v), Point(x, la)
             known = any(like(p, o) and byyear[y][j]["g"].distance(at) < 1.2 for j in trees[y].query(at.buffer(1.3)) for o in [byyear[y][j]["p"], *byyear[y][j]["also"]]) or any(byyear[y][j]["g"].distance(at) < 0.05 and 0.5 < size / byyear[y][j]["acres"] < 2 for j in trees[y].query(at.buffer(0.06)))
             if not known:
-                q = {"y": y, "name": p, "p": p, "acres": size, "g": None, "irwin": "", "x": x, "yy": la, "also": set(), "t": t, "reported": True}
+                q = {"y": y, "name": p, "p": p, "acres": size, "g": None, "irwin": "", "x": x, "yy": la, "also": set(), "t": t, "reported": True, "asis": True}
                 fires.append(q)
                 byyear[y].append(q)
                 joined["fires known only from national reports"] += 1
@@ -320,111 +382,176 @@ def main():
         c = land.at(q["x"], q["yy"])
         q["fips"] = c
         q["state"] = land.state.get(c // 1000) or code.get(q.get("state")) or ""
+        edge = [(q["x"], q["yy"])] if q["g"] is None else [xy for g in getattr(q["g"], "geoms", [q["g"]]) for xy in g.exterior.coords[::max(1, len(g.exterior.coords) // 16)]]
+        q["states"] = land.all(edge) | {q["state"]} if q["y"] >= 1996 else {q["state"]}      # a fire does not stop at the state line, and each state reports it
 
     # NOAA Storm Events.
     d = rows("fire")
     d["text"] = (d["EVENT_NARRATIVE"].fillna("") + " " + d["EPISODE_NARRATIVE"].fillna(""))
-    d["flat"] = " " + d["text"].str.upper().str.replace(r"[^A-Z0-9]+", " ", regex=True) + " "
     d["y"] = d["b"].dt.year
     pool = defaultdict(list)
     for q in fires:
         if not nameless(q["p"]) and q["y"] >= 1996:
             for p in {q["p"], *q["also"]}:
                 if len(p) > 2:
-                    pool[(q["state"], q["y"])].append((p, q))
+                    for state in q["states"]:
+                        pool[(state, q["y"])].append((p, q))
     told = defaultdict(list)
     left = []
-    fixed = {}
-    for r in pd.read_csv(CURATED / "fire_links.csv").itertuples():
-        y, p = r.fire.split(" ", 1)
-        fixed[r.episode] = max((q for q in fires if q["y"] == int(y) and p in {q["p"], *q["also"]}), key=lambda q: q["acres"])
+    find = lambda fire: max((q for q in fires if q["y"] == int(fire.split(" ", 1)[0]) and fire.split(" ", 1)[1] in {q["p"], *q["also"]}), key=lambda q: q["acres"])
+    fixed = {(r.episode, r.zone if isinstance(r.zone, str) else ""): None if r.fire == "alone" else find(r.fire) for r in pd.read_csv(CURATED / "fire_links.csv").itertuples()}
+    for r in pd.read_csv(CURATED / "fire_fixes.csv").itertuples():
+        if r.field in ("name", "acres"):
+            q = find(r.fire)
+            if r.field == "name":
+                q["said"] = r.value
+            else:
+                q["drawn"], q["acres"] = q.get("drawn", q["acres"]), float(r.value)
+
+    # Can a report be about a fire at all? The county it names, or the offices that report from around the fire.
+    w = rows("wind")
+    w["mph"] = pd.to_numeric(w["MAGNITUDE"], errors="coerce") * MPH
+    spots = defaultdict(Counter)                                   # which office reports from where
+    for la, lo, o in zip(w["la"].round(1), w["lo"].round(1), w["WFO"]):
+        if 17 < la < 72 and lo < -60:
+            spots[(lo, la)][o] += 1
+    offices = list(spots.values())
+    near_spot = shapely.STRtree(shapely.points(list(spots)))
+    county = counties()
+
+    def apart(r, q):
+        """True if the report comes from somewhere else than the fire."""
+        g = q["g"] if q["g"] is not None else Point(q["x"], q["yy"])
+        fips = int(r.fips) or county.get((r.state, re.sub(r"COUNTY$|[^A-Z]", "", r.CZ_NAME.upper())))
+        if fips:
+            return land.far(fips, g) > 0.35
+        if "offices" not in q:
+            q["offices"] = {o for k in near_spot.query(Point(q["x"], q["yy"]).buffer(1)) for o in offices[k]}
+        return bool(q["offices"]) and r.WFO not in q["offices"]
     size_of = lambda text: [float(v.replace(",", "")) for v in re.findall(r"\b(\d[\d,]{2,9})[ -]acre", text)]
+    weak, second = [], set()
     for r in d.itertuples():
-        near = lambda q: q.get("t") is None or -20 <= (r.b - q["t"]).days <= 120
+        said = spelled(r.text)
+        up, acres, here = said.upper(), size_of(r.text), pool.get((r.state, r.y), [])
+        told_of = [(p, q) for p, q in here if f" {p} " in up]
+        near = lambda q: q.get("t") is None or (-90 if q.get("reported") else -20) <= (r.b - q["t"]).days <= 120      # the national report can be weeks late
         best = None
-        for p, q in pool.get((r.state, r.y), []):
-            k = min((k for k in (r.flat.find(f" {p} {w}") for w in ("FIRE", "WILDFIRE", "COMPLEX", "BLAZE")) if k >= 0), default=-1)
-            if k >= 0 and near(q) and (best is None or (-k, len(p), q["acres"]) > best[0]):
+        for p, q in told_of:
+            k = calls(said, up, p) if near(q) else -1
+            if k >= 0 and (best is None or (-k, len(p), q["acres"]) > best[0]) and not apart(r, q):
                 best = ((-k, len(p), q["acres"]), q)
-        if best is None:                                              # the name without the word fire after it: long or unusual names only
-            some = [(len(p), -abs((r.b - q["t"]).days) if q.get("t") is not None else -99, id(q), q) for p, q in pool.get((r.state, r.y), []) if len(p) > 4 and p not in COMMON and near(q) and f" {p} " in r.flat]
+                (second.discard if p == q["p"] else second.add)(r.Index)
+        if best is None:                                              # the name without the word fire after it: no region, no other fire in the text, and a size that fits
+            some = [(len(p), -abs((r.b - q["t"]).days) if q.get("t") is not None else -99, id(q), q) for p, q in told_of if len(p) > 4 and p not in COMMON and not REGION.match(p) and near(q)
+                    and any(all(c[0].isupper() or c[0].isdigit() for c in said[m.start() + 1:m.end()].split()) for m in re.finditer(f" {re.escape(p)}(?= )", up)) and (not acres or any(0.25 < v / q["acres"] < 3 for v in acres)) and not others(r.text, p) and not apart(r, q)]
             best = (0, max(some)[3]) if some else None
         if best is None and r.dead + r.usd > 0:                       # no name, but the same number of acres
-            acres = size_of(r.text)
-            some = [q for p, q in pool.get((r.state, r.y), []) if near(q) and q.get("t") is not None and any(abs(v / q["acres"] - 1) < 0.02 for v in acres)]
+            some = [q for p, q in here if near(q) and q.get("t") is not None and any(abs(v / q["acres"] - 1) < 0.02 for v in acres) and not others(r.text, p) and not apart(r, q)]
             best = (0, some[0]) if len({id(q) for q in some}) == 1 else None
-        q = fixed.get(int(r.EPISODE_ID)) or (best and best[1])
+        by_hand = next((k for k in ((int(r.EPISODE_ID), r.CZ_NAME), (int(r.EPISODE_ID), "")) if k in fixed), None)
+        q = fixed[by_hand] if by_hand else best and best[1]
         if q:
             told[id(q)].append(r)
+            if best and best[0] == 0 and (r.dead or r.usd >= 1e6):
+                weak.append((r.y, r.state, q["p"], int(r.EPISODE_ID), r.CZ_NAME, int(r.dead), r.usd, r.text[:200]))
         else:
             left.append(r)
     joined["storm reports joined by name"] = sum(map(len, told.values()))
     joined["storm reports without a fire"] = len(left)
 
-    fix = {(int(r.episode), r.field): r.value for r in pd.read_csv(CURATED / "fire_fixes.csv").itertuples()}
+    fixes = list(pd.read_csv(CURATED / "fire_fixes.csv").itertuples())
+    fix = {(int(r.episode), r.field): float(r.value) for r in fixes if r.episode == r.episode}
+    byfire = {(id(find(r.fire)), r.field): float(r.value) for r in fixes if isinstance(r.fire, str) and r.field not in ("name", "acres")}
+    words = lambda r: str(r.EVENT_NARRATIVE if isinstance(r.EVENT_NARRATIVE, str) and r.EVENT_NARRATIVE.strip() else r.EPISODE_NARRATIVE)[:400]
+    twin_text = lambda a, b: a[:160] == b[:160] or SequenceMatcher(None, a, b, autojunk=False).ratio() > 0.6
 
-    def account(rs):
-        """Deaths, injuries and damage of one fire. Its forecast zones repeat the same numbers, so equal ones count once."""
+    def account(rs, q=None):
+        """Deaths, injuries and damage of one fire. Its forecast zones tell the same story: people count once, and equal amounts of money count once."""
         total = {}
         for c in ("dead", "dead2", "hurt", "usd"):
             zone = {}
             for r in rs:                                               # a fire that burns for months is written up every month: the largest number stands
                 if getattr(r, c) > 0 and (r.CZ_NAME not in zone or getattr(r, c) > getattr(zone[r.CZ_NAME], c)):
                     zone[r.CZ_NAME] = r
-            said = {(str(r.EVENT_NARRATIVE or r.EPISODE_NARRATIVE)[:160], getattr(r, c)) for r in zone.values()}
-            values = [v for _, v in said]
+            kept = []
+            for v, text in sorted(((getattr(r, c), words(r)) for r in zone.values()), key=lambda e: -e[0]):
+                if not any(twin_text(text, o) and (c != "usd" or u == v) for u, o in kept):
+                    kept.append((v, text))
+            values = [v for v, _ in kept]
             total[c] = max(values) if len(set(values)) == 1 and values[0] > 1 else sum(values)
             for r in rs:
                 total[c] = fix.get((int(r.EPISODE_ID), c), total[c])
+            total[c] = byfire.get((id(q), c), total[c])
         return total
 
     # Fires NOAA wrote about that are not in the outlines: kept when someone died or it cost half a million dollars.
     known = pd.read_csv(CURATED / "fire_names.csv").set_index("episode")["name"].to_dict()
     episodes = defaultdict(list)
-    for r in left:
-        episodes[(r.EPISODE_ID, r.state)].append(r)
-    stop = {"MASSIVE", "WILDLAND", "THE", "A", "RED FLAG", "THIS", "STRUCTURE", "GRASS", "BRUSH", "STATE", "COUNTY", "VOLUNTEER", "LOCAL", "FOREST", "SERVICE", "HOUSE", "NATIONAL", "ONE", "LARGE", "CAL", "ANOTHER", "TEXAS", "CITY", "RURAL"}
-    lone = 0
-    for (ep, state), rs in episodes.items():
+    for r in left:                                                  # the report of one day often tells of several fires, each in a part of its own
+        event, day = (v if isinstance(v, str) else "" for v in (r.EVENT_NARRATIVE, r.EPISODE_NARRATIVE))
+        own = names_in(event) or (names_in(day) if len(event.strip()) < 30 else [])
+        name = known.get(int(r.EPISODE_ID)) or (own[0] if own else "")
+        k = 0
+        while not name and episodes.get((r.EPISODE_ID, r.state, "", k)) and not twin_text(words(episodes[(r.EPISODE_ID, r.state, "", k)][0]), words(r)):
+            k += 1
+        episodes[(r.EPISODE_ID, r.state, name, k)].append(r)
+    lone, alone = 0, {}
+    for (ep, state, name, part), rs in episodes.items():
         n = account(rs)
         if n["dead"] + n["dead2"] == 0 and n["usd"] < 5e5:
             continue
-        found = Counter(m for r in rs for m in re.findall(r"\b((?:[A-Z][\w'-]+ ){1,3}(?:Fire|Complex))\b(?! Dep| Dis| Res| Mar| Wea| Pro| Sta| Chief| Auth)", r.text) if m.split()[0].upper() not in stop and m.split()[-2].upper() not in stop)
-        zone = Counter(r.CZ_NAME.title() for r in rs).most_common(1)[0][0]
-        name = found.most_common(1)[0][0].strip() if found else ""
+        zone = Counter(r.CZ_NAME for r in rs).most_common(1)[0][0]
+        zone = zone.split("/")[0].strip().title() + (" Parish" if state == "Louisiana" else " County" if (state, re.sub(r"[^A-Z]", "", zone.upper())) in county else "")
         acres = [v for r in rs for v in size_of(r.text)]
         # The same fire under another spelling, or without its name: same state and year, and the same size within 3 percent.
-        twins = {id(q): q for q in byyear[rs[0].b.year] if q["state"] == state and any(v >= 1000 and abs(v / q["acres"] - 1) < 0.03 for v in acres) or q["state"] == state and name and like(plain(name), q["p"])}
+        twins = {} if (int(ep), "") in fixed else {id(q): q for q in byyear[rs[0].b.year] if state in q["states"] and not all(apart(r, q) for r in rs) and (any(v >= 1000 and abs(v / q["acres"] - 1) < 0.03 for v in acres) and not (name and others(f"The {name} Fire", q["p"])) or name and like(plain(name), q["p"]))}
         if len(twins) == 1:
             q = next(iter(twins.values()))
             told[id(q)] += rs
+            weak.append((rs[0].y, state, q["p"], int(ep), rs[0].CZ_NAME, int(n["dead"]), n["usd"], "TWIN " + rs[0].text[:200]))
             joined["storm reports joined by size or spelling"] += len(rs)
             continue
-        q = {"y": rs[0].b.year, "name": re.sub(r" Fire$", "", name) or zone, "said": known.get(int(ep)) or (nice(name) if name else f"Fire in {zone}"), "p": plain(name), "acres": max(acres) if acres else None, "g": None, "irwin": "", "also": set(), "x": None, "yy": None, "state": state, "fips": int(rs[0].fips) or None, "t": min(r.b for r in rs), "end": max(r.e for r in rs), "ep": int(ep)}
+        before = alone.get((state, rs[0].b.year, plain(name)))
+        if name and before is not None and abs((rs[0].b - before["t"]).days) < 120:      # the same fire, written up again the month after
+            told[id(before)] += rs
+            continue
+        q = {"y": rs[0].b.year, "name": name or zone, "said": known.get(int(ep)) or (nice(name) if name else f"Fire in {zone}"), "p": plain(name), "acres": max(acres) if acres else None, "g": None, "irwin": "", "also": set(), "x": None, "yy": None, "state": state, "states": {state}, "fips": int(rs[0].fips) or None, "t": min(r.b for r in rs), "end": max(r.e for r in rs), "ep": int(ep), "part": part}
         told[id(q)] = rs
+        alone[(state, q["y"], q["p"])] = q
         fires.append(q)
         lone += 1
     joined["fires known only from storm reports"] = lone
 
+    # The day a fire began: from the incident list, else from the weather service, else the day the national report first had it.
+    for q in fires:
+        rs = told.get(id(q), [])
+        if rs and (q.get("t") is None or q.get("reported")):
+            rs = [r for r in rs if r.Index not in second] or rs          # a smaller fire inside the outline of this one has a day of its own
+            begun = [r.b for r in rs if not re.match(r"01-.* 00:00:00$", r.BEGIN_DATE_TIME)]      # at midnight on the first of a month it only goes on burning
+            t = min(begun or [r.b for r in rs])
+            if q.get("t") is None or t <= q["t"] + pd.Timedelta(days=3):
+                q["t"], q["reported"], q["asis"] = t, not begun, False
+            else:
+                joined["weather service later than the national report"] += 1
+
     # Wind of the first two days: gusts measured in the area of the same weather office.
-    w = rows("wind")
-    w["mph"] = pd.to_numeric(w["MAGNITUDE"], errors="coerce") * MPH
-    spots = w[(w["la"].between(17, 72)) & (w["lo"] < -60)]
-    spots = spots.groupby([spots["la"].round(1), spots["lo"].round(1)])["WFO"].agg(lambda v: v.mode().iloc[0]).reset_index()
-    near = shapely.STRtree(shapely.points(spots["lo"], spots["la"]))
     w = w[(w["MAGNITUDE_TYPE"].str.strip() == "MG") & (w["mph"] >= 40)].sort_values("b")
-    office = {o: g for o, g in w.groupby("WFO")}
+    office = {o: [g[c].to_numpy() for c in ("b", "mph", "CZ_NAME", "EVENT_NARRATIVE")] for o, g in w.groupby("WFO")}
 
     def gusts(q):
         if q.get("t") is None or q.get("reported") or q["y"] < 1996:
             return []
         rs = told.get(id(q))
-        o = rs[0].WFO if rs else spots["WFO"].iloc[int(near.nearest(Point(q["x"], q["yy"])))] if q["x"] is not None else None
-        g = office.get(o)
-        if g is None:
+        o = rs[0].WFO if rs else offices[int(near_spot.nearest(Point(q["x"], q["yy"])))].most_common(1)[0][0] if q["x"] is not None else None
+        if o not in office:
             return []
-        g = g[(g["b"] >= q["t"] - pd.Timedelta(hours=12)) & (g["b"] <= q["t"] + pd.Timedelta(hours=48))].sort_values("mph", ascending=False).drop_duplicates("CZ_NAME").head(6)
-        return [[round(r.mph), r.CZ_NAME.title(), r.b.strftime("%Y-%m-%d %H:%M"), cut(clean(r.EVENT_NARRATIVE), 330)] for r in g.itertuples()]
+        when, mph, zone, text = office[o]
+        a, b = np.searchsorted(when, [np.datetime64(q["t"] - pd.Timedelta(hours=12)), np.datetime64(q["t"] + pd.Timedelta(hours=48))])
+        best = {}
+        for k in sorted(range(a, b), key=lambda k: -mph[k]):
+            if len(best) < 6:
+                best.setdefault(zone[k], k)
+        return [[round(mph[k]), z.title(), pd.Timestamp(when[k]).strftime("%Y-%m-%d %H:%M"), cut(clean(text[k]), 330)] for z, k in best.items()]
 
     # Writing.
     def ring(g):
@@ -440,26 +567,33 @@ def main():
                 out.append(np.vstack([c[:1], np.diff(c, axis=0)]).ravel().tolist())
         return out
 
-    tolls = {(int(r.year), r.fire): r for r in pd.read_csv(CURATED / "fire_deaths.csv").itertuples()}
-    found = set()
+    tolls, missing = {}, []
+    for r in pd.read_csv(CURATED / "fire_deaths.csv").itertuples():
+        mine = [q for q in fires if q["y"] == r.year and r.fire in {q["p"], *q["also"]} and q["state"] == r.state]
+        if mine:
+            tolls[id(max(mine, key=lambda q: q["acres"] or 0))] = r
+        else:
+            missing.append((r.year, r.fire))
+    if missing:
+        raise SystemExit(f"curated/fire_deaths.csv: no such fire {missing}")
     events, used = [], set()
     # One small fire has 800 million dollars on file for fighting it, a slip: more than 50,000 an acre is left out.
     for q in fires:
         rs = told.get(id(q), [])
-        n = account(rs) if rs else {}
-        t = q.get("t")
-        toll = next((tolls[(q["y"], p)] for p in [q["p"], *q["also"]] if (q["y"], p) in tolls and tolls[(q["y"], p)].state == q["state"] and (q["y"], p) not in found), None)
+        n = account(rs, q) if rs else {}
+        t, end = q.get("t"), q.get("end")
+        toll = tolls.get(id(q))
         if toll is not None:
-            found.add((q["y"], toll.fire))
             n = {"hurt": 0, "usd": 0, "dead2": 0, **n, "dead": toll.deaths}
             q["said"] = toll.name if isinstance(toll.name, str) else q.get("said")
-        if t is None and rs:
-            t = min(r.b for r in rs)
+        if t is not None and not q.get("asis"):                     # the day at the place: a fire of the evening in California is not one of the next day
+            here = ZONES.get(q["state"], "America/New_York")
+            t, end = (v if v is None else v.tz_localize("UTC").tz_convert(here).tz_localize(None) for v in (t, end))
         loose = 0 if t is not None else 2
         t = t if t is not None else pd.Timestamp(year=q["y"], month=1, day=1)
         acres = q["acres"]
         k = -1 if not acres else sum(acres >= s for s in SIZE)
-        key = f"{t.year}-{re.sub(r'[^a-z0-9]+', '-', (q['p'] or 'unnamed').lower()).strip('-')[:34]}"
+        key = f"{t.year}-{re.sub(r'[^a-z0-9]+', '-', (q['p'] or (f"report {q['ep']}" + (f" {q['part'] + 1}" if q['part'] else '') if 'ep' in q else 'unnamed')).lower()).strip('-')[:34]}"
         plainkey, k2 = key, 1
         while key in used:                                         # 'Harris 2' may be the second Harris or the fire of that name
             k2 += 1
@@ -474,7 +608,7 @@ def main():
             page["cause"] = q["cause"]
         if toll is not None:
             page["toll"] = [int(toll.deaths), int(toll.structures) if toll.structures == toll.structures else 0, toll.ref]
-        if q.get("part"):
+        if q.get("part") and "ep" not in q:
             page["part"] = nice(q["part"])
         if q.get("drawn") and acres > 1.25 * q["drawn"]:
             page["drawn"] = round(q["drawn"])                     # the outline is an early one and holds only this much
@@ -489,20 +623,19 @@ def main():
                         texts.append(text)
             page["say"] = [cut(v, 1500) for v in texts[:4]]
             page["wfo"] = rs[0].WFO
+            if n["usd"] and any(COSTS.search(r.text) for r in rs if r.usd > 0):
+                page["spent"] = 1
             page["dead2"] = int(n["dead2"])
         wind = gusts(q) if (k >= 1 or n.get("dead") or n.get("usd")) else []
         if wind:
             page["wind"] = wind
-        end = q.get("end")
-        events.append({"id": key, "t": t, "loose": loose, "end": end if end is not None and t < end < t + pd.Timedelta(days=300) and not loose else None, "a": q["yy"], "o": q["x"], "k": k, "v": acres, "s": [q["state"] or "Unknown"],
+        events.append({"id": key, "t": t, "loose": loose, "listed": bool(q.get("reported")) and not loose, "end": end if end is not None and t < end < t + pd.Timedelta(days=300) and not loose else None, "a": q["yy"], "o": q["x"], "k": k, "v": acres, "s": [q["state"] or "Unknown"],
                        "dead": n.get("dead", 0), "hurt": n.get("hurt", 0), "usd": n.get("usd", 0), "cause": {"Natural": "n", "Human": "h"}.get(q.get("cause"), "-"), "cost": q["cost"] if 1000 <= (q.get("cost") or 0) < max(5e7, 5e4 * (acres or 0)) else 0, "name": said, "page": {k: v for k, v in page.items() if v}})
     events = [e for e in events if e["t"].year >= FIRST]
     events.sort(key=lambda e: (e["t"], str(e["id"])))
     from record import sparse
-    save("wildfires", events, "National Interagency Fire Center, NOAA Storm Events", max(e["t"] for e in events), cost=sparse([e["cost"] for e in events]), cause="".join(e["cause"] for e in events))
-    missing = set(tolls) - found
-    if missing:
-        raise SystemExit(f"curated/fire_deaths.csv: no such fire {missing}")
+    save("wildfires", events, "National Interagency Fire Center, NOAA Storm Events", max(e["t"] for e in events), cost=sparse([e["cost"] for e in events]), cause="".join(e["cause"] for e in events), listed=[i for i, e in enumerate(events) if e["listed"]])
+    (RAW / "fires_weak.json").write_text(json.dumps(weak, default=str, indent=0))      # joined without the full name: worth a look after every run
     print(dict(joined))
     show = lambda e: (e["id"], e["name"], round(e["v"] or 0), e["s"][0], int(e["dead"]), f"{e['usd'] / 1e6:.0f} M")
     print("deadliest", [show(e) for e in sorted(events, key=lambda e: -e["dead"])[:14]])

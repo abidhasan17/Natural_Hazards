@@ -1,10 +1,19 @@
-episode,fire,why
-183072,2023 LAHAINA,the text tells the Lahaina fire without its name
-120985,2017 REDWOOD VALLEY,Redwood Valley fire of October 2017
-65972,2012 CHARLOTTE,the text names Charlotte Road
-5371,2007 NEOLA NORTH,three men in a hay field near Neola; the text gives no name
-7146,2007 NEOLA NORTH,the same
-63199,2012 LITTLE BEAR,Lincoln County fire of 4 June 2012
-1101931,2000 STORRIE,Feather River Canyon fire of 17 August 2000
-107567,2016 BORDER 3,Border fire of June 2016
-104773,2016 ANDERSON CREEK,the Kansas side of the Anderson Creek fire
+episode,zone,fire,why
+183072,,2023 LAHAINA,the text tells the Lahaina fire without its name
+120985,,2017 REDWOOD VALLEY,Redwood Valley fire of October 2017
+121203,CENTRAL SACRAMENTO VALLEY,2017 CASCADE,"the Wind complex; its four deaths were in the Cascade fire"
+152444,SOUTHERN SACRAMENTO VALLEY,2020 HENNESSEY,"the LNU complex, named only as a complex"
+65972,,2012 CHARLOTTE,the text names Charlotte Road
+5371,,2007 NEOLA NORTH,three men in a hay field near Neola; the text gives no name
+7146,,2007 NEOLA NORTH,the same
+63199,,2012 LITTLE BEAR,Lincoln County fire of 4 June 2012
+1101931,,2000 STORRIE,Feather River Canyon fire of 17 August 2000
+107567,,2016 BORDER 3,Border fire of June 2016
+104773,,2016 ANDERSON CREEK,the Kansas side of the Anderson Creek fire
+86584,LOGAN,2014 GUTHRIE,"south and east of Guthrie; Woodward is named only as another fire"
+63329,LUCE,2012 PINE CREEK,"the Duck Lake fire, which the outlines call Pine Creek"
+2032318,,1996 MILLERS REACH 2,"Miller's Reach, also known as the Big Lake fire; the text writes the name with an apostrophe"
+100320,,2015 STATION,"the Cole Creek fire at Casper, which the outlines call Station"
+56500,,2011 NORTHEAST TEXAS,"the Bear Creek fire, 40,057 acres in the national report, the main part of the Northeast Texas complex"
+16682,,alone,"Fort Carson, not Ordway: two fires of one day and nearly one size"
+1162348,,alone,"the Bridge fire of September 2003, inside the later outline of the Old fire"

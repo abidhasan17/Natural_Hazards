@@ -1,9 +1,32 @@
 year,fire,state,deaths,structures,name,ref
 1910,1910,Idaho,85,,The Big Burn of 1910,bigburn
+1937,BLACKWATER,Wyoming,15,,Blackwater fire,blackwater
 1953,RATTLESNAKE,California,15,,Rattlesnake fire,rattlesnake
-1991,TUNNEL,California,25,2900,Oakland Hills fire (Tunnel fire),calfire
+1966,LOOP,California,12,,Loop fire,loop
+1968,CANYON INN,California,8,,Canyon Inn fire,deadliest
+1991,TUNNEL,California,25,2900,Oakland Hills fire (Tunnel fire),deadliest
+1994,SO CANYON,Colorado,14,,"South Canyon fire, Storm King Mountain",southcanyon
+1999,JONES,California,1,954,,destructive
+2003,CEDAR,California,15,2820,Cedar fire,deadliest
+2003,OLD,California,6,1003,Old fire,deadliest
+2007,HARRIS,California,8,548,Harris fire,deadliest
+2007,WITCH,California,2,1650,Witch fire,destructive
+2008,IRON AND ALPS COMPLEXES,California,10,,Iron and Alps complexes,deadliest
+2015,VALLEY,California,4,1955,Valley fire,destructive
 2016,CHIMNEY TOPS 2,Tennessee,14,,Chimney Tops 2 fire,chimney
-2017,TUBBS,California,22,5636,Tubbs fire,calfire
-2018,CARR,California,8,1614,Carr fire,calfire
-2020,NORTH,California,15,2352,North complex (Claremont and Bear fires),calfire
-2003,CEDAR,California,15,2820,Cedar fire,calfire
+2017,ATLAS,California,6,,Atlas fire,deadliest
+2017,MENDOCINO LAKE,California,9,544,"Redwood Valley fire, Mendocino Lake complex",deadliest
+2017,NUNS,California,3,1355,Nuns fire,destructive
+2017,TUBBS,California,22,5636,Tubbs fire,deadliest
+2017,THOMAS,California,2,1063,Thomas fire,destructive
+2018,CAMP,California,85,18804,Camp fire,deadliest
+2018,CARR,California,8,1614,Carr fire,destructive
+2018,WOOLSEY,California,3,1643,Woolsey fire,destructive
+2020,CZU LIGHTNING,California,1,1490,,destructive
+2020,GLASS,California,0,1520,Glass fire,destructive
+2020,HENNESSEY,California,6,1491,Hennessey fire and the LNU Lightning complex,deadliest
+2020,NORTH,California,15,2352,North complex (Claremont and Bear fires),deadliest
+2021,CALDOR,California,1,1003,Caldor fire,destructive
+2021,DIXIE,California,1,1311,Dixie fire,destructive
+2025,EATON,California,19,9413,Eaton fire,deadliest
+2025,PALISADES,California,12,6833,Palisades fire,deadliest

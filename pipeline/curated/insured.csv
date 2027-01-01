@@ -1,5 +1,6 @@
 hazard,date,name,value,where,note,ref
-storm-winds,2020-08-10,"Midwest derecho, 2020",about $5 billion,"Iowa, Illinois and neighbors","Of $6.8 billion in all, Munich Re in January 2021",munich2021
+storm-winds,2020-08-10,"Midwest derecho, 2020",$9.2 billion,"Iowa, Illinois and neighbors","All thunderstorms of 8 to 12 August, at the time. Aon, as of January 2026",aon2026
+storm-winds,2020-08-10,"Midwest derecho, 2020",about $5 billion,"Iowa, Illinois and neighbors","First count, of $6.8 billion in all, Munich Re in January 2021",munich2021
 storm-winds,2024-05-16,"Houston derecho, 2024",over $1 billion,Texas and Louisiana,Early estimate of a reinsurance broker,gallagher2024
 winter-storms,2021-02-13,Freeze and snow of February 2021 (Uri),$11.5 billion,Texas,"What insurers expected to pay in the end on 511,473 claims, counted by the state in June 2022. Homes, businesses and cars, water from burst pipes included",tdi2022
 winter-storms,2022-12-21,Storm before Christmas 2022 (Elliott),$5.4 billion,42 states,"Model estimate for homes, businesses and cars, made within days",kcc2022

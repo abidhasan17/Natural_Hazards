@@ -107,8 +107,10 @@ def main():
         a, b = g["b"].min(), min(g["e"].max(), g["b"].max() + pd.Timedelta(days=2))
         near = w[(w["b"] >= a - pd.Timedelta(days=1)) & (w["b"] <= b) & w["state"].isin(set(g["state"])) & (w["storm"] < 0)]
         order = g.groupby("state")["usd"].sum().sort_values(ascending=False).index.tolist()
+        here = g.loc[g["b"].idxmin(), "lb"].floor("D")               # the day at the place, not in UTC
+        there = here + (b.floor("D") - a.floor("D"))
         region = [REGIONS[r][0] for r in REGIONS if {NAMES[s] for s in REGIONS[r][1].split()} & set(order)] or ["West"]
-        events.append({"id": f"{a:%Y%m%d}ice", "t": a.floor("D"), "end": b, "k": 6, "s": region, "dead": near["dead"].sum(), "hurt": near["hurt"].sum(), "usd": near["usd"].sum(), "name": f"Ice storm of {span(a.floor('D'), b.floor('D'))}, {place(order, '').rstrip(', ')}", "page": {"regions": [], "about": "", **detail(near, code)}})
+        events.append({"id": f"{a:%Y%m%d}ice", "t": here, "end": here + (b - a.floor("D")), "k": 6, "s": region, "dead": near["dead"].sum(), "hurt": near["hurt"].sum(), "usd": near["usd"].sum(), "name": f"Ice storm of {span(here, there)}, {place(order, '').rstrip(', ')}", "page": {"regions": [], "about": "", **detail(near, code)}})
     twice = {}
     for e in events:                                              # two storms can begin on one day
         twice[e["id"]] = twice.get(e["id"], 0) + 1

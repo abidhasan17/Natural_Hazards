@@ -11,7 +11,7 @@ An open record of natural hazards for the wind engineering community. Pick a haz
 | Floods | worldwide | 1985 | 5,494 |
 | Floods in detail | United States | 1996 | 5,787 |
 | Winter storms | United States, east of the Rockies | 1900 | 642 |
-| Wildfires | United States | 1910 | 20,687 |
+| Wildfires | United States | 1910 | 20,719 |
 | Earthquakes | worldwide | 1900 | 15,502 |
 | Tsunamis | worldwide | 1700 | 1,549 |
 | Volcanic eruptions | worldwide | 1700 | 6,008 |
@@ -282,8 +282,11 @@ The full reference list, with the papers behind the wind models, is on the site'
 - Most thunderstorm wind speeds are estimates. The rise of the totals is better reporting.
 - 112 wind gusts that were typed in as knots although the report says miles per hour are corrected.
 - Damage in Storm Events is a quick estimate, often blank and often far below the final cost. Where NOAA later published a total cost, the event page shows that instead.
-- Storm Events gives wildfires no position. Its reports are joined to a fire by the first fire named in the text, in the same state and year. Forecast zones repeat the same deaths, so equal numbers count once.
-- About half of the wildfires have no date beyond the year.
+- Storm Events gives wildfires no position. Its reports are joined to a fire by the first fire named in the text, in the same state and year, if the county or the weather office fits too. What these rules get wrong is put right by hand in `fire_links.csv` and `fire_fixes.csv`, each with its reason. Every run of `fires.py` writes the joins without a full name to `raw/fires_weak.json`; look through them after an update.
+- NOAA has a report on only 2,338 of the 13,774 wildfires since 1996. The pages of the others say that nothing is on file. The deaths of 31 fires come from official lists, in `fire_deaths.csv`.
+- Some weather offices file the cost of fighting a fire as its damage. Those pages say "Damage or cost".
+- About half of the wildfires have no date beyond the year. For 3,622 more only the day of the first national report is known, which can be weeks late.
+- Days of American floods, ice storms and wildfires are those of the place, not UTC.
 - Earthquakes of magnitude 6 are far from complete before about 1950.
 - Tsunami travel times come from the depth of the sea alone. Against 1,824 arrivals measured more than three hours away in 81 tsunamis, half are within 4 percent and four in five within 10.
 - The downburst (Vicroy 1991), the fire (Cruz and Alexander 2019), the swaying buildings, the iced line and the falling ash are simple models to learn from. Do not use them for design.

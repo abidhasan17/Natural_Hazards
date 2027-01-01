@@ -5,7 +5,7 @@ report,field,value,why,source
 4418,out,4000,,
 2759,dead,0,The record has 2000 deaths. The National Hurricane Center knew of none due to Beta.,https://www.nhc.noaa.gov/data/tcr/AL272005_Beta.pdf
 3382,dead,,"The record has 2400 deaths. That is the toll of all floods in India from June to September 2008, not of this one.",https://en.wikipedia.org/wiki/2008_Indian_floods
-1675,dead,,"The record has 3600 deaths and nobody displaced. Newspapers of the time speak of 24 dead in Mwanza, so the number is left out.",https://libraryrepository.udsm.ac.tz/items/d99eaa11-e6d4-44d4-a4d0-ca33325a7119
+1675,dead,,"The record has 3600 deaths and nobody displaced. No report of the time that could be found has a toll near that, so the number is left out.",
 1818,out,,"The record has 27 million people displaced, far more than live in Nicaragua. The number is left out.",
 3422,out,,"The record has 1.2 million people displaced, more than live in Guyana. The number is left out.",
 275,out,,"The record has 196 deaths and 532000 people displaced, more than live in New Caledonia. Both numbers are left out.",

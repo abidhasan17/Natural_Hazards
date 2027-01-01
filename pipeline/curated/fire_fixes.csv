@@ -1,2 +1,13 @@
-episode,field,value,why
-1104076,usd,547000,"547M for five outbuildings and a radio vault: read as 547K"
+episode,fire,field,value,why
+1104076,,usd,547000,"547M for five outbuildings and a radio vault: read as 547K"
+,2003 OLD,usd,975000000,"696.4M in October and, by the text in addition, 278.6M in November"
+,2003 OLD,hurt,12,"5 in October, 7 more in November"
+,2012 PINE CREEK,name,Duck Lake fire,"14 miles north of Newberry, Michigan: the outline has the name of the other fire of that day"
+,2012 PINE CREEK,acres,21069,"the size in the report of the weather service; the outline is an early one"
+,2007 WITCH,acres,197990,"the size in the state's list and in the national report; the outline is smaller"
+,2011 NORTHEAST TEXAS,name,"Bear Creek fire, Northeast Texas complex","the fire has the name Bear Creek in every report"
+,2015 STATION,name,Cole Creek fire,"the name in the reports; Station is the one in the outlines"
+,1996 MILLERS REACH 2,name,Miller's Reach fire,
+,2005 CROSSROADS,name,Cross Plains fire,"named after the town it burned"
+65972,,usd,0,"472M for 66 homes: that is what was saved, by local news of July 2012, which speak of 8 million in damage"
+,2026 SNYDER,dead2,0,"the text has four deaths in all: the man who died in July is filed as direct in Colorado and as indirect in Utah"

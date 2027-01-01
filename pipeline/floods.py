@@ -24,12 +24,14 @@ KINDS = {"Flash Flood": "Flash flood", "Flood": "Flood", "Coastal Flood": "Coast
 
 
 def rows(group):
-    """Storm Events rows of one group, tidy: times in UTC, numbers as numbers."""
+    """Storm Events rows of one group, tidy: times in UTC (b, e) and as filed, in local standard time (lb, le), numbers as numbers."""
     d = pd.read_parquet(RAW / f"events_{group}.parquet")
     shift = pd.to_timedelta(d["CZ_TIMEZONE"].str.strip().map(utc_offset), unit="h")
     for new, old in (("b", "BEGIN_DATE_TIME"), ("e", "END_DATE_TIME")):
-        d[new] = pd.to_datetime(d[old], format="%d-%b-%y %H:%M:%S") - shift
-    d.loc[d["e"] < d["b"], "e"] = d["b"]
+        d["l" + new] = pd.to_datetime(d[old], format="%d-%b-%y %H:%M:%S")
+        d[new] = d["l" + new] - shift
+    back = d["e"] < d["b"]
+    d.loc[back, "e"], d.loc[back, "le"] = d["b"], d["lb"]
     for new, old in (("sf", "STATE_FIPS"), ("cf", "CZ_FIPS"), ("dead", "DEATHS_DIRECT"), ("dead2", "DEATHS_INDIRECT"), ("hurt", "INJURIES_DIRECT"), ("la", "BEGIN_LAT"), ("lo", "BEGIN_LON")):
         d[new] = pd.to_numeric(d[old], errors="coerce")
     d["sf"] = d["sf"].replace(TERRITORY)
@@ -96,6 +98,7 @@ def main():
         who = [county(q.sf, q.cf, q.CZ_NAME) if q.CZ_TYPE == "C" else q.CZ_NAME.title() for q in g.itertuples()]
         at = g[g["la"].between(-15, 72)]
         a, b = g["b"].min(), g["e"].max()
+        first = g.loc[g["b"].idxmin(), "lb"]                       # the day at the place: a flood of the evening is not one of the next day
         ins, n, called = 0.0, 0, {}
         for f in set(g["fips"]) - {0}:
             c = by_county.get(f)
@@ -106,10 +109,10 @@ def main():
                     if e and "flood" not in e.lower():
                         called[e] = called.get(e, 0) + p
         name = max(called, key=called.get) if called and max(called.values()) > 0.3 * ins else ""
-        top = [[KINDS[q.EVENT_TYPE], w, minute(q.b), minute(q.e), int(q.dead), round(q.usd), None if q.la != q.la else round(q.la, 3), None if q.lo != q.lo else round(q.lo, 3), (q.FLOOD_CAUSE or "")] for q, w in zip(g.head(60).itertuples(), who)]
+        top = [[KINDS[q.EVENT_TYPE], w, minute(q.lb), minute(q.le), int(q.dead), round(q.usd), None if q.la != q.la else round(q.la, 3), None if q.lo != q.lo else round(q.lo, 3), (q.FLOOD_CAUSE or "")] for q, w in zip(g.head(60).itertuples(), who)]
         said = [[w, cut(clean(q.EVENT_NARRATIVE), 1100)] for q, w in zip(g.head(60).itertuples(), who) if q.EVENT_NARRATIVE and (q.dead or q.usd >= 5e5)][:6]
         usd = g["usd"].sum()
-        events.append({"id": int(ep), "t": a, "end": b, "a": at["la"].iloc[0] if len(at) else None, "o": at["lo"].iloc[0] if len(at) else None, "k": int(np.searchsorted(CLASS, usd, "right")), "s": list(dict.fromkeys(g["state"])),
+        events.append({"id": int(ep), "t": first, "end": first + (b - a), "a": at["la"].iloc[0] if len(at) else None, "o": at["lo"].iloc[0] if len(at) else None, "k": int(np.searchsorted(CLASS, usd, "right")), "s": list(dict.fromkeys(g["state"])),
                        "dead": g["dead"].sum(), "hurt": g["hurt"].sum(), "usd": usd, "ins": ins, "name": names.get(ep) or place(who, g["state"].iloc[0]),
                        "page": {"text": cut(clean(g["EPISODE_NARRATIVE"].iloc[0]), 3000), "wfo": g["WFO"].iloc[0].strip(), "rows": top, "more": max(0, len(g) - 60), "say": said, "fips": sorted(set(g["fips"]) - {0}), "claims": n, "storm": name, "crop": round(g["crop"].sum()), "dead2": int(g["dead2"].sum())}})
     all_ = d[d["EVENT_TYPE"] != "Heavy Rain"].drop_duplicates("EPISODE_ID")
