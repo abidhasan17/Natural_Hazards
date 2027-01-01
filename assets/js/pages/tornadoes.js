@@ -2,7 +2,8 @@
 
 import { loadIf, el, on, efInk, EF_TOKEN, windMph, count, money, month, metric, far, across, suggestUnit, useScale, calm, tip, strong, breath, keepDrawn } from "../state.js";
 import { allTornadoes, counties, placeName, slug, range, inState, dayOf, dayDate, daySlug, dayStamp, rated, tornadoTip, dateOf, DAY, darkness } from "../twisters.js";
-import { plot, columns, ranked, heat, spreads, s as svg, text } from "../plots.js";
+import { plot, donut, columns, ranked, heat, spreads, s as svg, text } from "../plots.js";
+import { places } from "../shares.js";
 import { efKey, cells } from "../parts.js";
 import { yearPicker } from "../yearpicker.js";
 import { ChartMap, drawTracks, nearestTrack } from "../trackmap.js";
@@ -106,9 +107,9 @@ export default async function tornadoes(room, _, land = "us") {
     let fatal; const killed = y => fatal.get(y);
     const drawDeaths = columns(deaths.body, () => years.map(y => ({ x: y, parts: [[killed(y), "var(--g-mh)"]], go: `${many}-${y}`, tip: [String(y), T.from.has(y) ? `${count(killed(y))} deaths` : "No open record"] })), { gap: T.gap && [...T.gap, "no open record"], height: 210, label: "Deaths by year", yName: count, xTicks: () => years.filter(y => y % 10 === 0) });
     again.push(() => { fatal = new Map(years.map(y => [y, 0])); for (const i of pick(i => T.dead[i] > 0)) fatal.set(T.y[i], fatal.get(T.y[i]) + T.dead[i]); const some = ca ? kept : years.filter(y => y > 1990 && y <= 2020), t = some.reduce((n, y) => n + fatal.get(y), 0) / some.length; drawDeaths(); deaths.sub(ca ? `${count(t * some.length)} direct deaths ${place()} in the ${some.length} years on record, ${t.toFixed(1)} a year.` : `Direct deaths ${place()}. The 1991 to 2020 mean is ${t.toFixed(t < 10 ? 1 : 0)} a year.`); deaths.refresh(); });
-    const rooms = T.died && Object.entries(T.died).filter(([k]) => !/unknown|not recorded|other/i.test(k)), whole = rooms?.reduce((s, [, v]) => s + v, 0);
-    const home = rooms && plot("Where people were killed", `Of ${count(whole)} deaths since 1996 with a known place, all states. Mobile homes come first, though far fewer people live in them than in houses.`, { table: () => [["Place", "Deaths"], Object.entries(T.died)] });
-    if (home) ranked(home.body, () => rooms.slice(0, 8).map(([k, v]) => ({ name: PLACE[k] ?? k, v, text: `${v} (${Math.round(100 * v / whole)}%)`, tip: [PLACE[k] ?? k, `${v} deaths`] })), { color: "var(--g-mh)", label: "Deaths by place" });
+    const GROUP = { "Mobile/Trailer Home": "Mobile homes", "Permanent Home": "Houses", "Vehicle/Towed Trailer": "Vehicles", "In Water": "In the water", Unknown: "Not recorded", Other: "Not recorded", "Outside/Open Areas": "Outdoors", "Under Tree": "Outdoors", Camping: "Outdoors", "Ball Field": "Outdoors", "Heavy Equipment/Construction": "Outdoors" }, rooms = T.died && [...Object.entries(T.died).reduce((m, [k, v]) => m.set(GROUP[k] ?? "Other buildings", (m.get(GROUP[k] ?? "Other buildings") ?? 0) + v), new Map())];
+    const home = rooms && plot("Where people were killed", "Direct deaths since 1996, all states. Mobile homes have a far larger share than their number: most people live in houses.", { table: () => [["Place", "Deaths"], Object.entries(T.died).map(([k, v]) => [PLACE[k] ?? k, v])] });
+    if (home) donut(home.body, () => places(rooms), { label: "Where people were killed", unit: " deaths", middle: (d, n) => [count(n), "deaths"] });
 
     // big days
     const big = plot("Largest outbreaks", "", { table: () => [["Day", ca ? "Tornadoes" : "EF1+", "EF3+", "Deaths"], outbreaks().slice(0, 60).map(d => [dayDate(d.day).toISOString().slice(0, 10), d.n, d.strong, d.dead])] });

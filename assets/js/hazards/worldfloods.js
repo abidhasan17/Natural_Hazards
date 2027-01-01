@@ -4,7 +4,8 @@ import { el, ink, count, day, month, metric, load, tip, strong } from "../state.
 import { WORLD, dateAt, drawDots, nearestDot, dotTip, tokenOf, shelfOf } from "../record.js";
 import { ChartMap } from "../map.js";
 import { cityNames } from "../local.js";
-import { plot, ranked, columns, heat } from "../plots.js";
+import { plot, donut, columns, heat } from "../plots.js";
+import { five } from "../shares.js";
 import { figure } from "../parts.js";
 import { section } from "../eventparts.js";
 import { passes, daily, shots } from "../ground.js";
@@ -43,7 +44,7 @@ export default {
   },
   async plots({ R, some, here, again, years }) {
     const why = plot("What brought the water", "", { table: () => [["Cause", "Floods", "Deaths", "People displaced"], kinds().map(q => [q.name, q.v, q.dead, q.out])] }), kinds = () => R.causes.map((name, c) => { const list = some(i => R.cause[i] === c); return { name, v: list.length, dead: sum(R, list, "dead"), out: sum(R, list, "v") }; }).filter(q => q.v).sort((a, b) => b.v - a.v);
-    const draw = ranked(why.body, () => kinds().map(q => ({ name: q.name, v: q.v, text: count(q.v), tip: [q.name, `${count(q.v)} floods`, dead(q.dead), `${people(q.out)} people displaced`] })), { label: "Causes", roomy: true });
+    const draw = donut(why.body, () => five(kinds().map(q => ({ name: q.name, v: q.v, tip: [`${count(q.v)} floods`, dead(q.dead), `${people(q.out)} people displaced`] })), { tip: list => list.map(q => `${q.name}: ${count(q.v)}`) }), { label: "Causes", middle: (d, n) => [count(n), n === 1 ? "flood" : "floods"] });
     const gone = plot("People displaced by year", "", { table: () => [["Year", "People displaced"], [...by()].reverse()] }), by = () => { const m = new Map(years.map(y => [y, 0])); for (const i of some()) m.set(R.y[i], m.get(R.y[i]) + (R.v[i] ?? 0)); return m; };
     const draw2 = columns(gone.body, () => [...by()].map(([y, v]) => ({ x: y, parts: [[v / 1e6, "var(--ts)"]], go: `world-floods-${y}`, tip: [String(y), `${people(v)} people displaced`] })), { height: 210, label: "People displaced by year", yName: v => `${count(v)}M`, xTicks: () => years.filter(y => y % 10 === 0) });
     const rows = () => { const m = new Map(); for (const i of some()) { const s = R.s[i], q = m.get(s) ?? { name: R.places[s], v: Array(12).fill(0), n: 0 }; q.v[R.date(i).getUTCMonth()]++; q.n++; m.set(s, q); } return [...m.values()].sort((a, b) => b.n - a.n).slice(0, 14).map(q => ({ ...q, tip: k => [`${q.name}, ${month(k)}`, `${count(q.v[k])} ${q.v[k] === 1 ? "flood" : "floods"}`, `${count(q.n)} in all months`] })); };

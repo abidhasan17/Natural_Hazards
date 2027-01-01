@@ -4,7 +4,8 @@ import { el, fit, ink, count, money, day, metric, windMph, far, tip, strong, on,
 import { WORLD } from "../record.js";
 import { ChartMap } from "../map.js";
 import { cityNames } from "../local.js";
-import { plot, ranked, columns, s, text } from "../plots.js";
+import { plot, donut, columns, s, text } from "../plots.js";
+import { five } from "../shares.js";
 import { figure } from "../parts.js";
 import { section } from "../eventparts.js";
 import { passes, daily, shots } from "../ground.js";
@@ -30,7 +31,7 @@ export default {
     const rate = plot("How often each size comes", "", { table: () => [["VEI", `Number, 1900 to ${full}`, "A year"], steps().map(([v, n]) => [`${v} or more`, n, (n / span).toFixed(3)])] }), span = full - 1899, steps = () => [2, 3, 4, 5, 6].map(v => [v, some(i => R.y[i] >= 1900 && R.y[i] <= full && (R.v[i] ?? 0) >= v).length]).filter(q => q[1]);
     const draw = columns(rate.body, () => steps().map(([v, n]) => ({ x: v, parts: [[Math.max(0.05, Math.log10(n / span) + 3), `var(--${TOKEN[v - 1]})`]], tip: [`VEI ${v} or more`, `${count(n)} in ${span} years`, n / span >= 1 ? `${(n / span).toFixed(1)} a year` : `once in ${(span / n).toFixed(0)} years`] })), { height: 220, label: "Eruptions a year by size", xTicks: d => d.map(q => q.x), xName: v => `${v}+`, yName: v => { const n = 10 ** (v - 3); return n >= 1 ? count(n) : String(+n.toFixed(3)); } });
     const how = plot("How people died", "", { table: () => [["Cause", "Deaths", "Eruptions"], ways().map(q => [q.name, q.v, q.n])] }), ways = () => { const m = new Map(); for (const i of some(i => R.dead[i] > 0)) { const a = AGENT[R.how[i]]?.[0] ?? "Not known", q = m.get(a) ?? { name: a, v: 0, n: 0 }; q.v += R.dead[i]; q.n++; m.set(a, q); } return [...m.values()].sort((a, b) => b.v - a.v); };
-    const draw2 = ranked(how.body, () => ways().slice(0, 9).map(q => ({ name: q.name, v: q.v, text: count(q.v), tip: [q.name, `${count(q.v)} deaths`, `${count(q.n)} eruptions`] })), { color: "var(--g-mh)", label: "Causes of death", roomy: true });
+    const draw2 = donut(how.body, () => five(ways().map(q => ({ name: q.name, v: q.v, tip: [`${count(q.v)} deaths`, `${count(q.n)} ${q.n === 1 ? "eruption" : "eruptions"}`] })), { tip: list => list.map(q => `${q.name}: ${count(q.v)}`) }), { label: "Causes of death", unit: " deaths", middle: (d, n) => [count(n), "deaths"] });
     again.push(() => { draw(); rate.sub(`Eruptions a year of at least this size ${here()}, 1900 to ${full}. Log scale.`); rate.refresh(); draw2(); how.sub(`Deaths ${here()} since ${R.first} by the main cause of each eruption, as NOAA lists it.`); how.refresh(); }); return [rate.fig, how.fig, ages(R)];
   },
   records: [["Largest", (R, i) => R.v[i] >= 5 ? R.v[i] * 10 + Math.min(9, R.dead[i] / 1e4) : 0, (R, i) => `VEI ${R.v[i]}`], ["Deadliest", (R, i) => R.dead[i], (R, i) => count(R.dead[i])], ["Longest", (R, i) => R.dur[i], (R, i) => lasted(R.dur[i])], ["Costliest", (R, i) => R.usd[i], (R, i) => money(R.usd[i])]], recordNote: "Top seven. Few eruptions have a cost on file. Damage in dollars of the year.",

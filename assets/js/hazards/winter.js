@@ -2,6 +2,7 @@
 
 import { el, fit, ink, count, money, day, metric, windMph, on, keepDrawn, calm, scrolling, pageSignal } from "../state.js";
 import { plot, columns } from "../plots.js";
+import { whereKilled } from "../shares.js";
 import { figure } from "../parts.js";
 import { MPH } from "../twister.js";
 import { stories, prose, table, section, countyMap, swatches } from "../eventparts.js";
@@ -24,7 +25,7 @@ export default {
   yearFigures: (R, list) => { const top = list.filter(i => R.v[i]).reduce((a, i) => a == null || R.v[i] > R.v[a] ? i : a, null), sum = k => list.reduce((s, i) => s + R[k][i], 0); return [figure("Storms", count(list.length), `${count(list.filter(i => R.k[i] >= 3 && R.k[i] < 6).length)} of category 3 or more`), top != null && figure("Strongest", `Category ${R.k[top]}`, el("a", { href: R.href(top) }, R.title(top))), figure("Ice storms", count(list.filter(i => R.k[i] === 6).length)), sum("dead") > 0 && figure("Deaths", count(sum("dead")), "Direct, NOAA Storm Events"), sum("usd") > 0 && figure("Property damage", money(sum("usd")), "NOAA estimates, dollars of the year")]; },
   async plots({ R, some, here, again, years }) {
     const p = plot("Strong storms by decade", "", { table: () => [["Decade", "Category 3", "4", "5"], rows().map(q => [`${q.d}s`, ...q.v])] }), rows = () => { const m = new Map(); for (let d = Math.floor(years[0] / 10) * 10; d <= years.at(-1); d += 10) m.set(d, [0, 0, 0]); for (const i of some(i => R.k[i] >= 3 && R.k[i] < 6)) m.get(Math.floor(R.date(i).getUTCFullYear() / 10) * 10)[R.k[i] - 3]++; return [...m].map(([d, v]) => ({ d, v })); };
-    const draw = columns(p.body, () => rows().map(({ d, v }) => ({ x: d, parts: [[v[2], "var(--c5)"], [v[1], "var(--c3)"], [v[0], "var(--c2)"]], tip: [`${d}s`, `${v[0]} major, ${v[1]} crippling, ${v[2]} extreme`] })), { height: 210, label: "Strong storms by decade", yName: count, xTicks: d => d.map(q => q.x).filter((_, k) => k % 2 === 0), xName: d => `${d}s` }); again.push(() => { draw(); p.sub(`Storms of category 3, 4 and 5 ${here()}, all years. The last decade is not over.`); p.refresh(); }); return [p.fig];
+    const draw = columns(p.body, () => rows().map(({ d, v }) => ({ x: d, parts: [[v[2], "var(--c5)"], [v[1], "var(--c3)"], [v[0], "var(--c2)"]], tip: [`${d}s`, `${v[0]} major, ${v[1]} crippling, ${v[2]} extreme`] })), { height: 210, label: "Strong storms by decade", yName: count, xTicks: d => d.map(q => q.x).filter((_, k) => k % 2 === 0), xName: d => `${d}s` }); again.push(() => { draw(); p.sub(`Storms of category 3, 4 and 5 ${here()}, all years. The last decade is not over.`); p.refresh(); }); return [p.fig, await whereKilled("winter-storms")];
   },
   records: [["Highest index", (R, i) => R.v[i] ?? 0, (R, i) => R.v[i].toFixed(1)], ["Deadliest since 1996", (R, i) => R.dead[i], (R, i) => count(R.dead[i])], ["Costliest since 1996", (R, i) => R.usd[i], (R, i) => money(R.usd[i])]], recordNote: "Top seven. Deaths and damage are direct ones in NOAA Storm Events; far more people die in traffic and from cold.",
   refs: ["rsi", "squires", "stormEvents"], tool: () => iceTool(),

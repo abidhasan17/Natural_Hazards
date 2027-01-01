@@ -108,6 +108,13 @@ def polygons(topo, key):
     return out
 
 
+# Codes of GeoNames for the states.
+STATES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware", "DC": "District of Columbia", "FL": "Florida", "GA": "Georgia",
+          "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan",
+          "MN": "Minnesota", "MS": "Mississippi", "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada", "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York", "NC": "North Carolina",
+          "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah",
+          "VT": "Vermont", "VA": "Virginia", "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming"}
+
 # Natural Earth shortens some names to fit on maps.
 FULL_NAME = {
     "Antigua and Barb.": "Antigua and Barbuda", "Bahamas": "the Bahamas", "Br. Indian Ocean Ter.": "British Indian Ocean Territory",
@@ -296,6 +303,21 @@ def detail_map():
           round((DATA / "map-detail.bin").stat().st_size / 1e6, 2), "MB")
 
 
+def abroad():
+    """The land of the neighbors within 150 km or so of the United States, 1:10m: the colors of the forecast end there."""
+    import shapely
+    unit, home = 0.004, shapely.union_all([shapely.Polygon(r[0]).buffer(0) for _, r in polygons(atlas("us-atlas", "states-10m"), "states")])
+    near, out = shapely.buffer(shapely.simplify(home, 0.05), 1.5), []
+    for name, rings in polygons(atlas("world-atlas", "countries-10m"), "countries"):
+        if name in ("United States of America", "Puerto Rico", "U.S. Virgin Is.") or len(rings[0]) < 4:
+            continue
+        for g in shapely.get_parts(shapely.Polygon(rings[0]).buffer(0).intersection(near)):
+            if g.geom_type == "Polygon" and g.area > 0.002:
+                out.append(steps(simplify(np.array(g.exterior.coords), 0.006), unit).ravel().tolist())
+    write_json(DATA / "map-abroad.json", {"source": "Natural Earth 1:10m, public domain", "unit": unit, "land": out})
+    print(len(out), "pieces of land abroad,", sum(map(len, out)) // 2, "points", round((DATA / "map-abroad.json").stat().st_size / 1e3), "KB")
+
+
 def lakes():
     """Lakes of 100 km2 or more, 1:10m, largest first. Some are in the file twice, as a whole and as a bay, so all are merged."""
     unit, turn = 0.004, lambda r: float(np.sum((r[1:, 0] - r[:-1, 0]) * (r[1:, 1] + r[:-1, 1])))             # over 0: clockwise, which is water here
@@ -346,10 +368,12 @@ def local_map():
     for line in open(towns_file(), encoding="utf-8"):
         c = line.rstrip("\n").split("\t")
         if c[8] in ("US", "CA", "PR") and int(c[14] or 0) >= 1000 and c[7] != "PPLX":          # PPLX: part of a city
-            places.append((int(c[14]), c[1], float(c[4]), float(c[5])))
+            places.append((int(c[14]), c[1], float(c[4]), float(c[5]), STATES.get(c[10], "") if c[8] == "US" else "Puerto Rico" if c[8] == "PR" else "", c[17]))
     places.sort(reverse=True)
+    states, zones = sorted({p[4] for p in places}), sorted({p[5] for p in places})
     write_json(DATA / "map-towns.json", {"source": "GeoNames, CC BY 4.0", "name": [p[1] for p in places], "lat": [round(p[2] * 1000) for p in places],
-                                         "lon": [round(p[3] * 1000) for p in places], "people": [round(p[0], -2) // 100 for p in places]})
+                                         "lon": [round(p[3] * 1000) for p in places], "people": [round(p[0], -2) // 100 for p in places],
+                                         "states": states, "state": [states.index(p[4]) for p in places], "zones": zones, "zone": [zones.index(p[5]) for p in places]})
     print("map-counties.json", len(lines), "lines,", len(names), "names; map-towns.json", len(places), "towns")
 
 
@@ -409,5 +433,6 @@ if __name__ == "__main__":
     hero_map()
     world_map()
     detail_map()
+    abroad()
     lakes()
     cities()

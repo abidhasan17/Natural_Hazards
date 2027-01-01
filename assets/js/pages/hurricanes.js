@@ -2,9 +2,10 @@
 
 import { allStorms, loadIf, el, on, classInk, classOf, CLASS, BASIN, title, slug, wind, unitName, speed, count, money, month, suggestUnit, breath } from "../state.js";
 import { yearPicker } from "../yearpicker.js";
-import { plot, columns, ranked, heat } from "../plots.js";
+import { plot, donut, columns, ranked, heat } from "../plots.js";
+import { five } from "../shares.js";
 import { scaleKey } from "../parts.js";
-import { REFS } from "../refs.js";
+import { REFS, cite } from "../refs.js";
 import { stateOfTheArt } from "../research.js";
 import { labOf } from "../labs/index.js";
 
@@ -110,7 +111,12 @@ export default async function hurricanes(room) {
     recBox.replaceChildren(el("div", { class: "records" }, lists.map(([h, v, f]) => el("div", {}, el("h4", {}, h), el("ol", {}, v.map(s => el("li", {}, el("a", { href: "#" + slug(s.sid) }, `${s.name || "Unnamed"} ${s.season}`), el("b", {}, f(s)))))))));
     rec.sub(`Top five ${where()} in the whole record. Values from before aircraft and satellites are the least certain.`);
   });
-  room.append(el("section", { class: "band" }, el("h2", {}, "All seasons together"), el("div", { class: "plots", style: { "margin-top": "20px" } }, ace.fig, cal.fig, top.fig, shore.fig, fast.fig, rec.fig)));
+  // shares
+  const seas = plot("Where they form", `Storms of ${wind(34)} or more, ${SAT} to ${full}, by ocean basin.`, { table: () => [["Basin", "Storms", "A year"], parts().map(q => [q.name, q.v, (q.v / span).toFixed(1)])] }), parts = () => Object.entries(BASIN).map(([k, name]) => { const v = all.filter(s => s.basin === k && s.season >= SAT && s.season <= full && s.w >= 34).length; return { name, v, tip: [`${count(v)} storms`, `${(v / span).toFixed(1)} a year`] }; }).sort((a, b) => b.v - a.v);
+  donut(seas.body, () => five(parts()), { label: "Storms by basin", middle: (d, n) => [count(n), "storms"] });
+  const kills = plot("What kills in them", ["Direct deaths in the mainland United States, 1963 to 2024. ", ...cite(REFS.muller)], { table: () => [["Cause", "Share of direct deaths, %"], [["Floods from rain", 36], ["Storm surge", 33], ["All other causes", 31]]] });
+  donut(kills.body, () => [["Floods from rain", 36, "var(--p1)"], ["Storm surge", 33, "var(--p3)"], ["Wind, tornadoes, surf and all else", 31, "var(--p4)"]].map(([name, v, color]) => ({ name, v, color, tip: [`${v}% of the direct deaths`] })), { label: "Causes of death", middle: () => ["69%", "water"] });
+  room.append(el("section", { class: "band" }, el("h2", {}, "All seasons together"), el("div", { class: "plots", style: { "margin-top": "20px" } }, ace.fig, cal.fig, top.fig, shore.fig, fast.fig, seas.fig, kills.fig, rec.fig)));
   redraw();
 
   await stateOfTheArt(room, "hurricanes");

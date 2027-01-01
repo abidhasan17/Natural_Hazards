@@ -3,6 +3,7 @@
 import { loadIf, el, fit, ink, count, money, day, metric, tip, strong, on, keepDrawn, calm, scrolling, pageSignal } from "../state.js";
 import { COUNTRY, dateAt } from "../record.js";
 import { plot, columns } from "../plots.js";
+import { whereKilled } from "../shares.js";
 import { figure, cells } from "../parts.js";
 import { stories, prose, table, section, countyMap } from "../eventparts.js";
 import { countyShapes } from "../shapes.js";
@@ -26,8 +27,8 @@ export default {
   records: [["Deadliest", (R, i) => R.dead[i], (R, i) => count(R.dead[i])], ["Costliest", (R, i) => R.usd[i], (R, i) => money(R.usd[i])], ["Most paid by flood insurance", (R, i) => R.ins[i], (R, i) => money(R.ins[i])]], recordNote: "Top seven. Each entry is the area of one weather office. Dollars of the year.",
   refs: ["stormEvents", "nfip"],
   async plots({ years }) {
-    const D = await loadIf("data/flood-insurance.json", null); if (!D) return []; const p = plot("Flood insurance paid by year", "All claims to the National Flood Insurance Program by year of loss, in dollars of the year. Peaks are hurricanes: Katrina 2005, Sandy 2012, Harvey 2017, Ian 2022, Helene 2024.", { table: () => [["Year", "Paid, $ million", "Claims"], [...D.years].reverse()] });
-    columns(p.body, () => D.years.map(([y, v, n]) => ({ x: y, parts: [[v / 1000, "var(--ts)"]], go: years.includes(y) ? `floods-${y}` : null, tip: [String(y), `${money(v * 1e6)} paid`, `${count(n)} claims`] })), { height: 210, label: "Flood insurance paid by year", yName: v => `$${v}B`, xTicks: () => D.years.map(q => q[0]).filter(y => y % 10 === 0) }); return [p.fig];
+    const D = await loadIf("data/flood-insurance.json", null), killed = await whereKilled("floods"); if (!D) return [killed]; const p = plot("Flood insurance paid by year", "All claims to the National Flood Insurance Program by year of loss, in dollars of the year. Peaks are hurricanes: Katrina 2005, Sandy 2012, Harvey 2017, Ian 2022, Helene 2024.", { table: () => [["Year", "Paid, $ million", "Claims"], [...D.years].reverse()] });
+    columns(p.body, () => D.years.map(([y, v, n]) => ({ x: y, parts: [[v / 1000, "var(--ts)"]], go: years.includes(y) ? `floods-${y}` : null, tip: [String(y), `${money(v * 1e6)} paid`, `${count(n)} claims`] })), { height: 210, label: "Flood insurance paid by year", yName: v => `$${v}B`, xTicks: () => D.years.map(q => q[0]).filter(y => y % 10 === 0) }); return [p.fig, killed];
   },
   async tool() { const D = await loadIf("data/flood-insurance.json", null); return D && depthTool(D); },
   async event({ R, i, page, title }) {

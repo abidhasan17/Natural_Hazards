@@ -1,4 +1,4 @@
-import { state, setUnit, leavePage, useScale, el, tip } from "./state.js";
+import { state, setUnit, leavePage, useScale, el, tip, load, count } from "./state.js";
 import * as land from "./fjord/land.js";
 import * as device from "./device.js";
 
@@ -20,18 +20,21 @@ const ROUTES = [
   [/^((?:storm-winds|floods|world-floods|winter-storms|wildfires|earthquakes|tsunamis|eruptions)(?:-\d{4})?|(?:wind|flood|world-flood|snow|fire|quake|tsunami|eruption)-[0-9a-z_-]+)$/, "record"],
   [/^site$/, "site"],
   [/^site-tornadoes$/, "site-tornadoes"],
+  [/^forecast(?:-([a-z0-9-]+))?$/, "forecast"],
+  [/^pictures$/, "pictures"],
+  [/^trust$/, "trust"],
   [/^sources$/, "sources"],
   [/^app$/, "app"],
 ];
 
 /** Which link in the masthead a page belongs to. */
-const HOME = { season: "hurricanes", storm: "hurricanes", "tornado-year": "tornadoes", "tornado-day": "tornadoes", tornado: "tornadoes", house: "tornadoes", "site-tornadoes": "site" };
+const HOME = { season: "hurricanes", storm: "hurricanes", "tornado-year": "tornadoes", "tornado-day": "tornadoes", tornado: "tornadoes", house: "tornadoes", "site-tornadoes": "site", trust: "sources" };
 
 const NAMES = { hurricanes: "Hurricanes", tornadoes: "Tornadoes", "storm-winds": "Thunderstorm winds", floods: "Floods", "world-floods": "Floods", "winter-storms": "Winter storms", wildfires: "Wildfires", earthquakes: "Earthquakes", tsunamis: "Tsunamis", eruptions: "Volcanic eruptions" };
 const ONE = { wind: "storm-winds", flood: "floods", world: "world-floods", snow: "winter-storms", fire: "wildfires", quake: "earthquakes", tsunami: "tsunamis", eruption: "eruptions" };
 
 /** The view of the fjord behind the pages of each hazard. */
-const VIEW = { hurricanes: "hurricanes", tornadoes: "tornadoes", "storm-winds": "winds", floods: "floods", "world-floods": "floods", "winter-storms": "winter", wildfires: "fires", earthquakes: "quakes", tsunamis: "tsunamis", eruptions: "eruptions", site: "hurricanes", sources: "tsunamis", app: "winds" };
+const VIEW = { hurricanes: "hurricanes", tornadoes: "tornadoes", "storm-winds": "winds", floods: "floods", "world-floods": "floods", "winter-storms": "winter", wildfires: "fires", earthquakes: "quakes", tsunamis: "tsunamis", eruptions: "eruptions", site: "hurricanes", sources: "tsunamis", app: "winds", pictures: "floods", forecast: "winds" };
 
 let visit = 0;
 async function go() {
@@ -69,6 +72,12 @@ mark(); addEventListener("unit", mark);
 document.getElementById("skip").addEventListener("click", () => view.focus());
 const dusk = document.getElementById("dusk"), say = () => { dusk.textContent = land.isNight() ? "Daylight" : "Night storm"; }; dusk.addEventListener("click", () => { land.setNight(!land.isNight()); say(); }); say();
 const hold = document.getElementById("hold"), tell = () => { hold.textContent = land.isStill() ? "Let it move" : "Hold it still"; hold.hidden = matchMedia("(prefers-reduced-motion: reduce)").matches; }; hold.addEventListener("click", () => land.setStill(!land.isStill())); addEventListener("fjord-still", tell); tell();
+// The foot of the page: the result of the last recount, and a way to report a mistake that already names the page.
+const proof = document.getElementById("proof"), sight = new IntersectionObserver(async ([e]) => {
+  if (!e.isIntersecting) return; sight.disconnect();
+  try { const C = await load("data/checks.json"), sum = k => C.lists.reduce((n, r) => n + r[k], 0), day = new Date(C.date + "T12:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); proof.textContent = `The lists were counted again against their sources on ${day}: ${(100 * sum("agree") / sum("compared")).toFixed(2)}% of ${count(sum("compared"))} entries agree, the rest is explained.`; } catch { /* the sentence in the page says enough */ }
+}, { rootMargin: "400px" }); sight.observe(proof);
+const wrong = document.getElementById("wrong"), ask = wrong.href; wrong.addEventListener("click", () => { const page = document.title.replace(" | Natural Hazards Record", ""); wrong.href = `${ask}?title=${encodeURIComponent(`Correction: ${page}`)}&body=${encodeURIComponent(`Page: ${location.href}\nWhat is wrong: \nWhat is right, and the source: \n`)}`; });
 addEventListener("hashchange", go);
 const back = document.getElementById("back"); back.hidden = !device.asApp; back.addEventListener("click", () => history.back());                // the window of the app has no button for it
 go().then(land.start, land.start).then(device.start, device.start);

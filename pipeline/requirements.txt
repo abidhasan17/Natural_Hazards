@@ -1,3 +1,5 @@
+eccodes
+eccodeslib
 h5py
 numpy
 openpyxl
@@ -6,4 +8,6 @@ pillow
 pyarrow
 rasterio
 requests
+scikit-learn
+scipy
 shapely

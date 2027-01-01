@@ -4,7 +4,8 @@
 import { el, fit, ink, count, money, day, metric, far, tip, strong, on, keepDrawn, calm, scrolling, pageSignal } from "../state.js";
 import { WORLD, dateAt } from "../record.js";
 import { ChartMap } from "../map.js";
-import { plot, columns, s, text } from "../plots.js";
+import { plot, donut, columns, s, text } from "../plots.js";
+import { five } from "../shares.js";
 import { figure, cells } from "../parts.js";
 import { prose, section, swatches } from "../eventparts.js";
 import { passes, shots } from "../ground.js";
@@ -37,7 +38,10 @@ export default {
     const draw = columns(rate.body, () => steps().map(([v, n]) => ({ x: v, parts: [[Math.max(0.05, Math.log10(n / span) + 2), `var(--${TOKEN[FROM.filter(f => v >= f).length - 1]})`]], tip: [`Magnitude ${v.toFixed(1)} or more`, `${count(n)} in ${span} years`, n / span >= 1 ? `${(n / span).toFixed(n / span < 10 ? 1 : 0)} a year` : `once in ${(span / n).toFixed(0)} years`] })), { height: 220, label: "Earthquakes a year by size", xTicks: d => d.map(q => q.x), xName: v => v.toFixed(1), yName: v => { const n = 10 ** (v - 2); return n >= 1 ? count(n) : String(+n.toFixed(2)); } });
     const deep = plot("Shallow ones kill", "", { table: () => [["Depth", "Earthquakes", "That killed"], bands().map(q => [q.name, q.n, q.d])] }), BANDS = [[0, 20], [20, 40], [40, 70], [70, 150], [150, 300], [300, 800]], ends = k => BANDS[k].map(v => miles(v).replace(/ \w+$/, "")).join("–"), bands = () => BANDS.map(([a, b], k) => { const list = some(i => R.y[i] >= 1973 && R.v[i] >= 6 && R.depth[i] >= a && R.depth[i] < b); return { k, name: `${miles(a).replace(/ \w+$/, "")} to ${miles(b)}`, n: list.length, d: list.filter(i => R.dead[i] > 0).length }; });
     const draw2 = columns(deep.body, () => bands().map(q => ({ x: q.k, parts: [[q.n ? 100 * q.d / q.n : 0, "var(--g-mh)"]], tip: [q.name, `${count(q.d)} of ${count(q.n)} killed someone`] })), { height: 220, label: "Share of earthquakes that killed, by depth", xTicks: d => d.map(q => q.x), xName: ends, yName: v => `${v}%` });
-    again.push(() => { draw(); rate.sub(`Earthquakes a year of at least this magnitude ${here()}, 1973 to ${full}. Log scale: each step of one magnitude is about ten times rarer.`); rate.refresh(); draw2(); deep.sub(`Share of the earthquakes of magnitude 6 or more ${here()} since 1973 that killed someone, by depth in ${metric() ? "kilometers" : "miles"}.`); deep.refresh(); }); return [rate.fig, deep.fig];
+    again.push(() => { draw(); rate.sub(`Earthquakes a year of at least this magnitude ${here()}, 1973 to ${full}. Log scale: each step of one magnitude is about ten times rarer.`); rate.refresh(); draw2(); deep.sub(`Share of the earthquakes of magnitude 6 or more ${here()} since 1973 that killed someone, by depth in ${metric() ? "kilometers" : "miles"}.`); deep.refresh(); });
+    const half = () => { const v = [...R.dead].filter(Boolean).sort((a, b) => b - a), all = v.reduce((a, b) => a + b, 0); let n = 0, sum = 0; while (sum < all / 2) sum += v[n++]; return ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][n] ?? n; };
+    const lands = () => { const m = new Map(); for (let i = 0; i < R.n; i++) if (R.dead[i]) m.set(R.s[i], (m.get(R.s[i]) ?? 0) + R.dead[i]); return [...m].map(([k, v]) => ({ name: R.places[k], v })).sort((a, b) => b.v - a.v); }, lost = plot("Where the deaths were", `Deaths in earthquakes since ${R.first}, with those of their tsunamis, by the country of the earthquake. ${half()} of them made half of these deaths.`, { table: () => [["Country", "Deaths"], lands().map(q => [q.name, q.v])] });
+    donut(lost.body, () => five(lands(), { tip: list => [`${count(list.reduce((n, q) => n + q.v, 0))} deaths in ${list.length} countries`] }), { label: "Deaths by country", unit: " deaths", middle: (d, n) => [`${(n / 1e6).toFixed(1)}`, "million deaths"] }); return [rate.fig, deep.fig, lost.fig];
   },
   records: [["Strongest", (R, i) => R.v[i] ?? 0, (R, i) => R.v[i].toFixed(1)], ["Deadliest", (R, i) => R.dead[i], (R, i) => count(R.dead[i])], ["Costliest", (R, i) => R.usd[i], (R, i) => money(R.usd[i])]], recordNote: "Top seven. Damage in dollars of the year, not corrected for prices.",
   refs: ["comcat", "ncQuakes", "kanai"], tool: () => swayTool(),

@@ -49,6 +49,15 @@ const DATA = {
     ["Eruptions, explosivity index, volcanoes", "Volcanoes of the World", "Smithsonian Institution, Global Volcanism Program", "Open for use with the citation below."],
     ["Deaths, their causes, damage", "Global Significant Volcanic Eruptions Database", NCEI, "Public. NOAA asks for a citation."],
     ["Sulfur dioxide, 2005 on, read live", "OMI and OMPS sulfur dioxide", "NASA Global Imagery Browse Services", "Open, with the acknowledgement below."]],
+  Forecast: [
+    ["Storms, severe wind, gusts, rain and snow of the next two days", "HRRR-Cast, 18 forecasts side by side, experimental", "NOAA Global Systems Laboratory; archive on Amazon Web Services", "Public domain, U.S. Government work."],
+    ["Rain, snow and gusts of ten days", "AIFS ENS, 51 forecasts side by side", "European Centre for Medium-Range Weather Forecasts (ECMWF)", "Creative Commons Attribution 4.0. Changed here: corrected with past weather and mixed with the other model."],
+    ["Official warnings, read live", "Active alerts", "NOAA National Weather Service", "Public domain, U.S. Government work."],
+    ["What came: rain, and storms on radar", "Multi-Radar Multi-Sensor (MRMS)", "NOAA; archive on Amazon Web Services", "Public domain, U.S. Government work."],
+    ["What came: snow", "National Gridded Snowfall Analysis", "NOAA National Water Center", "Public domain, U.S. Government work."],
+    ["What came: gusts at airports", "Iowa Environmental Mesonet", "Iowa State University", "Public domain. The Mesonet appreciates being named."],
+    ["What came: wind damage", "Storm reports of the day", "NOAA Storm Prediction Center", "Public domain, U.S. Government work."],
+    ["Learning the corrections, 163 days", "High-Resolution Rapid Refresh (HRRR)", "NOAA; archive on Amazon Web Services", "Public domain, U.S. Government work."]],
   "Several hazards": [
     ["Aerial pictures of the damage", "Emergency Response Imagery", "NOAA National Geodetic Survey", "Public domain, U.S. Government work."],
     ["Total cost and deaths, United States, 1980 to 2024", "Billion-Dollar Weather and Climate Disasters", NCEI, "Public. Retired by NOAA in 2025, so 2024 is the last year."],
@@ -120,6 +129,12 @@ const OTHER = {
     ["Deaths", "From NOAA, joined by volcano and time. They include tsunamis, mudflows long after, and famine."],
     ["Ash in the wind", "Smooth balls falling through a standard atmosphere and a made-up jet stream. Real ash clumps together and falls sooner."]] };
 
+const AHEAD = [
+  ["A chance, not a promise", "Of all days on which it says 30%, about 30 in 100 should bring it. Whether that is so stands on the page itself: tried on past weather first, and graded every day since it runs."],
+  ["Within 25 miles", "Storms and severe wind are given for a circle of 25 miles around a place, as the Storm Prediction Center does. The chance at one house is far smaller."],
+  ["Corrected with the past", "The share of forecasts with rain is not yet the chance of rain. What came at 1,967 towns and 2,714 airports in the past turns one into the other. For Alaska, Hawaii and Puerto Rico the same corrections are used, but they were not tested there."],
+  ["How far it sees", "Storms and severe wind two days, snow seven, rain and gusts ten. By day ten the rain is hardly better than the usual chance of the season, and the page shows that."],
+  ["What it leaves out", "Flash floods, hail, tornadoes, ice, surge and the winds of a hurricane. For those, and for every decision, go by the National Weather Service."]];
 const LABS = [
   ["Solved while you watch", "Every hazard page has one simulation: a tornado, a hurricane, a downburst, a river, a wave, a fire, an earthquake, a volcano, drifting snow. The equations are solved in your browser at that moment, so every change you make has its own answer. The land, the towns and the storms in them are made up."],
   ["How they were checked", "Each solver was run against an exact solution, a laboratory result or a second method, where there was one. The numbers stand under \"How it works, and what it leaves out\" below each picture, also where they are not good."],
@@ -133,13 +148,14 @@ export default async function sources(room) {
   const notes = list => el("div", { class: "plots", style: { "margin-top": "18px" } }, list.map(([h, t]) => el("div", { class: "plot" }, el("h3", {}, h), el("p", { class: "prose" }, t))));
   room.append(
     el("header", { class: "lead" }, el("h1", {}, "Sources"),
-      el("p", { class: "prose" }, `Nothing here is original data. Hurricane tracks run through ${all.through}${T ? `, American tornadoes through ${T.through}` : ""}. If you use a number or a picture from this site in your work, cite the source listed for it, not this site.`)),
+      el("p", { class: "prose" }, `Nothing in the record is original data. Hurricane tracks run through ${all.through}${T ? `, American tornadoes through ${T.through}` : ""}. If you use a number or a picture from this site in your work, cite the source listed for it, not this site. The lists were `, el("a", { href: "#trust" }, "counted again against their sources"), ", and each is there as a table.")),
     el("section", { class: "band" },
       Object.entries(DATA).map(([h, rows], k) => el("details", { open: k < 2, style: { "margin-top": "16px" } }, el("summary", { style: { "font-size": "1.3rem", "font-weight": 700, "margin-bottom": "4px" } }, h), table(rows)))),
     el("section", { class: "band blue" }, el("h2", {}, "How to read the hurricane numbers"), notes(HURRICANE)),
     el("section", { class: "band buff" }, el("h2", {}, "How to read the tornado numbers"), notes(TORNADO)),
     el("section", { class: "band blue" }, el("h2", {}, "How to read the other hazards"), Object.entries(OTHER).map(([h, list]) => el("details", { style: { "margin-top": "12px" } }, el("summary", { style: { "font-size": "1.15rem", "font-weight": 700 } }, h), notes(list)))),
     el("section", { class: "band buff" }, el("h2", {}, "How to read the simulations and the research"), notes(LABS)),
+    el("section", { class: "band" }, el("h2", {}, "How to read the forecast"), notes(AHEAD)),
     el("section", { class: "band blue" }, el("h2", {}, "The fjord behind the pages"), notes(LAND)),
     el("section", { class: "band" }, el("h2", {}, "References"), el("ol", { class: "refs", style: { "margin-top": "12px" } }, Object.values(REFS).map(r => el("li", {}, cite(r)))),
       reports.length ? [el("h3", { style: { margin: "24px 0 8px" } }, "Reports behind single loss figures"), el("ol", { class: "refs" }, reports.map(r => el("li", {}, r.text + " ", el("a", { href: r.url }, r.url))))] : null));

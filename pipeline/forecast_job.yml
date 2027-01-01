@@ -1,0 +1,52 @@
+# Makes the forecast four times a day and grades the days that are over.
+# The files go to the branch "forecast", which always holds one single commit, so the repository does not grow.
+# To stop it: Actions, Forecast, the three dots, Disable workflow.
+# It runs only from .github/workflows/forecast.yml. Here it is a copy that does nothing.
+name: Forecast
+
+on:
+  schedule:
+    - cron: "40 1,7,13,19 * * *"     # NOAA's runs of 18, 0, 6 and 12 UTC are complete about seven hours after their start
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forecast
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pipeline/forecast_requirements.txt
+      - run: pip install -r pipeline/forecast_requirements.txt
+      - name: Fetch the last forecast
+        run: |
+          url="https://github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$url" forecast > /dev/null; then
+            git clone --quiet --depth 1 --branch forecast "$url" out
+          elif [ $? -eq 2 ]; then
+            mkdir out                 # there is no such branch: the very first run
+          else
+            exit 1                    # the network failed: stop here, or the record of all days would be lost
+          fi
+      - name: Grade the days that are over
+        continue-on-error: true       # a source that does not answer today is asked again in six hours
+        run: python pipeline/forecast_grade.py out
+      - name: Make the forecast
+        run: python pipeline/forecast.py out --keep
+      - name: Publish
+        working-directory: out
+        run: |
+          rm -rf .git
+          git init --quiet --initial-branch forecast
+          git add --all
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --quiet --message "Forecast of $(date -u +'%d %B %Y, %H:%M') UTC"
+          git push --quiet --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" forecast

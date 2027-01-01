@@ -16,6 +16,8 @@ An open record of natural hazards for the wind engineering community. Pick a haz
 | Tsunamis | worldwide | 1700 | 1,549 |
 | Volcanic eruptions | worldwide | 1700 | 6,008 |
 
+The lists were [counted again against their sources](https://abidhasan17.github.io/Natural_Hazards/#trust), and you can take each of them along as one plain table for Excel, Python or MATLAB.
+
 ## Hurricanes
 
 - **Every season since 1842.** 13,307 tropical cyclones from all basins, on one chart you pick a year from.
@@ -68,6 +70,20 @@ Each has a chart to pick a year from, a map you can play through the years, a pa
 - **Volcanic eruptions.** Every eruption since 1700, ash and sulfur dioxide from space. *Try:* where the wind takes the ash.
 
 **Check a site** lists every hurricane or tornado that came near a place, and how often that happens.
+
+## In pictures
+
+[Ten graphics](https://abidhasan17.github.io/Natural_Hazards/#pictures) that say one thing each: which disasters cost the most, why one tornado in 22 makes 85% of the deaths, where people die, at what hour, and how hard the wind pushes on a door. Every graphic and every chart of the site can be saved as a picture with its source on it, and its numbers as CSV. The hazard pages have pie charts for the shares: who started the fires, where people were killed, what brought the water.
+
+## The next ten days
+
+[A forecast](https://abidhasan17.github.io/Natural_Hazards/#forecast) of rain, snow, storms and severe wind for the United States, made from two open AI weather models: HRRR-Cast of NOAA (18 forecasts side by side, 3 km, two days) and AIFS ENS of ECMWF (51 forecasts, 28 km, ten days). It is an experiment, not a warning service.
+
+- **The models are corrected with past weather.** What they said was compared with what fell at 1,967 towns, blew at 2,714 airports and stood on the radar. That turns the share of forecasts with rain into a chance of rain.
+- **Your place.** Type a town or use your location: the next two days in steps of three hours, ten days in a table, the official warnings in force, and what is on record there.
+- **It is graded in public.** Every evening's forecast is kept as it was shown. When its days are over, `forecast_grade.py` compares it with radar, gauges, the snowfall analysis, airports and storm reports, and the page shows the marks, good or bad.
+
+Google's WeatherNext is not used, because its terms do not allow showing its forecasts on a public page.
 
 ## As an app
 
@@ -145,10 +161,42 @@ python pipeline/eruptions.py            # volcanic eruptions
 python pipeline/other_losses.py         # costs, federal aid and insured losses, last
 ```
 
+The graphics, the tables to take along, and the recount, after all lists:
+
+```bash
+python pipeline/pictures.py             # the numbers behind the ten graphics
+python pipeline/tables.py               # every list as one CSV file in data/csv
+python checks/recount.py                # downloads the original lists again (700 MB) and compares
+```
+
 The research sections:
 
 ```bash
 python pipeline/research.py             # checks curated/research.csv against Crossref
+```
+
+The forecast. `forecast_requirements.txt` holds all it needs:
+
+```bash
+python pipeline/forecast.py out --keep  # makes one from the newest runs, about two minutes
+python pipeline/forecast_grade.py out   # grades the kept ones whose days are over
+```
+
+`pipeline/forecast_job.yml` is the GitHub Actions job that does both every six hours and puts the files on a branch of their own, `forecast`. It works only from `.github/workflows/forecast.yml`.
+
+What the forecast learned from past weather lies in `pipeline/forecast_learned.npz`, and how well that worked in `data/forecast-skill.json`. To learn it again, which reads roughly 100 GB:
+
+```bash
+python pipeline/forecast_past.py masks      # the land each map shows
+python pipeline/forecast_past.py collect    # 76 past forecasts of ECMWF, and the rain and snow that came
+python pipeline/forecast_past.py cold       # days with snow in NOAA's storm model
+python pipeline/forecast_past.py learn      # rain and snow
+python pipeline/gusts.py collect            # 163 days of NOAA's storm model and of airport winds
+python pipeline/gusts.py coarse             # the wind of ECMWF's model on those of them it has
+python pipeline/gusts.py radar              # radar pictures of 82 of them
+python pipeline/gusts.py learn              # gusts, severe wind and storms
+python pipeline/forecast_past.py towns      # the usual chance of rain and snow, for the grading
+python pipeline/forecast_near.py            # what is on record around each town
 ```
 
 The fjord behind the pages needs Python 3.13, because Blender comes as a Python package:
@@ -192,8 +240,9 @@ It writes the list of files and a version number into `sw.js`, and the sizes int
 | `assets/js/labs` | the simulations. The solvers stand on their own: `chamber.js` (tornado), `inflow.js` and `cyclone.js` (hurricane), `pour.js` (downburst), `shallow.js` (water), `spread.js` (fire), `membrane.js` (ground), `lava.js`, `drift.js` (snow). `world.js`, `whirl3d.js` and `storm3d.js` draw |
 | `assets/js/hazards` | one file for each of the other seven hazards: what it shows and its tool |
 | `assets/js/sea.js` | tsunami travel times, on its own |
-| `data` | what the website reads, written by the pipeline |
-| `pipeline` | Python scripts that make `data` and the pictures |
+| `data` | what the website reads, written by the pipeline; `data/csv` holds the tables to take along, `data/forecast` one old forecast as an example |
+| `checks` | the recount: the lists, downloaded and counted again by a script that shares nothing with the pipeline |
+| `pipeline` | Python scripts that make `data`, the pictures and the forecast |
 | `pipeline/fjord` | elevation, satellite colors, trees, rock, clouds and light of the fjord |
 | `pipeline/curated` | tables typed by hand, each row with its source |
 
@@ -233,6 +282,9 @@ Add the source to `pipeline/curated/refs.csv` (tornadoes: `tornado_refs.csv`, ot
 | Flood insurance | OpenFEMA NFIP Redacted Claims v3 | OpenFEMA terms |
 | Coasts, lakes, borders, provinces, counties | Natural Earth; U.S. Census | public domain |
 | Towns | [GeoNames](https://www.geonames.org/) | CC BY 4.0 |
+| Forecast, two days | NOAA Global Systems Laboratory, HRRR-Cast, [experimental](https://gsl.noaa.gov/news/new-upgrades-to-hrrr-cast-noaas-experimental-ai-powered-regional-model), paper [doi:10.1175/AIES-D-25-0061.1](https://doi.org/10.1175/AIES-D-25-0061.1) | public domain |
+| Forecast, ten days | ECMWF open data, AIFS ENS, paper [doi:10.1038/s44387-026-00073-7](https://doi.org/10.1038/s44387-026-00073-7) | CC BY 4.0, changed here |
+| Grading of the forecast | NOAA: radar rain (MRMS), [snowfall analysis](https://www.nohrsc.noaa.gov/snowfall_v2/), [storm reports](https://www.spc.noaa.gov/climo/reports/); airports from the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) | public domain |
 | Shape of the fjord | [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles); Norway: © Kartverket | CC BY 4.0 |
 | Colors, forest and snow of the fjord | [Sentinel-2 on AWS](https://registry.opendata.aws/sentinel-2-l2a-cogs/), 12 July 2021 | contains modified Copernicus Sentinel data 2021 |
 | Lettering | Sofia Sans, The Sofia Sans Project Authors | SIL Open Font License 1.1 |
@@ -273,6 +325,14 @@ The full reference list, with the papers behind the wind models, is on the site'
 - The hurricane has no gusts and turns the air inward a little too much: 24° to 32° over the sea, where Zhang and Uhlhorn (2012) measured 22.6° on average.
 - Run-up of a tsunami is within 14% of Synolakis' law on a plane beach. A fire at an angle to the grid is up to 13% slow. Lava spreads too slowly in the first minutes.
 - The final shape of a snowdrift behind a fence is the one Tabler (1980) measured, not a result.
+
+**The forecast**
+
+- It is an experiment. Warnings, and every decision, belong to the National Weather Service.
+- Tried on weeks it had not seen: rain of a tenth of an inch or more is forecast 55% better than the usual chance of the season on day 1, 35% on day 5 and 7% on day 10. Of the days with "30%" rain it came on 32 in 100 in the first three days.
+- The strongest gust of the day is off by 4.5 mph on average in the first two days and by 7 to 8 mph after that, at 2,714 airports.
+- Severe wind and storms were learned and tested on NOAA's classic storm model, whose fields the AI model copies. The AI model itself keeps only 40 hours of its past, so how good it is shows only in the daily grades.
+- Flash floods, hail, tornadoes, ice, surge and hurricane winds are not in it. In Alaska, Hawaii and Puerto Rico the corrections are untested.
 
 **The other hazards**
 

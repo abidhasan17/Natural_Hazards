@@ -20,6 +20,9 @@ function boxed(x, y) {
 export const world = () => worldFile ??= Promise.all([load("data/map-world.json"), loadIf("data/map-lakes.json", { lakes: [] })]).then(([d, l]) => ({
   land: d.land.map(r => unwindSteps(r, d.unit)), borders: d.borders.map(r => unwindSteps(r, d.unit)), lakes: l.lakes.flatMap(q => q.map(r => unwindSteps(r, l.unit))) }));
 
+/** The land of the neighbors of the United States, near the border. */
+export const abroad = () => load("data/map-abroad.json").then(d => d.land.map(r => unwindSteps(r, d.unit)));
+
 /** The finer coast, fetched only when a map is zoomed in. Layout: pipeline/geography.py. */
 const detail = () => detailFile ??= load("data/map-detail.bin", "bytes").then(buf => {
   const d = new DataView(buf), unit = 0.002, nLand = d.getUint32(0, true), nAll = nLand + d.getUint32(4, true);
@@ -41,7 +44,7 @@ const degree = (v, pos, neg) => `${+Math.abs(v).toFixed(4)}°${v === 0 || Math.a
 export class ChartMap {
   /**
    * box: {w, s, e, n} to show first (w may be greater than e across the date line).
-   * hooks: over(ctx, map) draws on top; under(ctx, map) draws between land and coast;
+   * hooks: over(ctx, map) draws on top; under(ctx, map, {land, lakes}) draws between land and coast;
    *        hover(lat, lon, event), tap(lat, lon, event).
    * limit: most px per degree. ruler: draw a bar of km or miles, for maps of a few counties.
    */
@@ -207,7 +210,7 @@ export class ChartMap {
       // Lakes, with the same lines inside their shores. An island in a lake is a second ring, so every other ring is land.
       const lakes = this.path(this.geo.lakes.filter(r => (r.e - r.w) * this.c * (r.n - r.s) * this.k * this.k > 110), true); g.fillStyle = ink("water"); g.fill(lakes, "evenodd");
       if (!quick) { const s = Math.min(1, 0.32 + this.k / 34) * 0.7; g.save(); g.clip(lakes, "evenodd"); for (const [w, tone] of [[13, "line"], [11, "water"], [6, "line"], [3.6, "water"]]) { g.strokeStyle = ink(tone); g.lineWidth = w * s; g.stroke(lakes); } g.restore(); }
-      this.hooks.under?.(g, this);
+      this.hooks.under?.(g, this, { land, lakes });
       g.strokeStyle = ink("land-edge", 0.75); g.lineWidth = 0.7; g.stroke(this.path(src.borders, false));
       g.strokeStyle = this.photo ? "rgba(255,255,255,0.8)" : ink("ink"); g.lineWidth = this.photo ? 1 : Math.min(1, 0.45 + this.k / 40); g.stroke(land); if (!this.photo) { g.strokeStyle = ink("ink", Math.min(0.85, 0.35 + this.k / 120)); g.lineWidth *= 0.8; } g.stroke(lakes);
     }

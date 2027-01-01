@@ -1,0 +1,643 @@
+id,begin,kind,name,category,snowfall_index,deaths,damage_usd,page
+19000226,1900-02-26,snow,Snowstorm of 26 February to 3 March 1900,4,15.654,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19000226
+19000304,1900-03-04,snow,Snowstorm of 4 to 7 March 1900,2,3.26,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19000304
+19000315,1900-03-15,snow,Snowstorm of 15 to 16 March 1900,2,3.551,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19000315
+19010201,1901-02-01,snow,Snowstorm of 1 to 6 February 1901,2,3.278,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19010201
+19010222,1901-02-22,snow,Snowstorm of 22 to 24 February 1901,2,4.373,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19010222
+19020213,1902-02-13,snow,Snowstorm of 13 to 19 February 1902,4,10.161,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19020213
+19020303,1902-03-03,snow,Snowstorm of 3 to 6 March 1902,4,12.193,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19020303
+19021211,1902-12-11,snow,Snowstorm of 11 to 14 December 1902,1,1.645,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19021211
+19030131,1903-01-31,snow,Snowstorm of 31 January to 5 February 1903,1,2.348,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19030131
+19030214,1903-02-14,snow,Snowstorm of 14 to 18 February 1903,2,5.025,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19030214
+19040127,1904-01-27,snow,Snowstorm of 27 to 30 January 1904,2,5.688,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19040127
+19040210,1904-02-10,snow,Snowstorm of 10 to 16 February 1904,1,1.387,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19040210
+19050216,1905-02-16,snow,Snowstorm of 16 to 20 February 1905,2,3.691,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19050216
+19050328,1905-03-28,snow,Snowstorm of 28 March to 5 April 1905,1,1.244,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19050328
+19051127,1905-11-27,snow,Snowstorm of 27 to 29 November 1905,1,2.603,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19051127
+19060312,1906-03-12,snow,Snowstorm of 12 to 17 March 1906,1,1.759,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19060312
+19060317,1906-03-17,snow,Snowstorm of 17 to 20 March 1906,2,4.405,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19060317
+19061021,1906-10-21,snow,Snowstorm of 21 to 24 October 1906,2,5.269,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19061021
+19061118,1906-11-18,snow,Snowstorm of 18 to 22 November 1906,3,6.556,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19061118
+19070204,1907-02-04,snow,Snowstorm of 4 to 6 February 1907,2,3.803,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19070204
+19080129,1908-01-29,snow,Snowstorm of 29 January to 2 February 1908,2,4.492,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19080129
+19080203,1908-02-03,snow,Snowstorm of 3 to 7 February 1908,2,5.461,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19080203
+19080216,1908-02-16,snow,Snowstorm of 16 to 20 February 1908,2,5.307,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19080216
+19081017,1908-10-17,snow,Snowstorm of 17 to 21 October 1908,2,3.434,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19081017
+19081215,1908-12-15,snow,Snowstorm of 15 to 19 December 1908,2,3.909,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19081215
+19081222,1908-12-22,snow,Snowstorm of 22 to 23 December 1908,3,7.374,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19081222
+19090107,1909-01-07,snow,Snowstorm of 7 to 10 January 1909,2,3.128,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19090107
+19090110,1909-01-10,snow,Snowstorm of 10 to 15 January 1909,2,5.331,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19090110
+19090127,1909-01-27,snow,Snowstorm of 27 to 31 January 1909,2,4.476,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19090127
+19090206,1909-02-06,snow,Snowstorm of 6 to 11 February 1909,2,4.315,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19090206
+19090302,1909-03-02,snow,Snowstorm of 2 to 5 March 1909,1,1.617,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19090302
+19091209,1909-12-09,snow,Snowstorm of 9 to 15 December 1909,2,4.302,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19091209
+19091216,1909-12-16,snow,Snowstorm of 16 to 20 December 1909,1,2.89,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19091216
+19091223,1909-12-23,snow,Snowstorm of 23 to 27 December 1909,2,5.226,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19091223
+19100112,1910-01-12,snow,Snowstorm of 12 to 15 January 1910,2,3.287,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19100112
+19100210,1910-02-10,snow,Snowstorm of 10 to 13 February 1910,2,5.317,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19100210
+19100216,1910-02-16,snow,Snowstorm of 16 to 18 February 1910,4,11.339,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19100216
+19120105,1912-01-05,snow,Snowstorm of 5 to 10 January 1912,1,1.279,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19120105
+19120219,1912-02-19,snow,Snowstorm of 19 to 23 February 1912,3,9.004,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19120219
+19120319,1912-03-19,snow,Snowstorm of 19 to 22 March 1912,1,2.62,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19120319
+19130223,1913-02-23,snow,Snowstorm of 23 February to 1 March 1913,1,1.499,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19130223
+19131107,1913-11-07,snow,Snowstorm of 7 to 11 November 1913,4,16.092,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19131107
+19140212,1914-02-12,snow,Snowstorm of 12 to 15 February 1914,3,9.875,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19140212
+19140224,1914-02-24,snow,Snowstorm of 24 to 27 February 1914,3,8.031,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19140224
+19150120,1915-01-20,snow,Snowstorm of 20 to 23 January 1915,2,3.33,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19150120
+19150129,1915-01-29,snow,Snowstorm of 29 January to 3 February 1915,2,3.454,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19150129
+19150302,1915-03-02,snow,Snowstorm of 2 to 8 March 1915,4,17.671,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19150302
+19150307,1915-03-07,snow,Snowstorm of 7 to 10 March 1915,1,2.415,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19150307
+19150403,1915-04-03,snow,Snowstorm of 3 to 5 April 1915,1,2.787,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19150403
+19151210,1915-12-10,snow,Snowstorm of 10 to 15 December 1915,3,6.133,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19151210
+19160103,1916-01-03,snow,Snowstorm of 3 to 5 January 1916,1,1.347,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19160103
+19160106,1916-01-06,snow,Snowstorm of 6 to 13 January 1916,1,1.942,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19160106
+19160124,1916-01-24,snow,Snowstorm of 24 to 28 January 1916,1,2.325,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19160124
+19160131,1916-01-31,snow,Snowstorm of 31 January to 8 February 1916,1,1.467,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19160131
+19160302,1916-03-02,snow,Snowstorm of 2 to 9 March 1916,2,4.44,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19160302
+19170113,1917-01-13,snow,Snowstorm of 13 to 16 January 1917,2,4.242,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19170113
+19170119,1917-01-19,snow,Snowstorm of 19 to 23 January 1917,3,6.532,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19170119
+19170302,1917-03-02,snow,Snowstorm of 2 to 6 March 1917,2,4.661,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19170302
+19171206,1917-12-06,snow,Snowstorm of 6 to 9 December 1917,3,6.616,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19171206
+19171212,1917-12-12,snow,Snowstorm of 12 to 15 December 1917,2,4.354,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19171212
+19180105,1918-01-05,snow,Snowstorm of 5 to 10 January 1918,2,4.81,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19180105
+19180109,1918-01-09,snow,Snowstorm of 9 to 13 January 1918,3,6.852,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19180109
+19180112,1918-01-12,snow,Snowstorm of 12 to 16 January 1918,2,5.784,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19180112
+19180121,1918-01-21,snow,Snowstorm of 21 to 23 January 1918,1,2.455,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19180121
+19180125,1918-01-25,snow,Snowstorm of 25 to 29 January 1918,2,3.297,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19180125
+19181221,1918-12-21,snow,Snowstorm of 21 to 26 December 1918,4,10.61,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19181221
+19190405,1919-04-05,snow,Snowstorm of 5 to 11 April 1919,3,6.345,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19190405
+19191125,1919-11-25,snow,Snowstorm of 25 to 28 November 1919,1,2.636,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19191125
+19191209,1919-12-09,snow,Snowstorm of 9 to 14 December 1919,1,2.343,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19191209
+19200104,1920-01-04,snow,Snowstorm of 4 to 10 January 1920,2,3.584,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19200104
+19200204,1920-02-04,snow,Snowstorm of 4 to 7 February 1920,3,6.028,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19200204
+19200415,1920-04-15,snow,Snowstorm of 15 to 19 April 1920,5,20.844,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19200415
+19201219,1920-12-19,snow,Snowstorm of 19 to 24 December 1920,2,3.254,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19201219
+19210111,1921-01-11,snow,Snowstorm of 11 to 15 January 1921,2,3.006,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19210111
+19210122,1921-01-22,snow,Snowstorm of 22 to 28 January 1921,2,4.591,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19210122
+19210218,1921-02-18,snow,Snowstorm of 18 to 22 February 1921,5,31.885,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19210218
+19210412,1921-04-12,snow,Snowstorm of 12 to 19 April 1921,1,2.194,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19210412
+19211107,1921-11-07,snow,Snowstorm of 7 to 10 November 1921,1,2.888,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19211107
+19220126,1922-01-26,snow,The Knickerbocker Storm,5,18.528,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19220126
+19221212,1922-12-12,snow,Snowstorm of 12 to 16 December 1922,1,1.184,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19221212
+19230203,1923-02-03,snow,Snowstorm of 3 to 7 February 1923,1,2.846,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19230203
+19230211,1923-02-11,snow,Snowstorm of 11 to 15 February 1923,1,1.214,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19230211
+19231229,1923-12-29,snow,Snowstorm of 29 December to 1 January 1924,1,2.614,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19231229
+19240217,1924-02-17,snow,Snowstorm of 17 to 21 February 1924,1,2.952,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19240217
+19240224,1924-02-24,snow,Snowstorm of 24 to 26 February 1924,2,5.209,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19240224
+19240311,1924-03-11,snow,Snowstorm of 11 to 14 March 1924,2,5.147,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19240311
+19240318,1924-03-18,snow,Snowstorm of 18 to 21 March 1924,2,4.25,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19240318
+19240401,1924-04-01,snow,Snowstorm of 1 to 4 April 1924,1,2.88,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19240401
+19241231,1924-12-31,snow,Snowstorm of 31 December to 3 January 1925,1,1.962,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19241231
+19250128,1925-01-28,snow,Snowstorm of 28 to 31 January 1925,3,7.383,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19250128
+19260107,1926-01-07,snow,Snowstorm of 7 to 10 January 1926,1,2.575,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19260107
+19260123,1926-01-23,snow,Snowstorm of 23 to 25 January 1926,2,4.41,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19260123
+19260203,1926-02-03,snow,Snowstorm of 3 to 5 February 1926,2,4.379,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19260203
+19260328,1926-03-28,snow,Snowstorm of 28 March to 1 April 1926,3,6.027,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19260328
+19270111,1927-01-11,snow,Snowstorm of 11 to 14 January 1927,2,3.745,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19270111
+19270216,1927-02-16,snow,Snowstorm of 16 to 21 February 1927,2,3.209,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19270216
+19270227,1927-02-27,snow,Snowstorm of 27 February to 3 March 1927,5,24.418,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19270227
+19270410,1927-04-10,snow,Snowstorm of 10 to 15 April 1927,5,34.201,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19270410
+19290206,1929-02-06,snow,Snowstorm of 6 to 10 February 1929,2,4.513,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19290206
+19290220,1929-02-20,snow,Snowstorm of 20 to 22 February 1929,2,3.175,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19290220
+19290310,1929-03-10,snow,Snowstorm of 10 to 15 March 1929,3,7.103,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19290310
+19290322,1929-03-22,snow,Snowstorm of 22 to 26 March 1929,1,1.375,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19290322
+19291027,1929-10-27,snow,Snowstorm of 27 October to 1 November 1929,2,4.482,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19291027
+19291216,1929-12-16,snow,Snowstorm of 16 to 21 December 1929,4,10.617,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19291216
+19291219,1929-12-19,snow,Snowstorm of 19 to 24 December 1929,5,21.134,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19291219
+19300106,1930-01-06,snow,Snowstorm of 6 to 10 January 1930,3,6.299,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19300106
+19300129,1930-01-29,snow,Snowstorm of 29 to 31 January 1930,3,6.449,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19300129
+19301117,1930-11-17,snow,Snowstorm of 17 to 21 November 1930,2,3.658,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19301117
+19301213,1930-12-13,snow,Snowstorm of 13 to 18 December 1930,4,13.966,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19301213
+19310304,1931-03-04,snow,Snowstorm of 4 to 12 March 1931,3,7.711,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19310304
+19311227,1931-12-27,snow,Snowstorm of 27 December to 3 January 1932,2,3.92,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19311227
+19321213,1932-12-13,snow,Snowstorm of 13 to 17 December 1932,2,4.581,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19321213
+19321216,1932-12-16,snow,Snowstorm of 16 to 18 December 1932,2,5.313,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19321216
+19330418,1933-04-18,snow,Snowstorm of 18 to 22 April 1933,4,12.693,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19330418
+19331226,1933-12-26,snow,Snowstorm of 26 to 27 December 1933,1,2.848,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19331226
+19340223,1934-02-23,snow,Snowstorm of 23 to 27 February 1934,2,4.874,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19340223
+19350121,1935-01-21,snow,Snowstorm of 21 to 25 January 1935,2,4.301,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19350121
+19351227,1935-12-27,snow,Snowstorm of 27 to 30 December 1935,3,6.123,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19351227
+19360118,1936-01-18,snow,Snowstorm of 18 to 21 January 1936,2,3.988,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19360118
+19360128,1936-01-28,snow,Snowstorm of 28 to 31 January 1936,2,5.453,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19360128
+19360201,1936-02-01,snow,Snowstorm of 1 to 5 February 1936,1,2.983,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19360201
+19360206,1936-02-06,snow,Snowstorm of 6 to 8 February 1936,4,11.255,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19360206
+19360210,1936-02-10,snow,Snowstorm of 10 to 15 February 1936,2,4.003,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19360210
+19360316,1936-03-16,snow,Snowstorm of 16 to 20 March 1936,2,4.179,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19360316
+19380214,1938-02-14,snow,Snowstorm of 14 to 18 February 1938,2,3.326,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19380214
+19381123,1938-11-23,snow,Snowstorm of 23 to 25 November 1938,2,3.525,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19381123
+19391224,1939-12-24,snow,Snowstorm of 24 to 28 December 1939,2,3.289,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19391224
+19400104,1940-01-04,snow,Snowstorm of 4 to 8 January 1940,2,5.036,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19400104
+19400121,1940-01-21,snow,Snowstorm of 21 to 24 January 1940,5,18.14,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19400121
+19400213,1940-02-13,snow,Valentines Day Storm of 1940,2,4.094,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19400213
+19400310,1940-03-10,snow,Snowstorm of 10 to 15 March 1940,3,8.963,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19400310
+19410307,1941-03-07,snow,Snowstorm of 7 to 10 March 1941,2,4.451,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19410307
+19420228,1942-02-28,snow,Snowstorm of 28 February to 4 March 1942,3,9.73,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19420228
+19420328,1942-03-28,snow,Snowstorm of 28 to 31 March 1942,1,2.4,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19420328
+19430101,1943-01-01,snow,Snowstorm of 1 to 5 January 1943,1,1.954,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19430101
+19430119,1943-01-19,snow,Snowstorm of 19 to 26 January 1943,5,21.137,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19430119
+19430125,1943-01-25,snow,Snowstorm of 25 to 29 January 1943,1,2.647,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19430125
+19430313,1943-03-13,snow,Snowstorm of 13 to 17 March 1943,3,7.476,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19430313
+19440105,1944-01-05,snow,Snowstorm of 5 to 9 January 1944,2,5.508,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19440105
+19440112,1944-01-12,snow,Snowstorm of 12 to 16 January 1944,2,3.488,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19440112
+19440208,1944-02-08,snow,Snowstorm of 8 to 13 February 1944,2,3.383,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19440208
+19441208,1944-12-08,snow,Snowstorm of 8 to 13 December 1944,3,9.504,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19441208
+19450113,1945-01-13,snow,Snowstorm of 13 to 17 January 1945,1,2.548,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19450113
+19451217,1945-12-17,snow,Snowstorm of 17 to 20 December 1945,2,3.206,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19451217
+19460215,1946-02-15,snow,Snowstorm of 15 to 21 February 1946,2,3.732,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19460215
+19461101,1946-11-01,snow,Snowstorm of 1 to 7 November 1946,2,4.559,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19461101
+19461231,1946-12-31,snow,Snowstorm of 31 December to 2 January 1947,1,1.126,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19461231
+19470102,1947-01-02,snow,Snowstorm of 2 to 4 January 1947,2,4.638,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19470102
+19470127,1947-01-27,snow,Snowstorm of 27 to 31 January 1947,4,10.176,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19470127
+19470220,1947-02-20,snow,Snowstorm of 20 to 24 February 1947,2,5.227,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19470220
+19470227,1947-02-27,snow,Snowstorm of 27 February to 4 March 1947,4,10.63,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19470227
+19471225,1947-12-25,snow,"The Blizzard of 1947 \""The Big Snow\""",3,8.108,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19471225
+19480123,1948-01-23,snow,Snowstorm of 23 to 25 January 1948,2,3.606,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19480123
+19480125,1948-01-25,snow,Snowstorm of 25 to 28 January 1948,1,1.196,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19480125
+19481220,1948-12-20,snow,Snowstorm of 20 to 25 December 1948,2,3.743,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19481220
+19490101,1949-01-01,snow,Snowstorm of 1 to 6 January 1949,4,15.79,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19490101
+19490121,1949-01-21,snow,Snowstorm of 21 to 25 January 1949,1,1.016,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19490121
+19490126,1949-01-26,snow,Snowstorm of 26 to 29 January 1949,1,2.462,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19490126
+19490129,1949-01-29,snow,Snowstorm of 29 January to 1 February 1949,3,6.549,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19490129
+19500211,1950-02-11,snow,Snowstorm of 11 to 17 February 1950,2,3.37,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19500211
+19501122,1950-11-22,snow,The Great Appalachian Storm of 1950,5,34.693,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19501122
+19501204,1950-12-04,snow,Snowstorm of 4 to 9 December 1950,3,9.798,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19501204
+19510131,1951-01-31,snow,Snowstorm of 31 January to 2 February 1951,2,4.156,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19510131
+19510212,1951-02-12,snow,Snowstorm of 12 to 15 February 1951,2,3.227,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19510212
+19510303,1951-03-03,snow,Snowstorm of 3 to 8 March 1951,1,1.566,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19510303
+19510309,1951-03-09,snow,The Midwest Snowstorm of 1951,4,12.971,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19510309
+19511104,1951-11-04,snow,Snowstorm of 4 to 8 November 1951,2,5.343,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19511104
+19511213,1951-12-13,snow,Snowstorm of 13 to 16 December 1951,1,2.975,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19511213
+19511218,1951-12-18,snow,Snowstorm of 18 to 22 December 1951,2,5.0,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19511218
+19511227,1951-12-27,snow,Snowstorm of 27 December to 1 January 1952,1,2.835,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19511227
+19520216,1952-02-16,snow,Snowstorm of 16 to 22 February 1952,2,4.556,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19520216
+19520217,1952-02-17,snow,Snowstorm of 17 to 18 February 1952,2,3.313,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19520217
+19520320,1952-03-20,snow,Snowstorm of 20 to 24 March 1952,2,4.467,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19520320
+19530227,1953-02-27,snow,Snowstorm of 27 February to 5 March 1953,2,4.126,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19530227
+19540115,1954-01-15,snow,Snowstorm of 15 to 19 January 1954,1,2.435,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19540115
+19540121,1954-01-21,snow,Snowstorm of 21 to 26 January 1954,2,3.731,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19540121
+19550403,1955-04-03,snow,Snowstorm of 3 to 6 April 1955,4,16.93,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19550403
+19551201,1955-12-01,snow,Snowstorm of 1 to 5 December 1955,2,3.577,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19551201
+19560131,1956-01-31,snow,Snowstorm of 31 January to 6 February 1956,4,13.779,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19560131
+19560303,1956-03-03,snow,Snowstorm of 3 to 9 March 1956,1,1.455,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19560303
+19560314,1956-03-14,snow,Snowstorm of 14 to 17 March 1956,2,3.14,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19560314
+19560318,1956-03-18,snow,Snowstorm of 18 to 20 March 1956,1,2.774,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19560318
+19570322,1957-03-22,snow,Snowstorm of 22 to 26 March 1957,3,7.059,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19570322
+19570331,1957-03-31,snow,Snowstorm of 31 March to 7 April 1957,2,5.85,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19570331
+19571203,1957-12-03,snow,Snowstorm of 3 to 5 December 1957,1,1.175,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19571203
+19580212,1958-02-12,snow,Snowstorm of 12 to 18 February 1958,3,7.866,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19580212
+19580318,1958-03-18,snow,Snowstorm of 18 to 23 March 1958,3,7.144,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19580318
+19581113,1958-11-13,snow,Snowstorm of 13 to 19 November 1958,3,6.596,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19581113
+19590208,1959-02-08,snow,Snowstorm of 8 to 12 February 1959,1,2.563,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19590208
+19590304,1959-03-04,snow,Snowstorm of 4 to 7 March 1959,3,7.253,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19590304
+19590312,1959-03-12,snow,Snowstorm of 12 to 14 March 1959,2,3.848,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19590312
+19591230,1959-12-30,snow,Snowstorm of 30 December to 3 January 1960,2,3.176,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19591230
+19600212,1960-02-12,snow,Snowstorm of 12 to 15 February 1960,3,7.596,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19600212
+19600221,1960-02-21,snow,Snowstorm of 21 to 27 February 1960,2,3.342,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19600221
+19600229,1960-02-29,snow,Snowstorm of 29 February to 5 March 1960,3,8.633,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19600229
+19600308,1960-03-08,snow,Snowstorm of 8 to 10 March 1960,3,6.511,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19600308
+19600314,1960-03-14,snow,Snowstorm of 14 to 18 March 1960,3,7.351,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19600314
+19601210,1960-12-10,snow,Snowstorm of 10 to 13 December 1960,2,4.205,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19601210
+19610118,1961-01-18,snow,The Kennedy Inaugural Snowstorm,2,3.905,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19610118
+19610201,1961-02-01,snow,Snowstorm of 1 to 5 February 1961,3,8.276,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19610201
+19610202,1961-02-02,snow,Snowstorm of 2 to 9 February 1961,2,5.464,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19610202
+19620107,1962-01-07,snow,Snowstorm of 7 to 11 January 1962,2,3.111,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19620107
+19620119,1962-01-19,snow,Snowstorm of 19 to 23 January 1962,1,1.714,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19620119
+19620213,1962-02-13,snow,Snowstorm of 13 to 16 February 1962,1,2.157,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19620213
+19620219,1962-02-19,snow,Snowstorm of 19 to 23 February 1962,1,2.595,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19620219
+19620228,1962-02-28,snow,Snowstorm of 28 February to 7 March 1962,4,11.796,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19620228
+19620305,1962-03-05,snow,Snowstorm of 5 to 9 March 1962,4,12.663,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19620305
+19620308,1962-03-08,snow,Snowstorm of 8 to 14 March 1962,2,3.062,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19620308
+19631221,1963-12-21,snow,Snowstorm of 21 to 24 December 1963,2,5.211,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19631221
+19631231,1963-12-31,snow,Snowstorm of 31 December to 2 January 1964,2,4.091,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19631231
+19640109,1964-01-09,snow,Snowstorm of 9 to 14 January 1964,3,6.283,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19640109
+19640115,1964-01-15,snow,Snowstorm of 15 to 17 January 1964,2,4.855,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19640115
+19640218,1964-02-18,snow,Snowstorm of 18 to 21 February 1964,1,2.396,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19640218
+19641113,1964-11-13,snow,Snowstorm of 13 to 15 November 1964,1,1.084,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19641113
+19650114,1965-01-14,snow,Snowstorm of 14 to 18 January 1965,2,5.689,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19650114
+19650222,1965-02-22,snow,Snowstorm of 22 to 26 February 1965,2,4.506,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19650222
+19650303,1965-03-03,snow,Snowstorm of 3 to 7 March 1965,2,3.162,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19650303
+19650316,1965-03-16,snow,Snowstorm of 16 to 19 March 1965,3,7.298,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19650316
+19660121,1966-01-21,snow,Snowstorm of 21 to 24 January 1966,2,4.495,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19660121
+19660125,1966-01-25,snow,Snowstorm of 25 to 28 January 1966,3,8.672,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19660125
+19660128,1966-01-28,snow,The Blizzard of '66,4,12.281,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19660128
+19660221,1966-02-21,snow,Snowstorm of 21 to 24 February 1966,2,4.117,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19660221
+19660223,1966-02-23,snow,Snowstorm of 23 to 26 February 1966,2,3.578,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19660223
+19660228,1966-02-28,snow,Snowstorm of 28 February to 6 March 1966,5,20.378,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19660228
+19661222,1966-12-22,snow,Snowstorm of 22 to 26 December 1966,2,3.567,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19661222
+19670125,1967-01-25,snow,The Chicago Blizzard of 1967,5,18.128,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19670125
+19670206,1967-02-06,snow,Snowstorm of 6 to 8 February 1967,2,3.175,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19670206
+19670320,1967-03-20,snow,Snowstorm of 20 to 23 March 1967,1,2.401,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19670320
+19670427,1967-04-27,snow,Snowstorm of 27 April to 2 May 1967,3,7.049,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19670427
+19671213,1967-12-13,snow,Snowstorm of 13 to 18 December 1967,1,1.097,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19671213
+19680111,1968-01-11,snow,Snowstorm of 11 to 16 January 1968,3,8.178,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19680111
+19681218,1968-12-18,snow,Snowstorm of 18 to 24 December 1968,2,5.679,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19681218
+19681230,1968-12-30,snow,Snowstorm of 30 December to 2 January 1969,1,1.86,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19681230
+19690126,1969-01-26,snow,Snowstorm of 26 to 31 January 1969,1,1.416,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19690126
+19690208,1969-02-08,snow,Snowstorm of 8 to 10 February 1969,2,4.397,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19690208
+19690214,1969-02-14,snow,Snowstorm of 14 to 18 February 1969,2,4.975,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19690214
+19690222,1969-02-22,snow,Snowstorm of 22 to 28 February 1969,5,34.026,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19690222
+19690225,1969-02-25,snow,Snowstorm of 25 February to 4 March 1969,2,5.788,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19690225
+19691204,1969-12-04,snow,Snowstorm of 4 to 10 December 1969,3,7.585,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19691204
+19691225,1969-12-25,snow,The Post Christmas Storm of 1969,4,10.137,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19691225
+19700418,1970-04-18,snow,Snowstorm of 18 to 22 April 1970,2,4.781,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19700418
+19701209,1970-12-09,snow,Snowstorm of 9 to 14 December 1970,2,4.994,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19701209
+19701231,1970-12-31,snow,Snowstorm of 31 December to 2 January 1971,2,5.456,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19701231
+19710102,1971-01-02,snow,Snowstorm of 2 to 5 January 1971,3,6.308,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19710102
+19710110,1971-01-10,snow,Snowstorm of 10 to 15 January 1971,1,1.312,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19710110
+19710219,1971-02-19,snow,Snowstorm of 19 to 24 February 1971,5,19.358,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19710219
+19710226,1971-02-26,snow,Snowstorm of 26 February to 6 March 1971,4,10.178,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19710226
+19711123,1971-11-23,snow,Snowstorm of 23 to 27 November 1971,2,3.085,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19711123
+19711203,1971-12-03,snow,Snowstorm of 3 to 4 December 1971,2,3.623,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19711203
+19720216,1972-02-16,snow,Snowstorm of 16 to 20 February 1972,2,5.123,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19720216
+19721028,1972-10-28,snow,Snowstorm of 28 October to 3 November 1972,2,3.6,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19721028
+19721227,1972-12-27,snow,Snowstorm of 27 December to 1 January 1973,2,3.941,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19721227
+19730107,1973-01-07,snow,Snowstorm of 7 to 10 January 1973,2,3.894,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19730107
+19730108,1973-01-08,snow,Snowstorm of 8 to 12 January 1973,1,2.343,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19730108
+19730209,1973-02-09,snow,Snowstorm of 9 to 11 February 1973,4,14.013,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19730209
+19731030,1973-10-30,snow,Snowstorm of 30 October to 5 November 1973,2,5.806,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19731030
+19731215,1973-12-15,snow,Snowstorm of 15 to 18 December 1973,2,3.729,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19731215
+19731217,1973-12-17,snow,Snowstorm of 17 to 22 December 1973,3,8.058,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19731217
+19740108,1974-01-08,snow,Snowstorm of 8 to 12 January 1974,1,2.625,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19740108
+19741127,1974-11-27,snow,Snowstorm of 27 November to 3 December 1974,3,7.449,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19741127
+19750109,1975-01-09,snow,Snowstorm of 9 to 12 January 1975,3,6.117,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19750109
+19750325,1975-03-25,snow,Snowstorm of 25 to 31 March 1975,3,7.345,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19750325
+19751229,1975-12-29,snow,Snowstorm of 29 December to 4 January 1976,2,5.134,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19751229
+19761112,1976-11-12,snow,Snowstorm of 12 to 15 November 1976,2,3.218,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19761112
+19770107,1977-01-07,snow,Snowstorm of 7 to 11 January 1977,2,4.406,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19770107
+19770321,1977-03-21,snow,Snowstorm of 21 to 25 March 1977,1,2.074,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19770321
+19771206,1977-12-06,snow,Snowstorm of 6 to 10 December 1977,2,3.652,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19771206
+19771229,1977-12-29,snow,Snowstorm of 29 December to 2 January 1978,2,3.003,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19771229
+19780111,1978-01-11,snow,Snowstorm of 11 to 15 January 1978,1,2.741,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19780111
+19780114,1978-01-14,snow,Snowstorm of 14 to 19 January 1978,3,6.718,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19780114
+19780117,1978-01-17,snow,Snowstorm of 17 to 21 January 1978,2,5.372,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19780117
+19780123,1978-01-23,snow,The Great Blizzard of 1978 (The Cleveland Superbomb),5,39.072,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19780123
+19780204,1978-02-04,snow,Blizzard of 1978,5,18.422,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19780204
+19780209,1978-02-09,snow,Snowstorm of 9 to 15 February 1978,3,6.168,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19780209
+19780215,1978-02-15,snow,Snowstorm of 15 to 19 February 1978,2,4.7,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19780215
+19781130,1978-11-30,snow,Snowstorm of 30 November to 4 December 1978,2,3.741,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19781130
+19781204,1978-12-04,snow,Snowstorm of 4 to 8 December 1978,1,1.752,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19781204
+19781228,1978-12-28,snow,Snowstorm of 28 December to 3 January 1979,4,10.079,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19781228
+19790112,1979-01-12,snow,Snowstorm of 12 to 15 January 1979,4,14.418,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19790112
+19790206,1979-02-06,snow,Snowstorm of 6 to 9 February 1979,2,4.116,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19790206
+19790217,1979-02-17,snow,The President's Day Storm I,4,15.012,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19790217
+19791117,1979-11-17,snow,Snowstorm of 17 to 22 November 1979,4,10.81,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19791117
+19800107,1980-01-07,snow,Snowstorm of 7 to 12 January 1980,1,1.586,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19800107
+19800126,1980-01-26,snow,Snowstorm of 26 to 31 January 1980,2,3.207,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19800126
+19800205,1980-02-05,snow,Snowstorm of 5 to 10 February 1980,4,10.554,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19800205
+19800228,1980-02-28,snow,Snowstorm of 28 February to 3 March 1980,4,15.137,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19800228
+19810209,1981-02-09,snow,Snowstorm of 9 to 12 February 1981,1,2.994,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19810209
+19810319,1981-03-19,snow,Snowstorm of 19 to 23 March 1981,1,2.657,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19810319
+19820112,1982-01-12,snow,Snowstorm of 12 to 15 January 1982,2,5.728,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19820112
+19820120,1982-01-20,snow,Snowstorm of 20 to 24 January 1982,3,6.653,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19820120
+19820130,1982-01-30,snow,Snowstorm of 30 January to 1 February 1982,2,5.149,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19820130
+19820404,1982-04-04,snow,Snowstorm of 4 to 8 April 1982,2,3.464,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19820404
+19830210,1983-02-10,snow,Megalopolitan Storm,4,14.781,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19830210
+19830324,1983-03-24,snow,Snowstorm of 24 to 29 March 1983,3,6.207,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19830324
+19831123,1983-11-23,snow,Snowstorm of 23 to 30 November 1983,3,9.11,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19831123
+19831218,1983-12-18,snow,Snowstorm of 18 to 23 December 1983,1,2.312,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19831218
+19840216,1984-02-16,snow,Snowstorm of 16 to 20 February 1984,2,3.958,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19840216
+19840224,1984-02-24,snow,Snowstorm of 24 February to 1 March 1984,3,8.166,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19840224
+19840425,1984-04-25,snow,Snowstorm of 25 to 28 April 1984,5,25.953,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19840425
+19850110,1985-01-10,snow,Snowstorm of 10 to 14 January 1985,3,7.73,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19850110
+19850129,1985-01-29,snow,Snowstorm of 29 January to 3 February 1985,2,5.277,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19850129
+19850207,1985-02-07,snow,Snowstorm of 7 to 15 February 1985,5,27.062,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19850207
+19850301,1985-03-01,snow,Northern Mississippi Valley Blizzard of 1985,4,15.177,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19850301
+19850326,1985-03-26,snow,Snowstorm of 26 March to 2 April 1985,2,3.181,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19850326
+19851119,1985-11-19,snow,Snowstorm of 19 to 24 November 1985,1,1.327,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19851119
+19851128,1985-11-28,snow,Snowstorm of 28 November to 2 December 1985,5,22.185,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19851128
+19860413,1986-04-13,snow,Snowstorm of 13 to 17 April 1986,2,3.343,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19860413
+19861106,1986-11-06,snow,Snowstorm of 6 to 9 November 1986,2,5.396,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19861106
+19870101,1987-01-01,snow,Snowstorm of 1 to 3 January 1987,1,2.622,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19870101
+19870108,1987-01-08,snow,Snowstorm of 8 to 12 January 1987,2,3.496,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19870108
+19870114,1987-01-14,snow,Snowstorm of 14 to 19 January 1987,3,7.98,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19870114
+19870121,1987-01-21,snow,Snowstorm of 21 to 24 January 1987,4,13.157,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19870121
+19870125,1987-01-25,snow,Snowstorm of 25 to 27 January 1987,2,4.516,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19870125
+19870222,1987-02-22,snow,Snowstorm of 22 to 24 February 1987,1,1.918,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19870222
+19870223,1987-02-23,snow,Snowstorm of 23 February to 3 March 1987,2,5.882,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19870223
+19870402,1987-04-02,snow,Snowstorm of 2 to 6 April 1987,4,11.214,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19870402
+19871110,1987-11-10,snow,Snowstorm of 10 to 12 November 1987,1,1.076,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19871110
+19871213,1987-12-13,snow,Snowstorm of 13 to 17 December 1987,3,9.569,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19871213
+19871221,1987-12-21,snow,Snowstorm of 21 to 30 December 1987,3,7.652,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19871221
+19880105,1988-01-05,snow,Snowstorm of 5 to 9 January 1988,5,22.641,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19880105
+19880122,1988-01-22,snow,Snowstorm of 22 to 27 January 1988,2,3.533,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19880122
+19880209,1988-02-09,snow,Snowstorm of 9 to 14 February 1988,2,3.436,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19880209
+19890105,1989-01-05,snow,Snowstorm of 5 to 8 January 1989,3,6.239,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19890105
+19890131,1989-01-31,snow,Snowstorm of 31 January to 6 February 1989,2,4.381,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19890131
+19890302,1989-03-02,snow,Snowstorm of 2 to 5 March 1989,2,4.333,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19890302
+19891126,1989-11-26,snow,Snowstorm of 26 to 29 November 1989,1,1.361,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19891126
+19891222,1989-12-22,snow,Snowstorm of 22 to 25 December 1989,2,3.497,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19891222
+19900213,1990-02-13,snow,Snowstorm of 13 to 17 February 1990,2,3.645,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19900213
+19900215,1990-02-15,snow,Snowstorm of 15 to 24 February 1990,1,1.816,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19900215
+19900305,1990-03-05,snow,Snowstorm of 5 to 9 March 1990,2,3.634,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19900305
+19901227,1990-12-27,snow,Snowstorm of 27 to 29 December 1990,1,1.644,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19901227
+19911031,1991-10-31,snow,Snowstorm of 31 October to 4 November 1991,5,30.175,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19911031
+19921209,1992-12-09,snow,Snowstorm of 9 to 13 December 1992,2,4.673,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19921209
+19930107,1993-01-07,snow,Snowstorm of 7 to 11 January 1993,2,4.906,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19930107
+19930110,1993-01-10,snow,Snowstorm of 10 to 14 January 1993,2,4.464,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19930110
+19930214,1993-02-14,snow,Snowstorm of 14 to 18 February 1993,3,7.109,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19930214
+19930220,1993-02-20,snow,Snowstorm of 20 to 24 February 1993,2,4.465,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19930220
+19930223,1993-02-23,snow,Snowstorm of 23 to 27 February 1993,2,4.499,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19930223
+19930312,1993-03-12,snow,Superstorm of 1993 (Storm of the Century),5,24.629,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19930312
+19931121,1993-11-21,snow,Snowstorm of 21 to 29 November 1993,5,21.999,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19931121
+19940101,1994-01-01,snow,Snowstorm of 1 to 5 January 1994,2,3.737,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19940101
+19940104,1994-01-04,snow,Snowstorm of 4 to 9 January 1994,3,6.463,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19940104
+19940116,1994-01-16,snow,Snowstorm of 16 to 18 January 1994,3,7.001,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19940116
+19940222,1994-02-22,snow,Snowstorm of 22 to 25 February 1994,2,3.183,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19940222
+19940228,1994-02-28,snow,Snowstorm of 28 February to 4 March 1994,2,4.184,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19940228
+19950118,1995-01-18,snow,Snowstorm of 18 to 24 January 1995,2,4.499,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19950118
+19950202,1995-02-02,snow,Snowstorm of 2 to 6 February 1995,2,4.331,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19950202
+19950212,1995-02-12,snow,Snowstorm of 12 to 16 February 1995,1,1.022,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19950212
+19950303,1995-03-03,snow,Snowstorm of 3 to 5 March 1995,1,1.905,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19950303
+19950305,1995-03-05,snow,Snowstorm of 5 to 9 March 1995,1,2.208,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19950305
+19951218,1995-12-18,snow,Snowstorm of 18 to 22 December 1995,2,3.372,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19951218
+19960106,1996-01-06,snow,The Blizzard of 1996,5,26.373,19,96727500,https://abidhasan17.github.io/Natural_Hazards/#snow-19960106
+19960110ice,1996-01-10,ice,"Ice storm of 10 to 12 January 1996, South Dakota, Minnesota and 2 more",,,3,650000,https://abidhasan17.github.io/Natural_Hazards/#snow-19960110ice
+19960115,1996-01-15,snow,Snowstorm of 15 to 20 January 1996,2,4.252,4,1469000,https://abidhasan17.github.io/Natural_Hazards/#snow-19960115
+19960201,1996-02-01,snow,Snowstorm of 1 to 4 February 1996,2,4.963,6,62400000,https://abidhasan17.github.io/Natural_Hazards/#snow-19960201
+19960222ice,1996-02-22,ice,"Ice storm of 22 to 23 February 1996, Minnesota and North Dakota",,,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19960222ice
+19960303,1996-03-03,snow,Snowstorm of 3 to 9 March 1996,2,3.085,4,431000,https://abidhasan17.github.io/Natural_Hazards/#snow-19960303
+19960306ice,1996-03-06,ice,"Ice storm of 6 to 7 March 1996, Indiana, Kentucky and 1 more",,,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-19960306ice
+19960322,1996-03-22,snow,Snowstorm of 22 to 26 March 1996,3,7.756,7,665000,https://abidhasan17.github.io/Natural_Hazards/#snow-19960322
+19960409,1996-04-09,snow,Snowstorm of 9 to 11 April 1996,1,1.638,0,60000,https://abidhasan17.github.io/Natural_Hazards/#snow-19960409
+19961114ice,1996-11-14,ice,"Ice storm of 14 to 17 November 1996, Minnesota, South Dakota and 3 more",,,4,15548500,https://abidhasan17.github.io/Natural_Hazards/#snow-19961114ice
+19961121ice,1996-11-21,ice,"Ice storm of 21 to 27 November 1996, Missouri, Kansas and 6 more",,,0,4295000,https://abidhasan17.github.io/Natural_Hazards/#snow-19961121ice
+19970108,1997-01-08,snow,Snowstorm of 8 to 12 January 1997,2,4.309,11,39684210,https://abidhasan17.github.io/Natural_Hazards/#snow-19970108
+19970112,1997-01-12,snow,Snowstorm of 12 to 17 January 1997,1,2.082,6,25000,https://abidhasan17.github.io/Natural_Hazards/#snow-19970112
+19970313ice,1997-03-13,ice,"Ice storm of 13 to 15 March 1997, Michigan, Ohio and 4 more",,,0,19629000,https://abidhasan17.github.io/Natural_Hazards/#snow-19970313ice
+19970331,1997-03-31,snow,Snowstorm of 31 March to 1 April 1997,2,4.669,0,23180000,https://abidhasan17.github.io/Natural_Hazards/#snow-19970331
+19970404,1997-04-04,snow,Snowstorm of 4 to 7 April 1997,3,9.876,3,302820000,https://abidhasan17.github.io/Natural_Hazards/#snow-19970404
+19970409,1997-04-09,snow,Snowstorm of 9 to 13 April 1997,2,4.098,0,11400000,https://abidhasan17.github.io/Natural_Hazards/#snow-19970409
+19971023,1997-10-23,snow,Snowstorm of 23 to 28 October 1997,2,5.53,1,81600000,https://abidhasan17.github.io/Natural_Hazards/#snow-19971023
+19971221ice,1997-12-20,ice,"Ice storm of 20 to 22 December 1997, Kansas, Nebraska and 5 more",,,1,430150,https://abidhasan17.github.io/Natural_Hazards/#snow-19971221ice
+19980103ice,1998-01-03,ice,"Ice storm of 3 to 10 January 1998, Maine, New Hampshire and 11 more",,,3,369908000,https://abidhasan17.github.io/Natural_Hazards/#snow-19980103ice
+19980111ice,1998-01-11,ice,"Ice storm of 11 to 16 January 1998, Oregon, Washington and 12 more",,,4,2279960,https://abidhasan17.github.io/Natural_Hazards/#snow-19980111ice
+19980123ice,1998-01-22,ice,"Ice storm of 22 to 24 January 1998, Maine, New Hampshire and 2 more",,,2,9010000,https://abidhasan17.github.io/Natural_Hazards/#snow-19980123ice
+19980127,1998-01-27,snow,Snowstorm of 27 to 29 January 1998,3,7.766,5,16287000,https://abidhasan17.github.io/Natural_Hazards/#snow-19980127
+19980203,1998-02-03,snow,Snowstorm of 3 to 7 February 1998,3,7.236,5,45922000,https://abidhasan17.github.io/Natural_Hazards/#snow-19980203
+19980315ice,1998-03-15,ice,"Ice storm of 15 to 18 March 1998, Kansas, Iowa and 1 more",,,0,3785880,https://abidhasan17.github.io/Natural_Hazards/#snow-19980315ice
+19981220ice,1998-12-20,ice,"Ice storm of 20 to 26 December 1998, Virginia, Mississippi and 15 more",,,15,66799000,https://abidhasan17.github.io/Natural_Hazards/#snow-19981220ice
+19990101,1999-01-01,snow,Blizzard of 1999,4,15.296,11,4319500,https://abidhasan17.github.io/Natural_Hazards/#snow-19990101
+19990101ice,1999-01-01,ice,"Ice storm of 1 to 3 January 1999, South Carolina, Illinois and 10 more",,,4,20942000,https://abidhasan17.github.io/Natural_Hazards/#snow-19990101ice
+19990107ice,1999-01-07,ice,"Ice storm of 7 to 9 January 1999, Kentucky, Arkansas and 6 more",,,1,67000,https://abidhasan17.github.io/Natural_Hazards/#snow-19990107ice
+19990113,1999-01-13,snow,Snowstorm of 13 to 16 January 1999,1,2.392,0,6772900,https://abidhasan17.github.io/Natural_Hazards/#snow-19990113
+19990113ice,1999-01-13,ice,"Ice storm of 13 to 15 January 1999, Maryland, Virginia and 5 more",,,0,1908000,https://abidhasan17.github.io/Natural_Hazards/#snow-19990113ice
+19990211ice,1999-02-11,ice,"Ice storm of 11 February 1999, Iowa",,,0,230000,https://abidhasan17.github.io/Natural_Hazards/#snow-19990211ice
+19990307,1999-03-07,snow,Snowstorm of 7 to 10 March 1999,2,4.017,0,830000,https://abidhasan17.github.io/Natural_Hazards/#snow-19990307
+19990312,1999-03-12,snow,Snowstorm of 12 to 16 March 1999,3,8.66,0,630000,https://abidhasan17.github.io/Natural_Hazards/#snow-19990312
+19990318ice,1999-03-18,ice,"Ice storm of 18 March 1999, Alaska",,,5,,https://abidhasan17.github.io/Natural_Hazards/#snow-19990318ice
+19991203,1999-12-03,snow,Snowstorm of 3 to 6 December 1999,1,1.455,0,142000,https://abidhasan17.github.io/Natural_Hazards/#snow-19991203
+20000110,2000-01-10,snow,Snowstorm of 10 to 14 January 2000,1,1.943,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20000110
+20000118,2000-01-18,snow,Snowstorm of 18 to 22 January 2000,1,2.206,0,51127000,https://abidhasan17.github.io/Natural_Hazards/#snow-20000118
+20000124,2000-01-24,snow,Snowstorm of 24 to 27 January 2000,3,7.864,2,1121000,https://abidhasan17.github.io/Natural_Hazards/#snow-20000124
+20000124b,2000-01-24,snow,Snowstorm of 24 January to 1 February 2000,3,6.83,5,13607190,https://abidhasan17.github.io/Natural_Hazards/#snow-20000124b
+20000213ice,2000-02-13,ice,"Ice storm of 13 to 14 February 2000, New Jersey, New York and 1 more",,,0,265000,https://abidhasan17.github.io/Natural_Hazards/#snow-20000213ice
+20000214,2000-02-14,snow,Snowstorm of 14 to 17 February 2000,1,1.363,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20000214
+20000216,2000-02-16,snow,Snowstorm of 16 to 20 February 2000,1,1.52,1,1340000,https://abidhasan17.github.io/Natural_Hazards/#snow-20000216
+20000224,2000-02-24,snow,Snowstorm of 24 to 26 February 2000,1,1.463,0,145000,https://abidhasan17.github.io/Natural_Hazards/#snow-20000224
+20000307,2000-03-07,snow,Snowstorm of 7 to 10 March 2000,1,1.001,0,25000,https://abidhasan17.github.io/Natural_Hazards/#snow-20000307
+20000309,2000-03-09,snow,Snowstorm of 9 to 12 March 2000,1,1.423,1,315000,https://abidhasan17.github.io/Natural_Hazards/#snow-20000309
+20000413,2000-04-13,snow,Snowstorm of 13 to 16 April 2000,1,1.148,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20000413
+20000418,2000-04-18,snow,Snowstorm of 18 to 20 April 2000,1,2.085,0,1700000,https://abidhasan17.github.io/Natural_Hazards/#snow-20000418
+20001108,2000-11-08,snow,Snowstorm of 8 to 15 November 2000,2,3.564,0,192000,https://abidhasan17.github.io/Natural_Hazards/#snow-20001108
+20001118,2000-11-18,snow,Snowstorm of 18 to 21 November 2000,1,1.947,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20001118
+20001209,2000-12-09,snow,Snowstorm of 9 to 12 December 2000,2,4.658,0,2669900,https://abidhasan17.github.io/Natural_Hazards/#snow-20001209
+20001210ice,2000-12-10,ice,"Ice storm of 10 to 16 December 2000, Arkansas, Texas and 15 more",,,3,516301000,https://abidhasan17.github.io/Natural_Hazards/#snow-20001210ice
+20001225ice,2000-12-24,ice,"Ice storm of 24 to 27 December 2000, Arkansas, Louisiana and 3 more",,,2,381065000,https://abidhasan17.github.io/Natural_Hazards/#snow-20001225ice
+20001228,2000-12-28,snow,Snowstorm of 28 December to 1 January 2001,2,3.228,0,1545000,https://abidhasan17.github.io/Natural_Hazards/#snow-20001228
+20010127,2001-01-27,snow,Snowstorm of 27 to 31 January 2001,2,3.593,0,370000,https://abidhasan17.github.io/Natural_Hazards/#snow-20010127
+20010128ice,2001-01-27,ice,"Ice storm of 27 to 29 January 2001, Iowa, Illinois and 5 more",,,0,305000,https://abidhasan17.github.io/Natural_Hazards/#snow-20010128ice
+20010206,2001-02-06,snow,Snowstorm of 6 to 10 February 2001,2,3.676,0,4500000,https://abidhasan17.github.io/Natural_Hazards/#snow-20010206
+20010221ice,2001-02-21,ice,"Ice storm of 21 to 22 February 2001, Missouri and Kansas",,,0,25000,https://abidhasan17.github.io/Natural_Hazards/#snow-20010221ice
+20010223ice,2001-02-23,ice,"Ice storm of 23 to 25 February 2001, Michigan, Iowa and 5 more",,,0,337000,https://abidhasan17.github.io/Natural_Hazards/#snow-20010223ice
+20010227ice,2001-02-27,ice,"Ice storm of 27 February 2001, Kansas",,,3,,https://abidhasan17.github.io/Natural_Hazards/#snow-20010227ice
+20010320,2001-03-20,snow,Snowstorm of 20 to 23 March 2001,1,1.362,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20010320
+20011127ice,2001-11-27,ice,"Ice storm of 27 to 30 November 2001, Arkansas, Oklahoma and 1 more",,,0,2800000,https://abidhasan17.github.io/Natural_Hazards/#snow-20011127ice
+20020129,2002-01-29,snow,Snowstorm of 29 January to 2 February 2002,2,4.021,0,399462000,https://abidhasan17.github.io/Natural_Hazards/#snow-20020129
+20021203ice,2002-12-03,ice,"Ice storm of 3 to 5 December 2002, North Carolina, South Carolina and 6 more",,,1,315869600,https://abidhasan17.github.io/Natural_Hazards/#snow-20021203ice
+20021210ice,2002-12-10,ice,"Ice storm of 10 to 12 December 2002, Maryland, Pennsylvania and 2 more",,,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20021210ice
+20021217ice,2002-12-17,ice,"Ice storm of 17 to 18 December 2002, Michigan, Alaska and 2 more",,,0,500000,https://abidhasan17.github.io/Natural_Hazards/#snow-20021217ice
+20021223,2002-12-23,snow,Snowstorm of 23 to 26 December 2002,2,3.631,0,4115000,https://abidhasan17.github.io/Natural_Hazards/#snow-20021223
+20030101,2003-01-01,snow,Snowstorm of 1 to 4 January 2003,1,2.444,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20030101
+20030102,2003-01-02,snow,Snowstorm of 2 to 5 January 2003,2,3.309,0,10630000,https://abidhasan17.github.io/Natural_Hazards/#snow-20030102
+20030114,2003-01-14,snow,Snowstorm of 14 to 17 January 2003,1,1.625,0,150020,https://abidhasan17.github.io/Natural_Hazards/#snow-20030114
+20030206,2003-02-06,snow,Snowstorm of 6 to 8 February 2003,1,1.492,0,23000,https://abidhasan17.github.io/Natural_Hazards/#snow-20030206
+20030214,2003-02-14,snow,The President's Day Blizzard of 2003 (II),4,14.671,7,134727000,https://abidhasan17.github.io/Natural_Hazards/#snow-20030214
+20030316,2003-03-16,snow,Snowstorm of 16 to 23 March 2003,2,3.803,0,100000,https://abidhasan17.github.io/Natural_Hazards/#snow-20030316
+20030403ice,2003-04-03,ice,"Ice storm of 3 to 5 April 2003, Michigan, New York and 2 more",,,2,223247000,https://abidhasan17.github.io/Natural_Hazards/#snow-20030403ice
+20031204,2003-12-04,snow,Snowstorm of 4 to 8 December 2003,3,9.398,3,890000,https://abidhasan17.github.io/Natural_Hazards/#snow-20031204
+20040125ice,2004-01-25,ice,"Ice storm of 25 to 27 January 2004, South Carolina, North Carolina and 8 more",,,3,42695000,https://abidhasan17.github.io/Natural_Hazards/#snow-20040125ice
+20040127,2004-01-27,snow,Snowstorm of 27 to 28 January 2004,1,2.485,1,1415000,https://abidhasan17.github.io/Natural_Hazards/#snow-20040127
+20040203ice,2004-02-02,ice,"Ice storm of 2 to 5 February 2004, West Virginia, North Carolina and 6 more",,,2,1157000,https://abidhasan17.github.io/Natural_Hazards/#snow-20040203ice
+20040226,2004-02-26,snow,Snowstorm of 26 to 28 February 2004,2,3.66,1,5000000,https://abidhasan17.github.io/Natural_Hazards/#snow-20040226
+20041220,2004-12-20,snow,Ohio River Snow Storm of 2004,4,11.31,2,100704200,https://abidhasan17.github.io/Natural_Hazards/#snow-20041220
+20050101,2005-01-01,snow,Snowstorm of 1 to 7 January 2005,2,3.554,2,126450000,https://abidhasan17.github.io/Natural_Hazards/#snow-20050101
+20050122,2005-01-22,snow,Snowstorm of 22 to 24 January 2005,2,4.304,2,33766000,https://abidhasan17.github.io/Natural_Hazards/#snow-20050122
+20050129ice,2005-01-28,ice,"Ice storm of 28 to 29 January 2005, Alabama, Georgia and 7 more",,,0,10310500,https://abidhasan17.github.io/Natural_Hazards/#snow-20050129ice
+20050228,2005-02-28,snow,Snowstorm of 28 February to 2 March 2005,2,3.005,1,2640000,https://abidhasan17.github.io/Natural_Hazards/#snow-20050228
+20051127ice,2005-11-27,ice,"Ice storm of 27 to 29 November 2005, South Dakota and Minnesota",,,1,20840000,https://abidhasan17.github.io/Natural_Hazards/#snow-20051127ice
+20051215ice,2005-12-15,ice,"Ice storm of 15 to 16 December 2005, South Carolina, Georgia and 8 more",,,2,4299500,https://abidhasan17.github.io/Natural_Hazards/#snow-20051215ice
+20060125ice,2006-01-25,ice,"Ice storm of 25 to 26 January 2006, Arizona",,,5,,https://abidhasan17.github.io/Natural_Hazards/#snow-20060125ice
+20060210,2006-02-10,snow,Snowstorm of 10 to 14 February 2006,2,4.946,2,856000,https://abidhasan17.github.io/Natural_Hazards/#snow-20060210
+20060319,2006-03-19,snow,Snowstorm of 19 to 22 March 2006,4,14.215,0,2650000,https://abidhasan17.github.io/Natural_Hazards/#snow-20060319
+20061129,2006-11-29,snow,Snowstorm of 29 November to 3 December 2006,2,4.042,0,340858700,https://abidhasan17.github.io/Natural_Hazards/#snow-20061129
+20061218ice,2006-12-18,ice,"Ice storm of 18 to 22 December 2006, Nebraska, Oklahoma and 4 more",,,1,1496000,https://abidhasan17.github.io/Natural_Hazards/#snow-20061218ice
+20061219,2006-12-19,snow,Snowstorm of 19 to 24 December 2006,1,1.353,1,2909000,https://abidhasan17.github.io/Natural_Hazards/#snow-20061219
+20061229,2006-12-29,snow,Snowstorm of 29 December to 1 January 2007,2,5.416,0,190130000,https://abidhasan17.github.io/Natural_Hazards/#snow-20061229
+20070112ice,2007-01-12,ice,"Ice storm of 12 to 22 January 2007, Missouri, Texas and 16 more",,,0,362961000,https://abidhasan17.github.io/Natural_Hazards/#snow-20070112ice
+20070119,2007-01-19,snow,Snowstorm of 19 to 22 January 2007,2,3.05,0,312000,https://abidhasan17.github.io/Natural_Hazards/#snow-20070119
+20070211,2007-02-11,snow,Valentines Day Blizzard,3,6.891,3,9840000,https://abidhasan17.github.io/Natural_Hazards/#snow-20070211
+20070222,2007-02-22,snow,Snowstorm of 22 to 27 February 2007,3,8.904,0,28970000,https://abidhasan17.github.io/Natural_Hazards/#snow-20070222
+20070224ice,2007-02-24,ice,"Ice storm of 24 to 26 February 2007, Iowa, Illinois and 5 more",,,1,1975000,https://abidhasan17.github.io/Natural_Hazards/#snow-20070224ice
+20070226,2007-02-26,snow,Snowstorm of 26 February to 4 March 2007,3,8.661,0,5223000,https://abidhasan17.github.io/Natural_Hazards/#snow-20070226
+20070316,2007-03-16,snow,Snowstorm of 16 to 18 March 2007,2,3.151,1,470000,https://abidhasan17.github.io/Natural_Hazards/#snow-20070316
+20070327,2007-03-27,snow,Snowstorm of 27 to 31 March 2007,3,7.519,0,195000,https://abidhasan17.github.io/Natural_Hazards/#snow-20070327
+20070403,2007-04-03,snow,Snowstorm of 3 to 6 April 2007,2,3.093,0,341000,https://abidhasan17.github.io/Natural_Hazards/#snow-20070403
+20070413,2007-04-13,snow,Snowstorm of 13 to 17 April 2007,1,1.167,0,18000,https://abidhasan17.github.io/Natural_Hazards/#snow-20070413
+20071130,2007-11-30,snow,Snowstorm of 30 November to 4 December 2007,2,3.035,0,1451000,https://abidhasan17.github.io/Natural_Hazards/#snow-20071130
+20071201ice,2007-12-01,ice,"Ice storm of 1 to 3 December 2007, Iowa, Nebraska and 6 more",,,0,488000,https://abidhasan17.github.io/Natural_Hazards/#snow-20071201ice
+20071208ice,2007-12-08,ice,"Ice storm of 8 to 12 December 2007, Oklahoma, Kansas and 11 more",,,4,1009276000,https://abidhasan17.github.io/Natural_Hazards/#snow-20071208ice
+20071214,2007-12-14,snow,Snowstorm of 14 to 17 December 2007,1,2.501,0,7239500,https://abidhasan17.github.io/Natural_Hazards/#snow-20071214
+20071222,2007-12-22,snow,Snowstorm of 22 to 24 December 2007,1,1.986,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20071222
+20080201,2008-02-01,snow,Snowstorm of 1 to 3 February 2008,1,2.282,0,30000,https://abidhasan17.github.io/Natural_Hazards/#snow-20080201
+20080201ice,2008-02-01,ice,"Ice storm of 1 to 2 February 2008, Virginia, West Virginia and 5 more",,,0,273000,https://abidhasan17.github.io/Natural_Hazards/#snow-20080201ice
+20080205,2008-02-05,snow,Snowstorm of 5 to 8 February 2008,2,4.547,0,390000,https://abidhasan17.github.io/Natural_Hazards/#snow-20080205
+20080210ice,2008-02-10,ice,"Ice storm of 10 to 14 February 2008, New Hampshire, Kentucky and 9 more",,,0,19230000,https://abidhasan17.github.io/Natural_Hazards/#snow-20080210ice
+20080221ice,2008-02-21,ice,"Ice storm of 21 to 22 February 2008, Kentucky, Illinois and 3 more",,,0,55000,https://abidhasan17.github.io/Natural_Hazards/#snow-20080221ice
+20080410,2008-04-10,snow,Snowstorm of 10 to 13 April 2008,1,1.684,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20080410
+20081106,2008-11-06,snow,Snowstorm of 6 to 8 November 2008,1,2.918,1,5606000,https://abidhasan17.github.io/Natural_Hazards/#snow-20081106
+20081211ice,2008-12-10,ice,"Ice storm of 10 to 11 December 2008, Massachusetts, New Hampshire and 6 more",,,0,99977060,https://abidhasan17.github.io/Natural_Hazards/#snow-20081211ice
+20081218,2008-12-18,snow,Snowstorm of 18 to 22 December 2008,1,2.645,0,955000,https://abidhasan17.github.io/Natural_Hazards/#snow-20081218
+20081218ice,2008-12-18,ice,"Ice storm of 18 to 20 December 2008, Illinois, Iowa and 5 more",,,0,3200000,https://abidhasan17.github.io/Natural_Hazards/#snow-20081218ice
+20081221,2008-12-21,snow,Snowstorm of 21 to 23 December 2008,1,2.96,0,1421000,https://abidhasan17.github.io/Natural_Hazards/#snow-20081221
+20090105ice,2009-01-05,ice,"Ice storm of 5 to 10 January 2009, Pennsylvania, Arkansas and 6 more",,,2,144000,https://abidhasan17.github.io/Natural_Hazards/#snow-20090105ice
+20090109,2009-01-09,snow,Snowstorm of 9 to 12 January 2009,1,2.209,1,3375000,https://abidhasan17.github.io/Natural_Hazards/#snow-20090109
+20090117,2009-01-17,snow,Snowstorm of 17 to 19 January 2009,1,1.416,1,300000,https://abidhasan17.github.io/Natural_Hazards/#snow-20090117
+20090126ice,2009-01-26,ice,"Ice storm of 26 to 29 January 2009, Arkansas, Kentucky and 9 more",,,9,1292550700,https://abidhasan17.github.io/Natural_Hazards/#snow-20090126ice
+20090222,2009-02-22,snow,Snowstorm of 22 to 24 February 2009,1,1.429,0,140000,https://abidhasan17.github.io/Natural_Hazards/#snow-20090222
+20090226,2009-02-26,snow,Snowstorm of 26 February to 3 March 2009,2,3.423,1,1438000,https://abidhasan17.github.io/Natural_Hazards/#snow-20090226
+20090323,2009-03-23,snow,Snowstorm of 23 to 26 March 2009,2,4.951,0,42875000,https://abidhasan17.github.io/Natural_Hazards/#snow-20090323
+20090327,2009-03-27,snow,Snowstorm of 27 to 30 March 2009,4,14.952,0,20562000,https://abidhasan17.github.io/Natural_Hazards/#snow-20090327
+20090330,2009-03-30,snow,Snowstorm of 30 March to 2 April 2009,2,4.764,0,5080000,https://abidhasan17.github.io/Natural_Hazards/#snow-20090330
+20090404,2009-04-04,snow,Snowstorm of 4 to 7 April 2009,2,3.39,0,518000,https://abidhasan17.github.io/Natural_Hazards/#snow-20090404
+20091003,2009-10-03,snow,Snowstorm of 3 to 6 October 2009,1,1.376,0,30000,https://abidhasan17.github.io/Natural_Hazards/#snow-20091003
+20091027,2009-10-27,snow,Snowstorm of 27 to 30 October 2009,2,4.1,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20091027
+20091112,2009-11-12,snow,Snowstorm of 12 to 17 November 2009,1,1.097,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20091112
+20091207,2009-12-07,snow,Snowstorm of 7 to 11 December 2009,3,8.397,4,5431500,https://abidhasan17.github.io/Natural_Hazards/#snow-20091207
+20091218,2009-12-18,snow,Snowstorm of 18 to 21 December 2009,4,15.708,0,10504000,https://abidhasan17.github.io/Natural_Hazards/#snow-20091218
+20091222,2009-12-22,snow,Snowstorm of 22 to 29 December 2009,5,19.622,1,22049000,https://abidhasan17.github.io/Natural_Hazards/#snow-20091222
+20091228,2009-12-28,snow,Snowstorm of 28 December to 4 January 2010,2,3.735,1,3170000,https://abidhasan17.github.io/Natural_Hazards/#snow-20091228
+20100104,2010-01-04,snow,Snowstorm of 4 to 9 January 2010,2,3.371,0,4755000,https://abidhasan17.github.io/Natural_Hazards/#snow-20100104
+20100120ice,2010-01-19,ice,"Ice storm of 19 to 24 January 2010, Iowa, Illinois and 8 more",,,0,13839800,https://abidhasan17.github.io/Natural_Hazards/#snow-20100120ice
+20100120,2010-01-20,snow,Snowstorm of 20 to 27 January 2010,1,2.764,0,20121000,https://abidhasan17.github.io/Natural_Hazards/#snow-20100120
+20100127,2010-01-27,snow,Snowstorm of 27 to 31 January 2010,2,5.28,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20100127
+20100129,2010-01-29,snow,Snowstorm of 29 to 30 January 2010,2,4.0,5,20661000,https://abidhasan17.github.io/Natural_Hazards/#snow-20100129
+20100204,2010-02-04,snow,Snowstorm of 4 to 8 February 2010,4,10.148,0,108610000,https://abidhasan17.github.io/Natural_Hazards/#snow-20100204
+20100208,2010-02-08,snow,Snowstorm of 8 to 11 February 2010,2,4.374,4,37165000,https://abidhasan17.github.io/Natural_Hazards/#snow-20100208
+20100208b,2010-02-08,snow,Snowstorm of 8 to 13 February 2010,4,12.749,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20100208b
+20100210,2010-02-10,snow,Snowstorm of 10 to 13 February 2010,4,10.066,0,67427000,https://abidhasan17.github.io/Natural_Hazards/#snow-20100210
+20100212,2010-02-12,snow,Snowstorm of 12 to 19 February 2010,2,3.031,0,1821000,https://abidhasan17.github.io/Natural_Hazards/#snow-20100212
+20100221,2010-02-21,snow,Snowstorm of 21 February to 1 March 2010,4,17.827,1,4186000,https://abidhasan17.github.io/Natural_Hazards/#snow-20100221
+20100318,2010-03-18,snow,Snowstorm of 18 to 24 March 2010,2,4.69,0,337000,https://abidhasan17.github.io/Natural_Hazards/#snow-20100318
+20100330,2010-03-30,snow,Snowstorm of 30 March to 3 April 2010,1,2.141,0,36115000,https://abidhasan17.github.io/Natural_Hazards/#snow-20100330
+20101113,2010-11-13,snow,Snowstorm of 13 to 15 November 2010,1,1.207,0,540000,https://abidhasan17.github.io/Natural_Hazards/#snow-20101113
+20101211,2010-12-11,snow,Snowstorm of 11 to 14 December 2010,3,8.191,3,26404000,https://abidhasan17.github.io/Natural_Hazards/#snow-20101211
+20101215ice,2010-12-14,ice,"Ice storm of 14 to 18 December 2010, Tennessee, Arizona and 5 more",,,0,615000,https://abidhasan17.github.io/Natural_Hazards/#snow-20101215ice
+20101224,2010-12-24,snow,The Post Christmas Storm of 2010,2,5.326,2,1131000,https://abidhasan17.github.io/Natural_Hazards/#snow-20101224
+20101229,2010-12-29,snow,Snowstorm of 29 December to 2 January 2011,2,5.926,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20101229
+20110109,2011-01-09,snow,Southeastern Snowstorm of 2011,2,4.157,1,6475300,https://abidhasan17.github.io/Natural_Hazards/#snow-20110109
+20110126,2011-01-26,snow,Snowstorm of 26 to 27 January 2011,1,2.643,0,100000,https://abidhasan17.github.io/Natural_Hazards/#snow-20110126
+20110201,2011-02-01,snow,Snowstorm of 1 to 4 February 2011,5,21.99,6,93453500,https://abidhasan17.github.io/Natural_Hazards/#snow-20110201
+20110209,2011-02-09,snow,Snowstorm of 9 to 11 February 2011,4,11.798,1,10844000,https://abidhasan17.github.io/Natural_Hazards/#snow-20110209
+20110219,2011-02-19,snow,Snowstorm of 19 to 23 February 2011,2,5.702,0,5458000,https://abidhasan17.github.io/Natural_Hazards/#snow-20110219
+20110224,2011-02-24,snow,Snowstorm of 24 to 27 February 2011,1,1.736,0,525000,https://abidhasan17.github.io/Natural_Hazards/#snow-20110224
+20110323,2011-03-23,snow,Snowstorm of 23 to 25 March 2011,1,2.35,0,3351700,https://abidhasan17.github.io/Natural_Hazards/#snow-20110323
+20110415,2011-04-15,snow,Snowstorm of 15 to 17 April 2011,1,1.827,0,200000,https://abidhasan17.github.io/Natural_Hazards/#snow-20110415
+20111025,2011-10-25,snow,Snowstorm of 25 to 31 October 2011,1,1.849,1,19615000,https://abidhasan17.github.io/Natural_Hazards/#snow-20111025
+20120112,2012-01-12,snow,Snowstorm of 12 to 14 January 2012,1,1.887,0,375000,https://abidhasan17.github.io/Natural_Hazards/#snow-20120112
+20120119ice,2012-01-19,ice,"Ice storm of 19 to 21 January 2012, Washington, Maryland and 4 more",,,1,7080000,https://abidhasan17.github.io/Natural_Hazards/#snow-20120119ice
+20120202,2012-02-02,snow,Snowstorm of 2 to 5 February 2012,1,2.66,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20120202
+20121109,2012-11-09,snow,Snowstorm of 9 to 13 November 2012,1,2.616,2,25000,https://abidhasan17.github.io/Natural_Hazards/#snow-20121109
+20121208,2012-12-08,snow,Snowstorm of 8 to 10 December 2012,1,1.944,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20121208
+20121217,2012-12-17,snow,Snowstorm of 17 to 23 December 2012,2,3.349,2,8614500,https://abidhasan17.github.io/Natural_Hazards/#snow-20121217
+20121224,2012-12-24,snow,Snowstorm of 24 to 28 December 2012,1,2.004,1,119079000,https://abidhasan17.github.io/Natural_Hazards/#snow-20121224
+20121228,2012-12-28,snow,Snowstorm of 28 to 31 December 2012,1,1.095,0,313000,https://abidhasan17.github.io/Natural_Hazards/#snow-20121228
+20130110,2013-01-10,snow,Snowstorm of 10 to 13 January 2013,1,1.388,0,1000000,https://abidhasan17.github.io/Natural_Hazards/#snow-20130110
+20130111ice,2013-01-10,ice,"Ice storm of 10 to 15 January 2013, Mississippi, Louisiana and 7 more",,,0,1199000,https://abidhasan17.github.io/Natural_Hazards/#snow-20130111ice
+20130129,2013-01-29,snow,Snowstorm of 29 to 31 January 2013,1,1.516,0,768000,https://abidhasan17.github.io/Natural_Hazards/#snow-20130129
+20130208,2013-02-08,snow,Snowstorm of 8 to 10 February 2013,3,9.212,7,33129000,https://abidhasan17.github.io/Natural_Hazards/#snow-20130208
+20130210,2013-02-10,snow,Snowstorm of 10 to 13 February 2013,1,1.817,1,20000,https://abidhasan17.github.io/Natural_Hazards/#snow-20130210
+20130218,2013-02-18,snow,Snowstorm of 18 to 21 February 2013,1,1.002,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20130218
+20130219,2013-02-19,snow,Snowstorm of 19 to 24 February 2013,3,9.232,0,1845000,https://abidhasan17.github.io/Natural_Hazards/#snow-20130219
+20130224,2013-02-24,snow,Snowstorm of 24 to 28 February 2013,3,6.889,0,14980000,https://abidhasan17.github.io/Natural_Hazards/#snow-20130224
+20130303,2013-03-03,snow,Snowstorm of 3 to 9 March 2013,1,2.526,0,140000,https://abidhasan17.github.io/Natural_Hazards/#snow-20130303
+20130308,2013-03-08,snow,Snowstorm of 8 to 13 March 2013,1,1.484,0,160000,https://abidhasan17.github.io/Natural_Hazards/#snow-20130308
+20130317,2013-03-17,snow,Snowstorm of 17 to 20 March 2013,1,1.621,0,657500,https://abidhasan17.github.io/Natural_Hazards/#snow-20130317
+20130323,2013-03-23,snow,Snowstorm of 23 to 28 March 2013,2,3.634,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20130323
+20130407,2013-04-07,snow,Snowstorm of 7 to 13 April 2013,3,7.554,1,206647000,https://abidhasan17.github.io/Natural_Hazards/#snow-20130407
+20130413,2013-04-13,snow,Snowstorm of 13 to 15 April 2013,2,3.578,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20130413
+20130415,2013-04-15,snow,Snowstorm of 15 to 20 April 2013,2,3.535,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20130415
+20130422,2013-04-22,snow,Snowstorm of 22 to 24 April 2013,1,1.442,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20130422
+20130430,2013-04-30,snow,Snowstorm of 30 April to 4 May 2013,1,1.341,0,2995000,https://abidhasan17.github.io/Natural_Hazards/#snow-20130430
+20131002,2013-10-02,snow,Snowstorm of 2 to 7 October 2013,3,9.776,0,12117000,https://abidhasan17.github.io/Natural_Hazards/#snow-20131002
+20131122,2013-11-22,snow,Snowstorm of 22 to 28 November 2013,1,1.107,1,1358000,https://abidhasan17.github.io/Natural_Hazards/#snow-20131122
+20131201,2013-12-01,snow,Snowstorm of 1 to 7 December 2013,2,3.837,1,80870000,https://abidhasan17.github.io/Natural_Hazards/#snow-20131201
+20131205ice,2013-12-04,ice,"Ice storm of 4 to 9 December 2013, Texas, Oklahoma and 8 more",,,1,336250,https://abidhasan17.github.io/Natural_Hazards/#snow-20131205ice
+20131213,2013-12-13,snow,Snowstorm of 13 to 16 December 2013,1,2.678,0,1604000,https://abidhasan17.github.io/Natural_Hazards/#snow-20131213
+20131220ice,2013-12-19,ice,"Ice storm of 19 to 23 December 2013, Michigan, Vermont and 9 more",,,0,58794000,https://abidhasan17.github.io/Natural_Hazards/#snow-20131220ice
+20131230,2013-12-30,snow,Snowstorm of 30 December to 3 January 2014,2,3.22,2,2475000,https://abidhasan17.github.io/Natural_Hazards/#snow-20131230
+20140120,2014-01-20,snow,Snowstorm of 20 to 22 January 2014,1,1.294,0,20000,https://abidhasan17.github.io/Natural_Hazards/#snow-20140120
+20140128,2014-01-28,snow,Snowstorm of 28 to 29 January 2014,1,1.575,3,4374010,https://abidhasan17.github.io/Natural_Hazards/#snow-20140128
+20140129,2014-01-29,snow,Snowstorm of 29 January to 4 February 2014,1,1.528,0,22000,https://abidhasan17.github.io/Natural_Hazards/#snow-20140129
+20140203,2014-02-03,snow,Snowstorm of 3 to 5 February 2014,2,3.361,0,15901000,https://abidhasan17.github.io/Natural_Hazards/#snow-20140203
+20140211,2014-02-11,snow,Snowstorm of 11 to 14 February 2014,4,10.666,3,2577500,https://abidhasan17.github.io/Natural_Hazards/#snow-20140211
+20140227,2014-02-27,snow,Snowstorm of 27 February to 4 March 2014,1,2.52,0,150000,https://abidhasan17.github.io/Natural_Hazards/#snow-20140227
+20140307ice,2014-03-06,ice,"Ice storm of 6 March 2014, North Carolina",,,0,22211000,https://abidhasan17.github.io/Natural_Hazards/#snow-20140307ice
+20141109,2014-11-09,snow,Snowstorm of 9 to 11 November 2014,1,1.707,0,96500,https://abidhasan17.github.io/Natural_Hazards/#snow-20141109
+20141126,2014-11-26,snow,Snowstorm of 26 to 28 November 2014,1,1.756,0,621000,https://abidhasan17.github.io/Natural_Hazards/#snow-20141126
+20141209,2014-12-09,snow,Snowstorm of 9 to 14 December 2014,1,1.881,0,2645000,https://abidhasan17.github.io/Natural_Hazards/#snow-20141209
+20141230ice,2014-12-30,ice,"Ice storm of 30 December to 3 January 2015, Maryland, New Mexico and 1 more",,,0,55000,https://abidhasan17.github.io/Natural_Hazards/#snow-20141230ice
+20150120,2015-01-20,snow,Snowstorm of 20 to 24 January 2015,1,1.827,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20150120
+20150125,2015-01-25,snow,Snowstorm of 25 to 28 January 2015,3,6.158,0,165000,https://abidhasan17.github.io/Natural_Hazards/#snow-20150125
+20150129,2015-01-29,snow,Snowstorm of 29 January to 3 February 2015,3,8.402,1,9175000,https://abidhasan17.github.io/Natural_Hazards/#snow-20150129
+20150208,2015-02-08,snow,Snowstorm of 8 to 10 February 2015,1,1.897,0,125000,https://abidhasan17.github.io/Natural_Hazards/#snow-20150208
+20150214,2015-02-14,snow,Snowstorm of 14 to 16 February 2015,1,1.14,1,190000,https://abidhasan17.github.io/Natural_Hazards/#snow-20150214
+20150215,2015-02-15,snow,Snowstorm of 15 to 17 February 2015,1,1.961,1,1535000,https://abidhasan17.github.io/Natural_Hazards/#snow-20150215
+20150220,2015-02-20,snow,Snowstorm of 20 to 22 February 2015,1,1.528,1,64867000,https://abidhasan17.github.io/Natural_Hazards/#snow-20150220
+20150303,2015-03-03,snow,Snowstorm of 3 to 5 March 2015,1,1.374,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20150303
+20151120,2015-11-20,snow,Snowstorm of 20 to 22 November 2015,1,2.855,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20151120
+20151126ice,2015-11-26,ice,"Ice storm of 26 to 30 November 2015, Oklahoma, Kansas and 3 more",,,0,18727000,https://abidhasan17.github.io/Natural_Hazards/#snow-20151126ice
+20151227ice,2015-12-26,ice,"Ice storm of 26 to 29 December 2015, Oklahoma, Illinois and 1 more",,,2,76104000,https://abidhasan17.github.io/Natural_Hazards/#snow-20151227ice
+20160122,2016-01-22,snow,Snowstorm of 22 to 24 January 2016,4,17.758,3,730000,https://abidhasan17.github.io/Natural_Hazards/#snow-20160122
+20160202,2016-02-02,snow,Snowstorm of 2 to 4 February 2016,2,4.679,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20160202
+20161117,2016-11-17,snow,Snowstorm of 17 to 22 November 2016,1,2.538,0,771000,https://abidhasan17.github.io/Natural_Hazards/#snow-20161117
+20161225ice,2016-12-25,ice,"Ice storm of 25 to 26 December 2016, South Dakota, North Dakota and 1 more",,,1,11123000,https://abidhasan17.github.io/Natural_Hazards/#snow-20161225ice
+20170104,2017-01-04,snow,Snowstorm of 4 to 8 January 2017,2,3.908,0,468000,https://abidhasan17.github.io/Natural_Hazards/#snow-20170104
+20170105,2017-01-05,snow,Snowstorm of 5 to 8 January 2017,2,3.5,0,2945000,https://abidhasan17.github.io/Natural_Hazards/#snow-20170105
+20170113ice,2017-01-13,ice,"Ice storm of 13 to 19 January 2017, Oklahoma, Texas and 8 more",,,1,163747000,https://abidhasan17.github.io/Natural_Hazards/#snow-20170113ice
+20170209,2017-02-09,snow,Snowstorm of 9 to 10 February 2017,1,2.154,0,50000,https://abidhasan17.github.io/Natural_Hazards/#snow-20170209
+20170312,2017-03-12,snow,Snowstorm of 12 to 15 March 2017,4,10.658,0,2030000,https://abidhasan17.github.io/Natural_Hazards/#snow-20170312
+20171208,2017-12-08,snow,Snowstorm of 8 to 10 December 2017,2,3.077,0,1010000,https://abidhasan17.github.io/Natural_Hazards/#snow-20171208
+20180103,2018-01-03,snow,Snowstorm of 3 to 5 January 2018,1,2.548,0,509000,https://abidhasan17.github.io/Natural_Hazards/#snow-20180103
+20180301,2018-03-01,snow,Snowstorm of 1 to 3 March 2018,1,2.185,1,2055000,https://abidhasan17.github.io/Natural_Hazards/#snow-20180301
+20180305,2018-03-05,snow,Snowstorm of 5 to 8 March 2018,1,2.475,1,721000,https://abidhasan17.github.io/Natural_Hazards/#snow-20180305
+20180311,2018-03-11,snow,Snowstorm of 11 to 15 March 2018,2,4.335,0,1627000,https://abidhasan17.github.io/Natural_Hazards/#snow-20180311
+20180320,2018-03-20,snow,Snowstorm of 20 to 22 March 2018,1,1.598,0,633000,https://abidhasan17.github.io/Natural_Hazards/#snow-20180320
+20180412,2018-04-12,snow,Snowstorm of 12 to 17 April 2018,4,15.697,0,50910000,https://abidhasan17.github.io/Natural_Hazards/#snow-20180412
+20181114,2018-11-14,snow,Snowstorm of 14 to 16 November 2018,1,2.016,0,310000,https://abidhasan17.github.io/Natural_Hazards/#snow-20181114
+20181114ice,2018-11-14,ice,"Ice storm of 14 to 15 November 2018, Indiana, West Virginia and 4 more",,,0,461000,https://abidhasan17.github.io/Natural_Hazards/#snow-20181114ice
+20181123,2018-11-23,snow,Snowstorm of 23 to 28 November 2018,1,1.333,0,5000,https://abidhasan17.github.io/Natural_Hazards/#snow-20181123
+20181207,2018-12-07,snow,Snowstorm of 7 to 10 December 2018,3,6.992,0,375000,https://abidhasan17.github.io/Natural_Hazards/#snow-20181207
+20190111,2019-01-11,snow,Snowstorm of 11 to 13 January 2019,2,4.614,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20190111
+20190111b,2019-01-11,snow,Snowstorm of 11 to 14 January 2019,2,4.541,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20190111b
+20190118,2019-01-18,snow,Snowstorm of 18 to 21 January 2019,1,2.831,1,3831000,https://abidhasan17.github.io/Natural_Hazards/#snow-20190118
+20190204ice,2019-02-04,ice,"Ice storm of 4 to 7 February 2019, Michigan, Missouri and 4 more",,,0,24201000,https://abidhasan17.github.io/Natural_Hazards/#snow-20190204ice
+20190218,2019-02-18,snow,Snowstorm of 18 to 21 February 2019,1,1.406,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20190218
+20190221,2019-02-21,snow,Snowstorm of 21 to 25 February 2019,1,2.801,0,2092000,https://abidhasan17.github.io/Natural_Hazards/#snow-20190221
+20190303,2019-03-03,snow,Snowstorm of 3 to 4 March 2019,1,1.374,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20190303
+20190312,2019-03-12,snow,Snowstorm of 12 to 14 March 2019,1,1.84,1,,https://abidhasan17.github.io/Natural_Hazards/#snow-20190312
+20190409,2019-04-09,snow,Snowstorm of 9 to 12 April 2019,3,8.507,0,14719000,https://abidhasan17.github.io/Natural_Hazards/#snow-20190409
+20190928,2019-09-28,snow,Snowstorm of 28 to 30 September 2019,1,2.967,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20190928
+20191125,2019-11-25,snow,Snowstorm of 25 to 28 November 2019,1,1.498,1,330000,https://abidhasan17.github.io/Natural_Hazards/#snow-20191125
+20191129,2019-11-29,snow,Snowstorm of 29 November to 3 December 2019,2,3.608,0,379000,https://abidhasan17.github.io/Natural_Hazards/#snow-20191129
+20201026ice,2020-10-25,ice,"Ice storm of 25 to 28 October 2020, Oklahoma, Kansas and 1 more",,,0,3500,https://abidhasan17.github.io/Natural_Hazards/#snow-20201026ice
+20201214,2020-12-14,snow,Snowstorm of 14 to 18 December 2020,2,5.583,0,170000,https://abidhasan17.github.io/Natural_Hazards/#snow-20201214
+20201230,2020-12-30,snow,Snowstorm of 30 December to 3 January 2021,1,1.788,0,180000,https://abidhasan17.github.io/Natural_Hazards/#snow-20201230
+20210130,2021-01-30,snow,Snowstorm of 30 January to 3 February 2021,3,6.188,1,1021900,https://abidhasan17.github.io/Natural_Hazards/#snow-20210130
+20210210ice,2021-02-10,ice,"Ice storm of 10 to 18 February 2021, Oregon, Mississippi and 15 more",,,1,36666000,https://abidhasan17.github.io/Natural_Hazards/#snow-20210210ice
+20210213,2021-02-13,snow,Snowstorm of 13 to 16 February 2021,3,8.048,4,6037000,https://abidhasan17.github.io/Natural_Hazards/#snow-20210213
+20210216,2021-02-16,snow,Snowstorm of 16 to 20 February 2021,3,7.497,5,46239000,https://abidhasan17.github.io/Natural_Hazards/#snow-20210216
+20210313,2021-03-13,snow,Snowstorm of 13 to 17 March 2021,3,7.844,1,,https://abidhasan17.github.io/Natural_Hazards/#snow-20210313
+20220101,2022-01-01,snow,Snowstorm of 1 to 3 January 2022,1,2.325,0,91000,https://abidhasan17.github.io/Natural_Hazards/#snow-20220101
+20220104,2022-01-04,snow,Snowstorm of 4 to 7 January 2022,1,1.466,0,10000,https://abidhasan17.github.io/Natural_Hazards/#snow-20220104
+20220113,2022-01-13,snow,Snowstorm of 13 to 18 January 2022,2,3.407,0,83500,https://abidhasan17.github.io/Natural_Hazards/#snow-20220113
+20220128,2022-01-28,snow,Snowstorm of 28 to 30 January 2022,1,2.295,0,4500,https://abidhasan17.github.io/Natural_Hazards/#snow-20220128
+20220201,2022-02-01,snow,Snowstorm of 1 to 5 February 2022,2,5.476,0,660000,https://abidhasan17.github.io/Natural_Hazards/#snow-20220201
+20220220,2022-02-20,snow,Snowstorm of 20 to 22 February 2022,1,1.388,0,45000,https://abidhasan17.github.io/Natural_Hazards/#snow-20220220
+20221213,2022-12-13,snow,Snowstorm of 13 to 20 December 2022,4,15.826,2,47400,https://abidhasan17.github.io/Natural_Hazards/#snow-20221213
+20221221,2022-12-21,snow,Snowstorm of 21 to 26 December 2022,4,11.499,32,15030000,https://abidhasan17.github.io/Natural_Hazards/#snow-20221221
+20230118,2023-01-18,snow,Snowstorm of 18 to 21 January 2023,2,3.573,0,20000,https://abidhasan17.github.io/Natural_Hazards/#snow-20230118
+20230130ice,2023-01-30,ice,"Ice storm of 30 January to 3 February 2023, Tennessee, Arkansas and 3 more",,,1,87175000,https://abidhasan17.github.io/Natural_Hazards/#snow-20230130ice
+20230221,2023-02-21,snow,Snowstorm of 21 to 24 February 2023,2,4.604,1,49654000,https://abidhasan17.github.io/Natural_Hazards/#snow-20230221
+20230312,2023-03-12,snow,Snowstorm of 12 to 16 March 2023,2,3.635,1,1438500,https://abidhasan17.github.io/Natural_Hazards/#snow-20230312
+20231225ice,2023-12-25,ice,"Ice storm of 25 to 27 December 2023, North Dakota, Iowa and 4 more",,,0,5850000,https://abidhasan17.github.io/Natural_Hazards/#snow-20231225ice
+20240105,2024-01-05,snow,Snowstorm of 5 to 8 January 2024,1,1.776,1,120000,https://abidhasan17.github.io/Natural_Hazards/#snow-20240105
+20240107,2024-01-07,snow,Snowstorm of 7 to 10 January 2024,1,2.387,0,121000,https://abidhasan17.github.io/Natural_Hazards/#snow-20240107
+20240113ice,2024-01-12,ice,"Ice storm of 12 to 13 January 2024, Oregon",,,9,47603000,https://abidhasan17.github.io/Natural_Hazards/#snow-20240113ice
+20240114,2024-01-14,snow,Snowstorm of 14 to 17 January 2024,1,1.437,2,,https://abidhasan17.github.io/Natural_Hazards/#snow-20240114
+20240115ice,2024-01-15,ice,"Ice storm of 15 to 19 January 2024, Oregon, Texas and 1 more",,,7,,https://abidhasan17.github.io/Natural_Hazards/#snow-20240115ice
+20241214ice,2024-12-14,ice,"Ice storm of 14 to 15 December 2024, Illinois, Iowa and 3 more",,,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20241214ice
+20250104,2025-01-04,snow,Snowstorm of 4 to 7 January 2025,2,3.018,0,4821500,https://abidhasan17.github.io/Natural_Hazards/#snow-20250104
+20250109,2025-01-09,snow,Snowstorm of 9 to 11 January 2025,2,4.13,1,308000,https://abidhasan17.github.io/Natural_Hazards/#snow-20250109
+20250120,2025-01-20,snow,Snowstorm of 20 to 22 January 2025,1,2.937,1,100000,https://abidhasan17.github.io/Natural_Hazards/#snow-20250120
+20250211,2025-02-11,snow,Snowstorm of 11 to 12 February 2025,1,1.683,0,1311000,https://abidhasan17.github.io/Natural_Hazards/#snow-20250211
+20250212,2025-02-12,snow,Snowstorm of 12 to 13 February 2025,1,1.309,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20250212
+20250214,2025-02-14,snow,Snowstorm of 14 to 17 February 2025,1,2.271,0,2386500,https://abidhasan17.github.io/Natural_Hazards/#snow-20250214
+20250218,2025-02-18,snow,Snowstorm of 18 to 20 February 2025,1,2.546,0,45000,https://abidhasan17.github.io/Natural_Hazards/#snow-20250218
+20250328ice,2025-03-28,ice,"Ice storm of 28 to 31 March 2025, Alaska, Michigan and 5 more",,,0,,https://abidhasan17.github.io/Natural_Hazards/#snow-20250328ice
+20251128,2025-11-28,snow,Snowstorm of 28 to 30 November 2025,2,3.994,0,90000,https://abidhasan17.github.io/Natural_Hazards/#snow-20251128
+20251201,2025-12-01,snow,Snowstorm of 1 to 3 December 2025,1,1.073,1,,https://abidhasan17.github.io/Natural_Hazards/#snow-20251201
+20260123,2026-01-23,snow,Snowstorm of 23 to 26 January 2026,3,6.739,6,33270000,https://abidhasan17.github.io/Natural_Hazards/#snow-20260123
+20260130,2026-01-30,snow,Snowstorm of 30 January to 1 February 2026,2,5.348,1,,https://abidhasan17.github.io/Natural_Hazards/#snow-20260130
+20260222,2026-02-22,snow,Snowstorm of 22 to 24 February 2026,3,9.69,1,73000,https://abidhasan17.github.io/Natural_Hazards/#snow-20260222
+20260314,2026-03-14,snow,Snowstorm of 14 to 17 March 2026,5,26.967,0,299600,https://abidhasan17.github.io/Natural_Hazards/#snow-20260314
+20260402ice,2026-04-01,ice,"Ice storm of 1 to 3 April 2026, Michigan and Wisconsin",,,1,,https://abidhasan17.github.io/Natural_Hazards/#snow-20260402ice

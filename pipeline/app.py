@@ -17,8 +17,8 @@ import sys
 from common import DATA, ROOT
 
 SHELL = ["index.html", "manifest.webmanifest", "assets/css/*", "assets/js/**/*.js", "assets/fonts/*.woff2", "assets/fjord/*.jpg", "assets/img/icon.svg", "assets/img/app/icon-192.png", "data/offline.json", "data/map-front.json"]
-# Goes with every pack: maps, towns, costs, research.
-SHARED = ["data/map-*", "data/other-losses.json", "data/research.json"]
+# Goes with every pack: maps, towns, costs, research, the shares of deaths, the recount. The forecast needs a network.
+SHARED = ["data/map-*", "data/other-losses.json", "data/research.json", "data/pictures.json", "data/checks.json", "data/csv/tables.json"]
 PACKS = [
     ("hurricanes", "Hurricanes", "13 thousand storms worldwide since 1842, every season", ["data/storms.json", "data/tracks.bin", "data/losses.json", "data/images.json", "data/storm-floods.json", "data/seasons/*"]),
     ("hurricane-pictures", "Pictures of hurricanes", "Satellite pictures and loops, aerial photos of the damage", ["assets/img/sat/*.webp", "assets/img/sat/loops/*", "assets/img/aerial/*"]),
