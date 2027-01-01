@@ -44,6 +44,10 @@ class List:
         return [self.d[key][k] for k in self.d["s"]]
 
 
+# Words that pandas or R take for an empty field. NA, the code of the North Atlantic, is the famous one.
+EMPTY = {"NA", "N/A", "n/a", "NaN", "nan", "NULL", "null", "None", "<NA>", "#N/A"}
+
+
 def write(name, title, source, columns, note=""):
     """columns: [(name, meaning, values)], where values is a list, or a dictionary by row number."""
     n = len(next(v for _, _, v in columns if isinstance(v, list)))
@@ -51,17 +55,22 @@ def write(name, title, source, columns, note=""):
         w = csv.writer(f, lineterminator="\n")
         w.writerow([c for c, _, _ in columns])
         for i in range(n):
-            w.writerow(["" if x is None else x for x in ((v[i] if isinstance(v, list) else v.get(i, "")) for _, _, v in columns)])
+            row = ["" if x is None else x for x in ((v[i] if isinstance(v, list) else v.get(i, "")) for _, _, v in columns)]
+            assert not EMPTY.intersection(x for x in row if isinstance(x, str)), (name, row)
+            w.writerow(row)
     size = (OUT / f"{name}.csv").stat().st_size
     print(f"{name}.csv  {n} rows  {size / 1e6:.1f} MB")
     return {"file": f"{name}.csv", "title": title, "rows": n, "bytes": size, "source": source, "note": note, "columns": [[c, m] for c, m, _ in columns]}
+
+
+BASIN = {"NA": "North Atlantic", "EP": "East Pacific", "WP": "West Pacific", "NI": "North Indian", "SI": "South Indian", "SP": "South Pacific", "SA": "South Atlantic"}
 
 
 def hurricanes():
     d = json.loads((DATA / "storms.json").read_text())
     c = d["columns"]
     return write("hurricanes", "Tropical cyclones, worldwide", "IBTrACS v04r01, NOAA NCEI", [
-        ("id", "number in IBTrACS", c["sid"]), ("name", "", [v or "" for v in c["name"]]), ("season", "year of the season; July to June in the southern hemisphere", c["season"]), ("basin", "NA, EP, WP, NI, SI, SP, SA", c["basin"]),
+        ("id", "number in IBTrACS", c["sid"]), ("name", "", [v or "" for v in c["name"]]), ("season", "year of the season; July to June in the southern hemisphere", c["season"]), ("basin", "in full, because Python and R read NA as empty", [BASIN[b] for b in c["basin"]]),
         ("start_utc", "first position", [v.replace("T", " ").replace("Z", "") for v in c["start"]]), ("days", "length of the track", c["days"]), ("max_wind_kt", "highest 1-minute wind", c["w"]), ("category", "Saffir-Simpson; 0 tropical storm, -1 weaker", c["cat"]),
         ("min_pressure_hpa", "", c["p"]), ("ace_1e4_kt2", "accumulated cyclone energy", c["ace"]), ("track_km", "", c["km"]), ("landfall_wind_kt", "strongest landfall", c["lf"]), ("page", "", [f"{HOME}storm-{s.lower()}" for s in c["sid"]])])
 
