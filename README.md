@@ -11,7 +11,7 @@ An open record of natural hazards for the wind engineering community. Pick a haz
 | Floods | worldwide | 1985 | 5,494 |
 | Floods in detail | United States | 1996 | 5,787 |
 | Winter storms | United States, east of the Rockies | 1900 | 642 |
-| Wildfires | United States | 1910 | 20,709 |
+| Wildfires | United States | 1910 | 20,687 |
 | Earthquakes | worldwide | 1900 | 15,502 |
 | Tsunamis | worldwide | 1700 | 1,549 |
 | Volcanic eruptions | worldwide | 1700 | 6,008 |
@@ -198,7 +198,7 @@ Add the source to `pipeline/curated/refs.csv` (tornadoes: `tornado_refs.csv`, ot
 | Tornado tracks and ratings | NOAA Storm Prediction Center, [Severe Weather Database](https://www.spc.noaa.gov/wcm/) | public domain |
 | Tornadoes in Canada, 1980 to 2009 | Environment and Climate Change Canada, [Canadian National Tornado Database](https://open.canada.ca/data/en/dataset/f314a39f-009d-430b-97b9-d6e0cae22340) | Open Government Licence - Canada |
 | Tornadoes in Canada, 2017 on | [Northern Tornadoes Project](https://ntpopendata-westernu.opendata.arcgis.com/), Western University; damage points and photos read live | **CC BY-NC 4.0: not for commercial use** |
-| Survey texts, damage, victims | NOAA NCEI, [Storm Events Database](https://www.ncei.noaa.gov/products/storm-events-database) | public domain |
+| Survey texts, damage, victims | NOAA NCEI, [Storm Events Database](https://www.ncei.noaa.gov/stormevents/) | public domain |
 | Surveyed track lines, damage points, photos | NOAA National Weather Service, [Damage Assessment Toolkit](https://services.dat.noaa.gov/arcgis/rest/services/nws_damageassessmenttoolkit/DamageViewer/FeatureServer), points and photos read live | public domain, preliminary data |
 | Radar | NEXRAD Level II, [doi:10.7289/V5W9574V](https://doi.org/10.7289/V5W9574V), read live from the archive on AWS | open, please cite |
 | Thunderstorm wind reports | NOAA Storm Prediction Center, [Severe Weather Database](https://www.spc.noaa.gov/wcm/) | public domain |

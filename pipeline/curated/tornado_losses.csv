@@ -1,10 +1,11 @@
 date,place,event,what,value,where,note,ref
 2011-05-22,"Joplin, Missouri","Joplin, Missouri, 2011",Insured loss,$2.2 billion,Missouri,"Estimate of Property Claim Services in September 2011, paid and still expected",joplinPcs
-2011-05-22,"Joplin, Missouri","Joplin, Missouri, 2011",Insurance paid,$1.13 billion,Missouri,"Paid by November 2011. The state expected up to $1.9 billion in the end",joplinMo
+2011-05-22,"Joplin, Missouri","Joplin, Missouri, 2011",Insurance paid,$2.16 billion,Missouri,"One year on, for about 61,000 claims. By November 2011 it was 1.13 billion",joplin2012
 2011-04-27,,"Super Outbreak, 22 to 28 April 2011",Insured loss,$7.7 billion,United States,"All storms of 22 to 28 April, in 2016 dollars",iii2011
 2013-05-20,"Moore, Oklahoma","Moore, Oklahoma, 2013",Insured loss,$2 to 5 billion,Oklahoma,"Model estimate for the tornadoes of 18 to 20 May, most of it in Moore",moore2013
-2013-05-20,"Moore, Oklahoma","Moore, Oklahoma, 2013",Insurance paid,$470 million,Oklahoma,"Paid by summer 2013 on 60,308 claims from the tornadoes of 19, 20 and 31 May. Not the final sum",moore2013ok
+2013-05-20,"Moore, Oklahoma","Moore, Oklahoma, 2013",Insurance paid,over $1 billion,Oklahoma,"By August 2013, on nearly 91,000 claims from all tornadoes of that May. Not the final sum",moore2013ok
 2015-12-26,"Garland and Rowlett, Texas","Garland and Rowlett, Texas, 2015",Insured loss,$1.2 billion,Texas,Insurance Council of Texas,ict2019
 2019-10-20,"Dallas, Texas","Dallas, Texas, 2019",Insured loss,$2 billion,Dallas County,"First estimate for nine tornadoes that evening, homes, cars and businesses",ict2019
 2021-12-10,,"Quad-State outbreak, 2021",Insured loss,about $3 billion,United States,"Early model estimate for the storms of 9 to 12 December, wind and hail included",kcc2021
-2025-05-16,"St. Louis, Missouri","St. Louis, Missouri, 2025",Insured loss,$330 million,Missouri,"Insurers' projection in July 2025 for the storm of 16 May, $298 million of it homes",mo2025
+2021-12-10,,"Quad-State outbreak, 2021",Insured loss,about $4 billion,United States,"Of $5.2 billion in all, Munich Re in January 2022",munich2022
+2025-05-16,"St. Louis, Missouri","St. Louis, Missouri, 2025",Insurance paid,over $475 million,Missouri,"By 25 May 2026, on more than 10,000 claims for homes and cars. In July 2025 insurers had expected 330 million in the end",mo2026

@@ -41,6 +41,7 @@ SIZE = [5e3, 25e3, 1e5, 5e5]                    # acres, lower limits of classes
 FIRST = 1910
 WHO = {"FIRE", "COMPLEX", "WILDFIRE", "WF", "WFU", "RX", "THE"}
 MPH = 1.15078
+TYPED = {"117C35A0-AC83-4A49-9A72-7528261653F5": 13500}              # Mile 31, Florida 2023: 135,000 acres in the list, 13,500 in the report of the weather office
 RENAME = {"HARRIS 2": "Harris", "CERRO GRAN": "Cerro Grande"}         # as the fires are known, not as the files have them
 COMMON = set("COUNTY VALLEY MOUNTAIN MOUNTAINS RIVER CREEK CANYON LAKE NORTH SOUTH EAST WEST CENTRAL SPRINGS RANCH STATE FOREST HIGHWAY RIDGE COLUMBIA HILLS BRUSH GRASS POWER LINE POWERLINE LIGHTNING SUMMIT DESERT PARK MESA RIVERSIDE LAGUNA TRACE WINDY TRAIL ROCKY SAGE BLACK WHITE GREEN SMOKE FLAT CROSSING MILE BORDER CENTER HORSE WATER STATION RAILROAD AIRPORT CORNER MEADOW INTERSTATE SUNSET DIVIDE GRAND POINT INDIAN SIERRA CLEAR ANTELOPE CARSON STORM CAMP TEXAS".split())
 
@@ -76,6 +77,11 @@ def plain(name):
     """'CAMP FIRE' and 'Camp' are the same fire: letters and digits only, without the word fire."""
     words = re.sub(r"[^A-Z0-9 ]+", " ", str(name or "").upper().replace("&", " AND ")).split()
     return " ".join(w for w in words if w not in WHO)
+
+
+def bare(name):
+    """Dispatch numbers and the like are not part of a name: '0433 BREWER', 'BOXCAR 0410 RN', 'OKS - Starbuck'."""
+    return re.sub(r"^(OKS\s*-\s*|0\d{3}\s+(?=[A-Za-z]))|\s+\d{4}\s+RN$", "", str(name or "").strip())
 
 
 def nameless(p):
@@ -214,7 +220,7 @@ def main():
     for f in layer("incidents_xy"):
         a, g = f["attributes"], f.get("geometry") or {}
         if a["FireDiscoveryDateTime"] and g.get("x") and a["IncidentSize"] < 3e6:
-            inc.append({"irwin": (a["IrwinID"] or "").strip("{} ").upper(), "p": plain(a["IncidentName"]), "name": a["IncidentName"], "t": ms(a["FireDiscoveryDateTime"]), "end": ms(a["ContainmentDateTime"] or a["FireOutDateTime"]), "acres": a["FinalAcres"] or a["IncidentSize"], "x": g["x"], "yy": g["y"],
+            inc.append({"irwin": (a["IrwinID"] or "").strip("{} ").upper(), "p": plain(bare(a["IncidentName"])), "name": bare(a["IncidentName"]), "t": ms(a["FireDiscoveryDateTime"]), "end": ms(a["ContainmentDateTime"] or a["FireOutDateTime"]), "acres": TYPED.get((a["IrwinID"] or "").strip("{} ").upper()) or a["FinalAcres"] or a["IncidentSize"], "x": g["x"], "yy": g["y"],
                         "cpx": plain(a["CpxName"]), "cpxname": a["CpxName"], "cost": a["EstimatedFinalCost"] or a["EstimatedCostToDate"] or 0, "cause": a["FireCause"], "child": a["IsCpxChild"], "state": (a["POOState"] or "")[3:], "county": a["POOCounty"]})
     number = {q["irwin"]: q for q in fires if q["irwin"]}
     byyear = defaultdict(list)
@@ -234,9 +240,15 @@ def main():
                         q, how = r, d
         if q is not None:
             joined["incident with an outline"] += 1
-            if "t" not in q or (a["irwin"] == q["irwin"]):
+            # The list also has whole complexes. Lying on the outline of one of their fires they may date it, but their size is not its size.
+            own = a["irwin"] == q["irwin"] or like(a["p"], q["p"])
+            if "t" not in q or a["irwin"] == q["irwin"] or own and not q.get("own"):
                 q.update(t=a["t"], end=a["end"], cause=a["cause"], state=a["state"], county=a["county"])
-                q["acres"] = max(q["acres"], a["acres"]) if a["acres"] < 3 * q["acres"] else q["acres"]
+                if own:
+                    q["own"] = True
+                    # Many outlines were drawn while the fire still grew. The number of the fire itself counts, one under a like name only if it is close.
+                    if q["acres"] < a["acres"] and (a["irwin"] == q["irwin"] or a["acres"] < 1.5 * q["acres"]):
+                        q["drawn"], q["acres"] = q.get("drawn", q["acres"]), a["acres"]
             q["cost"] = max(q.get("cost", 0), a["cost"])
             if a["cpx"]:
                 q["also"].add(a["cpx"])
@@ -245,10 +257,23 @@ def main():
             if nameless(q["p"]):
                 q["name"], q["p"] = a["name"], a["p"]
             continue
-        inside = y in trees and any(byyear[y][j]["g"].buffer(0.01).contains(Point(a["x"], a["yy"])) for j in trees[y].query(Point(a["x"], a["yy"])))
-        if not inside and not a["child"]:
+        inside = y in trees and any(byyear[y][j]["g"].buffer(0.01).contains(Point(a["x"], a["yy"])) and a["acres"] < 2.5 * byyear[y][j]["acres"] for j in trees[y].query(Point(a["x"], a["yy"])))
+        # A member of a complex that nobody drew counts by itself, unless the complex is there as a whole.
+        whole = a["child"] and any(q["p"] == a["cpx"] for q in [*byyear[y], *(q for q in extra if q["y"] == y)])
+        twin = next((q for q in extra if q["y"] == y and q["p"] == a["p"] and not nameless(a["p"]) and np.hypot(q["x"] - a["x"], q["yy"] - a["yy"]) < 0.5), None)      # filed twice, by the state and by the county
+        if twin:
+            twin["t"] = min(twin["t"], a["t"])
+        elif not inside and not whole:
             extra.append({"y": y, "name": a["name"], "p": a["p"], "acres": a["acres"], "g": None, "irwin": a["irwin"], "x": a["x"], "yy": a["yy"], "also": {a["cpx"]} - {""}, **{k: a[k] for k in ("t", "end", "cause", "state", "county", "cost")}})
             joined["incident without an outline"] += 1
+    # A complex that nobody drew, while its fires are there: it would count them twice.
+    def split(c):
+        reach = 0.25 + 1.5 * np.sqrt(c["acres"] * 0.00405 / np.pi) / 111
+        part = [q["acres"] for q in byyear[c["y"]] + extra if q is not c and q["acres"] and q["acres"] < 1.3 * c["acres"] and "COMPLEX" not in str(q["name"]).upper() and np.hypot((q["x"] - c["x"]) * 0.75, q["yy"] - c["yy"]) < reach and (q.get("t") is None or abs((q["t"] - c["t"]).days) < 30)]
+        return "COMPLEX" in c["name"].upper() and sum(part) > 0.5 * c["acres"]
+    whole = [c for c in extra if split(c)]
+    extra = [c for c in extra if not any(c is w for w in whole)]
+    print(len(whole), "complexes left out because their fires are there:", ", ".join(f"{c['name']} {c['y']}" for c in whole[:40]))
     fires += extra
 
     # First national report, for fires without a day of discovery.
@@ -440,7 +465,8 @@ def main():
             k2 += 1
             key = f"{plainkey}-{k2}"
         used.add(key)
-        said = q.get("said") or (nice(RENAME.get(q["p"], q["name"])) if not nameless(q["p"]) else "")
+        number = (q.get("own") or q["g"] is None and q["irwin"]) and re.fullmatch(r"(THE )?\d{2,4}", q["p"])      # since 2014 some fires have a number for a name: the 416 fire
+        said = q.get("said") or (nice(RENAME.get(q["p"], q["name"])) if number or not nameless(q["p"]) else "")
         page = {}
         if q["g"] is not None:
             page["o"] = ring(q["g"])
@@ -450,6 +476,8 @@ def main():
             page["toll"] = [int(toll.deaths), int(toll.structures) if toll.structures == toll.structures else 0, toll.ref]
         if q.get("part"):
             page["part"] = nice(q["part"])
+        if q.get("drawn") and acres > 1.25 * q["drawn"]:
+            page["drawn"] = round(q["drawn"])                     # the outline is an early one and holds only this much
         if q.get("reported"):
             page["reported"] = 1
         if rs:

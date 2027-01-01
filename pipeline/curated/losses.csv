@@ -1,11 +1,11 @@
 storm,season,basin,what,value,usd,where,note,ref
-Bhola,1970,NI,Deaths,"about 300,000",,"Bangladesh, then East Pakistan","The low end of estimates, and the best documented. The deadliest tropical cyclone on record",wmo2017
+Bhola,1970,NI,Deaths,"about 300,000",,"Bangladesh, then East Pakistan","The low end of the estimates; the high end is 500,000. The deadliest tropical cyclone on record",wmo2017
 Haiyan,2013,WP,Deaths,"6,300",,Philippines,"1,062 more missing",yolanda
 Nargis,2008,NI,Deaths,"84,537",,Myanmar,"53,836 more missing",nargis
 Idai,2019,SI,Damage,US$1.4 billion,1.4e9,Mozambique,Damage to assets. Another US$1.39 billion in lost production and income,idai
-Winston,2016,SP,Damage,US$0.9 billion,0.9e9,Fiji,F$1.99 billion of damage and losses together,winston
+Winston,2016,SP,Damage and losses,US$0.9 billion,0.9e9,Fiji,"F$1.99 billion, about a fifth of the country's GDP of 2014",winston
 Winston,2016,SP,Deaths,44,,Fiji,,winston
-Pam,2015,SP,Damage,US$449 million,449.4e6,Vanuatu,VT 48.6 billion of damage and losses together,pam
+Pam,2015,SP,Damage and losses,US$449 million,449.4e6,Vanuatu,"VT 48.6 billion, 64% of the country's GDP; VT 29.3 billion of it is damage",pam
 Pam,2015,SP,Deaths,11,,Vanuatu,,pam
 Jebi,2018,WP,Insured loss,"¥1,067.8 billion",,Japan,"Claims paid by association members, including estimates",giajfb
 Hagibis,2019,WP,Insured loss,¥582.6 billion,,Japan,"Claims paid by association members, including estimates",giajfb
@@ -13,7 +13,7 @@ Faxai,2019,WP,Insured loss,¥465.6 billion,,Japan,"Claims paid by association me
 Mireille,1991,WP,Insured loss,¥568 billion,,Japan,Claims paid by association members,giaj2019
 Songda,2004,WP,Insured loss,¥387.4 billion,,Japan,Claims paid by association members,giaj2019
 Melissa,2025,NA,Damage,US$8.8 billion,8.8e9,Jamaica,"Physical damage only, about 41% of the country's 2024 GDP",melissa
-Dorian,2019,NA,Damage,US$3.4 billion,,Bahamas,"Damage, losses and extra costs together",dorian
+Dorian,2019,NA,Damage and losses,US$3.4 billion,,Bahamas,"Damage (72%), losses and extra costs together",dorian
 Maria,2017,NA,Damage,US$931 million,,Dominica,Damage to assets. Another US$382 million in losses; together 226% of 2016 GDP,mariadma
 Katrina,2005,NA,Insured loss,$65 billion,,United States,"At the time, including the National Flood Insurance Program",iii
 Ian,2022,NA,Insured loss,$54 billion,,United States,"At the time, including the National Flood Insurance Program",iii
@@ -21,27 +21,27 @@ Ian,2022,NA,Insurance claims,$22.2 billion,,Florida,"789,066 claims reported to 
 Ida,2021,NA,Insured loss,$36 billion,,United States,"At the time, including the National Flood Insurance Program",iii
 Sandy,2012,NA,Insured loss,$30 billion,,United States,"At the time, including the National Flood Insurance Program",iii
 Harvey,2017,NA,Insured loss,$30 billion,,United States,"At the time, including the National Flood Insurance Program",iii
-Harvey,2017,NA,Insurance claims,$1.61 billion,,Texas coast,"Texas Windstorm Insurance Association, incurred loss and expense as of March 2019",twiaharvey
+Harvey,2017,NA,Insurance claims,$1.66 billion,,Texas coast,"Texas Windstorm Insurance Association, loss and expense in the end, estimate of February 2023",twia2023
 Irma,2017,NA,Insured loss,$30.05 billion,,United States,"At the time, including the National Flood Insurance Program",iii
 Maria,2017,NA,Insured loss,$29.5 billion,,United States,"At the time, including the National Flood Insurance Program",iii
 Andrew,1992,NA,Insured loss,$16 billion,,United States,"At the time, including the National Flood Insurance Program",iii
 Ike,2008,NA,Insured loss,$18.2 billion,,United States,"At the time, including the National Flood Insurance Program",iii
-Ike,2008,NA,Insurance claims,$1.85 billion,,Texas coast,"Texas Windstorm Insurance Association, paid by December 2010",twiaike
+Ike,2008,NA,Insurance claims,$2.58 billion,,Texas coast,"Texas Windstorm Insurance Association, loss and expense in the end, estimate of February 2023. By December 2010 it had paid 1.85 billion",twia2023
 Milton,2024,NA,Insured loss,$20 billion,,United States,"At the time, including the National Flood Insurance Program",iii
-Idalia,2023,NA,Insurance claims,$310 million,,Florida,"25,047 claims reported to the state regulator, all lines. Unaudited",floiridalia
+Idalia,2023,NA,Insurance claims,$310 million,,Florida,"25,047 claims reported to the state regulator, all lines, count of November 2023. Unaudited",floiridalia
 Tracy,1975,SP,Insured loss,A$200 million,,Australia,At the time. The same storm in 2023 would cost insurers an estimated A$7.4 billion,ica2023
-Yasi,2011,SP,Insured loss,A$1.41 billion,,Australia,At the time,ica2025
-Debbie,2017,SP,Insured loss,A$1.77 billion,,Australia,At the time,ica2025
-Alfred,2025,SP,Insured loss,A$1.5 billion or more,,Australia,"132,000 claims",icaalfred
-Yagi,2024,WP,Damage,VND 81.5 trillion,3.31e9,Viet Nam,"About US$3.31 billion, estimate of late September 2024",yagi
-Sidr,2007,NI,Damage,US$1.7 billion,1.7e9,Bangladesh,Damage and losses together,sidr
+Yasi,2011,SP,Insured loss,A$1.41 billion,,Australia,At the time,ica2023r
+Debbie,2017,SP,Insured loss,A$1.77 billion,,Australia,At the time,ica2023r
+Alfred,2025,SP,Insured loss,A$1.5 billion,,Australia,"More than 133,000 claims, count of March 2026",icaalfred
+Yagi,2024,WP,Damage,VND 83.7 trillion,3.29e9,Viet Nam,"About US$3.29 billion, count at the end of 2024",yagi
+Sidr,2007,NI,Damage and losses,US$1.7 billion,1.7e9,Bangladesh,"BDT 115.6 billion, 69% of it damage",sidr
 Sidr,2007,NI,Deaths,"3,406",,Bangladesh,,paul2009
 Gorky,1991,NI,Deaths,"about 140,000",,Bangladesh,,paul2009
 Vera,1959,WP,Deaths,"5,098",,Japan,Dead and missing,vera
-Galveston,1900,NA,Deaths,"8,000 to 12,000",,Texas,The deadliest natural disaster in U.S. history,aomlE12
+Galveston,1900,NA,Deaths,"8,000 to 12,000",,Texas,The deadliest hurricane in the United States,aomlE12
 Gabrielle,2023,SP,Insured loss,NZ$2.17 billion,,New Zealand,"PERILS, fourth and final estimate",gabrielle
-Freddy,2023,SI,Damage,US$507 million,506.7e6,Malawi,Damage of US$347 million and losses of US$160 million,freddy
-Chido,2025,SI,Insured loss,€552 million,,Mayotte,"Just over 20,000 claims, estimate of March 2025",chido
-Garance,2025,SI,Insured loss,€380 million,,La Réunion,Estimate of March 2025,chido
-Rai,2021,WP,Deaths,407,,Philippines,Reported to the disaster council by 3 January 2022,odette
-Rai,2021,WP,Damage,PHP 24.5 billion,,Philippines,Infrastructure and agriculture only,odette
+Freddy,2023,SI,Damage and losses,US$507 million,506.7e6,Malawi,Damage of US$347 million and losses of US$160 million,freddy
+Chido,2025,SI,Insured loss,€552 million,,Mayotte,"Just over 20,000 claims, count of 26 March 2025. Other papers of the French insurers give 474 to 503 million",chido
+Garance,2025,SI,Insured loss,about €380 million,,La Réunion,"About 68,000 claims, count of April 2025",garance
+Rai,2021,WP,Deaths,407,,Philippines,"Reported to the disaster council by 1 January 2022, 75 of them confirmed by then",odette
+Rai,2021,WP,Damage,PHP 24.5 billion,,Philippines,"Infrastructure and agriculture only, count of January 2022",odette

@@ -112,7 +112,10 @@ def reports(storms):
                 for href in re.findall(r'href=["\']?([^"\'> ]+\.pdf)', page.text):
                     code = re.search(r"((?:AL|EP|CP)\d{6})", href)
                     if code and code.group(1) in by_atcf:
-                        links[by_atcf[code.group(1)]] = requests.compat.urljoin(page.url, href)
+                        sid, link = by_atcf[code.group(1)], requests.compat.urljoin(page.url, href)
+                        # A few storms are listed twice, once with a file that is not there (Four of 2022).
+                        if sid not in links or http.head(links[sid], timeout=60).status_code == 404:
+                            links[sid] = link
     print(len(links), "storm reports linked")
     return links
 

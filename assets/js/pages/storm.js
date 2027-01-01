@@ -31,14 +31,14 @@ export default async function storm(room, id) {
   const cell = (dt, dd, note) => dd && el("div", {}, el("dt", {}, dt), el("dd", {}, dd), note && el("dd", {}, note));
   const deaths = loss?.us?.deaths != null ? [count(loss.us.deaths), "United States, NOAA NCEI"] : pickRow("Deaths");
   function pickRow(what) { const r = loss?.rows?.find(q => q.what === what); return r && [r.value, r.area]; }
-  const damage = loss?.us ? [money(loss.us.then * 1e9), s.season >= losses.priceYear ? "United States" : `United States. ${money(loss.us.cost * 1e9)} in ${losses.priceYear} dollars`] : pickRow("Damage");
+  const damage = loss?.us ? [money(loss.us.then * 1e9), s.season >= losses.priceYear ? "United States" : `United States. ${money(loss.us.cost * 1e9)} in ${losses.priceYear} dollars`] : pickRow("Damage") ?? pickRow("Damage and losses"), both = !loss?.us && !pickRow("Damage");
   const cover = pickRow("Insured loss") ?? (loss?.nfip && [money(loss.nfip.paid), `Flood insurance, ${count(loss.nfip.claims)} claims`]);
   const heading = () => figures.replaceChildren(...[
     cell(rec.from ? "Peak wind, converted" : "Peak wind, 1-minute", s.w == null ? "Not on record" : wind(s.w), s.w == null ? null : s.w >= 34 ? CLASS_NAME[classOf(s.w)] : "Below storm force"),
     rec.wmo.w && AGENCY[rec.wmo.agency]?.[1] !== "1-minute" && rec.wmo.agency && cell(`Peak wind, ${AGENCY[rec.wmo.agency]?.[1] ?? "agency"}`, wind(rec.wmo.w), AGENCY[rec.wmo.agency]?.[0] ?? rec.wmo.agency),
     cell("Lowest pressure", s.p && `${s.p} hPa`, day(track.date(rec.t[rec.p.indexOf(s.p)] ?? 0), false)),
     hard && cell("Strongest landfall", wind(hard.w), `${hard.place}, ${day(track.date(hard.t), false)}`),
-    deaths && cell("Deaths", ...deaths), damage && cell("Damage", ...damage), cover && cell("Insured", ...cover)].filter(Boolean));
+    deaths && cell("Deaths", ...deaths), damage && cell(both ? "Damage and losses" : "Damage", ...damage), cover && cell("Insured", ...cover)].filter(Boolean));
   heading(); on(window, "unit", heading);
 
   // --- chart ----------------------------------------------------------------------------------------
