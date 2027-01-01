@@ -6,7 +6,7 @@
 // Draws each view once, by day and without a word over the water. stills.cjs saves what it shows.
 import { Living } from "../../assets/js/fjord/living.js";
 const gl = c.getContext("webgl2", { alpha: false, antialias: false, preserveDrawingBuffer: true }), scene = new Living(gl, "../../assets/fjord/");
-await Promise.all([scene.about(), scene.sea()]);
+await Promise.all([scene.about(), scene.sea(), scene.ready()]); scene.fine = 1;
 window.names = Object.keys(scene.views);
 window.still = async name => { await scene.get(name); scene.t = 40; scene.wind = 5; scene.draw({ name, W: 1600, H: 900, night: 0 }); return c.toDataURL("image/jpeg", 0.84); };
 </script>

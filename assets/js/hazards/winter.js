@@ -1,6 +1,6 @@
 // Winter storms: snowstorms of NOAA's Regional Snowfall Index since 1900, and ice storms since 1996.
 
-import { el, fit, ink, count, money, day, metric, windMph, on, keepDrawn, calm, pageSignal } from "../state.js";
+import { el, fit, ink, count, money, day, metric, windMph, on, keepDrawn, calm, scrolling, pageSignal } from "../state.js";
 import { plot, columns } from "../plots.js";
 import { figure } from "../parts.js";
 import { MPH } from "../twister.js";
@@ -64,7 +64,7 @@ function iceTool() {
   const all = () => { const q = load(ice, gust), bare = load(0, 0); if (calm()) swing = q.angle; draw(); curves(); facts.replaceChildren(figure("Weight of the ice", force(q.weight - WIRE), `${((q.weight - WIRE) / WIRE).toFixed(1)} times the line itself`), figure("Wind force", force(q.side), `${(q.side / Math.max(1e-6, load(0, gust).side)).toFixed(1)} times that on the bare line`), figure("Both together", force(q.all), `${(q.all / bare.all).toFixed(1)} times the bare line in calm air`), figure("Width to the wind", metric() ? `${Math.round((D + 2 * ice) * 1000)} mm` : `${((D + 2 * ice) / 0.0254).toFixed(1)} in`, metric() ? "Bare: 28 mm" : "Bare: 1.1 in")); };
   const slide = (id, name, min, max, step, get, set, text) => { const i = el("input", { type: "range", id, min, max, step, value: get() }), o = el("output", { for: id }, text()); i.addEventListener("input", () => { set(+i.value); o.value = text(); all(); }); on(window, "unit", () => { o.value = text(); }); return el("label", { class: "slide", for: id, style: { flex: "1 1 260px" } }, el("span", {}, name + " ", o), i); };
   const gone = pageSignal(); let idle = true, last = 0; new IntersectionObserver(e => { idle = !e[0].isIntersecting; }).observe(scene);
-  (function frame(now = 0) { if (gone.aborted) return; requestAnimationFrame(frame); const dt = Math.min(0.05, (now - last) / 1000); last = now; if (idle || document.hidden || calm()) return; t += dt; const q = load(ice, gust * (1 + 0.12 * Math.sin(t * 0.9) + 0.07 * Math.sin(t * 2.3 + 1))); speed += ((q.angle - swing) * 3.2 - speed * 1.1) * dt; swing += speed * dt; draw(); })();
+  (function frame(now = 0) { if (gone.aborted) return; requestAnimationFrame(frame); const dt = Math.min(0.05, (now - last) / 1000); last = now; if (idle || document.hidden || calm() || scrolling()) return; t += dt; const q = load(ice, gust * (1 + 0.12 * Math.sin(t * 0.9) + 0.07 * Math.sin(t * 2.3 + 1))); speed += ((q.angle - swing) * 3.2 - speed * 1.1) * dt; swing += speed * dt; draw(); })();
   keepDrawn(chart, all);
   return el("section", { class: "band blue" }, el("h2", {}, "Ice and wind on a power line"), el("p", { class: "prose", style: { margin: "8px 0 14px" } }, "Ice hurts a line twice: it is heavy, and it gives the wind more to push on. Seen along the line, with the wire enlarged: turn up the ice, then the wind."),
     el("div", { class: "row", style: { "margin-bottom": "14px" } }, slide("ice", "Ice around the wire:", 0, 0.05, 0.0005, () => ice, v => { ice = v; }, () => metric() ? `${Math.round(ice * 1000)} mm` : `${(ice / 0.0254).toFixed(2)} in`), slide("ice-gust", "Gust:", 0, 100, 1, () => gust, v => { gust = v; }, () => windMph(gust))), el("div", { class: "halves" }, scene, chart), facts,

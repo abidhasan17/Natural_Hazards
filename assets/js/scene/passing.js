@@ -1,6 +1,6 @@
 // The scene: one tornado passes one house. Holds the clock, the camera and the physics; pages add their controls.
 
-import { el, fit, ink, wind, metric, count, calm, keepDrawn, pageSignal } from "../state.js";
+import { el, fit, ink, wind, metric, count, calm, scrolling, keepDrawn, pageSignal } from "../state.js";
 import { vortex, windAt, history, MPH, YARD } from "../twister.js";
 import { Camera } from "./camera.js";
 import { Funnel } from "./funnel.js";
@@ -67,7 +67,7 @@ export class Passing {
   run() {
     const gone = pageSignal(); let last = performance.now(), away = true; const watch = new IntersectionObserver(e => { away = !e[0].isIntersecting; }); watch.observe(this.stage); gone.addEventListener("abort", () => watch.disconnect());
     const frame = now => {
-      if (gone.aborted) return; requestAnimationFrame(frame); const dt = Math.min(0.05, (now - last) / 1000); last = now; if (away || document.hidden) return;
+      if (gone.aborted) return; requestAnimationFrame(frame); const dt = Math.min(0.05, (now - last) / 1000); last = now; if (away || document.hidden || scrolling()) return;
       if (!this.playing) { if (!calm()) { this.funnel.step(dt); this.draw(); } return; }
       for (let left = dt * this.pace; left > 0; left -= 0.05) this.step(Math.min(0.05, left));
       this.draw(); this.onframe?.(this); if (this.t >= this.to) { this.t = this.to; this.playing = false; this.onend?.(this); }

@@ -1,7 +1,7 @@
 // One storm: chart, moving wind field, a site anemometer, pictures, losses, sources.
 
 import { load, loadIf, allStorms, el, on, fit, keepDrawn, pageSignal, ink, classInk, classOf, CLASS_NAME, LIMITS, limits, BASIN, title, wind, speed,
-  stamp, day, dateRange, count, money, latlon, compass, calm, tip } from "../state.js";
+  stamp, day, dateRange, count, money, latlon, compass, calm, scrolling, tip } from "../state.js";
 import { ChartMap, drawTrack } from "../map.js";
 import { cyclone, barb, signal } from "../glyphs.js";
 import { Track, vortex, profile, siteHistory, footprint, bearing, KT, NMI } from "../vortex.js";
@@ -268,7 +268,7 @@ export default async function storm(room, id) {
     if (signalGone.aborted) return;
     requestAnimationFrame(frame);
     const dt = Math.min(0.06, (now - last) / 1000); last = now;
-    if (idle || document.hidden) return;
+    if (idle || document.hidden || scrolling()) return;
     if (playing) { clock = Math.min(track.end, clock + dt * pace); if (clock >= track.end) halt(); refresh(); }
     const here = track.at(clock);
     if (layers.streaks && here.w) streaks.step(vortex(here, s.basin, tune), dt);

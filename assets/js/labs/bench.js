@@ -1,7 +1,7 @@
 // Everything around one of the pictures you can play with: the stage with its drag and zoom, the play
 // button, panels of controls, figures, charts, and the words on how it works. A lab brings the physics.
 
-import { el, on, calm, keepDrawn, pageSignal, metric, count, wind, fit, ink } from "../state.js";
+import { el, on, calm, keepDrawn, pageSignal, metric, count, wind, fit, ink, painting, scrolling } from "../state.js";
 import { REFS, cite } from "../refs.js";
 
 const { min, max, round } = Math, YARD = 0.9144;
@@ -51,15 +51,16 @@ export function bench(room, { title, lead, look = "buff", View, args = [], label
 
   // --- the clock ------------------------------------------------------------------------------------------------
   const size = () => { const r = min(devicePixelRatio || 1, 2) * coarse, w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.width !== round(w * r) || canvas.height !== round(h * r)) { canvas.width = round(w * r); canvas.height = round(h * r); } return w > 0 && h > 0; };
-  const show = dt => { if (view && size()) paint(view, dt, canvas.width, canvas.height); }, say = () => { const t = dial?.() ?? []; lines.forEach((l, i) => { l.textContent = t[i] ?? ""; }); }, all = dt => { charts?.(dt, clock); say(); };
-  const gone = pageSignal(); let last = performance.now(), away = true, mean = 16, n = 0, since = 0, slow = 0, coarse = 1, ups = 0; const full = view?.fine ?? 1, watch = new IntersectionObserver(e => { away = !e.some(x => x.isIntersecting); last = performance.now(); slow = 0; }); watch.observe(section); gone.addEventListener("abort", () => { watch.disconnect(); view?.gl.getExtension("WEBGL_lose_context")?.loseContext(); });      // a browser keeps only so many of these pictures alive
+  const show = dt => { painting.at = performance.now(); if (view && size()) paint(view, dt, canvas.width, canvas.height); }, say = () => { const t = dial?.() ?? []; lines.forEach((l, i) => { l.textContent = t[i] ?? ""; }); }, all = dt => { charts?.(dt, clock); say(); };
+  const gone = pageSignal(); let last = performance.now(), away = true, mean = 24, n = 0, since = 0, slow = 0, coarse = 1, ups = 0, falls = 0; const full = view?.fine ?? 1, watch = new IntersectionObserver(e => { away = !e.some(x => x.isIntersecting); last = performance.now(); slow = 0; }); watch.observe(section); gone.addEventListener("abort", () => { watch.disconnect(); view?.gl.getExtension("WEBGL_lose_context")?.loseContext(); });      // a browser keeps only so many of these pictures alive
   const tick = now => {
-    if (gone.aborted) return; requestAnimationFrame(tick); const raw = max(0, now - last), dt = min(0.05, raw / 1000); last = now; if (away || document.hidden || !playing && stale <= 0) return;
-    if (raw < 400) { mean += (raw - mean) * 0.05; if (view && ++since > 60 && mean > 30 && view.fine > 0.2) { view.fine *= 0.6; since = 0; } }        // a slow machine gets a coarser mist
+    if (gone.aborted) return; requestAnimationFrame(tick); const raw = max(0, now - last), dt = min(0.05, raw / 1000); last = now; if (away || document.hidden || !playing && stale <= 0 || scrolling() && !document.fullscreenElement) { mean += (18 - mean) * 0.1; return; }
+    if (raw < 400) { mean += (raw - mean) * 0.08; if (view && ++since > 24 && mean > 27 && (view.fine > 0.2 || coarse > 0.5)) { since = 0; falls++; if (view.fine > 0.2) view.fine = max(0.2, view.fine * 0.6); else coarse *= 0.75; } }        // a slow machine gets a coarser mist, then a coarser picture
     slow = raw > 90 ? slow + 1 : 0; if (view && slow > 2 && (view.fine > 0.2 || coarse > 0.5)) { slow = since = 0; mean = max(mean, 60); if (view.fine > 0.2) view.fine = max(0.2, view.fine * 0.45); else coarse *= 0.7; }        // a very slow one gets it at once, and then a coarser picture
-    if (view && mean < 20 && since > 90 && ups < 3 && (coarse < 1 || view.fine < full)) { ups++; since = 0; if (coarse < 1) coarse = min(1, coarse / 0.7); else view.fine = min(full, view.fine / 0.45); }        // it was only a stutter
+    if (view && mean < 19 && since > (falls ? 240 : 40) && ups < 8 && falls < 3 && (coarse < 1 || view.fine < full)) { ups++; since = 0; if (coarse < 1) coarse = min(1, coarse / 0.75); else view.fine = min(full, view.fine / 0.6); }        // every picture in time: finer again
     stale--; step(playing ? dt : 0, clock, mean > 30); if (playing) clock += dt; show(playing ? dt : 0); if (++n % every === 0 || !playing) all(playing ? dt * every : 0);
   };
+  if (view && !calm()) { view.fine = max(0.2, full * 0.36); if (devicePixelRatio > 1.2) coarse = 0.75; }        // begin light
   if (calm()) { for (let i = 0; i < start; i++) step(1 / 30, clock, false); once(4); } requestAnimationFrame(tick);
   on(window, "theme", () => { once(); all(0); }); on(window, "unit", () => { once(); all(0); }); keepDrawn(stage, () => once(), { unit: false }); for (const c of section.querySelectorAll(".cut, .trace")) keepDrawn(c, () => all(0), { unit: false }); all(0);
   const lab = { view, why, once, go(k, dt = 1 / 30, pictures = 45) { for (let i = 0; i < k; i++) { step(dt, clock, false); clock += dt; if (i >= k - pictures) show(dt); } all(dt); }, stop() { playing = false; stale = 0; } }; stage.lab = lab;

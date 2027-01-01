@@ -163,8 +163,13 @@ export function keepDrawn(box, draw, { unit = true } = {}) {
   if (unit) on(window, "unit", draw);
 }
 
+/** When something on the page was last drawn, and when it last scrolled. While a map or a simulation moves, the fjord behind the page rests; while the page scrolls, everything does. */
+export const painting = { at: -1e9, scrolled: -1e9 };
+addEventListener("scroll", () => { painting.scrolled = performance.now(); }, { passive: true });
+export const scrolling = () => performance.now() - painting.scrolled < 160;
 /** Canvas sized to its box at the screen's own resolution. Returns [ctx, width, height] in CSS px. */
 export function fit(canvas) {
+  painting.at = performance.now();
   const r = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
   if (canvas.width !== Math.round(w * r) || canvas.height !== Math.round(h * r)) {
     canvas.width = Math.round(w * r); canvas.height = Math.round(h * r);

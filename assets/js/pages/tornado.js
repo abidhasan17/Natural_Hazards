@@ -1,6 +1,6 @@
 // One tornado: its track with a model wind field, the wind at a spot, radar, pictures, survey text, losses, sources.
 
-import { loadIf, el, on, fit, keepDrawn, pageSignal, ink, efInk, efName, EF_LIMITS, EF_WORD, efRange, useScale, wind, windMph, far, across, metric, count, money, latlon, compass, calm, suggestUnit, tip, state } from "../state.js";
+import { loadIf, el, on, fit, keepDrawn, pageSignal, ink, efInk, efName, EF_LIMITS, EF_WORD, efRange, useScale, wind, windMph, far, across, metric, count, money, latlon, compass, calm, scrolling, suggestUnit, tip, state } from "../state.js";
 import { allTornadoes, counties, placeName, slug, yearFile, dateOf, dayOf, dayStamp, daySlug, rated, badge } from "../twisters.js";
 import { Passage, history, reach, drop, SHAPES, MPH, YARD } from "../twister.js";
 import { ChartMap } from "../map.js";
@@ -159,7 +159,7 @@ export default async function tornado(room, id, land = "us") {
   let last = performance.now(), idle = false; const gone = pageSignal(), pace = pass.minutes / 18;
   new IntersectionObserver(e => { idle = !e.some(q => q.isIntersecting); }).observe(chart);
   (function frame(now) {
-    if (gone.aborted) return; requestAnimationFrame(frame); const dt = Math.min(0.06, (now - last) / 1000); last = now; if (idle || document.hidden) return;
+    if (gone.aborted) return; requestAnimationFrame(frame); const dt = Math.min(0.06, (now - last) / 1000); last = now; if (idle || document.hidden || scrolling()) return;
     if (playing) { clock = Math.min(pass.minutes, clock + dt * pace); if (clock >= pass.minutes) halt(); refresh(); }
     if (!calm()) { close.step(dt); spin += dt * 5; if (!playing) map.paint(); }
   })(last);

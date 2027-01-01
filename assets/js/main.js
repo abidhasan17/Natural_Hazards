@@ -65,5 +65,6 @@ for (const box of boxes) box.addEventListener("change", () => setUnit(box.value)
 mark(); addEventListener("unit", mark);
 document.getElementById("skip").addEventListener("click", () => view.focus());
 const dusk = document.getElementById("dusk"), say = () => { dusk.textContent = land.isNight() ? "Daylight" : "Night storm"; }; dusk.addEventListener("click", () => { land.setNight(!land.isNight()); say(); }); say();
+const hold = document.getElementById("hold"), tell = () => { hold.textContent = land.isStill() ? "Let it move" : "Hold it still"; hold.hidden = matchMedia("(prefers-reduced-motion: reduce)").matches; }; hold.addEventListener("click", () => land.setStill(!land.isStill())); addEventListener("fjord-still", tell); tell();
 addEventListener("hashchange", go);
 go().then(land.start, land.start);

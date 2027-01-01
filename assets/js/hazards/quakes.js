@@ -1,7 +1,7 @@
 // Earthquakes worldwide: the USGS catalog from magnitude 6, with deaths and damage from NOAA. Shaking, reports and
 // aftershocks of one earthquake are read from USGS when its page opens.
 
-import { el, fit, ink, count, money, day, metric, far, tip, strong, on, keepDrawn, calm, pageSignal } from "../state.js";
+import { el, fit, ink, count, money, day, metric, far, tip, strong, on, keepDrawn, calm, scrolling, pageSignal } from "../state.js";
 import { WORLD, dateAt } from "../record.js";
 import { ChartMap } from "../map.js";
 import { plot, columns, s, text } from "../plots.js";
@@ -133,7 +133,7 @@ function swayTool() {
   }
   const reset = () => { t = 0; groundX = groundV = 0; peaks = [0, 0, 0]; B = still(); spectrum(); if (calm()) { for (let k = 0; k < 1800; k++) step(0.004); } draw(); curves(); };
   const slide = (id, name, min, max, step_, get, set, words) => { const i = el("input", { type: "range", id, min, max, step: step_, value: get() }), o = el("output", { for: id }, words()); i.addEventListener("input", () => { set(+i.value); o.value = words(); reset(); }); return el("label", { class: "slide", for: id, style: { flex: "1 1 260px" } }, el("span", {}, name + " ", o), i); };
-  const gone = pageSignal(); let idle = true, last = 0; new IntersectionObserver(e => { idle = !e[0].isIntersecting; }).observe(scene); (function frame(now = 0) { if (gone.aborted) return; requestAnimationFrame(frame); const dt = Math.min(0.04, (now - last) / 1000); last = now; if (idle || !run || document.hidden || calm()) return; for (let k = 0; k < 10; k++) step(dt / 10); draw(); })(); reset(); keepDrawn(scene, draw); keepDrawn(chart, curves);
+  const gone = pageSignal(); let idle = true, last = 0; new IntersectionObserver(e => { idle = !e[0].isIntersecting; }).observe(scene); (function frame(now = 0) { if (gone.aborted) return; requestAnimationFrame(frame); const dt = Math.min(0.04, (now - last) / 1000); last = now; if (idle || !run || document.hidden || calm() || scrolling()) return; for (let k = 0; k < 10; k++) step(dt / 10); draw(); })(); reset(); keepDrawn(scene, draw); keepDrawn(chart, curves);
   return el("section", { class: "band blue" }, el("h2", {}, "Which building does the ground pick?"), el("p", { class: "prose", style: { margin: "8px 0 14px" } }, "Ground has a beat: rock shakes fast, deep soft soil slowly. A building that sways to the same beat is hit hardest. In Mexico City in 1985 the old lake bed swayed for about two seconds at a time, and mostly buildings of middle height fell."),
     el("div", { class: "row", style: { "margin-bottom": "14px" } }, slide("beat", "The ground sways in", 0.2, 3, 0.05, () => beat, v => { beat = v; }, () => `${beat.toFixed(2)} s, ${beat < 0.35 ? "rock" : beat < 0.7 ? "stiff soil" : beat < 1.4 ? "soft soil" : "deep soft clay"}`), slide("pga", "Peak push:", 0.05, 0.6, 0.01, () => pga, v => { pga = v; }, () => `${pga.toFixed(2)} g`)), el("div", { class: "halves" }, scene, chart), facts,
     el("p", { class: "note", style: { "margin-top": "10px" } }, "Sway is drawn 12 times too large. Color: lean from one floor to the next, orange above 1 percent, red above 2 percent, about the limit in U.S. codes. Each building is an elastic beam with 3 percent damping that sways in a tenth of a second per floor, the rule of thumb for frames; the tallest follows the code's formula for steel frames. The shaking is made-up noise filtered by a soil layer (Kanai 1957), not a record. Real buildings yield and soften."));

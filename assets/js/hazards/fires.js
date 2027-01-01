@@ -1,7 +1,7 @@
 // Wildfires in the United States: outlines and incidents of the National Interagency Fire Center, stories and losses from NOAA.
 
 import { rings, trace, within } from "../shapes.js";
-import { load, el, fit, ink, count, money, day, metric, windMph, tip, strong, on, keepDrawn, calm, pageSignal, latlon } from "../state.js";
+import { load, el, fit, ink, count, money, day, metric, windMph, tip, strong, on, keepDrawn, calm, scrolling, pageSignal, latlon } from "../state.js";
 import { COUNTRY, dateAt, drawDots, tokenOf, dotTip } from "../record.js";
 import { ChartMap } from "../map.js";
 import { localLayers } from "../local.js";
@@ -90,7 +90,7 @@ function spreadTool() {
   const slide = (id, name, min, max, step, get, set, text) => { const i = el("input", { type: "range", id, min, max, step, value: get() }), o = el("output", { for: id }, text()); i.addEventListener("input", () => { stop(); set(+i.value); o.value = text(); all(); }); on(window, "unit", () => { o.value = text(); all(); }); return el("label", { class: "slide", for: id, style: { flex: "1 1 230px" } }, el("span", {}, name + " ", o), i); };
   const time = slide("fire-time", "Time since the spark:", 0.1, 12, 0.05, () => hours, v => { hours = v; }, () => clock(hours)), knob = time.querySelector("input"), shown = time.querySelector("output"), play = el("button", { class: "burgee", type: "button", onclick: () => playing ? stop() : go() }, "Let it burn"), stop = () => { playing = 0; play.textContent = "Let it burn"; }, go = () => { const end = Math.min(12, town * KM / shape().head * 1.25); if (hours >= end - 0.05) hours = 0.1; playing = end; play.textContent = "Stop"; };
   const gone = pageSignal(); let idle = true, last = 0; new IntersectionObserver(e => { idle = !e[0].isIntersecting; }).observe(scene);
-  (function frame(now = 0) { if (gone.aborted) return; requestAnimationFrame(frame); const dt = Math.min(0.05, (now - last) / 1000); last = now; if (idle || document.hidden || calm() && !playing) return; t += dt; if (playing) { hours = Math.min(playing, hours + dt * playing / 9); knob.value = hours; shown.value = clock(hours); all(); if (hours >= playing) stop(); } else draw(); })();
+  (function frame(now = 0) { if (gone.aborted) return; requestAnimationFrame(frame); const dt = Math.min(0.05, (now - last) / 1000); last = now; if (idle || document.hidden || calm() && !playing || scrolling()) return; t += dt; if (playing) { hours = Math.min(playing, hours + dt * playing / 9); knob.value = hours; shown.value = clock(hours); all(); if (hours >= playing) stop(); } else draw(); })();
   keepDrawn(scene, all);
   return el("section", { class: "band blue" }, el("h2", {}, "How wind drives a fire"), el("p", { class: "prose", style: { margin: "8px 0 14px" } }, "One spark, a steady wind and a town in the way. In dry forest and brush a front runs at about a tenth of the wind speed, in cured grass at about a fifth."),
     el("div", { class: "row", style: { "margin-bottom": "14px" } }, cells("fuel", "What burns", [["forest", "Forest and brush"], ["grass", "Dry grass"]], fuel, v => { fuel = v; stop(); all(); }), slide("fire-wind", "Wind:", 10, 60, 1, () => wind, v => { wind = v; }, () => windMph(wind)), slide("fire-town", "Town downwind:", 1, 30, 0.5, () => town, v => { town = v; }, () => far(town * KM))),

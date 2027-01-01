@@ -1,6 +1,6 @@
 // Floods in the United States: episodes of NOAA Storm Events, with what flood insurance paid for them.
 
-import { loadIf, el, fit, ink, count, money, day, metric, tip, strong, on, keepDrawn, calm, pageSignal } from "../state.js";
+import { loadIf, el, fit, ink, count, money, day, metric, tip, strong, on, keepDrawn, calm, scrolling, pageSignal } from "../state.js";
 import { COUNTRY, dateAt } from "../record.js";
 import { plot, columns } from "../plots.js";
 import { figure, cells } from "../parts.js";
@@ -70,7 +70,7 @@ function depthTool(D) {
   }
   const all = () => { house(); curve(); const m = at(kind, depth, 5), a = at(kind, depth, 4), b = at(kind, depth, 6), p = v => `${Math.round(v * 100)}%`; facts.replaceChildren(figure("Water above the ground", say(depth)), figure("Middle loss", p(m), "of what the building is worth"), figure("Half of the houses", `${p(a)} to ${p(b)}`), figure(`A house worth ${money(value)}`, money(Math.round(m * value / 1000) * 1000), "damage to the building alone")); };
   const slide = (id, name, min, max, step, get, set, text) => { const i = el("input", { type: "range", id, min, max, step, value: get() }), o = el("output", { for: id }, text()); i.addEventListener("input", () => { set(+i.value); o.value = text(); all(); }); on(window, "unit", () => { o.value = text(); }); return el("label", { class: "slide", for: id, style: { flex: "1 1 260px" } }, el("span", {}, name + " ", o), i); };
-  const gone = pageSignal(); let idle = true; new IntersectionObserver(e => { idle = !e[0].isIntersecting; }).observe(scene); (function frame(now = 0) { if (gone.aborted) return; requestAnimationFrame(frame); if (idle || document.hidden || calm()) return; t = now / 1000; house(); })();
+  const gone = pageSignal(); let idle = true; new IntersectionObserver(e => { idle = !e[0].isIntersecting; }).observe(scene); (function frame(now = 0) { if (gone.aborted) return; requestAnimationFrame(frame); if (idle || document.hidden || calm() || scrolling()) return; t = now / 1000; house(); })();
   keepDrawn(chart, all);
   return el("section", { class: "band blue" }, el("h2", {}, "What a foot of water does"), el("p", { class: "prose", style: { margin: "8px 0 14px" } }, `${count(D.claims)} flood insurance claims for single-family houses, ${D.first} to ${D.last}: the damage the adjuster found, against the depth of the water marks inside the house. Move the water and see what it cost.`),
     el("div", { class: "row", style: { "margin-bottom": "14px" } }, cells("house-kind", "House", Object.entries(NAME), kind, v => { kind = v; all(); }), slide("wet", "Water:", 0, 96, 1, () => depth, v => { depth = v; }, () => say(depth)), slide("worth", "House worth:", 50000, 1000000, 10000, () => value, v => { value = v; }, () => money(value))),

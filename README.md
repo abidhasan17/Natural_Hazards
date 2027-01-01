@@ -76,7 +76,7 @@ Every page stands in front of the Geirangerfjord in Norway. Each hazard has its 
 - **The land is real.** Its shape comes from the Norwegian elevation model, its colors, forest and snow from a cloudless Sentinel-2 picture of July 2021.
 - **The pictures are computed.** Each view is path traced in Blender: light is followed from the sun and the sky through single leaves, off the rock and over the water. What is finer than the data is invented: the kinds and places of the trees, cracks in the rock, clouds, and the snow of the winter view. Houses, roads and ships are missing. The sun stands only where it can at 62° north.
 - **They move.** Sunlight, sky light, lightning, distances and the mirror image in the water are separate pictures that the browser adds up. So clouds throw shadows, waves bend the mirror image, and scrolling flies from view to view through fog.
-- **They step back.** A view is loaded when you get to it: 0.7 to 1.6 MB on a large screen, about 0.2 MB on a phone, which gets an upright part of the picture. Slow machines draw fewer pixels, and while a simulation runs the fjord slows down. If your system asks for less motion, it stands still. Without WebGL 2 there is a still picture.
+- **They step back.** A view is loaded when you get to it: 0.7 to 1.6 MB on a large screen, about 0.2 MB on a phone, which gets an upright part of the picture. It begins with one million pixels a picture and gets more only if the machine keeps up with the screen. While you scroll, and while a map or a simulation moves, it rests. *Hold it still* at the bottom of every page stops it, and so does a system that asks for less motion. A browser without hardware acceleration shows still pictures.
 
 ## Look at it on your computer
 

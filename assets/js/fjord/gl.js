@@ -1,10 +1,16 @@
 // Small helpers around WebGL 2.
-export function program(gl, vs, fs) {
-  const p = gl.createProgram(); for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(type); gl.shaderSource(s, "#version 300 es\nprecision highp float; precision highp int;\n" + src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }
-  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-  const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const { name } = gl.getActiveUniform(p, i); u[name.replace("[0]", "")] = gl.getUniformLocation(p, name); } return { p, u };
+/**
+ * Compiles programs without holding up the page: all are handed over at once, and the results are asked for only when the graphics
+ * driver says that they are there (on Windows a large one can take half a second). Each pair: vertex shader, fragment shader.
+ */
+export async function compile(gl, ...pairs) {
+  const side = gl.getExtension("KHR_parallel_shader_compile"), P = pairs.map(pair => { const p = gl.createProgram(), parts = pair.map((src, i) => { const q = gl.createShader(i ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER); gl.shaderSource(q, "#version 300 es\nprecision highp float; precision highp int;\n" + src); gl.compileShader(q); gl.attachShader(p, q); return q; }); gl.linkProgram(p); return [p, parts]; });
+  if (side) for (let k = 0; k < 800 && !gl.isContextLost() && P.some(([p]) => !gl.getProgramParameter(p, side.COMPLETION_STATUS_KHR)); k++) await new Promise(go => setTimeout(go, 15));
+  return P.map(([p, parts]) => {
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(parts.map(q => gl.getShaderInfoLog(q)).join("") || gl.getProgramInfoLog(p) || "no program");
+    const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const { name } = gl.getActiveUniform(p, i); u[name.replace("[0]", "")] = gl.getUniformLocation(p, name); } return { p, u };
+  });
 }
-
 export function wrap(gl, edge, min = gl.LINEAR) { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, edge); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, edge); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, min); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); }
 export function empty(gl, unit, edge = gl.CLAMP_TO_EDGE) { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); wrap(gl, edge); return t; }
 
