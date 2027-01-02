@@ -1,5 +1,5 @@
 {
-  "about": "Copy this file to authors.json, fill it in, and run: python science/publish.py. Order of the authors = order of the citation.",
+  "about": "Copy this file to authors.json, fill it in, and run: python science/publish.py. Order of the authors = order of the citation. License: ODC-By-1.0 (usual at DesignSafe), CC-BY-4.0 or CC0-1.0.",
   "authors": [
     { "family": "Family name", "given": "Given names", "affiliation": "University or firm", "orcid": "0000-0000-0000-0000" }
   ],

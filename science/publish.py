@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "pipeline")]
 HOME, SITE = ROOT / "datasets", "https://abidhasan17.github.io/Natural_Hazards/"
-LICENSES = {"CC-BY-4.0": ("Creative Commons Attribution 4.0 International license (CC BY 4.0)", "https://creativecommons.org/licenses/by/4.0/"), "CC0-1.0": ("Creative Commons Zero, no rights reserved (CC0 1.0)", "https://creativecommons.org/publicdomain/zero/1.0/")}
+LICENSES = {"ODC-By-1.0": ("Open Data Commons Attribution License (ODC-By 1.0)", "https://opendatacommons.org/licenses/by/1-0/"), "CC-BY-4.0": ("Creative Commons Attribution 4.0 International license (CC BY 4.0)", "https://creativecommons.org/licenses/by/4.0/"), "CC0-1.0": ("Creative Commons Zero, no rights reserved (CC0 1.0)", "https://creativecommons.org/publicdomain/zero/1.0/")}
 
 
 def orcid_ok(text):

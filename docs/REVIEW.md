@@ -7,7 +7,7 @@ Things that should not be settled by code or by an assistant. Each says what was
 1. **Judge 200 joins.** `datasets/us-tornado/review/joins_to_judge.csv` shows both entries side by side, in five groups of 40. Two columns are empty: right or wrong, and a note. An hour or two of work. With the result the validation can state an error rate that a person stands for. *For now: read once by an AI assistant, which says little.*
 2. **The hour in 1993 to 1995** (AUDIT, F3). The evidence is strong: 25 texts for, none against. It would be good to tell the Storm Prediction Center before publishing it. *For now: corrected, flagged T1, both times kept.*
 3. **Two SPC lines taken as one tornado** (73 pairs, flag J4). About one in ten is wrong by our reading of the texts. Should they stay joined? *For now: joined, as on the website since December 2026.*
-4. **Authors, affiliation, ORCID, license.** CITATION.cff has placeholders. Proposed: CC BY 4.0 for data, MIT for code. The repository has no license at all yet, so nobody may legally reuse the code.
+4. **Authors, affiliation, ORCID, license.** CITATION.cff has placeholders. Proposed: CC BY 4.0 for data, or ODC-By 1.0, which most datasets at DesignSafe have ([PUBLISHING.md](PUBLISHING.md)), and MIT for code. The repository has no license at all yet, so nobody may legally reuse the code.
 5. **Which questions on DesignSafe?** A published dataset there belongs to a project with a type (experiment, field research, other). "Other" fits best. Please check with the curators.
 
 6. **The hour in the wind list of 2004** (AUDIT, F11). 33 of 37 airports say that Storm Events is right, none that the list is. Worth telling the Storm Prediction Center together with the other one. *For now: corrected, flagged T1 and T2.*

@@ -52,6 +52,14 @@ def test_names_and_license(home, name):
     assert P.citation(name, PEOPLE).startswith("Example, A. M. and Muster, J. E., 2027: ") and P.citation(name, PEOPLE, "10.5281/zenodo.1").endswith("Zenodo, https://doi.org/10.5281/zenodo.1.")
 
 
+def test_the_other_license(home):
+    """Open Data Commons Attribution, the usual one at DesignSafe."""
+    made = P.prepare("us-tornado", {**PEOPLE, "license": "ODC-By-1.0"})["metadata"]
+    text = (home / "us-tornado" / "LICENSE.md").read_text()
+    assert made["license"] == "odc-by-1.0" and "opendatacommons.org/licenses/by/1-0/" in text and "creativecommons.org" not in text
+    assert "license: ODC-By-1.0" in (home / "us-tornado" / "CITATION.cff").read_text()
+
+
 def test_doi(home, monkeypatch):
     (home / "catalog.json").write_text(json.dumps({"databases": []}))
     from science import tables
