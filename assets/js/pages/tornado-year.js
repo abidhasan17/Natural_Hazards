@@ -83,10 +83,10 @@ export default async function tornadoYear(room, year, land = "us") {
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** Until 1995 damage was recorded as one of nine classes; the files hold a stand-in value for each. */
-export function damageText(usd, year) {
-  if (year >= 1996) return money(usd);
-  const k = Math.floor(Math.log10(usd / 5) + 1e-9), lo = 5 * 10 ** k;
-  return usd < 50 ? "under $50" : `${money(lo)} to ${money(lo * 10)}`;
+export function damageText(usd, year, times = 1) {
+  if (year >= 1996) return money(usd * times);
+  const k = Math.floor(Math.log10(usd / 5) + 1e-9), lo = 5 * 10 ** k * times;
+  return usd < 50 ? `under ${money(50 * times)}` : `${money(lo)} to ${money(lo * 10)}`;
 }
 /** The years between Canada's two open lists. */
 export const noRecord = () => el("div", {}, el("p", { class: "prose", style: { "margin-top": "14px" } }, "Canada had tornadoes from 2010 to 2016 too, but there is no open list of them. The government's list ends with 2009, and the Northern Tornadoes Project began in 2017. The project has since gone through the years between, and shows them on a page of its own to people with an account, which is free."),

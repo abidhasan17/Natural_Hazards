@@ -1,6 +1,7 @@
 // Earthquakes worldwide: the USGS catalog from magnitude 6, with deaths and damage from NOAA. Shaking, reports and
 // aftershocks of one earthquake are read from USGS when its page opens.
 
+import { inPrices } from "../prices.js";
 import { el, fit, ink, count, money, day, metric, far, tip, strong, on, keepDrawn, calm, scrolling, pageSignal } from "../state.js";
 import { WORLD, dateAt } from "../record.js";
 import { ChartMap } from "../map.js";
@@ -43,7 +44,7 @@ export default {
     const lands = () => { const m = new Map(); for (let i = 0; i < R.n; i++) if (R.dead[i]) m.set(R.s[i], (m.get(R.s[i]) ?? 0) + R.dead[i]); return [...m].map(([k, v]) => ({ name: R.places[k], v })).sort((a, b) => b.v - a.v); }, lost = plot("Where the deaths were", `Deaths in earthquakes since ${R.first}, with those of their tsunamis, by the country of the earthquake. ${half()} of them made half of these deaths.`, { table: () => [["Country", "Deaths"], lands().map(q => [q.name, q.v])] });
     donut(lost.body, () => five(lands(), { tip: list => [`${count(list.reduce((n, q) => n + q.v, 0))} deaths in ${list.length} countries`] }), { label: "Deaths by country", unit: " deaths", middle: (d, n) => [`${(n / 1e6).toFixed(1)}`, "million deaths"] }); return [rate.fig, deep.fig, lost.fig];
   },
-  records: [["Strongest", (R, i) => R.v[i] ?? 0, (R, i) => R.v[i].toFixed(1)], ["Deadliest", (R, i) => R.dead[i], (R, i) => count(R.dead[i])], ["Costliest", (R, i) => R.usd[i], (R, i) => money(R.usd[i])]], recordNote: "Top seven. Damage in dollars of the year, not corrected for prices.",
+  records: [["Strongest", (R, i) => R.v[i] ?? 0, (R, i) => R.v[i].toFixed(1)], ["Deadliest", (R, i) => R.dead[i], (R, i) => count(R.dead[i])], ["Costliest, in prices of 2024", (R, i) => inPrices(R.usd[i], R.y[i]) || 0, (R, i) => money(inPrices(R.usd[i], R.y[i]))]], recordNote: "Top seven. Damage in dollars of the year, not corrected for prices.",
   refs: ["comcat", "ncQuakes", "kanai"], tool: () => swayTool(),
   async event({ R, i, page, title }) {
     const id = String(R.id[i]), at = R.a[i] != null, mag = R.v[i], depth = R.depth[i], date = R.date(i), exact = !/^n\d/.test(id), live = exact || at && !R.loose.has(i) && R.y[i] >= 1960, signal = pageSignal(), lat = R.a[i], lon = R.o[i]; let info = null, contours = null, plane = null, after = [], clock = Infinity, playing = 0, layer = "shake", failed = false, missing = false; const usgs = el("li", { hidden: true });

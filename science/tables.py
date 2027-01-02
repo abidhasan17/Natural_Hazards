@@ -26,7 +26,8 @@ OUT = ROOT / "datasets" / "tables"
 SITE = "https://abidhasan17.github.io/Natural_Hazards/"
 # When a table changes, its version does. Name.version.parquet would keep old scripts running, but doubles the size; the scripts
 # check the hash instead and say so when the file is a newer one.
-VERSION = "2027.01"
+VERSION = "2027.01.2"
+PRICES = "2024"                                                     # the same year as in the losses on the pages
 DAMAGE = "property damage in dollars of the year, NOAA's estimate soon after; empty: no number, which is not zero"
 
 
@@ -264,11 +265,29 @@ def us_grid():
     return {"note": "Share of land and inland water of the contiguous United States in each cell, rows from south to north. Albers' equal-area cone (29.5, 45.5; 37.5 N, 96 W), lower left corner at x0, y0, in km.", **{k: g[k] for k in ("x0", "y0", "nx", "ny", "cell")}, "land": [round(float(v), 3) for v in share], "lines": lines}
 
 
+def in_prices(t, info):
+    """Beside every amount in dollars of the year the same in prices of 2024, after the consumer price index (pipeline/prices.py)."""
+    cpi = pd.read_csv(ROOT / "science" / "cpi.csv").set_index("year")["cpi_u"]
+    year, columns, long = t[info["time"]].dt.year, [], set()
+    if info["hazard"] == "eruptions":                                        # some last for decades, and nobody wrote down in which year the loss came
+        d = json.loads((DATA / "eruptions.json").read_text())
+        long = {str(d["id"][i]) for i, minutes in d["dur"] if minutes > 366 * 1440}
+    for c in info["columns"]:
+        columns.append(c)
+        if c["name"].endswith("_usd") and c["name"] in t:
+            new = c["name"] + PRICES
+            real = pd.to_numeric(t[c["name"]]).astype("float64") * cpi[int(PRICES)] / year.map(cpi)
+            t = t.assign(**{new: real.where(~t["id"].astype(str).isin(long)).round().astype("Int64")})
+            columns.append({**c, "name": new, "label": f"{c['label']} in {PRICES} prices", "what": "computed", "note": f"the amount times the consumer price index CPI-U of {PRICES} over that of its year; empty before {cpi.index[0]}{' and for eruptions of more than a year' if long else ''}. For prices only, not for more people and more things to lose"})
+    return t, {**info, "columns": columns}
+
+
 def write(name, t, info):
     t = t.copy()
     for c in t:
         if str(t[c].dtype).startswith("datetime64"):
             t[c] = t[c].astype("datetime64[ms]")
+    t, info = in_prices(t, info)
     have, said = list(t.columns), [c["name"] for c in info["columns"]]
     assert have == said or set(have) == set(said), (name, set(have) ^ set(said))
     t = t[said]

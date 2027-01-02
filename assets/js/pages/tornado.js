@@ -14,8 +14,10 @@ import { groundPictures } from "../ground.js";
 import { surveySection, drawPoints, pointAt, pointTip, modelGusts } from "../survey.js";
 import { REFS, cite } from "../refs.js";
 import { airSection } from "../airsection.js";
+import { todaySection } from "../today.js";
 import * as canada from "../canada.js";
 import { damageText, MONTHS } from "./tornado-year.js";
+import { inPrices, thenToday } from "../prices.js";
 
 const KT = 0.514444, rad = Math.PI / 180, M_DEG = 111195;
 const ZONES = { "-4": "America/Puerto_Rico", "-5": "America/New_York", "-6": "America/Chicago", "-7": "America/Denver", "-8": "America/Los_Angeles", "-9": "America/Anchorage", "-10": "Pacific/Honolulu" };
@@ -33,7 +35,7 @@ export default async function tornado(room, id, land = "us") {
   if (i == null) { room.append(el("section", { class: "band" }, el("h1", {}, "No such tornado"), el("p", { class: "prose", style: { "margin-top": "12px" } }, "The link does not match any tornado on record. ", el("a", { href: "#" + many }, "Pick a year"), " or search by town."))); return; }
   const file = await yearFile(T, T.y[i]), rec = file.tornadoes.find(t => t.id === T.id[i]), year = T.y[i], pieces = rec.in ?? [], title = placeName(T, i, names), ef = T.r[i], drawn = ca ? rec.line === 1 : !!rec.line;          // drawn: the track is a line from a survey
   const pass = new Passage({ path: rec.path, pieces, start: T.t[i], minutes: T.dur[i], rating: ef, mph: T.mph[i], miles: T.l[i], yards: T.w[i] });
-  let rules = {}, points = [], photo = null, dot = null, clock = pass.minutes * middle(pass) / Math.max(pass.km, 1e-6) || 0, playing = false, site = null;
+  let rules = {}, points = [], photo = null, today = null, dot = null, clock = pass.minutes * middle(pass) / Math.max(pass.km, 1e-6) || 0, playing = false, site = null;
 
   // --- heading -----------------------------------------------------------------------------------------
   const figures = el("dl", { class: "block" }), top = pass.top, end = T.t[i] + T.dur[i];
@@ -42,7 +44,7 @@ export default async function tornado(room, id, land = "us") {
     figure(T.mph[i] ? "Strongest wind, from damage" : "Wind for this rating", T.mph[i] ? windMph(T.mph[i]) : ef < 0 || T.plain.has(i) ? "Not known" : efRange(ef), T.mph[i] ? "Survey estimate, 3-second gust" : ef < 0 || T.plain.has(i) ? null : "The EF scale's range, 3-second gust"),
     figure("Path length", T.l[i] ? far(T.l[i]) : "Not on record"), figure(!ca && year < 1995 ? "Path width" : "Greatest width", T.w[i] ? across(T.w[i]) : "Not on record"),
     T.dur[i] > 0 && figure("On the ground", `${count(T.dur[i])} min`, pass.moveKnown ? `Moving at ${wind(pass.move / KT)} on average` : null),
-    figure("Deaths", count(T.dead[i]), T.hurt[i] ? `${count(T.hurt[i])} injured` : null), T.usd[i] > 0 && (ca ? figure("Damage", money(T.usd[i]), "Canadian dollars of the year") : figure("Property damage", damageText(T.usd[i], year), year < 1996 ? "Recorded as a class, not an amount" : "NOAA estimate, dollars of the year"))].filter(Boolean));
+    figure("Deaths", count(T.dead[i]), T.hurt[i] ? `${count(T.hurt[i])} injured` : null), T.usd[i] > 0 && (ca ? figure("Damage", money(T.usd[i]), "Canadian dollars of the year") : figure("Property damage", damageText(T.usd[i], year), year < 1996 ? `Recorded as a class, not an amount. ${damageText(T.usd[i], year, inPrices(1, year))} in 2024 prices` : `NOAA estimate, dollars of the year. ${thenToday(T.usd[i], year)}`))].filter(Boolean));
   heading(); on(window, "unit", heading);
 
   // --- chart ----------------------------------------------------------------------------------------------
@@ -51,7 +53,7 @@ export default async function tornado(room, id, land = "us") {
   const chart = el("div", { style: { height: "clamp(330px, 44vw, 600px)" } }), layers = localLayers(() => map.draw(), !ca), show = { strip: true, points: true, photo: false };
   let strips = [], spin = 0;
   const map = new ChartMap(chart, home, {
-    under(g, m) { photo?.draw(g, m); layers.under(g, m); if (show.strip) for (const s of strips) { g.beginPath(); s.edge.forEach(([a, o], k) => k ? g.lineTo(m.x(o), m.y(a)) : g.moveTo(m.x(o), m.y(a))); g.closePath(); if (m.photo) { g.strokeStyle = efInk(s.r); g.lineWidth = 1.6; g.stroke(); } else { g.fillStyle = efInk(s.r, 0.62); g.fill(); } } },
+    under(g, m) { photo?.draw(g, m); layers.under(g, m); if (show.strip) for (const s of strips) { g.beginPath(); s.edge.forEach(([a, o], k) => k ? g.lineTo(m.x(o), m.y(a)) : g.moveTo(m.x(o), m.y(a))); g.closePath(); if (m.photo) { g.strokeStyle = efInk(s.r); g.lineWidth = 1.6; g.stroke(); } else { g.fillStyle = efInk(s.r, 0.62); g.fill(); } } today?.draw(g, m); },
     moved(m) { photo?.ask(m); },
     over(g, m) {
       const pts = rec.path.map(([a, o]) => [m.x(o), m.y(a)]), now = pass.spot(pass.sAt(clock)), x = m.x(now.lon), y = m.y(now.lat);
@@ -125,7 +127,7 @@ export default async function tornado(room, id, land = "us") {
   ["gust", "move", "r", "inflow", "decay"].forEach((k, n) => S[n].q.addEventListener("input", () => { rules = { ...rules, [k]: +S[n].q.value }; changed(); }));
   const profile = cells("m-shape", "Shape of the wind profile", Object.entries(SHAPES).map(([k, v]) => [k, v.name]), "rankine", v => { rules = { ...rules, shape: v }; changed(); });
   const reset = el("button", { class: "burgee plain", type: "button", onclick: () => { rules = {}; profile.querySelector("input").checked = true; changed(); } }, "Back to the record");
-  let later; function changed() { S.forEach(s => s.set()); S[4].row.hidden = (rules.shape ?? "rankine") !== "rankine"; measure(); refresh(); clearTimeout(later); later = setTimeout(() => { makeStrips(); if (drawn) modelGusts(points, pass, rules); map.draw(); }, 60); }
+  let later; function changed() { S.forEach(s => s.set()); S[4].row.hidden = (rules.shape ?? "rankine") !== "rankine"; measure(); refresh(); clearTimeout(later); later = setTimeout(() => { makeStrips(); if (drawn) modelGusts(points, pass, rules); today?.recount(); map.draw(); }, 60); }
   const spotCsv = () => [`# ${title}, ${dateOf(T.t[i]).toISOString().slice(0, 10)}, ${rated(T, i)}. Model estimate, not a measurement.`, `# Spot ${site.lat.toFixed(5)}, ${site.lon.toFixed(5)}; ${SHAPES[rules.shape ?? "rankine"].name} vortex; strongest gust ${(site.o.s + site.o.move).toFixed(1)} m/s, forward speed ${site.o.move.toFixed(1)} m/s, core radius ${site.o.r.toFixed(0)} m, inflow ${rules.inflow ?? 30} deg`, "seconds_from_closest,gust_ms,gust_mph,from_deg,pressure_change_pa", ...site.rows.map(r => [r.t.toFixed(2), r.v.toFixed(2), (r.v / MPH).toFixed(1), Math.round(site.from(r)), (-r.p).toFixed(0)].join(","))].join("\n");
 
   // --- page ----------------------------------------------------------------------------------------------------------
@@ -135,8 +137,9 @@ export default async function tornado(room, id, land = "us") {
   const layerRow = el("div", { class: "layers", style: { margin: 0 } }, tick("strip", "Gust strips from the model"));
   if (rec.img) {                                                              // photos from the air, down to single trees
     const said = el("span", { class: "note", role: "status" }); photo = new canada.Aerial(rec.img, () => map.draw(), t => { said.textContent = t; });
-    layerRow.append(el("label", { class: "tick" }, el("input", { type: "checkbox", id: "lay-photo", onchange: e => { photo.on = map.photo = show.photo = e.target.checked; map.limit = photo.on ? 700000 : 16000; if (photo.on) map.show(photo.frame(home), true); else { said.textContent = ""; if (map.k > map.limit) map.show(home, true); } map.draw(); } }), "Aerial photograph"), said);
+    layerRow.append(el("label", { class: "tick" }, el("input", { type: "checkbox", id: "lay-photo", onchange: e => { photo.on = map.photo = show.photo = e.target.checked; map.limit = photo.on || show.houses ? 700000 : 16000; if (photo.on) map.show(photo.frame(home), true); else { said.textContent = ""; if (map.k > map.limit) map.show(home, true); } map.draw(); } }), "Aerial photograph"), said);
   }
+  if (pass.km > 0.05 || T.w[i]) today = todaySection({ pass, year, yards: T.w[i], drawn, rules: () => rules, slug: slug(T, i), title, show(yes) { show.houses = yes; map.limit = yes || photo?.on ? 700000 : 16000; if (!yes && map.k > map.limit) map.show(home, true); else if (yes) chart.scrollIntoView({ behavior: "smooth", block: "center" }); map.draw(); } });
   const radar = T.sharp[i] ? radarSection({ passage: pass, start: T.t[i], sites: radars.sites, title }) : null;             // without a time there is nothing to look for
   room.append(
     el("header", { class: "lead" }, el("p", { class: "crumb" }, el("a", { href: "#" + many }, "All years"), " / ", el("a", { href: `#${many}-${year}` }, `Tornadoes of ${year}${ca ? ", Canada" : ""}`), " / ", el("a", { href: "#" + sameDay }, "The whole day")),
@@ -152,7 +155,7 @@ export default async function tornado(room, id, land = "us") {
       spotFacts, el("div", { class: "bench", style: { "margin-top": "18px" } }, spotChart, el("div", { class: "panels" }, el("div", { class: "panel" }, el("h3", {}, "Change the tornado"), el("div", { style: { margin: "4px 0 8px" } }, profile), S.map(s => s.row), el("div", { class: "actions" }, reset, el("button", { class: "burgee plain", type: "button", onclick: e => giveFile(`${slug(T, i)}-spot.csv`, spotCsv(), e.target) }, "Save as CSV"),
         el("button", { class: "burgee", type: "button", onclick: () => { const o = site.o; state.pass = { title, gust: (o.s + o.move) / MPH, move: o.move / MPH, r: o.r, off: o.shift - site.left, shape: rules.shape, inflow: rules.inflow, decay: rules.decay }; location.hash = "tornado-house"; } }, "Put a house here")))))),
     surveySection({ T, i, pass, file, rec, known: drawn, title, rules: () => rules, place, slug: slug(T, i), ready: some => { points = some; layerRow.append(tick("points", `Damage points (${count(some.length)})`)); map.draw(); } }) ?? "",
-    radar ?? "", air(), groundPictures({ T, i, pass, images: images[id], title, more: ca ? canada.aerialFigures(rec.img, pass, title) : [] }) ?? "",
+    radar ?? "", air(), groundPictures({ T, i, pass, images: images[id], title, more: ca ? canada.aerialFigures(rec.img, pass, title) : [] }) ?? "", today?.node ?? "",
     ...(ca ? [canada.report(T, i, rec), canada.lossBand(T, i, rec, losses, states), canada.sources(T, i, rec, losses, radar)] : [report(T, i, rec, file, pieces, names), lossBand(T, i, rec, losses, id, year, states), sources(T, i, rec, id, year, rules, images[id], losses)]));
 
   /** What airports and balloons around it measured, when somebody asks. */

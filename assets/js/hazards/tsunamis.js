@@ -1,5 +1,6 @@
 // Tsunamis worldwide since 1700 from NOAA NCEI, with the wave followed over the real seafloor.
 
+import { inPrices } from "../prices.js";
 import { el, ink, count, money, day, metric, far, tip, strong, on, pageSignal, calm, latlon } from "../state.js";
 import { WORLD } from "../record.js";
 import { ChartMap } from "../map.js";
@@ -32,7 +33,7 @@ export default {
     const draw2 = columns(often.body, () => decades().map(q => ({ x: q.d, parts: [[q.b, "var(--c5)"], [q.a, "var(--c3)"]], tip: [`${q.d}s`, `${q.b} of ${high(15)} or more`, `${q.a} of ${high(5)} to ${high(15)}`] })), { height: 210, label: "High tsunamis by decade", yName: count, xTicks: d => d.map(q => q.x).filter(v => v % 50 === 0), xName: d => `${d}s` });
     again.push(() => { draw(); why.sub(`Causes of the tsunamis on record ${here()}.`); why.refresh(); draw2(); often.sub(`Tsunamis of ${high(5)} or more ${here()} since 1850. Dark: ${high(15)} or more. More are found where surveys go, so the rise is partly better looking.`); often.refresh(); }); return [why.fig, often.fig];
   },
-  records: [["Highest water", (R, i) => R.v[i] ?? 0, (R, i) => high(R.v[i])], ["Deadliest", (R, i) => R.dead[i], (R, i) => count(R.dead[i])], ["Costliest", (R, i) => R.usd[i], (R, i) => money(R.usd[i])]], recordNote: "Top seven. The highest are landslides into narrow bays and lakes. Damage in dollars of the year.",
+  records: [["Highest water", (R, i) => R.v[i] ?? 0, (R, i) => high(R.v[i])], ["Deadliest", (R, i) => R.dead[i], (R, i) => count(R.dead[i])], ["Costliest, in prices of 2024", (R, i) => inPrices(R.usd[i], R.y[i]) || 0, (R, i) => money(inPrices(R.usd[i], R.y[i]))]], recordNote: "Top seven. The highest are landslides into narrow bays and lakes. Damage in dollars of the year.",
   refs: ["ncTsunamis", "etopo", "comcat"], tool: () => startTool(),
   async event({ R, i, page, title }) {
     const at = R.a[i] != null, lat = R.a[i], lon = R.o[i], date = R.date(i), dots = (page.r ?? []).map(([a, o, h, m]) => ({ a: a / 100, o: o / 100, h: h / 100, m })), spread = at ? Math.max(0, ...dots.map(d => way(lat, lon, d.a, d.o))) : 0, ocean = at && spread > 250 && (R.cause[i] < 8 || spread > 1200);

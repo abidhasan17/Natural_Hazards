@@ -133,6 +133,11 @@ export class Passage {
     }
     return best;
   }
+  /** Like nearest, but with the whole distance, also at bends, and null beyond the two ends of the path. */
+  beside(lat, lon) {
+    const q = this.nearest(lat, lon), d = q.d * 1000, long = this.km > 0.05; if (!long) return { s: q.s, left: d };
+    return (q.s < 1e-6 || q.s > this.km - 1e-6) && d > Math.abs(q.left) + 25 ? null : { s: q.s, left: q.left < 0 ? -d : d };
+  }
   /** Vortex at s km, with the reader's changes to the rules. shift: m its center runs left of the recorded track. */
   vortex(s, rules = {}) {
     const { leg } = this.spot(s), base = { gust: (rules.gust ?? leg.gust) * MPH, move: (rules.move ?? this.move / MPH) * MPH, inflow: rules.inflow ?? 30, decay: rules.decay ?? 0.6, shape: rules.shape ?? "rankine", spin: 1 };

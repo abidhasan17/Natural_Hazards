@@ -33,6 +33,9 @@ Things that should not be settled by code or by an assistant. Each says what was
 21. **Ice and wind.** Gusts of 30 knots and more follow a third of all ice storms within three days, no more often than usual. Measured at airports within 60 km, with reports of ice by zone. Does this fit what you know from the design of lines?
 22. **Zones of today for reports of 1996.** Outlines of older zones were not found. About 3% were matched by name. Do you know a source?
 
+23. **Buildings by recorded width.** The greatest width is used along the whole path, so the number of buildings is an upper limit. Is there a shape of the width along the path that you would trust instead?
+24. **Losses in prices of 2024** are corrected for prices only. Would you also want them corrected for growth in people and wealth, as Simmons and others (2013) did for tornadoes? That needs county data since 1950.
+
 ## The air around an event
 
 18. **Which balloon counts?** The page offers the nearest ones in space and time and always says how far and how old they are. For a climatology of tornado environments fixed limits would be needed (Potvin and others 2010). Which would you take?

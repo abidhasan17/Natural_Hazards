@@ -1,5 +1,6 @@
 // Winter storms: snowstorms of NOAA's Regional Snowfall Index since 1900, and ice storms since 1996.
 
+import { inPrices } from "../prices.js";
 import { el, fit, ink, count, money, day, metric, windMph, on, keepDrawn, calm, scrolling, pageSignal } from "../state.js";
 import { plot, columns } from "../plots.js";
 import { whereKilled } from "../shares.js";
@@ -27,7 +28,7 @@ export default {
     const p = plot("Strong storms by decade", "", { table: () => [["Decade", "Category 3", "4", "5"], rows().map(q => [`${q.d}s`, ...q.v])] }), rows = () => { const m = new Map(); for (let d = Math.floor(years[0] / 10) * 10; d <= years.at(-1); d += 10) m.set(d, [0, 0, 0]); for (const i of some(i => R.k[i] >= 3 && R.k[i] < 6)) m.get(Math.floor(R.date(i).getUTCFullYear() / 10) * 10)[R.k[i] - 3]++; return [...m].map(([d, v]) => ({ d, v })); };
     const draw = columns(p.body, () => rows().map(({ d, v }) => ({ x: d, parts: [[v[2], "var(--c5)"], [v[1], "var(--c3)"], [v[0], "var(--c2)"]], tip: [`${d}s`, `${v[0]} major, ${v[1]} crippling, ${v[2]} extreme`] })), { height: 210, label: "Strong storms by decade", yName: count, xTicks: d => d.map(q => q.x).filter((_, k) => k % 2 === 0), xName: d => `${d}s` }); again.push(() => { draw(); p.sub(`Storms of category 3, 4 and 5 ${here()}, all years. The last decade is not over.`); p.refresh(); }); return [p.fig, await whereKilled("winter-storms")];
   },
-  records: [["Highest index", (R, i) => R.v[i] ?? 0, (R, i) => R.v[i].toFixed(1)], ["Deadliest since 1996", (R, i) => R.dead[i], (R, i) => count(R.dead[i])], ["Costliest since 1996", (R, i) => R.usd[i], (R, i) => money(R.usd[i])]], recordNote: "Top seven. Deaths and damage are direct ones in NOAA Storm Events; far more people die in traffic and from cold.",
+  records: [["Highest index", (R, i) => R.v[i] ?? 0, (R, i) => R.v[i].toFixed(1)], ["Deadliest since 1996", (R, i) => R.dead[i], (R, i) => count(R.dead[i])], ["Costliest since 1996, in prices of 2024", (R, i) => inPrices(R.usd[i], R.y[i]) || 0, (R, i) => money(inPrices(R.usd[i], R.y[i]))]], recordNote: "Top seven. Deaths and damage are direct ones in NOAA Storm Events; far more people die in traffic and from cold.",
   refs: ["rsi", "squires", "stormEvents"], tool: () => iceTool(),
   async event({ R, i, page, title }) {
     const told = page.about?.match(/\b(?:Cat(?:egory)?)\.?\s*(\d)/i)?.[1] | 0 || null;

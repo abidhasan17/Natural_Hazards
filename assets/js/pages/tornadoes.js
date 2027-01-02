@@ -1,5 +1,6 @@
 // All tornadoes of the United States or of Canada: the year picker, a search, the season on a map, and the combined statistics.
 
+import { inPrices } from "../prices.js";
 import { loadIf, el, on, efInk, EF_TOKEN, windMph, count, money, month, metric, far, across, suggestUnit, useScale, calm, tip, strong, breath, keepDrawn } from "../state.js";
 import { allTornadoes, counties, placeName, slug, range, inState, dayOf, dayDate, daySlug, dayStamp, rated, tornadoTip, dateOf, DAY, darkness } from "../twisters.js";
 import { plot, donut, columns, ranked, heat, spreads, s as svg, text } from "../plots.js";
@@ -121,10 +122,10 @@ export default async function tornadoes(room, _, land = "us") {
     const rec = plot("Records", "", { size: "wide" }), box = el("div", { class: "scroll" }); rec.body.append(box);
     again.push(() => {
       const best = (key, test = () => true) => pick(i => T[key][i] > 0 && test(i)).sort((a, b) => T[key][b] - T[key][a]).slice(0, 6);
-      const lists = [["Deadliest", best("dead"), i => count(T.dead[i])], [ca ? "Costliest" : "Costliest since 1996", best("usd", i => ca || T.y[i] >= 1996), i => money(T.usd[i])], ["Longest path", best("l"), i => far(T.l[i])], ["Widest", best("w", i => ca || T.y[i] >= 1995), i => across(T.w[i])],
+      const lists = [["Deadliest", best("dead"), i => count(T.dead[i])], [ca ? "Costliest" : "Costliest since 1996, in prices of 2024", ca ? best("usd") : pick(i => T.usd[i] > 0 && T.y[i] >= 1996).sort((a, b) => inPrices(T.usd[b], T.y[b]) - inPrices(T.usd[a], T.y[a])).slice(0, 6), i => money(ca ? T.usd[i] : inPrices(T.usd[i], T.y[i]))], ["Longest path", best("l"), i => far(T.l[i])], ["Widest", best("w", i => ca || T.y[i] >= 1995), i => across(T.w[i])],
         ["Most injuries", best("hurt"), i => count(T.hurt[i])], [ca ? "Strongest wind, from damage" : "Strongest wind in a survey text", best("mph"), i => windMph(T.mph[i])]];
       box.replaceChildren(el("div", { class: "records" }, lists.map(([h, v, f]) => el("div", {}, el("h4", {}, h), el("ol", {}, v.map(i => el("li", {}, el("a", { href: "#" + slug(T, i) }, `${title(i)}, ${T.y[i]}`), el("b", {}, f(i)))))))));
-      rec.sub(ca ? `Top six ${place()}. Damage is in Canadian dollars of the year and known for few. Wind speeds are given since 2017 only.` : `Top six ${place()}. Damage is property damage from NOAA Storm Events in dollars of the year, an estimate made soon after the event. Some long tracks before 1980 were probably several tornadoes in a row.`);
+      rec.sub(ca ? `Top six ${place()}. Damage is in Canadian dollars of the year and known for few. Wind speeds are given since 2017 only.` : `Top six ${place()}. Damage is property damage from NOAA Storm Events, an estimate made soon after the event, here in prices of 2024. Some long tracks before 1980 were probably several tornadoes in a row.`);
     });
     on(window, "unit", redraw);
     room.append(el("section", { class: "band", style: { "padding-top": "0" } }, el("h2", {}, "All years together"), el("div", { class: "plots", style: { "margin-top": "20px" } }, ca && satellites(T, inState), clock.fig, rank.fig, big.fig, longs, wides, deaths.fig, home?.fig, rec.fig)));

@@ -1,5 +1,6 @@
 // Floods in the United States: episodes of NOAA Storm Events, with what flood insurance paid for them.
 
+import { inPrices } from "../prices.js";
 import { loadIf, el, fit, ink, count, money, day, metric, tip, strong, on, keepDrawn, calm, scrolling, pageSignal } from "../state.js";
 import { COUNTRY, dateAt } from "../record.js";
 import { plot, columns } from "../plots.js";
@@ -24,7 +25,7 @@ export default {
   columns: [["usdk", "Flood", (R, i) => R.usd[i] + R.ins[i] * 1e-6 + R.dead[i] * 1e5, (R, i) => R.title(i)], ["t", "Began", (R, i) => R.t[i], (R, i) => day(R.date(i), false)], ["ins", "Flood insurance", (R, i) => R.ins[i], (R, i) => R.ins[i] >= 1000 ? money(R.ins[i]) : ""]], csvValue: "value",
   tableNote: "Damage is a NOAA estimate for property, in dollars of the year; an empty cell means no estimate.",
   yearFigures: (R, list) => { const sum = k => list.reduce((s, i) => s + R[k][i], 0), top = k => list.reduce((a, i) => R[k][i] > R[k][a] ? i : a, list[0]), a = top("usd"), b = top("dead"); return [figure("Floods", count(list.length), `${count(list.filter(i => R.k[i] >= 1).length)} over $1 million`), figure("Property damage", money(sum("usd")), "NOAA estimates, dollars of the year"), figure("Costliest", money(R.usd[a]), el("a", { href: R.href(a) }, R.title(a))), figure("Flood insurance paid", money(sum("ins")), "In these counties and days"), figure("Deaths", count(sum("dead")), R.dead[b] ? el("a", { href: R.href(b) }, `${count(R.dead[b])} in ${R.title(b)}`) : null)]; },
-  records: [["Deadliest", (R, i) => R.dead[i], (R, i) => count(R.dead[i])], ["Costliest", (R, i) => R.usd[i], (R, i) => money(R.usd[i])], ["Most paid by flood insurance", (R, i) => R.ins[i], (R, i) => money(R.ins[i])]], recordNote: "Top seven. Each entry is the area of one weather office. Dollars of the year.",
+  records: [["Deadliest", (R, i) => R.dead[i], (R, i) => count(R.dead[i])], ["Costliest, in prices of 2024", (R, i) => inPrices(R.usd[i], R.y[i]) || 0, (R, i) => money(inPrices(R.usd[i], R.y[i]))], ["Most paid by flood insurance", (R, i) => R.ins[i], (R, i) => money(R.ins[i])]], recordNote: "Top seven. Each entry is the area of one weather office. Dollars of the year.",
   refs: ["stormEvents", "nfip"],
   async plots({ years }) {
     const D = await loadIf("data/flood-insurance.json", null), killed = await whereKilled("floods"); if (!D) return [killed]; const p = plot("Flood insurance paid by year", "All claims to the National Flood Insurance Program by year of loss, in dollars of the year. Peaks are hurricanes: Katrina 2005, Sandy 2012, Harvey 2017, Ian 2022, Helene 2024.", { table: () => [["Year", "Paid, $ million", "Claims"], [...D.years].reverse()] });

@@ -1,5 +1,6 @@
 // Thunderstorm winds: one entry for every day with reports, from the Storm Prediction Center.
 
+import { inPrices } from "../prices.js";
 import { load, loadIf, el, fit, on, ink, count, money, windMph, unitName, metric, tip, strong, latlon, day, keepDrawn, calm, scrolling, pageSignal } from "../state.js";
 import { airSection } from "../airsection.js";
 import { distance } from "../lab/query.js";
@@ -53,7 +54,7 @@ export default {
     const draw = columns(gust.body, () => steps().map(([v, n]) => ({ x: v, parts: [[Math.max(0.05, Math.log10(n / span) + 2), `var(--${TOKEN[classOf(v)]})`]], tip: [`${windMph(v)} or more`, `${count(n)} days in ${span} years`, n / span >= 1 ? `${(n / span).toFixed(0)} days a year` : `once in ${(span / n).toFixed(0)} years`] })), { height: 230, label: "Days with a measured gust", xTicks: d => d.map(q => q.x).filter((_, k) => k % 2 === 0), xName: v => windMph(v, true), yName: v => { const n = 10 ** (v - 2); return n >= 1 ? count(n) : String(+n.toFixed(2)); } });
     again.push(() => { draw(); gust.sub(`Days a year with a measured thunderstorm gust of at least this strength somewhere ${here()}, 2006 to ${full}, in ${unitName()}. Log scale. It counts stations as much as storms.`); gust.refresh(); }); return [gust.fig, await whereKilled("storm-winds")];
   },
-  records: [["Strongest measured since 2006", (R, i) => R.v[i] ?? 0, (R, i) => windMph(R.v[i]), (R, i) => R.y[i] >= 2006], ["Most reports in a day", (R, i) => R.count[i], (R, i) => count(R.count[i])], [`Most of 75 mph or more`, (R, i) => R.strong[i], (R, i) => count(R.strong[i])], ["Deadliest", (R, i) => R.dead[i], (R, i) => count(R.dead[i])], ["Most injuries", (R, i) => R.hurt[i], (R, i) => count(R.hurt[i])], ["Costliest since 1996", (R, i) => R.usd[i], (R, i) => money(R.usd[i])]],
+  records: [["Strongest measured since 2006", (R, i) => R.v[i] ?? 0, (R, i) => windMph(R.v[i]), (R, i) => R.y[i] >= 2006], ["Most reports in a day", (R, i) => R.count[i], (R, i) => count(R.count[i])], [`Most of 75 mph or more`, (R, i) => R.strong[i], (R, i) => count(R.strong[i])], ["Deadliest", (R, i) => R.dead[i], (R, i) => count(R.dead[i])], ["Most injuries", (R, i) => R.hurt[i], (R, i) => count(R.hurt[i])], ["Costliest since 1996, in prices of 2024", (R, i) => inPrices(R.usd[i], R.y[i]) || 0, (R, i) => money(inPrices(R.usd[i], R.y[i]))]],
   recordNote: "Top seven. Gusts measured inside a tornado are left out, and 112 gusts that were typed in as knots although the report says miles per hour are corrected.",
   refs: ["spcWind", "stormEvents", "derechos", "vicroy"], tool: () => burstTool(),
   async event({ R, i, page, title }) {

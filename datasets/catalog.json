@@ -1,13 +1,13 @@
 {
  "site": "https://abidhasan17.github.io/Natural_Hazards/",
- "version": "2027.01",
+ "version": "2027.01.2",
  "tables": [
   {
    "id": "us-tornado",
    "file": "datasets/tables/us-tornado.parquet",
    "rows": 74605,
-   "bytes": 3299459,
-   "sha256": "15ac58df8eab98e2521218dc74b9cf0eaa3cb884abf061149831a0ac6b328ea3",
+   "bytes": 3361424,
+   "sha256": "7cc19b2bef7de2e048a83b931e255317805de1d00e5a11781f343e4f7fbbd7fa",
    "first": "1950-01-03",
    "through": "2026-08-27",
    "title": "Tornadoes, United States",
@@ -227,6 +227,16 @@
      "loss": true
     },
     {
+     "name": "damage_usd2024",
+     "label": "Damage in 2024 prices",
+     "unit": "US$",
+     "kind": "number",
+     "what": "computed",
+     "note": "the amount times the consumer price index CPI-U of 2024 over that of its year; empty before 1913. For prices only, not for more people and more things to lose",
+     "log": true,
+     "loss": true
+    },
+    {
      "name": "name",
      "label": "Common name",
      "kind": "text",
@@ -306,8 +316,8 @@
    "id": "us-thunderstorm-wind",
    "file": "datasets/tables/us-thunderstorm-wind.parquet",
    "rows": 594070,
-   "bytes": 14278673,
-   "sha256": "7c6c5d2d3f90814d82d83ee9eb6191c628770643f1246032ae3f80039a057041",
+   "bytes": 14711563,
+   "sha256": "49bd7946168ae165f60db22a8ea817563d433c694c2d0bd5a4de82a538353b9b",
    "first": "1955-02-01",
    "through": "2026-09-01",
    "title": "Thunderstorm wind reports, United States",
@@ -457,6 +467,16 @@
      "loss": true
     },
     {
+     "name": "damage_usd2024",
+     "label": "Damage in 2024 prices",
+     "unit": "US$",
+     "kind": "number",
+     "what": "computed",
+     "note": "the amount times the consumer price index CPI-U of 2024 over that of its year; empty before 1913. For prices only, not for more people and more things to lose",
+     "log": true,
+     "loss": true
+    },
+    {
      "name": "tornado_km",
      "label": "Distance to a tornado",
      "unit": "km",
@@ -548,7 +568,7 @@
    "place": "basin",
    "intensity": "max_wind_kt",
    "page": "storm-",
-   "version": "2027.01",
+   "version": "2027.01.2",
    "license": "Public",
    "last": 2026,
    "season": "season",
@@ -730,7 +750,7 @@
    "place": "place",
    "intensity": "wind_kt",
    "page": "storm-",
-   "version": "2027.01",
+   "version": "2027.01.2",
    "license": "Public",
    "last": 2025,
    "sources": [
@@ -841,8 +861,8 @@
    "id": "us-floods",
    "file": "datasets/tables/us-floods.parquet",
    "rows": 5787,
-   "bytes": 318819,
-   "sha256": "d222ef458c273795ac753dac8ca6817391ec4606a9c60f03fe12b59a50efd7bc",
+   "bytes": 374030,
+   "sha256": "57cc9839823e1d9ecd3cffc3a2037388141e00c05c3de801fbd7e3008406a79d",
    "first": "1996-01-07",
    "through": "2026-08-29",
    "title": "Floods, United States",
@@ -852,7 +872,7 @@
    "place": "state",
    "intensity": "damage_usd",
    "page": "flood-",
-   "version": "2027.01",
+   "version": "2027.01.2",
    "columns": [
     {
      "name": "id",
@@ -931,12 +951,32 @@
      "loss": true
     },
     {
+     "name": "damage_usd2024",
+     "label": "Damage in 2024 prices",
+     "unit": "US$",
+     "kind": "number",
+     "what": "computed",
+     "note": "the amount times the consumer price index CPI-U of 2024 over that of its year; empty before 1913. For prices only, not for more people and more things to lose",
+     "log": true,
+     "loss": true
+    },
+    {
      "name": "insurance_usd",
      "label": "Flood insurance paid",
      "unit": "US$",
      "kind": "number",
      "what": "counted",
      "note": "by the National Flood Insurance Program in the same counties and days; empty: none found",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "insurance_usd2024",
+     "label": "Flood insurance paid in 2024 prices",
+     "unit": "US$",
+     "kind": "number",
+     "what": "computed",
+     "note": "the amount times the consumer price index CPI-U of 2024 over that of its year; empty before 1913. For prices only, not for more people and more things to lose",
      "log": true,
      "loss": true
     },
@@ -993,7 +1033,7 @@
    "place": "country",
    "intensity": "displaced",
    "page": "world-flood-",
-   "version": "2027.01",
+   "version": "2027.01.2",
    "columns": [
     {
      "name": "id",
@@ -1119,8 +1159,8 @@
    "id": "us-winter-storms",
    "file": "datasets/tables/us-winter-storms.parquet",
    "rows": 642,
-   "bytes": 32713,
-   "sha256": "957e28d4768e665b41d42e22a2a6303e250d062e29718386eaec4b6199d47e7f",
+   "bytes": 35072,
+   "sha256": "bf61558181e075835d8f676d55cf6d429277f4372f868a120443c7897a5b2d74",
    "first": "1900-02-26",
    "through": "2026-04-01",
    "title": "Snow and ice storms, United States",
@@ -1130,7 +1170,7 @@
    "place": "kind",
    "intensity": "snowfall_index",
    "page": "snow-",
-   "version": "2027.01",
+   "version": "2027.01.2",
    "columns": [
     {
      "name": "id",
@@ -1204,6 +1244,16 @@
      "loss": true
     },
     {
+     "name": "damage_usd2024",
+     "label": "Damage in 2024 prices",
+     "unit": "US$",
+     "kind": "number",
+     "what": "computed",
+     "note": "the amount times the consumer price index CPI-U of 2024 over that of its year; empty before 1913. For prices only, not for more people and more things to lose",
+     "log": true,
+     "loss": true
+    },
+    {
      "name": "page",
      "label": "Page",
      "kind": "text",
@@ -1251,8 +1301,8 @@
    "id": "us-wildfires",
    "file": "datasets/tables/us-wildfires.parquet",
    "rows": 20719,
-   "bytes": 1000164,
-   "sha256": "1aad06b1c470b57520985c0d474bb159695b17309369e5428f0bf3c00fa677e6",
+   "bytes": 1032129,
+   "sha256": "dfcd29b2942cf17a239e54edb361faa3ed80809020241da052cae734c02cd8c5",
    "first": "1910-01-01",
    "through": "2026-11-21",
    "title": "Large wildfires, United States",
@@ -1262,7 +1312,7 @@
    "place": "state",
    "intensity": "acres",
    "page": "fire-",
-   "version": "2027.01",
+   "version": "2027.01.2",
    "columns": [
     {
      "name": "id",
@@ -1346,12 +1396,32 @@
      "loss": true
     },
     {
+     "name": "damage_usd2024",
+     "label": "Damage in 2024 prices",
+     "unit": "US$",
+     "kind": "number",
+     "what": "computed",
+     "note": "the amount times the consumer price index CPI-U of 2024 over that of its year; empty before 1913. For prices only, not for more people and more things to lose",
+     "log": true,
+     "loss": true
+    },
+    {
      "name": "fighting_usd",
      "label": "Cost of fighting",
      "unit": "US$",
      "kind": "number",
      "what": "estimated",
      "note": "last estimate in the incident list",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "fighting_usd2024",
+     "label": "Cost of fighting in 2024 prices",
+     "unit": "US$",
+     "kind": "number",
+     "what": "computed",
+     "note": "the amount times the consumer price index CPI-U of 2024 over that of its year; empty before 1913. For prices only, not for more people and more things to lose",
      "log": true,
      "loss": true
     },
@@ -1401,8 +1471,8 @@
    "id": "earthquakes",
    "file": "datasets/tables/earthquakes.parquet",
    "rows": 15502,
-   "bytes": 837001,
-   "sha256": "104059ae6382a022df1549c2823e002c272399a33f16312adb3c4ad6128765c5",
+   "bytes": 843455,
+   "sha256": "f41cd619bc90937d6e21af28ae701788faf38fe8f44452335338296a5955f35d",
    "first": "1900-01-05",
    "through": "2026-12-30",
    "title": "Earthquakes, worldwide",
@@ -1412,7 +1482,7 @@
    "place": "country",
    "intensity": "magnitude",
    "page": "quake-",
-   "version": "2027.01",
+   "version": "2027.01.2",
    "columns": [
     {
      "name": "id",
@@ -1499,6 +1569,16 @@
      "loss": true
     },
     {
+     "name": "damage_usd2024",
+     "label": "Damage in 2024 prices",
+     "unit": "US$",
+     "kind": "number",
+     "what": "computed",
+     "note": "the amount times the consumer price index CPI-U of 2024 over that of its year; empty before 1913. For prices only, not for more people and more things to lose",
+     "log": true,
+     "loss": true
+    },
+    {
      "name": "page",
      "label": "Page",
      "kind": "text",
@@ -1538,8 +1618,8 @@
    "id": "tsunamis",
    "file": "datasets/tables/tsunamis.parquet",
    "rows": 1549,
-   "bytes": 74651,
-   "sha256": "acca9d81f56ab10986c99524ba482fcaf504af5d3c3cb418c92de04703c6f501",
+   "bytes": 75756,
+   "sha256": "8384af4f08c9218bea9d43561a070bfebc3ecd9f4d987952698cac993a25e140",
    "first": "1700-01-27",
    "through": "2026-11-30",
    "title": "Tsunamis, worldwide",
@@ -1549,7 +1629,7 @@
    "place": "country",
    "intensity": "height_m",
    "page": "tsunami-",
-   "version": "2027.01",
+   "version": "2027.01.2",
    "columns": [
     {
      "name": "id",
@@ -1634,6 +1714,16 @@
      "loss": true
     },
     {
+     "name": "damage_usd2024",
+     "label": "Damage in 2024 prices",
+     "unit": "US$",
+     "kind": "number",
+     "what": "computed",
+     "note": "the amount times the consumer price index CPI-U of 2024 over that of its year; empty before 1913. For prices only, not for more people and more things to lose",
+     "log": true,
+     "loss": true
+    },
+    {
      "name": "page",
      "label": "Page",
      "kind": "text",
@@ -1673,8 +1763,8 @@
    "id": "eruptions",
    "file": "datasets/tables/eruptions.parquet",
    "rows": 6008,
-   "bytes": 167374,
-   "sha256": "a31c5ab78ebaf11431e051360c419824e5a049ab81333c403ecc746e7a7457fe",
+   "bytes": 168159,
+   "sha256": "5b1d4e48ce136878f31d67de8e56e97510e4140de9228f0762d476017d56c91d",
    "first": "1700-01-01",
    "through": "2026-11-12",
    "title": "Volcanic eruptions, worldwide",
@@ -1684,7 +1774,7 @@
    "place": "country",
    "intensity": "vei",
    "page": "eruption-",
-   "version": "2027.01",
+   "version": "2027.01.2",
    "columns": [
     {
      "name": "id",
@@ -1772,6 +1862,16 @@
      "loss": true
     },
     {
+     "name": "damage_usd2024",
+     "label": "Damage in 2024 prices",
+     "unit": "US$",
+     "kind": "number",
+     "what": "computed",
+     "note": "the amount times the consumer price index CPI-U of 2024 over that of its year; empty before 1913 and for eruptions of more than a year. For prices only, not for more people and more things to lose",
+     "log": true,
+     "loss": true
+    },
+    {
      "name": "page",
      "label": "Page",
      "kind": "text",
@@ -1822,7 +1922,7 @@
    "place": "province",
    "intensity": "rating",
    "page": "canada-tornado-",
-   "version": "2027.01",
+   "version": "2027.01.2",
    "columns": [
     {
      "name": "id",

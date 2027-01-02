@@ -1,5 +1,6 @@
 // Pages of a hazard that is a list of events: all years, one year, one event. The hazard itself is in ../hazards.
 
+import { thenToday } from "../prices.js";
 import { loadIf, el, on, ink, count, money, day, suggestUnit, tip, calm, breath } from "../state.js";
 import { hazardOf, openRecord, pageOf, tokenOf, span, badge, classKey, drawDots, nearestDot, dotTip, around, dateAt, minuteAt } from "../record.js";
 import { yearPicker } from "../yearpicker.js";
@@ -130,7 +131,7 @@ const csv = (H, R, list) => [["id", H.local ? "begin_local" : "begin_utc", H.loc
 async function one(room, H, R, i) {
   const page = await pageOf(R, i), y = R.y[i], losses = (await loadIf("data/other-losses.json", null)), ctx = { H, R, i, page, room, title: R.title(i), losses };
   const total = losses?.[H.path]?.billion?.find(q => q.go === `${H.one}-${R.id[i]}`), body = await H.event(ctx), figures = el("dl", { class: "block" }), strip = () => { const list = body.figures().filter(Boolean); if (total) { const k = list.findIndex(f => /damage/i.test(f.querySelector("dt")?.textContent ?? "")); list.splice(k < 0 ? list.length : k, k < 0 ? 0 : 1, figure("Total cost", money(total.then * 1e9), "NOAA, insured and uninsured, dollars of the year")); } figures.replaceChildren(...list); }; strip(); on(window, "unit", strip);
-  const near = [i - 1, i + 1].map(q => q >= 0 && q < R.n ? q : null), rows = [...(body.losses?.() ?? [])];
+  const near = [i - 1, i + 1].map(q => q >= 0 && q < R.n ? q : null), /* an event of more than a year has no single year to adjust from */ rows = (body.losses?.() ?? []).filter(Boolean).map(r => R.usd[i] > 0 && r[1] === money(R.usd[i]) && R.dur[i] <= 527040 && thenToday(R.usd[i], y) ? [r[0], r[1], r[2], `${r[3]}. ${thenToday(R.usd[i], y)}`, ...r.slice(4)] : r);
   for (const q of losses?.[H.path]?.billion ?? []) if (q.go === `${H.one}-${R.id[i]}`) rows.push(["Total cost", money(q.then * 1e9), "United States", `${q.name}. ${money(q.cost * 1e9)} in ${losses[H.path].priceYear} dollars, insured and uninsured`, "https://doi.org/10.25921/stkw-7w73", "NOAA NCEI Billion-Dollar Disasters"]);
   for (const q of losses?.[H.path]?.insured ?? []) if (q.go === `${H.one}-${R.id[i]}`) rows.push(["Insured loss", q.value, q.where ?? "", q.note, losses.refs[q.ref].url, losses.refs[q.ref].short]);
   room.append(el("header", { class: "lead" }, el("p", { class: "crumb" }, el("a", { href: "#" + H.path }, "All years"), " / ", el("a", { href: `#${H.path}-${y}` }, heading(H, y))), el("div", { class: "row", style: { "align-items": "center", gap: "14px" } }, el("h1", {}, R.title(i)), (H.classes[R.k[i]] || H.mark) && el("span", { class: "big" }, badge(H, R.k[i], H.mark?.(R, i)))), el("p", { class: "when" }, body.when ?? span(R, i) + ".")), el("section", { class: "band" }, figures, body.first), ...(body.sections ?? []).filter(Boolean));

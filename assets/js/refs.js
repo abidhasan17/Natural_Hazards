@@ -158,6 +158,11 @@ export const REFS = {
   thompson: { text: "Thompson, R. L., R. Edwards, J. A. Hart, K. L. Elmore and P. Markowski, 2003: Close proximity soundings within supercell environments obtained from the Rapid Update Cycle. Weather and Forecasting, 18, 1243–1261.", url: doi("10.1175/1520-0434(2003)018<1243:CPSWSE>2.0.CO;2") },
   rasmussen98: { text: "Rasmussen, E. N., and D. O. Blanchard, 1998: A baseline climatology of sounding-derived supercell and tornado forecast parameters. Weather and Forecasting, 13, 1148–1164.", url: doi("10.1175/1520-0434(1998)013<1148:ABCOSD>2.0.CO;2") },
   potvin: { text: "Potvin, C. K., K. L. Elmore and S. J. Weiss, 2010: Assessing the impacts of proximity sounding criteria on the climatology of significant tornado environments. Weather and Forecasting, 25, 921–930.", url: doi("10.1175/2010WAF2222368.1") },
+  cpi: { text: "U.S. Bureau of Labor Statistics: Consumer Price Index for All Urban Consumers, all items, U.S. city average, series CUUR0000SA0.", short: "Bureau of Labor Statistics", url: "https://www.bls.gov/cpi/" },
+  pielke2008: { text: "Pielke, R. A., J. Gratz, C. W. Landsea, D. Collins, M. A. Saunders and R. Musulin, 2008: Normalized hurricane damage in the United States: 1900\u20132005. Natural Hazards Review, 9, 29\u201342.", url: doi("10.1061/(ASCE)1527-6988(2008)9:1(29)") },
+  weinkle: { text: "Weinkle, J., C. Landsea, D. Collins, R. Musulin, R. P. Crompton, P. J. Klotzbach and R. Pielke, 2018: Normalized hurricane damage in the continental United States 1900\u20132017. Nature Sustainability, 1, 808\u2013813.", url: doi("10.1038/s41893-018-0165-2") },
+  simmons2013: { text: "Simmons, K. M., D. Sutter and R. Pielke, 2013: Normalized tornado damage in the United States: 1950\u20132011. Environmental Hazards, 12, 132\u2013147.", url: doi("10.1080/17477891.2012.738642") },
+  overture: { text: "Overture Maps Foundation: Overture Maps, theme buildings. Made from OpenStreetMap and other sources, Open Database License.", short: "Overture", url: "https://overturemaps.org/" },
   typology: { text: "Zscheischler, J., and others, 2020: A typology of compound weather and climate events. Nature Reviews Earth & Environment, 1, 333–347.", url: doi("10.1038/s43017-020-0060-z") },
   compound18: { text: "Zscheischler, J., and others, 2018: Future climate risk from compound events. Nature Climate Change, 8, 469–477.", url: doi("10.1038/s41558-018-0156-3") },
   compound20: { text: "AghaKouchak, A., and others, 2020: Climate extremes and compound hazards in a warming world. Annual Review of Earth and Planetary Sciences, 48, 519–548.", url: doi("10.1146/annurev-earth-071719-055228") },
@@ -170,7 +175,7 @@ export const cite = r => [r.text + " ", el("a", { href: r.url }, r.url.replace("
 /** Short names in the text ("Coles 2001"), and the list of those that were used, in order. */
 export function citer() {
   const used = [], ref = k => {
-    if (!used.includes(k)) used.push(k); const [, who, year] = REFS[k].text.match(/^(.+?), ((?:1[89]|20)\d\d):/), [first, , second, third] = who.replace(/,? and /, ", ").split(", ");      // the first author is "Name, I. I.", all others "I. I. Name"
+    if (!used.includes(k)) used.push(k); if (REFS[k].short) return el("a", { href: REFS[k].url }, REFS[k].short); const [, who, year] = REFS[k].text.match(/^(.+?), ((?:1[89]|20)\d\d):/), [first, , second, third] = who.replace(/,? and /, ", ").split(", ");      // the first author is "Name, I. I.", all others "I. I. Name"
     return el("a", { href: REFS[k].url }, `${first}${third ? " and others" : second ? ` and ${second.replace(/^.*\. /, "")}` : ""} ${year}`);
   };
   return { ref, list: () => el("ol", { class: "refs" }, used.map(k => el("li", {}, cite(REFS[k])))) };

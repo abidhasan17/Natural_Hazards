@@ -9,6 +9,10 @@ Newest first. F and M numbers are the findings in [AUDIT.md](AUDIT.md). Datasets
 - Page `#compound`: twelve hazards against each other, by how much more often than usual they come to the same county within a day; any two of them with your own window in days, years, months and state, with months, years, map, days, all cases as a file and a Python program; tropical cyclones with their counties of wind, rain flood, coastal flood and tornadoes; ice storms and wildfires with the gusts measured at airports after them; which earthquakes make a tsunami.
 - `datasets/compound`: hazards by county and day, 1996 to 2025, 1,281,106 rows. Forecast zones are laid over counties.
 - `science/together.py`: the same question outside the browser. Tests compare page, program and summary, and check a made-up case with a known answer.
+- Losses in prices of 2024 beside the original amounts: in all tables of the library (columns ending in `_usd2024`), on the pages of events, and in the rankings of the costliest events. `pipeline/prices.py` reads the consumer price index and checks it against seven published yearly means. Eruptions of more than a year get no second amount.
+- "What stands there today" on every tornado page: buildings of the open Overture map along the track, within the recorded width and by class of the model wind, on the map and as CSV. Not the buildings of that day and not a list of damage.
+
+**Measured for it:** 8,889 tornadoes since 2007 have a surveyed line and two recorded places. The straight line between the places lies 107 m from the surveyed one on average (median), 447 m for one in ten, and more on long paths. Until September 2006 all places were kept in whole minutes of arc.
 
 **Found on the way:** after ice storms strong gusts are not more frequent than usual for the season (30 knots and more: 0.86 times, 95% 0.73 to 1.03), but they come in a third of all cases.
 
