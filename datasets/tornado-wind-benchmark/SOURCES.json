@@ -1,0 +1,47 @@
+{
+ "dataset": "tornado-wind-benchmark",
+ "version": "0.9.0",
+ "sources": [
+  {
+   "what": "Damage Assessment Toolkit, damage points",
+   "who": "NOAA National Weather Service",
+   "url": "https://services.dat.noaa.gov/arcgis/rest/services/nws_damageassessmenttoolkit/DamageViewer/FeatureServer/0",
+   "license": "public domain",
+   "bytes": 16204384,
+   "sha256": "ffc1365f9646e85c4310090fd97022a065e08710d05ece3410e0578d9c276770",
+   "read": "2027-01-02"
+  },
+  {
+   "what": "One-minute records of airport instruments (ASOS), originally NCEI data sets 6405 and 6406",
+   "who": "Iowa Environmental Mesonet, Iowa State University",
+   "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py",
+   "license": "public domain data of NOAA",
+   "files": 213,
+   "bytes": 1545914
+  },
+  {
+   "what": "Airport stations and the places of their instruments",
+   "who": "NOAA National Centers for Environmental Information, Historical Observing Metadata Repository",
+   "url": "https://www.ncei.noaa.gov/access/homr/file/asos-stations.txt",
+   "license": "public domain",
+   "bytes": 251368,
+   "sha256": "7529ef2174d4bbaaf8d91df3e7b83ad42ac84357bb39777bb0c5841faba3dc50",
+   "read": "2027-01-02"
+  },
+  {
+   "what": "A Recommendation for an Enhanced Fujita Scale (EF-Scale), Revision 2, 10 October 2006",
+   "who": "Wind Science and Engineering Center, Texas Tech University",
+   "url": "https://www.spc.noaa.gov/efscale/ef-ttu.pdf",
+   "license": "only the numbers and short names of the tables are used",
+   "bytes": 7091529,
+   "sha256": "6bb51d9783a861d5840a77b011ce0495e9958190229d92a7f8109a63f88fad8b",
+   "read": "2027-01-02"
+  },
+  {
+   "what": "Tracks, widths, ratings and times: database us-tornado of this repository",
+   "who": "Natural Hazards Record",
+   "url": "https://abidhasan17.github.io/Natural_Hazards/datasets/us-tornado/",
+   "license": "see there"
+  }
+ ]
+}

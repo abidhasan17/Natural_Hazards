@@ -30,7 +30,7 @@ From a website about natural hazards to a platform that researchers can use, cit
 | 6b | Observations near an event (airports, soundings, radar) | Values equal those of the archive; the page says what they are not | tornadoes and thunderstorm wind done 2 January 2027; model fields (HRRR, ERA5) and hurricanes open |
 | 7 | **Compound hazards** | Matching rules are stated and can be changed; association is not called causation | done 2 January 2027; drought is left out, because Storm Events has it only by month |
 | 7b | Exposure (people, buildings) | Exposure then and now are kept apart | buildings of today along tornado tracks: done 2 January 2027; people, roads and land use are open |
-| 8 | **Severe wind database** and **tornado wind field benchmark** | Same documents as step 4 | see below |
+| 8 | **Severe wind database** and **tornado wind field benchmark** | Same documents as step 4 | both release candidates 2 January 2027; search of repositories, authors and license open |
 
 The state of each step stands in the [changelog](CHANGELOG.md), with what is left to do.
 

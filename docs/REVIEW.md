@@ -27,6 +27,14 @@ Things that should not be settled by code or by an assistant. Each says what was
 16. **Is a page with return levels of single airports right at all?** It says in several places that nothing on it is a design wind speed. Is that clear enough for a student who is in a hurry?
 17. **Compare with your own code.** The fits agree with SciPy, with a textbook case and with each other in three languages. A comparison with a program that you trust for wind would be worth more.
 
+## The benchmark for tornado wind models
+
+25. **Inflow angle.** The website's model turns the wind 30° inward. Fallen trees fit better with 45° to 75°. Should the model change, or do the trees show something else, for example that they break before the strongest wind arrives?
+26. **When does a tree fall?** The score takes the direction of the strongest wind. Would you rather take the moment when the wind first reaches a certain speed?
+27. **100 m for a surveyed line.** That is assumed, not measured. Do you have tracks from radar or aerial photographs to compare?
+28. **Is the split fair?** Half of the tornadoes by chance. Should large outbreaks stay on one side?
+29. **Your own model.** The benchmark was made so that you can put your own wind field through it. What would you need that is missing?
+
 ## Compound hazards
 
 20. **Is "usual" the right comparison?** Cases are compared with the same county and calendar day in other years. That takes out place and season, not years with many storms of all kinds (such as El Niño winters). Good enough, or should such years be compared with each other?

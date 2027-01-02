@@ -2430,9 +2430,114 @@
     [
      "DATA_DICTIONARY.csv",
      "Columns"
+    ],
+    [
+     "SOURCES.json",
+     "Sources with hashes"
     ]
    ],
    "examples": []
+  },
+  {
+   "id": "tornado-wind-benchmark",
+   "title": "Benchmark for wind models of moving tornadoes",
+   "period": "2000 to 2026",
+   "lead": "A model gets track, width, rating and speed of 1,180 tornadoes. It is tested with what it did not get: instruments that a tornado passed, the directions in which trees fell, and damage that did not set the rating.",
+   "version": "0.9.0",
+   "doi": null,
+   "folder": "datasets/tornado-wind-benchmark/",
+   "files": [
+    {
+     "name": "tornadoes",
+     "file": "datasets/tornado-wind-benchmark/data/tornadoes.parquet",
+     "rows": 1180,
+     "columns": 17,
+     "bytes": 259667,
+     "one": "a tornado with everything a model may know"
+    },
+    {
+     "name": "stations",
+     "file": "datasets/tornado-wind-benchmark/data/stations.parquet",
+     "rows": 153,
+     "columns": 21,
+     "bytes": 26491,
+     "one": "a pass at an airport instrument"
+    },
+    {
+     "name": "minutes",
+     "file": "datasets/tornado-wind-benchmark/data/minutes.parquet",
+     "rows": 17779,
+     "columns": 12,
+     "bytes": 274993,
+     "one": "a minute of an instrument"
+    },
+    {
+     "name": "directions",
+     "file": "datasets/tornado-wind-benchmark/data/directions.parquet",
+     "rows": 10152,
+     "columns": 12,
+     "bytes": 378815,
+     "one": "something that fell, with its direction"
+    },
+    {
+     "name": "damage",
+     "file": "datasets/tornado-wind-benchmark/data/damage.parquet",
+     "rows": 61061,
+     "columns": 14,
+     "bytes": 1938551,
+     "one": "a place of damage with its limits of wind"
+    },
+    {
+     "name": "scale",
+     "file": "datasets/tornado-wind-benchmark/data/scale.parquet",
+     "rows": 222,
+     "columns": 7,
+     "bytes": 10968,
+     "one": "a degree of damage of the EF scale"
+    }
+   ],
+   "documents": [
+    [
+     "README.md",
+     "Read me"
+    ],
+    [
+     "METHODOLOGY.md",
+     "Method"
+    ],
+    [
+     "VALIDATION.md",
+     "Validation"
+    ],
+    [
+     "DATA_DICTIONARY.csv",
+     "Columns"
+    ],
+    [
+     "SOURCES.json",
+     "Sources with hashes"
+    ],
+    [
+     "RELATED.md",
+     "Other datasets"
+    ],
+    [
+     "LICENSE.md",
+     "License"
+    ],
+    [
+     "CHANGELOG.md",
+     "Versions"
+    ],
+    [
+     "CITATION.cff",
+     "Citation"
+    ]
+   ],
+   "examples": [
+    "datasets/tornado-wind-benchmark/examples/benchmark_examples.ipynb",
+    "datasets/tornado-wind-benchmark/examples/score_my_model.m"
+   ]
   }
  ]
 }

@@ -2,9 +2,19 @@
 
 Newest first. F and M numbers are the findings in [AUDIT.md](AUDIT.md). Datasets have their own version history.
 
-## 2 January 2027, stage 6: the second dataset
+## 2 January 2027, stage 6: the second and the third dataset
 
 **New**
+
+- `datasets/tornado-wind-benchmark`: a test for wind models of moving tornadoes without going in a circle. 1,180 tornadoes with what a model may know; against it 153 passes at airport instruments with one-minute records, 5,425 fallen trees with their direction, and 49,464 places of damage that set neither rating nor width. Half for tuning, half for scoring. `science/benchmark_score.py` scores any model, `science/benchmark_directions.m` does the test with the trees in MATLAB. Notebook, MATLAB script, tests.
+
+**Found on the way**
+
+- Right of the track trees fell with the motion and about 30° inward, whatever the rating. Left of it, in weak tornadoes, they also fell with the motion and somewhat to the left, so outward. In EF3 and stronger ones they fell to all sides there, on average 40° inward.
+- The website's own tornado model follows the trees no better than a plain wind along the track (difference of the mean cosine -0.017, 95% -0.035 to +0.002). More inflow than its 30° helps a little (+0.015, +0.007 to +0.022). The model was left as it is; see question 25 in REVIEW.
+- Inside the path of six surveyed tornadoes its strongest gust was 4.4 m/s above the measured one on average.
+
+**Also new**
 
 - `datasets/us-thunderstorm-wind` is complete as a release candidate: read me, method, related datasets, license, citation, versions, dictionary of all 52 columns, flags, sources with hashes, a notebook and a MATLAB script. `python science/package.py us-thunderstorm-wind` makes the package for an archive, 95 MB zipped.
 - Tests for it: reports counted once, every change listed, times and places sound, two known events, and the same numbers in the documents as in the data.

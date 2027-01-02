@@ -25,7 +25,7 @@ jobs:
       - run: pip install -r tests/requirements.txt
       - run: python -m pytest -q tests
 
-  matlab-code:                                           # the computing part of the MATLAB program, in GNU Octave
+  matlab-code:                                           # the computing parts of the MATLAB programs, in GNU Octave
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -37,4 +37,4 @@ jobs:
           cache-dependency-path: tests/requirements.txt
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends octave
       - run: pip install -r tests/requirements.txt
-      - run: python -m pytest -q tests/test_workbench_m.py
+      - run: python -m pytest -q tests/test_workbench_m.py tests/test_extremes_m.py tests/test_benchmark.py

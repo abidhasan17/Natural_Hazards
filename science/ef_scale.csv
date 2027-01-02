@@ -1,0 +1,223 @@
+di,indicator,dod,damage,expected_mph,lower_mph,upper_mph
+1,SMALL BARNS AND FARM OUTBUILDINGS (SBO),1,Threshold of visible damage,62,53,78
+1,SMALL BARNS AND FARM OUTBUILDINGS (SBO),2,Loss of wood or metal roof panels,74,61,91
+1,SMALL BARNS AND FARM OUTBUILDINGS (SBO),3,Collapse of doors,83,68,102
+1,SMALL BARNS AND FARM OUTBUILDINGS (SBO),4,Major loss of roof panels,90,78,110
+1,SMALL BARNS AND FARM OUTBUILDINGS (SBO),5,Uplift or collapse of roof structure,93,77,114
+1,SMALL BARNS AND FARM OUTBUILDINGS (SBO),6,Collapse of walls,97,81,119
+1,SMALL BARNS AND FARM OUTBUILDINGS (SBO),7,Overturning or sliding of entire structure,99,83,118
+1,SMALL BARNS AND FARM OUTBUILDINGS (SBO),8,Total destruction of building,112,94,131
+2,ONE-AND TWO-FAMILY RESIDENCES (FR12),1,Threshold of visible damage,65,53,80
+2,ONE-AND TWO-FAMILY RESIDENCES (FR12),2,"Loss of roof covering material (<20%), gutters and/or awning; loss of vinyl or metal siding",79,63,97
+2,ONE-AND TWO-FAMILY RESIDENCES (FR12),3,Broken glass in doors and windows,96,79,114
+2,ONE-AND TWO-FAMILY RESIDENCES (FR12),4,Uplift of roof deck and loss of significant roof covering material (>20%); collapse of chimney; garage doors collapse inward; failure of porch or carport,97,81,116
+2,ONE-AND TWO-FAMILY RESIDENCES (FR12),5,Entire house shifts off foundation,121,103,141
+2,ONE-AND TWO-FAMILY RESIDENCES (FR12),6,Large sections of roof structure removed; most walls remain standing,122,104,142
+2,ONE-AND TWO-FAMILY RESIDENCES (FR12),7,Exterior walls collapsed,132,113,153
+2,ONE-AND TWO-FAMILY RESIDENCES (FR12),8,"Most walls collapsed, except small interior rooms",152,127,178
+2,ONE-AND TWO-FAMILY RESIDENCES (FR12),9,All walls,170,142,198
+2,ONE-AND TWO-FAMILY RESIDENCES (FR12),10,Destruction of engineered and/or well constructed residence; slab swept clean,200,165,220
+3,MANUFACTURED HOMES – SINGLE WIDE (MHSW),1,Threshold of visible damage,61,51,76
+3,MANUFACTURED HOMES – SINGLE WIDE (MHSW),2,Loss of shingles or partial uplift of one-piece metal roof covering,74,61,92
+3,MANUFACTURED HOMES – SINGLE WIDE (MHSW),3,Unit slides off block piers but remains upright,87,72,103
+3,MANUFACTURED HOMES – SINGLE WIDE (MHSW),4,Complete uplift of roof; most walls remain standing,89,73,112
+3,MANUFACTURED HOMES – SINGLE WIDE (MHSW),5,Unit rolls on its side or upside down; remains essentially intact,98,84,114
+3,MANUFACTURED HOMES – SINGLE WIDE (MHSW),6,Destruction of roof and walls leaving floor and undercarriage in place,105,87,123
+3,MANUFACTURED HOMES – SINGLE WIDE (MHSW),7,Unit rolls or vaults; roof and walls separate from floor and undercarriage,109,96,128
+3,MANUFACTURED HOMES – SINGLE WIDE (MHSW),8,"Undercarriage separates from unit; rolls, tumbles and is badly bent",118,101,136
+3,MANUFACTURED HOMES – SINGLE WIDE (MHSW),9,Complete destruction of unit; debris blown away,127,110,148
+4,MANUFACTURED HOME – DOUBLE WIDE (MHDW),1,Threshold of visible damage,61,51,76
+4,MANUFACTURED HOME – DOUBLE WIDE (MHDW),2,Loss of shingles or other roof covering (<20%),76,62,88
+4,MANUFACTURED HOME – DOUBLE WIDE (MHDW),3,Damaged porches or carports,78,67,96
+4,MANUFACTURED HOME – DOUBLE WIDE (MHDW),4,Broken windows,83,68,95
+4,MANUFACTURED HOME – DOUBLE WIDE (MHDW),5,Uplift of roof deck and loss of significant roof covering material (>20%),88,75,108
+4,MANUFACTURED HOME – DOUBLE WIDE (MHDW),6,Complete uplift of roof; most walls remain standing,93,77,110
+4,MANUFACTURED HOME – DOUBLE WIDE (MHDW),7,Unit slides off CMU block piers,94,78,109
+4,MANUFACTURED HOME – DOUBLE WIDE (MHDW),8,Removal of entire roof structure leaving most walls standing,97,80,117
+4,MANUFACTURED HOME – DOUBLE WIDE (MHDW),9,Complete destruction of roof and walls leaving undercarriage in place,113,93,131
+4,MANUFACTURED HOME – DOUBLE WIDE (MHDW),10,"Unit rolls, displaces or vaults",114,82,130
+4,MANUFACTURED HOME – DOUBLE WIDE (MHDW),11,"Undercarriage separates from floor, rolls and tumbles, badly bent",127,109,145
+4,MANUFACTURED HOME – DOUBLE WIDE (MHDW),12,Complete destruction of unit; debris blows away,134,119,154
+5,"APARTMENTS, CONDOMINIUMS AND TOWNHOUSES (ACT)",1,Threshold of visible damage,76,63,95
+5,"APARTMENTS, CONDOMINIUMS AND TOWNHOUSES (ACT)",2,Loss of roof covering (<20%),99,82,121
+5,"APARTMENTS, CONDOMINIUMS AND TOWNHOUSES (ACT)",3,Uplift of roof decking; significant loss of roof covering (>20%),124,107,146
+5,"APARTMENTS, CONDOMINIUMS AND TOWNHOUSES (ACT)",4,Uplift or collapse of roof structure leaving most walls standing,138,120,158
+5,"APARTMENTS, CONDOMINIUMS AND TOWNHOUSES (ACT)",5,Most top story walls collapsed,158,138,184
+5,"APARTMENTS, CONDOMINIUMS AND TOWNHOUSES (ACT)",6,Almost total destruction of top two stories,180,155,205
+6,MOTELS (M),1,Threshold of visible damage,66,54,83
+6,MOTELS (M),2,Loss of roof covering (<20%),80,67,99
+6,MOTELS (M),3,Broken windows or patio doors,89,74,107
+6,MOTELS (M),4,Uplift of roof decking; significant loss of roof covering (>20%);loss of EIFS wall cladding,95,80,116
+6,MOTELS (M),5,Uplift or collapse of canopy over driveway,99,81,118
+6,MOTELS (M),6,Uplift or collapse of roof structure leaving most walls standing,123,103,143
+6,MOTELS (M),7,Collapse of top story exterior walls,138,121,156
+6,MOTELS (M),8,Collapse of most top story walls,143,127,162
+6,MOTELS (M),9,Collapse of top two floors of three or more stories,170,144,185
+6,MOTELS (M),10,Total destruction of entire building,190,163,217
+7,MASONRY APARTMENTS OR MOTELS (MAM),1,Threshold of visible damage,65,54,81
+7,MASONRY APARTMENTS OR MOTELS (MAM),2,Loss of roof covering (<20%),80,67,101
+7,MASONRY APARTMENTS OR MOTELS (MAM),3,Uplift of lightweight metal roof decking,95,81,116
+7,MASONRY APARTMENTS OR MOTELS (MAM),4,Uplift of concrete roof decking,121,103,143
+7,MASONRY APARTMENTS OR MOTELS (MAM),5,Collapse of top story walls,133,115,150
+7,MASONRY APARTMENTS OR MOTELS (MAM),6,Collapse of top two floors of three or more stories,156,132,180
+7,MASONRY APARTMENTS OR MOTELS (MAM),7,Total destruction of a large section of building,180,160,205
+8,SMALL RETAIL BUILDING (SRB),1,Threshold of visible damage,65,54,81
+8,SMALL RETAIL BUILDING (SRB),2,Loss of roof covering (<20%),78,65,98
+8,SMALL RETAIL BUILDING (SRB),3,Broken glass in windows and doors,86,72,103
+8,SMALL RETAIL BUILDING (SRB),4,Uplift of roof decking; significant loss of roof covering (>20%),98,81,119
+8,SMALL RETAIL BUILDING (SRB),5,Canopies or covered walkways destroyed,98,83,114
+8,SMALL RETAIL BUILDING (SRB),6,Uplift or collapse of entire roof structure,119,101,140
+8,SMALL RETAIL BUILDING (SRB),7,Collapse of exterior walls; closely spaced interior walls remain standing,138,120,159
+8,SMALL RETAIL BUILDING (SRB),8,Total destruction of entire building,167,143,193
+9,SMALL PROFESSIONAL BUILDING (SPB),1,Threshold of visible damage,65,54,81
+9,SMALL PROFESSIONAL BUILDING (SPB),2,Loss of roof covering (<20%),78,65,98
+9,SMALL PROFESSIONAL BUILDING (SPB),3,"Broken windows, including clear story windows or skylights",89,74,107
+9,SMALL PROFESSIONAL BUILDING (SPB),4,Exterior doors fail,100,82,118
+9,SMALL PROFESSIONAL BUILDING (SPB),5,Uplift of roof decking; significant loss of roof covering (>20%); loss of rooftop HVAC equipment,100,84,117
+9,SMALL PROFESSIONAL BUILDING (SPB),6,Collapsed façade or parapet walls,103,85,123
+9,SMALL PROFESSIONAL BUILDING (SPB),7,Uplift or collapse of entire roof structure,124,105,145
+9,SMALL PROFESSIONAL BUILDING (SPB),8,Collapse of exterior walls; closely spaced interior walls remain standing,144,123,165
+9,SMALL PROFESSIONAL BUILDING (SPB),9,Total destruction of entire building,157,148,200
+10,STRIP MALL (SM),1,Threshold of visible damage,65,54,81
+10,STRIP MALL (SM),2,Uplift of roof covering at eaves and roof corners,80,66,100
+10,STRIP MALL (SM),3,Broken windows or glass doors,88,72,105
+10,STRIP MALL (SM),4,Uplift of roof decking,101,84,122
+10,STRIP MALL (SM),5,Collapsed façade or parapet walls,103,85,125
+10,STRIP MALL (SM),6,Covered walkways uplifted or collapsed,103,86,125
+10,STRIP MALL (SM),7,Uplift or collapse of entire roof structure,122,103,143
+10,STRIP MALL (SM),8,Collapse of exterior walls; closely spaced interior walls remain standing,140,117,165
+10,STRIP MALL (SM),9,Complete destruction of all or a large section of building,171,147,198
+11,LARGE SHOPPING MALL (LSM),1,Threshold of visible damage,71,59,86
+11,LARGE SHOPPING MALL (LSM),2,Loss of roof covering (<20%),85,69,105
+11,LARGE SHOPPING MALL (LSM),3,"Broken skylights, clearstory windows and atrium walls broken",92,75,114
+11,LARGE SHOPPING MALL (LSM),4,Uplift of some roof decking; significant loss of roofing material (>20%); loss of rooftop HVAC,108,92,128
+11,LARGE SHOPPING MALL (LSM),5,Wall cladding stripped starting at corners and progressing to other areas,111,94,131
+11,LARGE SHOPPING MALL (LSM),6,Roof structure uplifted or collapsed,128,108,150
+11,LARGE SHOPPING MALL (LSM),7,Exterior walls in top story collapsed,144,124,166
+11,LARGE SHOPPING MALL (LSM),8,Interior walls of top story collapse,160,139,185
+11,LARGE SHOPPING MALL (LSM),9,Complete destruction of all or a large section of the building,204,176,247
+12,LARGE ISOLATED RETAIL BUILDING (LIRB),1,Threshold of visible damage,68,57,83
+12,LARGE ISOLATED RETAIL BUILDING (LIRB),2,Loss of roof covering (<20%),81,68,103
+12,LARGE ISOLATED RETAIL BUILDING (LIRB),3,Uplift of some roof decking; significant loss of roofing material (>20%); loss of rooftop HVAC,103,87,123
+12,LARGE ISOLATED RETAIL BUILDING (LIRB),4,Long roof spans collapsed downward,122,103,144
+12,LARGE ISOLATED RETAIL BUILDING (LIRB),5,Uplift and removal of roof structure,134,114,157
+12,LARGE ISOLATED RETAIL BUILDING (LIRB),6,Inward or outward collapse of exterior walls,137,118,158
+12,LARGE ISOLATED RETAIL BUILDING (LIRB),7,Complete destruction of all or a large section of the building,173,147,201
+13,AUTOMOBILE SHOWROOM (ASR),1,Threshold of visible damage,65,47,80
+13,AUTOMOBILE SHOWROOM (ASR),2,Loss of roof covering (<20%),80,67,101
+13,AUTOMOBILE SHOWROOM (ASR),3,Broken glass in windows or doors,87,71,106
+13,AUTOMOBILE SHOWROOM (ASR),4,Uplift of some roof decking; significant loss of roofing material (>20%); loss of rooftop HVAC,101,83,120
+13,AUTOMOBILE SHOWROOM (ASR),5,Cladding stripped off walls,112,94,132
+13,AUTOMOBILE SHOWROOM (ASR),6,Uplift or collapse of roof structure,118,98,140
+13,AUTOMOBILE SHOWROOM (ASR),7,Exterior walls collapsed,126,106,148
+13,AUTOMOBILE SHOWROOM (ASR),8,Complete destruction of all or a large section of the building,157,138,181
+14,AUTOMOBILE SERVICE BUILDING (ASB),1,Threshold of visible damage,63,46,79
+14,AUTOMOBILE SERVICE BUILDING (ASB),2,Loss of roof covering (<20%),78,65,99
+14,AUTOMOBILE SERVICE BUILDING (ASB),3,Failure of large overhead doors,91,77,110
+14,AUTOMOBILE SERVICE BUILDING (ASB),4,Uplift of some roof decking; significant loss of roofing material (>20%); loss of rooftop HVAC,98,80,119
+14,AUTOMOBILE SERVICE BUILDING (ASB),5,Collapse of non-bearing masonry or tilt-up walls,114,94,134
+14,AUTOMOBILE SERVICE BUILDING (ASB),6,Uplift or collapse of roof structure,121,102,143
+14,AUTOMOBILE SERVICE BUILDING (ASB),7,Collapse of load-bearing walls,128,106,149
+14,AUTOMOBILE SERVICE BUILDING (ASB),8,Complete destruction of all or a large section of the building,157,138,181
+15,ELEMENTARY SCHOOL (ES),1,Threshold of visible damage,65,47,80
+15,ELEMENTARY SCHOOL (ES),2,Loss of roof covering (<20%),79,66,99
+15,ELEMENTARY SCHOOL (ES),3,Broken windows,87,71,106
+15,ELEMENTARY SCHOOL (ES),4,Exterior door failures,99,85,118
+15,ELEMENTARY SCHOOL (ES),5,Uplift of some roof decking; significant loss of roofing material (>20%); loss of rooftop HVAC,101,82,121
+15,ELEMENTARY SCHOOL (ES),6,Damage to or loss of wall cladding,108,92,127
+15,ELEMENTARY SCHOOL (ES),7,Uplift or collapse of roof structure,125,108,148
+15,ELEMENTARY SCHOOL (ES),8,Collapse of non-bearing walls,139,117,162
+15,ELEMENTARY SCHOOL (ES),9,Collapse of load-bearing walls,153,130,180
+15,ELEMENTARY SCHOOL (ES),10,Total destruction of a large section of building or entire building,176,152,203
+16,JUNIOR OR SENIOR HIGH SCHOOL (JHSH),1,Threshold of visible damage,68,55,83
+16,JUNIOR OR SENIOR HIGH SCHOOL (JHSH),2,Loss of roof covering (<20%),79,66,99
+16,JUNIOR OR SENIOR HIGH SCHOOL (JHSH),3,Broken windows,87,71,106
+16,JUNIOR OR SENIOR HIGH SCHOOL (JHSH),4,Exterior door failures,101,83,121
+16,JUNIOR OR SENIOR HIGH SCHOOL (JHSH),5,Uplift of metal roof decking; significant loss of roofing material (>20%); loss of rooftop HVAC,101,85,119
+16,JUNIOR OR SENIOR HIGH SCHOOL (JHSH),6,Damage to or loss of wall cladding,108,92,127
+16,JUNIOR OR SENIOR HIGH SCHOOL (JHSH),7,"Collapse of tall masonry walls at gym, cafeteria or auditorium",114,94,136
+16,JUNIOR OR SENIOR HIGH SCHOOL (JHSH),8,Uplift or collapse of light steel roof structure,125,108,148
+16,JUNIOR OR SENIOR HIGH SCHOOL (JHSH),9,Collapse of exterior walls in top floor,139,121,153
+16,JUNIOR OR SENIOR HIGH SCHOOL (JHSH),10,Most interior walls of top floor collapsed,158,133,186
+16,JUNIOR OR SENIOR HIGH SCHOOL (JHSH),11,Complete destruction of all or a large section of building,192,163,224
+17,LOW-RISE BUILDING: 1 – 4 STORIES (LRB),1,Threshold of visible damage,68,55,83
+17,LOW-RISE BUILDING: 1 – 4 STORIES (LRB),2,Loss of roof covering (<20%),80,67,103
+17,LOW-RISE BUILDING: 1 – 4 STORIES (LRB),3,Uplift of metal roof decking at eaves and roof corners: significant loss of roofing material (>20%),101,83,120
+17,LOW-RISE BUILDING: 1 – 4 STORIES (LRB),4,"Broken glass in windows, entryways or atriums",101,83,122
+17,LOW-RISE BUILDING: 1 – 4 STORIES (LRB),5,Uplift of lightweight roof structure,133,114,157
+17,LOW-RISE BUILDING: 1 – 4 STORIES (LRB),6,Significant damage to exterior walls and some interior walls,143,122,167
+17,LOW-RISE BUILDING: 1 – 4 STORIES (LRB),7,Complete destruction of all or a large section of building,188,161,221
+18,MID-RISE BUILDING: 5 – 20 STORIES (MROB),1,Threshold of visible damage,70,58,86
+18,MID-RISE BUILDING: 5 – 20 STORIES (MROB),2,Loss of roof covering (<20%),83,68,103
+18,MID-RISE BUILDING: 5 – 20 STORIES (MROB),3,Damage to penthouse roof and walls; loss of rooftop HVAC equipment,92,75,113
+18,MID-RISE BUILDING: 5 – 20 STORIES (MROB),4,Damage to parapet walls or coping,99,83,118
+18,MID-RISE BUILDING: 5 – 20 STORIES (MROB),5,Broken glass in curtain walls; glass in entryways; significant damage to building interior,101,83,120
+18,MID-RISE BUILDING: 5 – 20 STORIES (MROB),6,Uplift of lightweight roof decking; significant loss of roofing material (>20%),119,98,140
+18,MID-RISE BUILDING: 5 – 20 STORIES (MROB),7,Broken curtain wall panel anchors,129,110,150
+18,MID-RISE BUILDING: 5 – 20 STORIES (MROB),8,Uplift or collapse of roof structure,136,118,158
+18,MID-RISE BUILDING: 5 – 20 STORIES (MROB),9,Significant damage to curtain walls and some interior walls,145,120,167
+18,MID-RISE BUILDING: 5 – 20 STORIES (MROB),10,Permanent structural deformation,210,181,268
+19,HIGH-RISE BUILDING: GREATER THAN 20 STORIES (HROB),1,Threshold of visible damage,70,58,86
+19,HIGH-RISE BUILDING: GREATER THAN 20 STORIES (HROB),2,Loss of roof covering (<20%),86,69,107
+19,HIGH-RISE BUILDING: GREATER THAN 20 STORIES (HROB),3,Damage to penthouse roof and walls; loss of rooftop HVAC equipment,93,75,111
+19,HIGH-RISE BUILDING: GREATER THAN 20 STORIES (HROB),4,Broken glass in exterior walls at 1st and 2nd floors; broken glass in entryways,101,83,120
+19,HIGH-RISE BUILDING: GREATER THAN 20 STORIES (HROB),5,Damage to parapet walls or coping,104,87,122
+19,HIGH-RISE BUILDING: GREATER THAN 20 STORIES (HROB),6,Broken curtain wall panel anchors,129,110,157
+19,HIGH-RISE BUILDING: GREATER THAN 20 STORIES (HROB),7,Significant loss of roofing material (>20%),143,115,165
+19,HIGH-RISE BUILDING: GREATER THAN 20 STORIES (HROB),8,Significant damage to curtain walls and interior walls,145,123,172
+19,HIGH-RISE BUILDING: GREATER THAN 20 STORIES (HROB),9,Uplift or collapse of roof structure,159,123,183
+19,HIGH-RISE BUILDING: GREATER THAN 20 STORIES (HROB),10,Permanent structural deformation,228,190,290
+20,INSTITUTIONAL BUILDING (IB),1,Threshold of visible damage,72,59,88
+20,INSTITUTIONAL BUILDING (IB),2,Loss of roof covering (<20%),86,72,109
+20,INSTITUTIONAL BUILDING (IB),3,Damage to penthouse roof and walls; loss of rooftop HVAC equipment,92,75,111
+20,INSTITUTIONAL BUILDING (IB),4,Broken glass in windows or doors,95,78,115
+20,INSTITUTIONAL BUILDING (IB),5,Uplift of lightweight roof deck and insulation; significant loss of roofing material (>20%),114,95,136
+20,INSTITUTIONAL BUILDING (IB),6,Façade components torn from structure,118,97,140
+20,INSTITUTIONAL BUILDING (IB),7,Damage curtain walls or other wall cladding,131,110,152
+20,INSTITUTIONAL BUILDING (IB),8,Uplift of pre-cast concrete roof slabs,142,119,163
+20,INSTITUTIONAL BUILDING (IB),9,Uplift of metal deck with concrete fill slab,146,118,170
+20,INSTITUTIONAL BUILDING (IB),10,Collapse of some top story exterior walls,148,127,172
+20,INSTITUTIONAL BUILDING (IB),11,Complete destruction of all or a large portion of building,210,178,268
+21,METAL BUILDING SYSTEMS (MBS),1,Threshold of visible damage,67,54,83
+21,METAL BUILDING SYSTEMS (MBS),2,Inward or outward collapsed of overhead doors,89,75,108
+21,METAL BUILDING SYSTEMS (MBS),3,Metal roof or wall panels pulled from the building,95,78,120
+21,METAL BUILDING SYSTEMS (MBS),4,Column anchorage failed,117,96,135
+21,METAL BUILDING SYSTEMS (MBS),5,Buckling of roof purlins,118,95,138
+21,METAL BUILDING SYSTEMS (MBS),6,Failure of X-braces in the lateral load resisting system,138,118,158
+21,METAL BUILDING SYSTEMS (MBS),7,Progressive collapse of rigid frames,143,120,168
+21,METAL BUILDING SYSTEMS (MBS),8,Total destruction of building,155,132,178
+22,SERVICE STATION CANOPY (SSC),1,Threshold of visible damage,63,45,79
+22,SERVICE STATION CANOPY (SSC),2,Fascia material blown from canopy,78,64,96
+22,SERVICE STATION CANOPY (SSC),3,Metal roof panels stripped from canopy,92,74,113
+22,SERVICE STATION CANOPY (SSC),4,Columns bend or buckle under wind load,109,88,135
+22,SERVICE STATION CANOPY (SSC),5,Canopy collapsed due to column foundation failure,114,90,144
+22,SERVICE STATION CANOPY (SSC),6,Complete destruction of canopy,133,110,163
+23,WAREHOUSE BUILDING (WHB),1,Threshold of visible damage,68,55,83
+23,WAREHOUSE BUILDING (WHB),2,Loss of roofing material (<20%),83,69,105
+23,WAREHOUSE BUILDING (WHB),3,Inward or outward collapse of overhead doors,88,75,107
+23,WAREHOUSE BUILDING (WHB),4,Uplift of roof deck; significant loss of roofing material (>20%); loss of rooftop HVAC equipment,103,88,122
+23,WAREHOUSE BUILDING (WHB),5,Collapse of other non-bearing exterior walls,114,93,126
+23,WAREHOUSE BUILDING (WHB),6,Collapse of pre-cast concrete tilt-up panels,124,102,144
+23,WAREHOUSE BUILDING (WHB),7,Total destruction of a large section of building or entire building,158,131,186
+24,ELECTRICAL TRANSMISSION LINE (ETL),1,Threshold of visible damage,83,70,98
+24,ELECTRICAL TRANSMISSION LINE (ETL),2,Broken wood cross member,99,80,114
+24,ELECTRICAL TRANSMISSION LINE (ETL),3,Wood poles leaning,108,85,130
+24,ELECTRICAL TRANSMISSION LINE (ETL),4,Broken wood poles,118,98,142
+24,ELECTRICAL TRANSMISSION LINE (ETL),5,Broken or bent steel or concrete poles,138,115,149
+24,ELECTRICAL TRANSMISSION LINE (ETL),6,Collapsed metal truss towers,141,116,165
+25,FREE-STANDING TOWERS (FST),1,Threshold of visible damage,92,76,113
+25,FREE-STANDING TOWERS (FST),2,Collapsed cell-phone pole or tower,133,113,157
+25,FREE-STANDING TOWERS (FST),3,Collapsed micro-wave tower,136,116,160
+26,"FREE-STANDING LIGHT POLES, LUMINARY POLES, FLAG POLES (FSP)",1,Threshold of visible damage,81,67,100
+26,"FREE-STANDING LIGHT POLES, LUMINARY POLES, FLAG POLES (FSP)",2,Bent pole,102,85,120
+26,"FREE-STANDING LIGHT POLES, LUMINARY POLES, FLAG POLES (FSP)",3,Collapsed pole,118,99,138
+27,TREES: HARDWOOD,1,Small limbs broken (up to 1” diameter),60,48,72
+27,TREES: HARDWOOD,2,Large branches broken (1”-3” diameter),74,61,88
+27,TREES: HARDWOOD,3,Trees uprooted,94,76,118
+27,TREES: HARDWOOD,4,Trunks snapped,107,93,134
+27,TREES: HARDWOOD,5,Trees debarked with only stubs of largest branches remaining,143,123,167
+28,TREES (SOFTWOOD),1,Small limbs broken (up to 1” diameter),60,48,72
+28,TREES (SOFTWOOD),2,Large branches broken (1” – 3” diameter),75,62,88
+28,TREES (SOFTWOOD),3,Trees uprooted,87,73,113
+28,TREES (SOFTWOOD),4,Trunks snapped,104,88,128
+28,TREES (SOFTWOOD),5,Trees debarked with only stubs of largest branches remaining,131,112,153
