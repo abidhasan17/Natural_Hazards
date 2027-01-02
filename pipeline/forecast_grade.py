@@ -2,6 +2,7 @@
 Was the forecast right? Every evening's forecast is kept as it was shown and graded when the day is over.
 
     python pipeline/forecast_grade.py OUT          # grades what can be graded: OUT/kept/* against what came, into OUT/record.json
+    python pipeline/forecast_grade.py OUT --late   # only looks whether the marks keep up, and ends with an error if they do not
 
   rain        radar and gauges of NOAA MRMS at 1,967 towns, 24 hours to 12 UTC
   snow        National Snowfall Analysis of NOAA's National Water Center at the same towns
@@ -202,7 +203,20 @@ def run(out, now):
     path.write_text(json.dumps(record, separators=(",", ":")))
 
 
+def late(out, now):
+    """Days that ended more than five days ago and still have no marks. Then something is broken, not only slow."""
+    path = out / "record.json"
+    done = json.loads(path.read_text())["days"] if path.exists() else {}
+    days = {q["date"] for f in (out / "kept").glob("*/forecast.json") for q in json.loads(f.read_text())["days"]}
+    return sorted(d for d in days if d not in done and now > datetime.fromisoformat(d) + timedelta(hours=36, days=5))
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
-    run(p.parse_args().out, datetime.now(timezone.utc).replace(tzinfo=None))
+    p.add_argument("--late", action="store_true", help="do not grade, only say which days should have been graded long ago")
+    a, now = p.parse_args(), datetime.now(timezone.utc).replace(tzinfo=None)
+    if a.late:
+        days = late(a.out, now)
+        raise SystemExit(f"Without marks although over for days: {', '.join(days)}. See what the step before said about them." if days else 0)
+    run(a.out, now)

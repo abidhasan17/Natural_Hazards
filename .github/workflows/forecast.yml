@@ -5,7 +5,8 @@ name: Forecast
 
 on:
   schedule:
-    - cron: "40 1,7,13,19 * * *"     # NOAA's runs of 18, 0, 6 and 12 UTC are complete about seven hours after their start
+    - cron: "40 1,7,19 * * *"        # NOAA's runs of 18, 0, 6 and 12 UTC are complete about seven hours after their start
+    - cron: "40 13 * * *"
   workflow_dispatch:
 
 permissions:
@@ -50,3 +51,6 @@ jobs:
           git add --all
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --quiet --message "Forecast of $(date -u +'%d %B %Y, %H:%M') UTC"
           git push --quiet --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" forecast
+      - name: Do the marks keep up?
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '40 13 * * *'       # once a day is enough: if not, the run ends red and GitHub writes to the owner
+        run: python pipeline/forecast_grade.py out --late
