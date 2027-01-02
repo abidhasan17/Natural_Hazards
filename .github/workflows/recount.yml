@@ -1,0 +1,49 @@
+# Counts the lists of the site again, once a month. checks/recount.py downloads them from their agencies (700 MB) and compares every entry.
+# The result goes to the page "Checked against the source". If an agency is silent, or a list agrees clearly less than the last time, the
+# result is saved all the same, but the run ends red, and GitHub writes to the owner of the repository.
+name: Monthly recount
+
+on:
+  schedule:
+    - cron: "17 10 4 * *"                                  # the fourth of each month, when Storm Events has usually been renewed
+  workflow_dispatch:                                       # or by hand: Actions, Monthly recount, Run workflow
+
+permissions:
+  contents: write                                          # to save data/checks.json
+  pages: write                                             # to ask for a new build of the site
+
+concurrency:
+  group: recount
+
+jobs:
+  recount:
+    if: github.repository == 'abidhasan17/Natural_Hazards'                         # not in copies of the repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install requests==2.34.2
+      - name: Count again
+        id: count
+        continue-on-error: true
+        run: python checks/recount.py --monthly
+      - name: Save the result
+        run: |
+          python pipeline/app.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/checks.json data/offline.json sw.js
+          git diff --cached --quiet && exit 0
+          git commit -m "Monthly recount, $(date -u +%F)"
+          git pull --rebase
+          git push
+      - name: Ask for a new build of the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"          # what a job pushes does not start one by itself
+      - name: Something needs a look
+        if: steps.count.outcome == 'failure'
+        run: echo "See the end of the step 'Count again'." && exit 1

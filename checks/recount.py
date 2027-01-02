@@ -3,10 +3,12 @@ Count the lists of the site again.
 
     python checks/recount.py            # downloads the original data again (700 MB, into raw/fresh) and writes data/checks.json
     python checks/recount.py --kept     # uses the files of the last time where they are still there
+    python checks/recount.py --monthly  # as .github/workflows/recount.yml does it: a list whose agency is silent keeps its last result
 
 Each list is downloaded from its agency and read here with a few lines of plain Python that share nothing with the
 pipeline, so that a mistake there cannot hide itself. An entry agrees when all its fields agree. What differs is
 written down with an example, and every difference that is meant is in a table under pipeline/curated with its reason.
+What an agency has added after the day on which a list of the site ends is counted as newer, not as missing.
 """
 import argparse
 import csv
@@ -15,6 +17,7 @@ import io
 import json
 import math
 import re
+import sys
 import time
 import zipfile
 from collections import Counter, defaultdict
@@ -26,6 +29,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, CURATED, FRESH = ROOT / "data", ROOT / "pipeline" / "curated", ROOT / "raw" / "fresh"
+SPC = 2025                                                             # the last year that the site has from the lists of the Storm Prediction Center
 S = requests.Session()
 S.headers["User-Agent"] = "natural-hazards-record/1.0"
 csv.field_size_limit(10 ** 9)
@@ -35,8 +39,6 @@ GVP = "https://webservices.volcano.si.edu/geoserver/GVP-VOTW/ows?service=WFS&ver
 STORM_EVENTS = "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/"
 FILES = {
     "ibtracs.csv": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv",
-    "spc_torn.csv": "https://www.spc.noaa.gov/wcm/data/1950-2025_actual_tornadoes.csv",
-    "spc_wind.zip": "https://www.spc.noaa.gov/wcm/data/1955-2025_wind.csv.zip",
     "eccc.xlsx": "https://data-donnees.az.ec.gc.ca/api/file?path=/weather/products/canadian-national-tornado-database-verified-events-1980-2009-public/CanadianNationalTornadoDatabase_1980-2009.xlsx",
     "rsi.html": "https://www.ncei.noaa.gov/access/monitoring/rsi/section/societal-impacts",
     "billions.csv": "https://www.ncei.noaa.gov/access/billions/events-US-1980-2024.csv",
@@ -98,13 +100,27 @@ def fetch_all():
             new[y] = max(new.get(y, ""), n)
     hazel = "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/"
     with ThreadPoolExecutor(4) as pool:
-        jobs = [pool.submit(fetch, k, v) for k, v in FILES.items()] + [pool.submit(fetch, f"se/{y}.csv.gz", STORM_EVENTS + n) for y, n in new.items()]
+        jobs = [pool.submit(latest, "spc_torn.csv", r"1950-20\d\d_actual_tornadoes\.csv"), pool.submit(latest, "spc_wind.zip", r"1955-20\d\d_wind\.csv\.zip")]
+        jobs += [pool.submit(fetch, k, v) for k, v in FILES.items()] + [pool.submit(fetch, f"se/{y}.csv.gz", STORM_EVENTS + n) for y, n in new.items()]
         jobs += [pool.submit(pages, "ntp.json", "https://services.arcgis.com/rGKxabTU9mcXMw7k/arcgis/rest/services/NTP_Event_Summaries_stakeholder/FeatureServer/0/query", orderByFields="objectid"),
                  pool.submit(pages, "hazel_tsunamis.json", hazel + "tsunamis/events"), pool.submit(pages, "hazel_quakes.json", hazel + "earthquakes", minYear=1900), pool.submit(pages, "hazel_volcanoes.json", hazel + "volcanoes"),
                  pool.submit(pages, "dfo.json", "https://floodobservatory.colorado.edu/dfo-wiki/index.php", title="Special:CargoExport", tables="FloodReports", fields="ReportNumber,Country,BeginDate,NumberOfFatalities,NumberOfDisplaced,MainCause", format="json", **{"order by": "ReportNumber"})]
+        silent = []
         for j in jobs:
-            j.result()
+            try:
+                j.result()
+            except (Exception, SystemExit) as e:                                      # its list will miss a file and say so
+                silent.append(str(e))
+    if silent:
+        print("\n".join(silent), flush=True)
     return max(new)
+
+
+def latest(name, pattern):
+    """The lists of the Storm Prediction Center have their last year in the name. Once a year the address changes."""
+    if not (FRESH / name).exists():
+        found = sorted(re.findall(pattern, ask("https://www.spc.noaa.gov/wcm/").text))
+        fetch(name, "https://www.spc.noaa.gov/wcm/data/" + found[-1])
 
 
 # ---- the site's side ------------------------------------------------------------------------------------------------------
@@ -169,7 +185,9 @@ def hurricanes():
                 s["rows"].append((t, (status or nature) not in off and nature != "ET", number(wind), number(hpa), agency, number(usa), number(usa_hpa), on_time))
     T = Tally("Tropical cyclones", "IBTrACS v04r01, NOAA NCEI", ["highest wind", "lowest pressure", "category", "season", "energy", "start", "name"])
     ten = lambda q: q[2] / (0.93 if q[4] in ("tokyo", "bom", "nadi", "wellington", "reunion") else 1)                        # 10-minute winds as 1-minute winds
-    for k in here.keys() & storms.keys():
+    through = json.loads((DATA / "storms.json").read_text())["through"]
+    late = {k for k, s in storms.items() if s["rows"] and max(s["rows"])[0][:10] > through}                                  # begun or still going on after the site's list ends
+    for k in (here.keys() & storms.keys()) - late:
         i, s = here[k], storms[k]
         rows = sorted(s["rows"])
         live = [q for q in rows if q[1]]
@@ -184,8 +202,8 @@ def hurricanes():
     known = [f"{x['name'][here[k]]} ({storms[k]['season']})" for k in here.keys() & storms.keys() if x["name"][here[k]] and not storms[k]["name"]]
     T.r["agree"] += len(known)                                                                                               # the file has no name for Galveston 1900 or Great Miami 1926
     T.differ.pop("name", None), T.example.pop("name", None)
-    points = sum(not s["rows"] for k, s in storms.items() if k not in here)                                                  # a single position at an odd hour is no track
-    return T.done(len(here.keys() - storms.keys()), len(storms.keys() - here.keys()) - points, meant=[f"{points} entries of the file are one position at an odd hour, without wind or track", f"{len(known)} storms have the name people use, which the file does not know: {', '.join(sorted(known)[:3])} and others"])
+    points = sum(not s["rows"] for k, s in storms.items() if k not in here and k not in late)                                                  # a single position at an odd hour is no track
+    return T.done(len(here.keys() - storms.keys()), len(storms.keys() - here.keys() - late) - points, newer=len(late), meant=[f"{points} entries of the file are one position at an odd hour, without wind or track", f"{len(known)} storms have the name people use, which the file does not know: {', '.join(sorted(known)[:3])} and others"])
 
 
 def tornadoes():
@@ -194,7 +212,7 @@ def tornadoes():
     dead, hurt, by = spread(x, "dead"), spread(x, "hurt"), defaultdict(list)
     for i, t in enumerate(when):
         by[t.date()].append(i)
-    lines, found, lost, hour = list(csv.DictReader(open(FRESH / "spc_torn.csv"))), defaultdict(list), 0, 0
+    lines, found, lost, hour = [r for r in csv.DictReader(open(FRESH / "spc_torn.csv")) if int(r["yr"]) <= SPC], defaultdict(list), 0, 0
     for r in lines:
         t = datetime.fromisoformat(r["date"] + " " + r["time"]) + timedelta(hours=0 if r["tz"] == "9" else 6)
         la, lo, best = float(r["slat"]), float(r["slon"]), None
@@ -211,12 +229,12 @@ def tornadoes():
             hour += abs((when[best[1]] - t).total_seconds()) > 3400
         else:
             lost += 1
-    T = Tally("Tornadoes, United States", "Storm Prediction Center, list 1950 to 2025", ["place and time", "rating", "deaths", "injuries"])
+    T = Tally("Tornadoes, United States", f"Storm Prediction Center, list 1950 to {SPC}", ["place and time", "rating", "deaths", "injuries"])
     for i, rs in found.items():
         mag = max(int(r["mag"]) for r in rs)
         T.entry(f"{when[i]:%d %b %Y %H:%M} UTC, {x['states'][x['s'][i]]}", rating=(x["r"][i], "u" if mag < 0 else str(mag)), deaths=(dead[i], sum(int(r["fat"]) for r in rs)), injuries=(hurt[i], sum(int(r["inj"]) for r in rs)))
-    late = sum(t.year > 2025 for t in when)
-    return T.done(len(when) - len(found) - late, lost, newer=late, meant=[f"{hour} tornadoes of 1993 to 1995 begin an hour earlier or later here than in the list: it is off there, as the texts of Storm Events show", "Pieces of one track that NOAA cut at county lines are one tornado here; tornadoes of the same minute and place can be taken for each other by this recount"], sums={"deaths": [sum(d for d, t in zip(dead, when) if t.year <= 2025), sum(int(r["fat"]) for r in lines)]})
+    late = sum(t.year > SPC for t in when)
+    return T.done(len(when) - len(found) - late, lost, ahead=late, meant=[f"{hour} tornadoes of 1993 to 1995 begin an hour earlier or later here than in the list: it is off there, as the texts of Storm Events show", "Pieces of one track that NOAA cut at county lines are one tornado here; tornadoes of the same minute and place can be taken for each other by this recount"], sums={"deaths": [sum(d for d, t in zip(dead, when) if t.year <= 2025), sum(int(r["fat"]) for r in lines)]})
 
 
 def canada_old():
@@ -256,12 +274,13 @@ def canada_new():
     zone = {"PDT": -7, "MDT": -6, "CDT": -5, "EDT": -4, "ADT": -3, "NDT": -2.5, "PST": -8, "MST": -7, "CST": -6, "EST": -5, "AST": -4, "NST": -3.5}
     whole = lambda s: int(s) if (s or "").strip().isdigit() else 0
     T = Tally("Tornadoes, Canada since 2017", "Northern Tornadoes Project, Western University", ["time", "rating", "wind", "width", "length", "deaths", "injuries"])
+    late = {k for k, q in there.items() if k not in here and f"{q['Year']}-{q['month']:02d}-{q['day']:02d}" > x["through"]}
     for k in here.keys() & there.keys():
         i, q = here[k], there[k]
         t = datetime(q["Year"], q["month"], q["day"], q["time"] // 100, q["time"] % 100) - timedelta(hours=zone[q["timezone"]])
         T.entry(f"{q['event_name']} {q['Year']}", time=(when[i], t), rating=(x["r"][i], q["damage"][-1]), wind=(kmh[i], q["max_wind_speed"] or 0), width=(x["w"][i] or 0, q["max_path_width"] or 0), length=(x["l"][i] or 0, round((q["track_length"] or 0) * 1000)),
                 deaths=(dead[i], whole(q["fatalities_text"])), injuries=(hurt[i], whole(q["injuries"])))
-    return T.done(len(here.keys() - there.keys()), len(there.keys() - here.keys()))
+    return T.done(len(here.keys() - there.keys()), len(there.keys() - here.keys() - late), newer=len(late))
 
 
 # Hours from UTC of each state's larger part. In 2004 the wind list has this local time as if it were Central time (docs/AUDIT.md, F11).
@@ -285,9 +304,11 @@ def winds():
     x = json.loads((DATA / "storm-winds.json").read_text())
     z, days, off, known = zipfile.ZipFile(FRESH / "spc_wind.zip"), defaultdict(list), 0, {}
     with ProcessPoolExecutor(3) as pool:
-        for found in pool.map(windy_year, range(1993, 2026)):
+        for found in pool.map(windy_year, range(1993, SPC + 1)):
             known.update(found)
     for q in csv.DictReader(io.TextIOWrapper(z.open(z.namelist()[0]), encoding="utf-8", errors="replace")):
+        if int(q["yr"]) > SPC:
+            continue
         try:
             t = datetime.fromisoformat(q["date"] + " " + q["time"]) + timedelta(hours=ZONE.get(q["st"], 6) if q["yr"] == "2004" else 6)
         except ValueError:
@@ -299,7 +320,7 @@ def winds():
             off += 1
     dead, hurt, here = spread(x, "dead"), spread(x, "hurt"), {str(k): i for i, k in enumerate(x["id"])}
     add = lambda rows, key: sum(int(float(q[key] or 0)) for q in rows)
-    T = Tally("Thunderstorm wind, by day", "Storm Prediction Center, list 1955 to 2025", ["number of reports", "deaths", "injuries"])
+    T = Tally("Thunderstorm wind, by day", f"Storm Prediction Center, list 1955 to {SPC}", ["number of reports", "deaths", "injuries"])
     more = 0
     for k in here.keys() & days.keys():
         i, g, own = here[k], days[k], known.get(k, (0, 0))
@@ -316,7 +337,7 @@ dollars = lambda s: 0 if not s else float(re.match(r"[\d.]*", s)[0] or 0) * {"K"
 
 
 def wet_year(y):
-    out, n = defaultdict(lambda: [0, 0, 0.0, 0]), 0
+    out, n = defaultdict(lambda: [0, 0, 0.0, 0, "9"]), 0
     for r in csv.DictReader(io.TextIOWrapper(gzip.open(FRESH / "se" / f"{y}.csv.gz"), encoding="utf-8", errors="replace")):
         kind = r["EVENT_TYPE"].strip()
         n += 1
@@ -326,6 +347,7 @@ def wet_year(y):
             g[1] += int(r["INJURIES_DIRECT"] or 0)
             g[2] += dollars(r["DAMAGE_PROPERTY"])
             g[3] += kind in WET
+            g[4] = min(g[4], f"{datetime.strptime(r['BEGIN_DATE_TIME'][:9].title(), '%d-%b-%y'):%Y-%m-%d}")
     return {k: v for k, v in out.items() if v[3]}, n
 
 
@@ -341,7 +363,8 @@ def floods(last):
     for k in here.keys() & there.keys():
         i, v = here[k], there[k]
         T.entry(f"episode {k}", deaths=(dead[i], v[0]), injuries=(hurt[i], v[1]), damage=(usd[i], round(v[2])))
-    return T.done(len(here.keys() - there.keys()), len(there.keys() - here.keys()), rows=rows)
+    late = {k for k in there.keys() - here.keys() if there[k][4] > x["through"]}
+    return T.done(len(here.keys() - there.keys()), len(there.keys() - here.keys() - late), rows=rows, newer=len(late))
 
 
 def world_floods():
@@ -375,7 +398,8 @@ def snow():
     list_ = Counter((a, max(v)[1], max(v)[0]) for (a, _), v in there.items())
     T = Tally("Snowstorms", "Regional Snowfall Index, NOAA NCEI", ["first day", "index", "category"])
     T.r["compared"], T.r["agree"] = sum(here.values()), sum((here & list_).values())
-    return T.done(sum((here - list_).values()), sum((list_ - here).values()))
+    late = sum(n for k, n in (list_ - here).items() if k[0] > re.sub(r"\D", "", x["through"]))
+    return T.done(sum((here - list_).values()), sum((list_ - here).values()) - late, newer=late)
 
 
 def earthquakes():
@@ -394,11 +418,17 @@ def earthquakes():
     return T.done(len(usgs - there.keys()), len(there.keys() - usgs) - len(new), meant=["The survey still moves the place of the latest earthquakes a little"], newer=len(new))
 
 
+def day_of(r):
+    """Day of an entry of NOAA's hazard service, as text. What is not known counts as the first."""
+    return f"{r['year']:04d}-{r.get('month') or 1:02d}-{r.get('day') or 1:02d}"
+
+
 def losses():
     """Deaths and damage of earthquakes and eruptions: as sums, because the two databases join them to events in their own way."""
     out = []
     for name, file, title, since in (("earthquakes", "hazel_quakes", "Deaths and damage of earthquakes", 1900), ("eruptions", "hazel_volcanoes", "Deaths and damage of eruptions", 1700)):
-        x, rows = json.loads((DATA / f"{name}.json").read_text()), [r for r in json.loads((FRESH / f"{file}.json").read_text()) if r["year"] >= since]
+        x = json.loads((DATA / f"{name}.json").read_text())
+        rows = [r for r in json.loads((FRESH / f"{file}.json").read_text()) if r["year"] >= since and day_of(r) <= x["through"]]
         T = Tally(title, "Significant events databases, NOAA NCEI", ["sum of deaths", "sum of damage"])
         dead, usd = sum(v for _, v in x["dead"]), sum(v for _, v in x["usd"]) / 1e6
         d, m = sum(r.get("deathsTotal") or 0 for r in rows), sum(r.get("damageMillionsDollarsTotal") or 0 for r in rows)
@@ -419,7 +449,8 @@ def tsunamis():
         t = when[i]
         T.entry(f"{q.get('locationName')} {q['year']}", date=((t.year, t.month, t.day), (q["year"], q.get("month") or t.month, q.get("day") or t.day)), deaths=(dead[i], int(q.get("deaths") or 0)), injuries=(hurt[i], int(q.get("injuries") or 0)),
                 damage=(round(usd[i] / 1e6, 2), round(q.get("damageMillionsDollars") or 0, 2)), cause=(x["cause"][i], q.get("causeCode") or 0))
-    return T.done(len(here.keys() - there.keys()), len(there.keys() - here.keys()))
+    late = {k for k in there.keys() - here.keys() if day_of(there[k]) > x["through"]}
+    return T.done(len(here.keys() - there.keys()), len(there.keys() - here.keys() - late), newer=len(late))
 
 
 def eruptions():
@@ -433,7 +464,8 @@ def eruptions():
         v, y, m, d, vei = volcano[r["Volcano_Number"]], whole(r["StartDateYear"]), whole(r["StartDateMonth"]), whole(r["StartDateDay"]), r["ExplosivityIndexMax"]
         T.entry(f"{r['Volcano_Name']} {y}", start=((when[i].year, when[i].month, when[i].day), (y, m or when[i].month, d if m and d else when[i].day)), size=(x["v"][i], float(vei) if vei else None),
                 latitude=(x["a"][i] / 1000, float(v["Latitude"]), 0.0011), longitude=(x["o"][i] / 1000, float(v["Longitude"]), 0.0011))
-    return T.done(len(here.keys() - there.keys()), len(there.keys() - here.keys()))
+    late = {k for k in there.keys() - here.keys() if f"{whole(there[k]['StartDateYear']):04d}-{whole(there[k]['StartDateMonth']):02d}-{whole(there[k]['StartDateDay']):02d}" > x["through"]}
+    return T.done(len(here.keys() - there.keys()), len(there.keys() - here.keys() - late), newer=len(late))
 
 
 def costs():
@@ -458,12 +490,15 @@ def wildfires():
     by = defaultdict(list)
     for i, t in enumerate(when):
         by[t.year].append(i)
-    T, lost, groups = Tally("Large wildfires since 2014", "Incident locations, National Interagency Fire Center", ["place", "size"]), 0, 0
+    T, lost, groups, late = Tally("Large wildfires since 2014", "Incident locations, National Interagency Fire Center", ["place", "size"]), 0, 0, 0
     for f in json.loads((FRESH / "fires.json").read_text()):
         r, g = f["attributes"], f.get("geometry") or {}
         if not r["FireDiscoveryDateTime"] or not g.get("x"):
             continue
         t, acres = datetime(1970, 1, 1) + timedelta(milliseconds=r["FireDiscoveryDateTime"]), r["FinalAcres"] or r["IncidentSize"]
+        if f"{t:%Y-%m-%d}" > x["through"]:
+            late += 1
+            continue
         if "COMPLEX" in r["IncidentName"].upper() or "AREA FIRES" in r["IncidentName"].upper() or r["IncidentTypeCategory"] == "CX":
             groups += 1                                                                                                      # several fires under one name: the site has them one by one
             continue
@@ -477,10 +512,13 @@ def wildfires():
             continue
         best = fits[0] if fits else min(near, key=lambda q: (not q[1], q[2]))[0]
         T.entry(f"{r['IncidentName'].title()} {t.year}", size=(round(acres) if fits else round(best), round(acres)))
-    return T.done(0, lost, meant=[f"{groups} entries are complexes, several fires under one name; here they stand one by one", "Where the size differs, the list mostly kept an early number: Tubbs 2017 has 28,000 acres there and 36,807 here, as in the final outline"])
+    return T.done(0, lost, newer=late, meant=[f"{groups} entries are complexes, several fires under one name; here they stand one by one", "Where the size differs, the list mostly kept an early number: Tubbs 2017 has 28,000 acres there and 36,807 here, as in the final outline"])
 
 
 # ---- the references ------------------------------------------------------------------------------------------------------------
+MIXED = {"10.6028/NIST.SP.500-301": r"^Simple Guide .* NIST Measuremen(Maps .* Regression)t Results$"}                        # two titles run into each other at Crossref
+
+
 def references():
     """Every DOI on the site must lead to the paper that the text names: its title stands in Crossref or DataCite."""
     plain = lambda t: re.sub(r"[^a-z0-9]+", " ", re.sub(r"<[^>]+>|&[a-z]+;", " ", t or "").lower()).strip()
@@ -500,6 +538,8 @@ def references():
             time.sleep(2 * (n + 1))
         time.sleep(0.15)
         path.write_text(json.dumps(known))
+    for d, pattern in MIXED.items():
+        known[d] = re.sub(pattern, r"\1", known.get(d) or "") or None
     T = Tally("References with a DOI", "Crossref", ["title"])
     other = []
     for d, text in items:
@@ -511,20 +551,44 @@ def references():
     return T.done(0, 0, meant=[f"{len(set(other))} more DOIs belong to datasets and are registered elsewhere"])
 
 
+NAMES = {"hurricanes": ["Tropical cyclones"], "tornadoes": ["Tornadoes, United States"], "canada_old": ["Tornadoes, Canada 1980 to 2009"], "canada_new": ["Tornadoes, Canada since 2017"], "winds": ["Thunderstorm wind, by day"], "floods": ["Floods, United States"], "world_floods": ["Floods, worldwide"],
+         "snow": ["Snowstorms"], "wildfires": ["Large wildfires since 2014"], "earthquakes": ["Earthquakes"], "tsunamis": ["Tsunamis"], "eruptions": ["Volcanic eruptions"], "losses": ["Deaths and damage of earthquakes", "Deaths and damage of eruptions"], "costs": ["Cost of the great disasters"], "references": ["References with a DOI"]}
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--kept", action="store_true", help="use the files of the last time")
+    p.add_argument("--monthly", action="store_true", help="a list that cannot be read keeps its last result")
     a = p.parse_args()
     if not a.kept and FRESH.exists():
         for f in FRESH.rglob("*.*"):
             if f.is_file() and f.name != "crossref.json":
                 f.unlink()
-    last = fetch_all()
+    last, today = fetch_all(), date.today().isoformat()
+    before = json.loads((DATA / "checks.json").read_text()) if (DATA / "checks.json").exists() else {"date": "", "lists": []}
+    old, lists, missed = {r["name"]: r for r in before["lists"]}, [], []
     with ProcessPoolExecutor(3) as pool:
-        jobs = [pool.submit(f) for f in (hurricanes, tornadoes, canada_old, canada_new, winds)] + [pool.submit(floods, last)] + [pool.submit(f) for f in (world_floods, snow, wildfires, earthquakes, tsunamis, eruptions, losses, costs, references)]
-        lists = [r for j in jobs for r in (j.result() if isinstance(j.result(), list) else [j.result()])]
-    (DATA / "checks.json").write_text(json.dumps({"date": date.today().isoformat(), "lists": lists}, ensure_ascii=False, separators=(",", ":"), default=str), encoding="utf-8")
-    print("\nall together:", sum(r["compared"] for r in lists), "compared,", sum(r["agree"] for r in lists), "agree")
+        jobs = [(f.__name__, pool.submit(f, *([last] if f is floods else []))) for f in (hurricanes, tornadoes, canada_old, canada_new, winds, floods, world_floods, snow, wildfires, earthquakes, tsunamis, eruptions, losses, costs, references)]
+        for name, j in jobs:
+            try:
+                r = j.result()
+                lists += [{**q, "date": today} for q in (r if isinstance(r, list) else [r])]
+            except (Exception, SystemExit) as e:
+                if not a.monthly:
+                    raise
+                print(f"{name}: not read, {type(e).__name__}: {e}", flush=True)
+                missed.append(name)
+                lists += [{**old[n], "date": old[n].get("date", before["date"])} for n in NAMES[name] if n in old]
+    compared, agree = (sum(r[k] for r in lists) for k in ("compared", "agree"))
+    past = [h for h in before.get("past", [{"date": before["date"], "compared": sum(r["compared"] for r in before["lists"]), "agree": sum(r["agree"] for r in before["lists"]), "missed": 0}] if before["lists"] else []) if h["date"] != today]
+    (DATA / "checks.json").write_text(json.dumps({"date": today, "lists": lists, "past": [*past, {"date": today, "compared": compared, "agree": agree, "missed": len(missed)}]}, ensure_ascii=False, separators=(",", ":"), default=str), encoding="utf-8")
+    print("\nall together:", compared, "compared,", agree, "agree")
+    # What needs a person: a silent agency, or a list that agrees clearly less than the last time.
+    worse = [f"{r['name']}: {r['agree']} of {r['compared']} agree, before {old[r['name']]['agree']} of {old[r['name']]['compared']}; only there {r['only_there']}, before {old[r['name']]['only_there']}" for r in lists if r["name"] in old and (r["agree"] / max(1, r["compared"]) < old[r["name"]]["agree"] / max(1, old[r["name"]]["compared"]) - 0.005 or r["only_there"] > old[r["name"]]["only_there"] + 20)]
+    if missed or worse:
+        print("\nLook at this:", *[f"{n} could not be read" for n in missed], *worse, sep="\n  ")
+    if a.monthly and (missed or worse):
+        sys.exit(3)
 
 
 if __name__ == "__main__":

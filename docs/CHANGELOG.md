@@ -2,9 +2,12 @@
 
 Newest first. F and M numbers are the findings in [AUDIT.md](AUDIT.md). Datasets have their own version history.
 
-## 2 January 2027, stage 7: a report for any address
+## 2 January 2027, stage 7: a report for any address, and a recount every month
 
 **New**
+
+- A job on GitHub (`.github/workflows/recount.yml`) counts all lists again on the fourth of every month and puts the result on the page "Checked against the source". An agency that does not answer keeps its last result, with its date. If one is silent, or a list agrees clearly less than before, the run ends red and GitHub writes to the owner.
+- `checks/recount.py` tells entries that an agency has added since from entries that are missing here, and finds the lists of the Storm Prediction Center when their address changes with the year.
 
 - Page `#address`: type a town, an address or a position, or click the map. All nine hazards for that place: what came near, how strong it was, how often, with a figure by year, the strongest events, and what the record cannot tell. Prints on white paper, saves all events as CSV, and its address in the browser brings the same report back.
   - Hurricanes within 100 km, tornadoes, measured gusts and large fires within a distance you choose, earthquakes by the shaking calculated for the place, tsunamis by heights on record within 25 km, volcanoes within 200 km, floods and winter storms by days in the county, compared with all other counties.
