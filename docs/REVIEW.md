@@ -27,6 +27,12 @@ Things that should not be settled by code or by an assistant. Each says what was
 16. **Is a page with return levels of single airports right at all?** It says in several places that nothing on it is a design wind speed. Is that clear enough for a student who is in a hurry?
 17. **Compare with your own code.** The fits agree with SciPy, with a textbook case and with each other in three languages. A comparison with a program that you trust for wind would be worth more.
 
+## Compound hazards
+
+20. **Is "usual" the right comparison?** Cases are compared with the same county and calendar day in other years. That takes out place and season, not years with many storms of all kinds (such as El Niño winters). Good enough, or should such years be compared with each other?
+21. **Ice and wind.** Gusts of 30 knots and more follow a third of all ice storms within three days, no more often than usual. Measured at airports within 60 km, with reports of ice by zone. Does this fit what you know from the design of lines?
+22. **Zones of today for reports of 1996.** Outlines of older zones were not found. About 3% were matched by name. Do you know a source?
+
 ## The air around an event
 
 18. **Which balloon counts?** The page offers the nearest ones in space and time and always says how far and how old they are. For a climatology of tornado environments fixed limits would be needed (Potvin and others 2010). Which would you take?

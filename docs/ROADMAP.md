@@ -28,7 +28,7 @@ From a website about natural hazards to a platform that researchers can use, cit
 | 5 | **Research workbench** | Own questions in the browser; the exported Python script gives the same numbers as the page | see below |
 | 6 | **Wind engineering** | Extremes only from stations, with intervals and tests of fit; checked against published values | done 2 January 2027, see CHANGELOG; comparison with published extremes of single stations is open |
 | 6b | Observations near an event (airports, soundings, radar) | Values equal those of the archive; the page says what they are not | tornadoes and thunderstorm wind done 2 January 2027; model fields (HRRR, ERA5) and hurricanes open |
-| 7 | **Compound hazards** | Matching rules are stated and can be changed; association is not called causation | see below |
+| 7 | **Compound hazards** | Matching rules are stated and can be changed; association is not called causation | done 2 January 2027; drought is left out, because Storm Events has it only by month |
 | 7b | Exposure (people, buildings) | Exposure then and now are kept apart | see below |
 | 8 | **Severe wind database** and **tornado wind field benchmark** | Same documents as step 4 | see below |
 

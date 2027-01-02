@@ -52,6 +52,10 @@ export async function extremesMatlab(q, unit, about) {
   const body = await source("science/extremes.m");
   return `${about.map(l => "% " + l).join("\n")}\n% Needs MATLAB R2019a or later, no toolboxes.\n\nq = jsondecode('${JSON.stringify({ threshold: 0, ...q }).replaceAll("'", "''")}');\nunit = '${{ kt: "kt", mph: "mph", ms: "m/s", kmh: "km/h" }[unit]}';\n\n${body.slice(body.indexOf("%% ---- the program"))}`;
 }
+/** The question of the page on compound hazards as a program. */
+export async function togetherPython(q, about) {
+  const module = await source("science/together.py"), i = module.indexOf("import urllib.request"), j = module.indexOf("QUESTION = {"), k = module.indexOf("\n", j); return `"""\n${about.join("\n")}\n\nNeeds: pip install numpy pandas pyarrow\n"""\n${module.slice(i, j)}QUESTION = ${py(q)}${module.slice(k)}`;
+}
 /** The same in MATLAB, without toolboxes. */
 export async function matlab(asks, view, about) {
   const body = await source("science/workbench.m"), quote = v => `'${JSON.stringify(clean(v)).replaceAll("'", "''")}'`;

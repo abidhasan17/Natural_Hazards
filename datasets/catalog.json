@@ -2264,6 +2264,36 @@
     ]
    ],
    "examples": []
+  },
+  {
+   "id": "compound",
+   "title": "Hazards by county and day, United States",
+   "period": "1996 to 2025",
+   "lead": "Every county and day on which at least one of twelve hazards was reported, from tornadoes to ice storms. Made to ask which of them come together.",
+   "version": "0.9.0",
+   "doi": null,
+   "folder": "datasets/compound/",
+   "files": [
+    {
+     "name": "county_days",
+     "file": "datasets/compound/data/county_days.parquet",
+     "rows": 1281106,
+     "columns": 4,
+     "bytes": 3172504,
+     "one": "a county and a day with at least one hazard"
+    }
+   ],
+   "documents": [
+    [
+     "README.md",
+     "Read me"
+    ],
+    [
+     "DATA_DICTIONARY.csv",
+     "Columns"
+    ]
+   ],
+   "examples": []
   }
  ]
 }

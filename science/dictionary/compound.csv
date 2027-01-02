@@ -1,0 +1,5 @@
+table,column,unit,meaning
+county_days,fips,,"FIPS code of the county, state times 1000 plus county"
+county_days,day,days,"Days since 1 January 1996, local standard time. 0 is that day itself"
+county_days,hazards,,"What was reported, as a sum: tornado 1, thunderstorm wind 2, large hail (1 inch or more) 4, flash flood 8, flood 16, high wind 32, tropical cyclone 64, coastal flood 128, ice storm 256, snow storm 512, wildfire 1024, heat 2048"
+county_days,deaths,people,"Direct deaths of all these reports, counted once: in the first county and on the first day of each report"

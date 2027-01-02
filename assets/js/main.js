@@ -23,6 +23,7 @@ const ROUTES = [
   [/^forecast(?:-([a-z0-9-]+))?$/, "forecast"],
   [/^workbench(?:-(.+))?$/, "workbench"],
   [/^engineering(?:-(.+))?$/, "engineering"],
+  [/^compound(?:-(.+))?$/, "compound"],
   [/^datasets$/, "datasets"],
   [/^methods$/, "methods"],
   [/^pictures$/, "pictures"],
@@ -38,7 +39,7 @@ const NAMES = { hurricanes: "Hurricanes", tornadoes: "Tornadoes", "storm-winds":
 const ONE = { wind: "storm-winds", flood: "floods", world: "world-floods", snow: "winter-storms", fire: "wildfires", quake: "earthquakes", tsunami: "tsunamis", eruption: "eruptions" };
 
 /** The view of the fjord behind the pages of each hazard. */
-const VIEW = { hurricanes: "hurricanes", tornadoes: "tornadoes", "storm-winds": "winds", floods: "floods", "world-floods": "floods", "winter-storms": "winter", wildfires: "fires", earthquakes: "quakes", tsunamis: "tsunamis", eruptions: "eruptions", site: "hurricanes", sources: "tsunamis", app: "winds", pictures: "floods", forecast: "winds", engineering: "winds" };
+const VIEW = { hurricanes: "hurricanes", tornadoes: "tornadoes", "storm-winds": "winds", floods: "floods", "world-floods": "floods", "winter-storms": "winter", wildfires: "fires", earthquakes: "quakes", tsunamis: "tsunamis", eruptions: "eruptions", site: "hurricanes", sources: "tsunamis", app: "winds", pictures: "floods", forecast: "winds", engineering: "winds", compound: "floods" };
 
 let visit = 0;
 async function go() {

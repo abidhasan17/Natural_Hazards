@@ -2,6 +2,16 @@
 
 Newest first. F and M numbers are the findings in [AUDIT.md](AUDIT.md). Datasets have their own version history.
 
+## 2 January 2027, stage 5: compound hazards
+
+**New**
+
+- Page `#compound`: twelve hazards against each other, by how much more often than usual they come to the same county within a day; any two of them with your own window in days, years, months and state, with months, years, map, days, all cases as a file and a Python program; tropical cyclones with their counties of wind, rain flood, coastal flood and tornadoes; ice storms and wildfires with the gusts measured at airports after them; which earthquakes make a tsunami.
+- `datasets/compound`: hazards by county and day, 1996 to 2025, 1,281,106 rows. Forecast zones are laid over counties.
+- `science/together.py`: the same question outside the browser. Tests compare page, program and summary, and check a made-up case with a known answer.
+
+**Found on the way:** after ice storms strong gusts are not more frequent than usual for the season (30 knots and more: 0.86 times, 95% 0.73 to 1.03), but they come in a third of all cases.
+
 ## 2 January 2027, stage 4: the air around an event
 
 **New**

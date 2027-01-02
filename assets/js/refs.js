@@ -158,6 +158,12 @@ export const REFS = {
   thompson: { text: "Thompson, R. L., R. Edwards, J. A. Hart, K. L. Elmore and P. Markowski, 2003: Close proximity soundings within supercell environments obtained from the Rapid Update Cycle. Weather and Forecasting, 18, 1243–1261.", url: doi("10.1175/1520-0434(2003)018<1243:CPSWSE>2.0.CO;2") },
   rasmussen98: { text: "Rasmussen, E. N., and D. O. Blanchard, 1998: A baseline climatology of sounding-derived supercell and tornado forecast parameters. Weather and Forecasting, 13, 1148–1164.", url: doi("10.1175/1520-0434(1998)013<1148:ABCOSD>2.0.CO;2") },
   potvin: { text: "Potvin, C. K., K. L. Elmore and S. J. Weiss, 2010: Assessing the impacts of proximity sounding criteria on the climatology of significant tornado environments. Weather and Forecasting, 25, 921–930.", url: doi("10.1175/2010WAF2222368.1") },
+  typology: { text: "Zscheischler, J., and others, 2020: A typology of compound weather and climate events. Nature Reviews Earth & Environment, 1, 333–347.", url: doi("10.1038/s43017-020-0060-z") },
+  compound18: { text: "Zscheischler, J., and others, 2018: Future climate risk from compound events. Nature Climate Change, 8, 469–477.", url: doi("10.1038/s41558-018-0156-3") },
+  compound20: { text: "AghaKouchak, A., and others, 2020: Climate extremes and compound hazards in a warming world. Annual Review of Earth and Planetary Sciences, 48, 519–548.", url: doi("10.1146/annurev-earth-071719-055228") },
+  torff: { text: "Nielsen, E. R., G. R. Herman, R. C. Tournay, J. M. Peters and R. S. Schumacher, 2015: Double impact: when both tornadoes and flash floods threaten the same place at the same time. Weather and Forecasting, 30, 1673–1693.", url: doi("10.1175/WAF-D-15-0084.1") },
+  wahl: { text: "Wahl, T., S. Jain, J. Bender, S. D. Meyers and M. E. Luther, 2015: Increasing risk of compound flooding from storm surge and rainfall for major US cities. Nature Climate Change, 5, 1093–1097.", url: doi("10.1038/nclimate2736") },
+  downslope: { text: "Abatzoglou, J. T., C. A. Kolden, A. P. Williams, M. Sadegh, J. K. Balch and A. Hall, 2023: Downslope wind-driven fires in the western United States. Earth's Future, 11, e2022EF003471.", url: doi("10.1029/2022EF003471") },
   takle: { text: "Takle, E. S., and J. M. Brown, 1978: Note on the use of Weibull statistics to characterize wind-speed data. Journal of Applied Meteorology, 17, 556–559.", url: doi("10.1175/1520-0450(1978)017<0556:NOTUOW>2.0.CO;2") },
 };
 export const cite = r => [r.text + " ", el("a", { href: r.url }, r.url.replace("https://doi.org/", "doi:"))];

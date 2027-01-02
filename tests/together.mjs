@@ -1,0 +1,3 @@
+// The page's side of tests/test_compound.py. Reads rows as text from standard input: fips, day, hazards, and the questions.
+import fs from "node:fs"; import { calendar, index, together, dateOf } from "../assets/js/lab/together.js";
+const { fips, day, hazards, asked } = JSON.parse(fs.readFileSync(0, "utf8")), D = index(Int32Array.from(fips), Int32Array.from(day), Int32Array.from(hazards), calendar(1996, 2025)); console.log(JSON.stringify(asked.map(({ states, ...q }) => { const r = together(D, { ...q, where: states ? f => states.includes(Math.floor(f / 1000)) : null }); return { n: r.n, seen: r.seen, usual: r.usual, ratio: r.ratio, lo: r.lo, hi: r.hi, months: r.months.map(m => m.seen), counties: r.by.size, first: r.hits.length ? dateOf(D.day[r.hits[0]]) : null }; })));

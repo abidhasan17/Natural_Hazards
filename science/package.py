@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "pipeline")]
 from science import provenance                                                             # noqa: E402
 
-BUILDER = {"us-tornado": "us_tornado", "us-thunderstorm-wind": "us_wind", "station-wind": "station_wind", "tornado-wind-benchmark": "wind_benchmark"}
+BUILDER = {"us-tornado": "us_tornado", "us-thunderstorm-wind": "us_wind", "station-wind": "station_wind", "compound": "compound", "tornado-wind-benchmark": "wind_benchmark"}
 CODE = {"us-tornado": ["science/__init__.py", "science/provenance.py", "science/sources.csv", "science/registry.py", "science/linkage.py", "science/us_tornado.py", "science/validate_us_tornado.py", "science/examples_us_tornado.py", "science/package.py",
                        "pipeline/common.py", "pipeline/geography.py", "pipeline/tornado_link.py", "pipeline/tornado_survey.py", "pipeline/tornadoes.py", "pipeline/requirements.txt", "tests/conftest.py", "tests/test_registry.py", "tests/test_link.py", "tests/test_addresses.py", "datasets/registry/us-tornado.csv"],
         "station-wind": ["science/__init__.py", "science/provenance.py", "science/sources.csv", "science/station_wind.py", "science/gust_shape.py", "science/extremes.py", "science/extremes.m", "science/validate_station_wind.py", "science/us_tornado.py", "science/package.py",
