@@ -4,7 +4,7 @@ import { allStorms, load, el, on, keepDrawn, ink, classInk, classOf, CLASS, CLAS
 import { ChartMap } from "../map.js";
 import { plot, columns, s as svg, text } from "../plots.js";
 import { scaleKey, giveFile } from "../parts.js";
-import { unpack, cyclones } from "../lab/near.js";
+import { unpack, cyclones, rate } from "../lab/near.js";
 
 const START = { name: "Lake Charles, Louisiana", lat: 30.226, lon: -93.217 };
 
@@ -57,7 +57,9 @@ export default async function site(room) {
   }
   const years = () => (end - Date.UTC(since, 0, 1)) / 31556952e3;
   const reachKt = c => hits.filter(h => h.w >= c).length;
-  function every(c) { const k = reachKt(c); return !k ? "none on record" : k > years() ? `${(k / years()).toFixed(1)} a year` : `once in ${(years() / k).toFixed(years() / k < 10 ? 1 : 0)} years`; }
+  /** How sure a rate is: whole years drawn again, from ten storms on. Only years that are over. */
+  const sure = c => { const r = rate(hits.filter(h => h.w >= c).map(h => h.s.season), since, last - 1); return !(r.lo > 0) ? "" : r.mean > 1 ? `, 95%: ${r.lo.toFixed(1)} to ${r.hi.toFixed(1)}` : `, 95%: ${(1 / r.hi).toFixed(1 / r.hi < 10 ? 1 : 0)} to ${(1 / r.lo).toFixed(1 / r.lo < 10 ? 1 : 0)}`; };
+  function every(c) { const k = reachKt(c); return !k ? "none on record" : k > years() ? `${(k / years()).toFixed(1)} a year${sure(c)}` : `once in ${(years() / k).toFixed(years() / k < 10 ? 1 : 0)} years${sure(c)}`; }
   function paint() {
     latIn.value = here.lat.toFixed(3); lonIn.value = here.lon.toFixed(3); reachOut.value = `${radius} km`;
     const cell = (a, b, c) => el("div", {}, el("dt", {}, a), el("dd", {}, b), c && el("dd", {}, c)), top = hits[0];

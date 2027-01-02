@@ -10,7 +10,6 @@ import { localLayers } from "../local.js";
 import { vortex, reach, MPH, YARD, TYPICAL } from "../twister.js";
 import { exhibit, asCsv } from "../lab/exhibit.js";
 import { yearBars } from "../lab/nearcharts.js";
-import { yearInterval } from "../lab/stats.js";
 import { citer } from "../refs.js";
 import * as N from "../lab/near.js";
 import * as E from "../lab/extremes.js";
@@ -18,7 +17,7 @@ import * as E from "../lab/extremes.js";
 const KM = 111.195, LAST = 2025, LIMITS = [65, 86, 111, 136, 166, 201], DAY = 864e5, FELT = ["", "not felt", "weak", "weak", "light", "moderate", "strong", "very strong", "severe", "violent", "extreme", "extreme", "extreme"], ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 const long = km => far(km < 1.6 ? Math.max(0.1, km / 1.609344) : Math.round(km / (metric() ? 1 : 1.609344)) * (metric() ? 1 : 1.609344) / 1.609344), say = (v, n = 2) => v >= 100 ? count(v) : String(+v.toPrecision(n)), cap = s => s[0].toUpperCase() + s.slice(1), iso = d => new Date(d).toISOString().slice(0, 10), high = m => metric() ? `${say(m)} m` : `${say(m / 0.3048)} ft`, land = a => metric() ? `${count(a * 0.404686)} ha` : `${count(a)} acres`;
 /** "2.1 a year (95%: 1.5 to 2.7)", or "3 in 30 years" where there are few. years: the year of each event. */
-function often(years, from, to) { const n = years.filter(y => y >= from && y <= to).length, all = to - from + 1; if (n < 10) return { text: n ? `${n} in ${all} years` : `none in ${all} years`, n, all, from, to }; const c = Array(all).fill(0); for (const y of years) if (y >= from && y <= to) c[y - from]++; const [lo, hi] = yearInterval(c); return { text: n / all >= 1 ? `${say(n / all)} a year` : `once in ${say(all / n)} years`, range: n / all >= 1 ? `95%: ${say(lo)} to ${say(hi)}` : lo > 0 ? `95%: ${say(1 / hi)} to ${say(1 / lo)}` : "", n, all, from, to }; }
+function often(years, from, to) { const r = N.rate(years, from, to), out = { n: r.n, all: r.all, from, to }; if (r.n < 10) return { ...out, text: r.n ? `${r.n} in ${r.all} years` : `none in ${r.all} years` }; return { ...out, text: r.mean >= 1 ? `${say(r.mean)} a year` : `once in ${say(1 / r.mean)} years`, range: r.mean >= 1 ? `95%: ${say(r.lo)} to ${say(r.hi)}` : r.lo > 0 ? `95%: ${say(1 / r.hi)} to ${say(1 / r.lo)}` : "" }; }
 /** Columns of a chart: how many a year, weak and strong. */
 const bars = (rows, from, to, word) => Array.from({ length: to - from + 1 }, (_, k) => { const y = from + k, q = rows.filter(r => r.year === y), s = q.filter(r => r.strong).length; return { year: y, weak: q.length - s, strong: s, lines: [`${q.length} ${word}${s && s < q.length ? `, ${s} of them strong` : ""}`] }; });
 

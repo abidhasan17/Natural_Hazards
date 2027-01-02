@@ -8,7 +8,7 @@ import { plot, columns, s as svg, text } from "../plots.js";
 import { efKey, cells, figure, giveFile } from "../parts.js";
 import { vortex, reach, MPH, YARD, TYPICAL } from "../twister.js";
 import { REFS } from "../refs.js";
-import { crossing } from "../lab/near.js";
+import { crossing, rate } from "../lab/near.js";
 import { siteSwitch } from "./site.js";
 
 const KM = 111.195, START = { lat: 35.339, lon: -97.487 };
@@ -55,6 +55,8 @@ export default async function siteTornadoes(room) {
     hits.sort((p, q) => q.T.r[q.i] - p.T.r[p.i] || p.near - q.near); shown = 60; paint();
   }
   const reachR = r => hits.filter(h => h.T.r[h.i] >= r).length, yearly = r => LANDS.reduce((s, T) => s + hits.filter(h => h.T === T && T.r[h.i] >= r).length / span(T), 0);
+  /** How sure the rate is, for the United States alone: Canada has years without a list. Only years that are over. */
+  const sure = () => { if (hits.some(h => h.T === CA)) return ""; const r = rate(hits.map(h => h.T.y[h.i]), since, US.last - 1); return r.lo > 0 ? ` (95%: ${r.lo.toFixed(1)} to ${r.hi.toFixed(1)})` : ""; };
   /** Expected hits a year on a round site `size` m across, by a gust of at least each class: path area over area searched. */
   function odds() {
     const f = share(), sum = Array(6).fill(0), D = size / 1000;
@@ -66,7 +68,7 @@ export default async function siteTornadoes(room) {
 
   function paint() {
     latIn.value = here.lat.toFixed(3); lonIn.value = here.lon.toFixed(3); reachOut.value = long(radius); wideOut.value = size ? (metric() ? `${size} m across` : `${count(size / 0.3048)} ft across`) : "a point"; const p = odds(), n = reachR(-1), strong = reachR(2), top = hits[0], close = hits.reduce((a, h) => h.T.r[h.i] >= 1 && (!a || h.near < a.near) ? h : a, null), both = LANDS.filter(T => hits.some(h => h.T === T)), when = both.length === 1 ? covers(both[0]) : both.length ? "both countries" : covers(US), rate = yearly(2);
-    facts.replaceChildren(...[figure("Tornadoes within reach", count(n), `${when}, ${yearly(-1).toFixed(1)} a year`), figure("EF2 or stronger", count(strong), strong ? `one every ${(1 / rate).toFixed(1 / rate < 10 ? 1 : 0)} years` : "none on record"),
+    facts.replaceChildren(...[figure("Tornadoes within reach", count(n), `${when}, ${yearly(-1).toFixed(1)} a year${sure()}`), figure("EF2 or stronger", count(strong), strong ? `one every ${(1 / rate).toFixed(1 / rate < 10 ? 1 : 0)} years` : "none on record"),
       top && figure("Strongest", rated(top.T, top.i), el("a", { href: "#" + slug(top.T, top.i) }, `${title(top)}, ${top.T.y[top.i]}`)), close && figure("Closest of EF1 or stronger", close.near < 1 ? "under " + long(1) : long(close.near), el("a", { href: "#" + slug(close.T, close.i) }, `${title(close)}, ${close.T.y[close.i]}`)), least < 1 && figure(`Gust of ${windMph(65)} at the site`, once(p[0]).replace("once in ", "1 in "), "Estimate, see below")].filter(Boolean));
     list.replaceChildren(el("thead", {}, el("tr", {}, ["Tornado", "Date", "Closest", "Path", "Width", "Deaths"].map((h, k) => el("th", { scope: "col", class: k ? "r" : null }, h)))), el("tbody", {}, hits.slice(0, shown).map(h => [h, h.T]).map(([h, T]) => el("tr", { onpointerenter: () => { lit = h; map.paint(); }, onpointerleave: () => { lit = null; map.paint(); } }, el("td", {}, el("div", { class: "row", style: { gap: "12px", "align-items": "center" } }, badge(T, h.i), el("a", { href: "#" + slug(T, h.i) }, title(h)))), el("td", { class: "r" }, dateOf(T.t[h.i]).toISOString().slice(0, 10)), el("td", { class: "r" }, h.near < 1 ? "under " + long(1) : long(h.near)), el("td", { class: "r" }, T.l[h.i] ? far(T.l[h.i]) : ""), el("td", { class: "r" }, T.w[h.i] ? across(T.w[h.i]) : ""), el("td", { class: "r" }, T.dead[h.i] ? count(T.dead[h.i]) : "")))));
     more.replaceChildren(...(hits.length > shown ? [el("button", { class: "burgee plain", type: "button", onclick: () => { shown += 200; paint(); } }, `Show ${count(Math.min(200, hits.length - shown))} more of ${count(hits.length)}`)] : [])); map.paint(); redraw.forEach(f => f());

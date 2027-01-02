@@ -1,6 +1,7 @@
 // What came near a place. Plain functions without a page, so that tests can run them (tests/near.mjs against tests/test_near.py).
 
 import { distanceKm, bearing } from "../vortex.js";
+import { yearInterval } from "./stats.js";
 
 const KM = 111.195, RAD = Math.PI / 180;
 export { distanceKm };
@@ -37,6 +38,8 @@ export function shaking(mag, km) { const m = -0.209 + 2.042 * Math.exp(mag - 5);
 /** Is a place inside an outline of rings [[lon, lat], ...]? */
 export function inside(rings, lat, lon) { let yes = false; for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [x, y] = r[i], [u, v] = r[j]; if (y > lat !== v > lat && lon < (u - x) * (lat - y) / (v - y) + x) yes = !yes; } return yes; }
 
+/** How often, from the year of each event: { n, all, mean, lo, hi } a year. The interval draws whole years again, because events come in clusters; with fewer than ten events there is none. */
+export function rate(years, from, to) { const all = to - from + 1, c = Array(all).fill(0); for (const y of years) if (y >= from && y <= to) c[y - from]++; const n = c.reduce((a, b) => a + b, 0), [lo, hi] = n >= 10 ? yearInterval(c) : [NaN, NaN]; return { n, all, mean: n / all, lo, hi }; }
 /** Sums of steps, as the compact files keep them. */
 export const unstep = v => { let s = 0; return v.map(x => s += x); };
 /** Expected hits a year on a point, for each class: area of all damage paths inside the circle over its area (Thom 1963). paths: [{ km, width_km, rating }], share[rating][class]: part of the width with a gust of that class. */

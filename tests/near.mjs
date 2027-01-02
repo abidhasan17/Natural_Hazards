@@ -4,4 +4,4 @@ const q = JSON.parse(fs.readFileSync(0, "utf8")), read = p => JSON.parse(fs.read
 console.log(JSON.stringify({
   paths: q.paths.map(p => N.crossing(...p)), made: N.cyclones(made, ...q.center), real: q.real.map(([lat, lon, r]) => N.cyclones(T, lat, lon, r)), shaking: q.shaking.map(s => N.shaking(...s)), inside: q.spots.map(s => N.inside(q.rings, ...s)),
   gusts: q.places.map(([lat, lon, r]) => { let n = 0, top = 0; for (let i = 0; i < a.length; i++) if (N.distanceKm(lat, lon, a[i] / 100, o[i] / 100) <= r) { n++; top = Math.max(top, G.v[i]); } return [n, top]; }), counties: q.fips.map(f => { const k = codes.indexOf(f); return [C.days.slice(k * W, (k + 1) * W), C.years.slice(k * W, (k + 1) * W)]; }),
-  runups: [U.i.length, N.unstep(U.i).at(-1), Math.max(...U.p), U.names.length, U.gauge.length, U.m.length], hits: N.hits(q.hits.paths, q.hits.share, q.hits.radius, q.hits.years) }));
+  runups: [U.i.length, N.unstep(U.i).at(-1), Math.max(...U.p), U.names.length, U.gauge.length, U.m.length], rates: q.years.map(v => N.rate(...v)), hits: N.hits(q.hits.paths, q.hits.share, q.hits.radius, q.hits.years) }));

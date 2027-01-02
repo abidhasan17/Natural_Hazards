@@ -2434,6 +2434,18 @@
     [
      "SOURCES.json",
      "Sources with hashes"
+    ],
+    [
+     "LICENSE.md",
+     "License"
+    ],
+    [
+     "CHANGELOG.md",
+     "Versions"
+    ],
+    [
+     "CITATION.cff",
+     "Citation"
     ]
    ],
    "examples": []

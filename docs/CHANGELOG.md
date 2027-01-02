@@ -7,6 +7,7 @@ Newest first. F and M numbers are the findings in [AUDIT.md](AUDIT.md). Datasets
 **New**
 
 - A job on GitHub (`.github/workflows/recount.yml`) counts all lists again on the fourth of every month and puts the result on the page "Checked against the source". An agency that does not answer keeps its last result, with its date. If one is silent, or a list agrees clearly less than before, the run ends red and GitHub writes to the owner.
+- Publishing is prepared: `docs/PUBLISHING.md` has the steps, `science/publish.py` puts names, ORCID and license into all documents, makes the packages and the answers for the upload form, and later writes the DOI everywhere. It publishes nothing by itself.
 - `checks/recount.py` tells entries that an agency has added since from entries that are missing here, and finds the lists of the Storm Prediction Center when their address changes with the year.
 
 - Page `#address`: type a town, an address or a position, or click the map. All nine hazards for that place: what came near, how strong it was, how often, with a figure by year, the strongest events, and what the record cannot tell. Prints on white paper, saves all events as CSV, and its address in the browser brings the same report back.
@@ -15,6 +16,7 @@ Newest first. F and M numbers are the findings in [AUDIT.md](AUDIT.md). Datasets
 - `pipeline/near.py` makes three compact files for it: 48,882 measured gusts, 18,663 heights of tsunamis, and the days of twelve hazards in 3,216 counties.
 - The two tools "Check a site" now use the same calculation (`assets/js/lab/near.js`), with the same results as before. Tests compare it with Shapely and with the full datasets.
 - Every page prints dark on white now.
+- "Check a site" gives a 95% interval with its rates (AUDIT, M3).
 
 **Corrected:** nine fires of 1917 to 1974 were called "Uknown" or "Unknown001", a slip in the source. They count as unnamed.
 

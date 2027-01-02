@@ -30,6 +30,7 @@ ASKED = {
     # the first storm crosses the date line 55.6 km south of the place, its wind known at one end only; the second stays away
     "packed": list(pack([[(29.5, 178.0, 0, 50), (29.5, 179.0, 6, 80), (29.5, -179.0, 12, None), (29.5, -178.0, 18, 40)], [(10.0, 179.9, 0, 120), (12.0, 179.9, 6, 120)]])),
     "shaking": [[7.0, 20.0], [5.5, 10.0], [7.9, 200.0]], "rings": [[[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]], [[1, 1], [2, 1], [2, 2], [1, 2], [1, 1]]], "spots": [[3, 3], [1.5, 1.5], [5, 1], [0.5, 3.9]],
+    "years": [[[2000, 2000, 2003, 2009, 1999, 2011], 2000, 2010], [[2000 + k % 11 for k in range(33)], 2000, 2010], [[2004] * 30 + [2000, 2001, 2002], 2000, 2010]],
     "hits": {"paths": [{"km": 10, "width": 0.2, "rating": 2}, {"km": 5, "width": 0.1, "rating": -1}], "share": [[1, 0, 0, 0, 0, 0], [1, 0.4, 0, 0, 0, 0], [1, 0.5, 0.2, 0, 0, 0]], "radius": 40, "years": 30}}
 
 
@@ -67,6 +68,14 @@ def test_shaking(page):
     for (m, r), got in zip(ASKED["shaking"], page["shaking"]):
         want = 2.085 + 1.428 * m - 1.402 * math.log(math.sqrt(r ** 2 + (-0.209 + 2.042 * math.exp(m - 5)) ** 2)) + (0.078 * math.log(r / 50) if r > 50 else 0)
         assert got == pytest.approx(want)
+
+
+def test_rates(page):
+    """Too few for an interval; three in every year, so no doubt; nearly all in one year, so much doubt."""
+    few, even, burst = page["rates"]
+    assert few["n"] == 4 and few["all"] == 11 and few["lo"] is None
+    assert even["mean"] == even["lo"] == even["hi"] == 3
+    assert burst["mean"] == 3 and burst["lo"] < 0.3 and burst["hi"] > 7
 
 
 def test_inside(page):

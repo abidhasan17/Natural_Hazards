@@ -1,0 +1,8 @@
+{
+  "about": "Copy this file to authors.json, fill it in, and run: python science/publish.py. Order of the authors = order of the citation.",
+  "authors": [
+    { "family": "Family name", "given": "Given names", "affiliation": "University or firm", "orcid": "0000-0000-0000-0000" }
+  ],
+  "license": "CC-BY-4.0",
+  "datasets": ["us-tornado", "us-thunderstorm-wind", "tornado-wind-benchmark", "station-wind", "compound"]
+}

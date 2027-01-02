@@ -137,6 +137,8 @@ There is a recount of the results, but no test for the parts: time zones, units,
 
 "Check a site" says "once in 12 years" from a count and a number of years, without an interval. With a handful of events the true rate can easily be half or double.
 
+*Done:* from ten events on a 95% interval stands beside the rate, from whole years drawn again. With fewer the page gives the bare count.
+
 ### M4. Statistics are fixed
 
 Charts can be filtered by state or basin on some pages. There is no way to ask an own question, to compare two regions, or to take a figure along in a form that a paper needs (SVG, PDF) together with the query behind it.

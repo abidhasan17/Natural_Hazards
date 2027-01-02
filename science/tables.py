@@ -313,7 +313,8 @@ def databases():
     import importlib
     import pyarrow.parquet as pq
     from science.package import BUILDER
-    out = []
+    path, out = ROOT / "datasets" / "dois.json", []
+    dois = json.loads(path.read_text()) if path.exists() else {}               # written by science/publish.py --doi
     for name, d in DATABASES.items():
         home = ROOT / "datasets" / name
         if not (home / "data").exists():
@@ -321,7 +322,7 @@ def databases():
         files = [{"name": p.stem, "file": p.relative_to(ROOT).as_posix(), "rows": (m := pq.read_metadata(p)).num_rows, "columns": m.num_columns, "bytes": p.stat().st_size, "one": d["one"].get(p.stem, "")} for p in home.glob("data/*.parquet")]
         order = list(d["one"])
         files.sort(key=lambda f: order.index(f["name"]) if f["name"] in order else 99)
-        out.append({"id": name, "title": d["title"], "period": d["period"], "lead": d["lead"], "version": importlib.import_module(f"science.{BUILDER[name]}").VERSION, "doi": None, "folder": f"datasets/{name}/", "files": files,
+        out.append({"id": name, "title": d["title"], "period": d["period"], "lead": d["lead"], "version": importlib.import_module(f"science.{BUILDER[name]}").VERSION, "doi": dois.get(name), "folder": f"datasets/{name}/", "files": files,
                     "documents": [[f, t] for f, t in DOCUMENTS if (home / f).exists()], "examples": [p.relative_to(ROOT).as_posix() for p in sorted(home.glob("examples/*"))]})
     return out
 
