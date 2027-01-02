@@ -21,15 +21,17 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "pipeline")]
 from science import provenance                                                             # noqa: E402
 
-BUILDER = {"us-tornado": "us_tornado", "us-thunderstorm-wind": "us_wind", "tornado-wind-benchmark": "wind_benchmark"}
+BUILDER = {"us-tornado": "us_tornado", "us-thunderstorm-wind": "us_wind", "station-wind": "station_wind", "tornado-wind-benchmark": "wind_benchmark"}
 CODE = {"us-tornado": ["science/__init__.py", "science/provenance.py", "science/sources.csv", "science/registry.py", "science/linkage.py", "science/us_tornado.py", "science/validate_us_tornado.py", "science/examples_us_tornado.py", "science/package.py",
-                       "pipeline/common.py", "pipeline/geography.py", "pipeline/tornado_link.py", "pipeline/tornado_survey.py", "pipeline/tornadoes.py", "pipeline/requirements.txt", "tests/conftest.py", "tests/test_registry.py", "tests/test_link.py", "tests/test_addresses.py", "datasets/registry/us-tornado.csv"]}
+                       "pipeline/common.py", "pipeline/geography.py", "pipeline/tornado_link.py", "pipeline/tornado_survey.py", "pipeline/tornadoes.py", "pipeline/requirements.txt", "tests/conftest.py", "tests/test_registry.py", "tests/test_link.py", "tests/test_addresses.py", "datasets/registry/us-tornado.csv"],
+        "station-wind": ["science/__init__.py", "science/provenance.py", "science/sources.csv", "science/station_wind.py", "science/gust_shape.py", "science/extremes.py", "science/extremes.m", "science/validate_station_wind.py", "science/us_tornado.py", "science/package.py",
+                         "pipeline/common.py", "pipeline/geography.py", "pipeline/tornado_link.py", "pipeline/requirements.txt", "tests/conftest.py", "tests/test_extremes.py", "tests/test_extremes_m.py", "assets/js/lab/extremes.js", "tests/extremes.mjs"]}
 
 
 def documents(name):
     """The documents that are made from something else: sources with hashes, and the dictionary."""
     builder, home = importlib.import_module(f"science.{BUILDER[name]}"), ROOT / "datasets" / name
-    (home / "SOURCES.json").write_text(json.dumps({"dataset": name, "version": builder.VERSION, "sources": provenance.manifest(builder.KEYS)}, indent=1, ensure_ascii=False), encoding="utf-8")
+    (home / "SOURCES.json").write_text(json.dumps({"dataset": name, "version": builder.VERSION, "sources": builder.manifest() if hasattr(builder, "manifest") else provenance.manifest(builder.KEYS)}, indent=1, ensure_ascii=False), encoding="utf-8")
     words = pd.read_csv(ROOT / "science" / "dictionary" / f"{name}.csv", dtype=str, keep_default_na=False)
     for path in sorted((home / "data").glob("*.parquet")):
         have, said = list(pd.read_parquet(path).columns), set(words.loc[words["table"] == path.stem, "column"])

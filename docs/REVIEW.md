@@ -18,7 +18,16 @@ Things that should not be settled by code or by an assistant. Each says what was
 8. **The years with which the tables begin.** Steadier years are a judgment: tornadoes 1995, measured gusts 2006, cyclones 1980, earthquakes 1965, and so on (`science/tables.py`, field `start`). Do you agree?
 9. **Intervals from whole years drawn again.** They allow for outbreaks inside a year, but take the years as independent of each other. For series with long memory they are too narrow. Good enough for a workbench?
 
-## Wind engineering
+## Gusts at airports
+
+12. **Look at 50 gusts that were taken out.** From 40 knots on a gust needs a witness outside the instrument (`datasets/station-wind/METHODOLOGY.md`, 4). The limits come from looking at known storms and known failures, not from statistics. Among those taken out there must be real downbursts that nobody reported. Would you draw the limits elsewhere?
+13. **Same factor for thunderstorm gusts?** The change of the sensors is measured in large-scale wind and applied to all gusts. A faster sensor may gain more in a short gust. *For now: applied to all, the reported value stands beside it.*
+14. **"Large-scale" is everything without thunder and without a cyclone.** Dry downbursts are in it. Cook (2023) sorts gusts by their shape instead. With the one-minute curves this could be done here for gusts of 50 knots and more. Worth it?
+15. **Height and terrain are not corrected.** Not all instruments stand at 10 m, and some are sheltered. Cook (2022, 10.1002/wea.4131) classified the shelter of 864 stations. Should we ask him for the classes?
+16. **Is a page with return levels of single airports right at all?** It says in several places that nothing on it is a design wind speed. Is that clear enough for a student who is in a hurry?
+17. **Compare with your own code.** The fits agree with SciPy, with a textbook case and with each other in three languages. A comparison with a program that you trust for wind would be worth more.
+
+## Tornado winds and widths
 
 10. **Width of old tornadoes.** Mean until 1994, greatest since. Agee and Childs (2014) adjust for it. We do not: the value is marked instead (W2). Is that the right choice for your work?
 11. **Wind from texts.** A rule reads speeds from the words of the surveys and only takes those inside the range of the rating. That hides surveys that contradict their own rating. Should such cases be kept and flagged?

@@ -2,6 +2,24 @@
 
 Newest first. F and M numbers are the findings in [AUDIT.md](AUDIT.md). Datasets have their own version history.
 
+## 2 January 2027, stage 3: wind engineering
+
+**New**
+
+- Page `#engineering`: for each of 469 airports the strongest gust of every year by kind of storm, return levels with intervals and a test of the fit (Gumbel, GEV, Gumbel of the squared speed, peaks over a threshold with an exponential or generalized Pareto distribution, each kind of storm by itself and together), the same data by all methods side by side, wind rose, speeds with a Weibull distribution, wind by month and hour.
+- The shape of 6,288 strong gusts minute by minute: gust factors over 2, 10 and 60 minutes, rise, fall, time near the peak, turn of the wind, by kind of storm; single gusts of each airport to look at.
+- Tornadoes: forward speed, time to pass over a point, length and width by rating. Thunderstorms, large-scale wind, tropical cyclones and tornadoes side by side.
+- `datasets/station-wind`, version 0.9.0, with dictionary, method, validation, sources. False gusts are found by witnesses outside the instrument; changes of the sensors are measured and adjusted.
+- `science/extremes.py` and `.m`: the same analyses outside the browser, compared with the page by tests.
+- Every figure on that page can be taken as SVG, PDF, PNG and CSV.
+
+**Found on the way**
+
+- As reported, yearly maxima rise by 2.5 knots in ten years. The two-minute wind does not. The rise comes from two changes of the sensors, in 2005 to 2009 and from 2018 on (F14).
+- Of the gusts over 100 knots in NOAA's archives 99.9% have nothing that speaks for them (F15).
+
+**Unchanged:** all other pages.
+
 ## 2 January 2027, stage 2: research workbench, dataset library, methodology
 
 **Corrected on the website**

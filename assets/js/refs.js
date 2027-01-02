@@ -128,5 +128,38 @@ export const REFS = {
   brown: { text: "Brown, L. D., T. T. Cai and A. DasGupta, 2001: Interval estimation for a binomial proportion. Statistical Science, 16, 101–133.", url: doi("10.1214/ss/1009213286") },
   bonett: { text: "Bonett, D. G., and T. A. Wright, 2000: Sample size requirements for estimating Pearson, Kendall and Spearman correlations. Psychometrika, 65, 23–28.", url: doi("10.1007/BF02294183") },
   parkmiller: { text: "Park, S. K., and K. W. Miller, 1988: Random number generators: good ones are hard to find. Communications of the ACM, 31, 1192–1201.", url: doi("10.1145/63039.63042") },
+  gomes: { text: "Gomes, L., and B. J. Vickery, 1978: Extreme wind speeds in mixed wind climates. Journal of Wind Engineering and Industrial Aerodynamics, 2, 331–344.", url: doi("10.1016/0167-6105(78)90018-1") },
+  lombardo09: { text: "Lombardo, F. T., J. A. Main and E. Simiu, 2009: Automated extraction and classification of thunderstorm and non-thunderstorm wind data for extreme-value analysis. Journal of Wind Engineering and Industrial Aerodynamics, 97, 120–131.", url: doi("10.1016/j.jweia.2009.03.001") },
+  lombardo14: { text: "Lombardo, F. T., D. A. Smith, J. L. Schroeder and K. C. Mehta, 2014: Thunderstorm characteristics of importance to wind engineering. Journal of Wind Engineering and Industrial Aerodynamics, 125, 121–132.", url: doi("10.1016/j.jweia.2013.12.004") },
+  choi: { text: "Choi, E. C. C., and F. A. Hidayat, 2002: Gust factors for thunderstorm and non-thunderstorm winds. Journal of Wind Engineering and Industrial Aerodynamics, 90, 1683–1696.", url: doi("10.1016/S0167-6105(02)00279-9") },
+  gaetano: { text: "De Gaetano, P., M. P. Repetto, T. Repetto and G. Solari, 2014: Separation and classification of extreme wind events from anemometric records. Journal of Wind Engineering and Industrial Aerodynamics, 126, 132–143.", url: doi("10.1016/j.jweia.2014.01.006") },
+  solari: { text: "Solari, G., M. Burlando, P. De Gaetano and M. P. Repetto, 2015: Characteristics of thunderstorms relevant to the wind loading of structures. Wind and Structures, 20, 763–791.", url: doi("10.12989/was.2015.20.6.763") },
+  holmes: { text: "Holmes, J. D., and W. W. Moriarty, 1999: Application of the generalized Pareto distribution to extreme value analysis in wind engineering. Journal of Wind Engineering and Industrial Aerodynamics, 83, 1–10.", url: doi("10.1016/S0167-6105(99)00056-2") },
+  palutikof: { text: "Palutikof, J. P., B. B. Brabson, D. H. Lister and S. T. Adcock, 1999: A review of methods to calculate extreme wind speeds. Meteorological Applications, 6, 119–132.", url: doi("10.1017/S1350482799001103") },
+  coles: { text: "Coles, S., 2001: An Introduction to Statistical Modeling of Extreme Values. Springer.", url: doi("10.1007/978-1-4471-3675-0") },
+  hosking85: { text: "Hosking, J. R. M., J. R. Wallis and E. F. Wood, 1985: Estimation of the generalized extreme-value distribution by the method of probability-weighted moments. Technometrics, 27, 251–261.", url: doi("10.1080/00401706.1985.10488049") },
+  hosking87: { text: "Hosking, J. R. M., and J. R. Wallis, 1987: Parameter and quantile estimation for the generalized Pareto distribution. Technometrics, 29, 339–349.", url: doi("10.1080/00401706.1987.10488243") },
+  hosking90: { text: "Hosking, J. R. M., 1990: L-moments: analysis and estimation of distributions using linear combinations of order statistics. Journal of the Royal Statistical Society, Series B, 52, 105–124.", url: doi("10.1111/j.2517-6161.1990.tb01775.x") },
+  kysely: { text: "Kyselý, J., 2008: A cautionary note on the use of nonparametric bootstrap for estimating uncertainties in extreme-value models. Journal of Applied Meteorology and Climatology, 47, 3236–3251.", url: doi("10.1175/2008JAMC1763.1") },
+  anderson: { text: "Anderson, T. W., and D. A. Darling, 1954: A test of goodness of fit. Journal of the American Statistical Association, 49, 765–769.", url: doi("10.1080/01621459.1954.10501232") },
+  gringorten: { text: "Gringorten, I. I., 1963: A plotting rule for extreme probability paper. Journal of Geophysical Research, 68, 813–814.", url: doi("10.1029/JZ068i003p00813") },
+  cookharris: { text: "Cook, N. J., and R. I. Harris, 2004: Exact and general FT1 penultimate distributions of extreme wind speeds drawn from tail-equivalent Weibull parents. Structural Safety, 26, 391–420.", url: doi("10.1016/j.strusafe.2004.01.002") },
+  cook23: { text: "Cook, N. J., 2023: Impact of ASOS real-time quality control on convective gust extremes in the USA. Meteorology, 2, 276–294.", url: doi("10.3390/meteorology2020017") },
+  cookrel: { text: "Cook, N. J., 2023: Reliability of extreme wind speeds predicted by extreme-value analysis. Meteorology, 2, 344–367.", url: doi("10.3390/meteorology2030021") },
+  cook24: { text: "Cook, N. J., 2024: Extreme convective gusts in the contiguous USA. Meteorology, 3, 281–309.", url: doi("10.3390/meteorology3030015") },
+  harriskahl: { text: "Harris, A. R., and J. D. W. Kahl, 2017: Gust factors: meteorologically stratified climatology, data artifacts, and utility in forecasting peak gusts. Journal of Applied Meteorology and Climatology, 56, 3151–3166.", url: doi("10.1175/JAMC-D-17-0133.1") },
+  masters: { text: "Masters, F. J., P. J. Vickery, P. Bacon and E. N. Rappaport, 2010: Toward objective, standardized intensity estimates from surface wind speed observations. Bulletin of the American Meteorological Society, 91, 1665–1682.", url: doi("10.1175/2010BAMS2942.1") },
+  pintar: { text: "Pintar, A. L., E. Simiu, F. T. Lombardo and M. L. Levitan, 2015: Maps of non-hurricane non-tornadic wind speeds with specified mean recurrence intervals for the contiguous United States. NIST Special Publication 500-301.", url: doi("10.6028/NIST.SP.500-301") },
+  degaetano: { text: "DeGaetano, A. T., J. Spaccio and P. L. Fernández-Cabán, 2026: Detection and documentation of discontinuities in annual gust factor time series at U.S. observing sites. Journal of Applied Meteorology and Climatology, 65, 299–309.", url: doi("10.1175/JAMC-D-25-0168.1") },
+  cook22: { text: "Cook, N. J., 2022: Curating the TD6405 database of 1-min interval wind observations across the USA for use in Wind Engineering studies. Journal of Wind Engineering and Industrial Aerodynamics, 224, 104961.", url: doi("10.1016/j.jweia.2022.104961") },
+  takle: { text: "Takle, E. S., and J. M. Brown, 1978: Note on the use of Weibull statistics to characterize wind-speed data. Journal of Applied Meteorology, 17, 556–559.", url: doi("10.1175/1520-0450(1978)017<0556:NOTUOW>2.0.CO;2") },
 };
 export const cite = r => [r.text + " ", el("a", { href: r.url }, r.url.replace("https://doi.org/", "doi:"))];
+/** Short names in the text ("Coles 2001"), and the list of those that were used, in order. */
+export function citer() {
+  const used = [], ref = k => {
+    if (!used.includes(k)) used.push(k); const [, who, year] = REFS[k].text.match(/^(.+?), ((?:1[89]|20)\d\d):/), [first, , second, third] = who.replace(/,? and /, ", ").split(", ");      // the first author is "Name, I. I.", all others "I. I. Name"
+    return el("a", { href: REFS[k].url }, `${first}${third ? " and others" : second ? ` and ${second.replace(/^.*\. /, "")}` : ""} ${year}`);
+  };
+  return { ref, list: () => el("ol", { class: "refs" }, used.map(k => el("li", {}, cite(REFS[k])))) };
+}

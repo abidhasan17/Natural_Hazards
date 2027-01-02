@@ -6,7 +6,7 @@ import { shareInterval } from "./stats.js";
 const say = (v, digits = 3) => v === 0 ? "0" : Math.abs(v) >= 1000 ? Math.round(v).toLocaleString("en-US") : String(+v.toPrecision(digits));
 /** A short name for large numbers on an axis: 2.5M */
 const brief = v => { const a = Math.abs(v), [k, w] = a >= 1e9 ? [1e9, " B"] : a >= 1e6 ? [1e6, " M"] : a >= 1e4 ? [1e3, "k"] : [1, ""]; return (v / k).toLocaleString("en-US", { maximumSignificantDigits: 4 }) + w; };
-export { say, brief };
+export { say, brief, frame, grid, below, room, steps, most };
 
 function steps(lo, hi, want = 5) {
   if (!(hi > lo)) hi = lo + 1; const raw = (hi - lo) / want, p = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 2.5, 5, 10].find(m => m * p >= raw * 0.999) * p, out = [];

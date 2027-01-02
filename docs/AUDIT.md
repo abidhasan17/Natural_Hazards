@@ -115,6 +115,14 @@ Which list is right was settled with a witness that neither of them wrote. Airpo
 
 *Done:* corrected where the text has the number in miles per hour, none that fits it in knots, and it is 58 or more. In a sample of 463 airport gusts, 6 more look like this (1.3%), without a text that shows it. So some remain.
 
+### F14. Gusts at airports rise because the instruments changed
+
+Mean yearly maximum of 179 airports with at least 27 complete years of 1997 to 2024: as reported it rises by 2.5 knots in ten years (95%: 1.8 to 3.2), the strongest two-minute wind by 0.2 (-0.2 to 0.5). The ratio of gust to two-minute wind on windy days jumps twice: 2005 to 2009 (+5.6% in the median) and from 2017 on (+8.2%). DeGaetano, Spaccio and Fernández-Cabán (2026, 10.1175/JAMC-D-25-0168.1) found the same two changes in one-minute data with another method, 5% to 7% each: cups to sonic sensors, and another model of sonic sensor from 2018 on. Anybody who reads a trend out of measured gusts of these years reads the instruments. *Done: gusts adjusted in `datasets/station-wind`, reported values kept beside them. The measured gusts in the lists of thunderstorm wind reports come from many networks and are not adjusted.*
+
+### F15. The strongest gusts in NOAA's archives are broken sensors
+
+Of 991 daily gusts over 100 knots at 469 airports, 99.9% have nothing outside the instrument that speaks for them: no neighbor, no report, no windy day, no cyclone. Both archives, the daily one and the coded reports, repeat them, so comparing the two does not help. *Done: a rule that asks for a witness from 40 knots on; the gusts stay in the files with a flag.*
+
 ## Findings in the method
 
 ### M1. No automatic tests

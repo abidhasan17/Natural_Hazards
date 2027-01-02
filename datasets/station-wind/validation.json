@@ -1,0 +1,106 @@
+{
+ "storm_reports": {
+  "reports": 71,
+  "gusts": 624,
+  "within_1_5_kt_percent": 88.6,
+  "within_3_kt_percent": 90.7,
+  "here_lower_by_more_than_3": 34,
+  "here_higher_by_more_than_3": 24,
+  "both_archives_within_1_5_kt_percent": 90.8,
+  "from_65_kt": {
+   "gusts": 68,
+   "within_1_5_kt_percent": 94.1
+  }
+ },
+ "archives": {
+  "days": 636999,
+  "evidence_percent": {
+   "both archives": 92.4,
+   "coded report": 3.0,
+   "daily archive only": 2.3,
+   "doubtful": 1.2,
+   "daily archive and wind in the reports": 1.1
+  },
+  "both_by_year_percent": {
+   "1996": 0.0,
+   "1997": 54.0,
+   "1998": 70.2,
+   "1999": 80.2,
+   "2000": 70.8,
+   "2001": 76.3,
+   "2002": 76.3,
+   "2003": 76.7,
+   "2004": 91.8,
+   "2005": 95.1,
+   "2006": 94.7,
+   "2007": 95.1,
+   "2008": 94.1,
+   "2009": 93.7,
+   "2010": 93.8,
+   "2011": 93.6,
+   "2012": 94.2,
+   "2013": 94.2,
+   "2014": 97.7,
+   "2015": 98.1,
+   "2016": 98.5,
+   "2017": 98.4,
+   "2018": 98.5,
+   "2019": 98.5,
+   "2020": 98.5,
+   "2021": 98.1,
+   "2022": 98.4,
+   "2023": 98.3,
+   "2024": 98.0
+  }
+ },
+ "minutes": {
+  "gusts": 6288,
+  "same_within_1_kt_percent": 99.3,
+  "same_minute_percent": 96.2
+ },
+ "witness": {
+  "without_percent": {
+   "40 to 50": 5.0,
+   "50 to 60": 8.4,
+   "60 to 70": 24.8,
+   "70 to 80": 64.8,
+   "80 to 100": 92.7,
+   "over 100": 99.9
+  },
+  "gusts": {
+   "40 to 50": 106551,
+   "50 to 60": 17405,
+   "60 to 70": 2911,
+   "70 to 80": 896,
+   "80 to 100": 480,
+   "over 100": 991
+  },
+  "from_50_kt_percent": 18.8,
+  "strongest_reported_kt": 218.1,
+  "strongest_kept_kt": 115.7
+ },
+ "instruments": {
+  "airports": 179,
+  "changes": 741,
+  "knots_in_ten_years": {
+   "reported": {
+    "slope": 2.52,
+    "from": 1.82,
+    "to": 3.15
+   },
+   "adjusted": {
+    "slope": 0.34,
+    "from": -0.17,
+    "to": 0.8
+   },
+   "two_minute": {
+    "slope": 0.18,
+    "from": -0.19,
+    "to": 0.5
+   }
+  },
+  "ratio_1997_to_2004": 1.256,
+  "ratio_2010_to_2016": 1.327,
+  "ratio_2024": 1.436
+ }
+}

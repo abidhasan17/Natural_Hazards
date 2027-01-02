@@ -43,6 +43,15 @@ export async function notebook(asks, view, about) {
   const cells = [text(`# ${view.title}\n\n${about.join("\n\n")}`), code("# only if they are missing\n# %pip install numpy pandas pyarrow scipy matplotlib"), text("## The question\n\nChange it and run everything again."), code(`QUESTIONS = ${py(asks.map(clean), "\n     ").replace("[{\n     ", "[\n    {").replaceAll("}, {\n     ", "},\n    {")}\nVIEW = ${py(clean({ ...view, file: "figure.png" }), "\n    ")}`), text("## Tools\n\nThe same code as `science/workbench.py` in the repository."), code(body), text("## Answer"), code("%matplotlib inline\npicked = run(QUESTIONS, VIEW)"), text("## Go on from here\n\n`picked[0]` is a pandas table with the events."), code("picked[0].describe()")];
   return JSON.stringify({ cells, metadata: { kernelspec: { display_name: "Python 3", language: "python", name: "python3" }, language_info: { name: "python" } }, nbformat: 4, nbformat_minor: 5 }, null, 1);
 }
+/** The extreme value analysis of the wind engineering page as a program. */
+export async function extremesPython(q, unit, about) {
+  const module = await source("science/extremes.py"), body = module.slice(module.indexOf("import math"));
+  return `"""\n${about.join("\n")}\n\nNeeds: pip install numpy pandas pyarrow scipy matplotlib\nThe gusts of all airports are loaded once into the folder hazard-tables.\n"""\n${body.trimEnd()}\n\n\n# ---- the question ---------------------------------------------------------------------------------------------------------------\nQUESTION = ${py(q, "\n    ")}\n\nif __name__ == "__main__":\n    run(QUESTION, unit="${{ kt: "kt", mph: "mph", ms: "m/s", kmh: "km/h" }[unit]}")\n`;
+}
+export async function extremesMatlab(q, unit, about) {
+  const body = await source("science/extremes.m");
+  return `${about.map(l => "% " + l).join("\n")}\n% Needs MATLAB R2019a or later, no toolboxes.\n\nq = jsondecode('${JSON.stringify({ threshold: 0, ...q }).replaceAll("'", "''")}');\nunit = '${{ kt: "kt", mph: "mph", ms: "m/s", kmh: "km/h" }[unit]}';\n\n${body.slice(body.indexOf("%% ---- the program"))}`;
+}
 /** The same in MATLAB, without toolboxes. */
 export async function matlab(asks, view, about) {
   const body = await source("science/workbench.m"), quote = v => `'${JSON.stringify(clean(v)).replaceAll("'", "''")}'`;

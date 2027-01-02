@@ -2158,6 +2158,112 @@
     ]
    ],
    "examples": []
+  },
+  {
+   "id": "station-wind",
+   "title": "Measured gusts at airports, United States",
+   "period": "1997 to 2024",
+   "lead": "The strongest gust of each day at 469 airports, with its minute, direction and kind of storm. Broken instruments are found by witnesses outside them, changes of the sensors are measured and adjusted, and thousands of strong gusts have their wind minute by minute.",
+   "version": "0.9.0",
+   "doi": null,
+   "folder": "datasets/station-wind/",
+   "files": [
+    {
+     "name": "peaks",
+     "file": "datasets/station-wind/data/peaks.parquet",
+     "rows": 636999,
+     "columns": 21,
+     "bytes": 18472992,
+     "one": "a day with a gust of 30 knots or more at an airport"
+    },
+    {
+     "name": "stations",
+     "file": "datasets/station-wind/data/stations.parquet",
+     "rows": 469,
+     "columns": 16,
+     "bytes": 43069,
+     "one": "an airport"
+    },
+    {
+     "name": "years",
+     "file": "datasets/station-wind/data/years.parquet",
+     "rows": 13132,
+     "columns": 7,
+     "bytes": 69749,
+     "one": "a year at an airport, and whether it is complete"
+    },
+    {
+     "name": "instruments",
+     "file": "datasets/station-wind/data/instruments.parquet",
+     "rows": 1209,
+     "columns": 5,
+     "bytes": 33313,
+     "one": "a span of time with the same instrument"
+    },
+    {
+     "name": "shapes",
+     "file": "datasets/station-wind/data/shapes.parquet",
+     "rows": 6288,
+     "columns": 18,
+     "bytes": 230758,
+     "one": "a gust of 50 knots or more: gust factors, rise, fall, turn of the wind"
+    },
+    {
+     "name": "minutes",
+     "file": "datasets/station-wind/data/minutes.parquet",
+     "rows": 760848,
+     "columns": 7,
+     "bytes": 3186680,
+     "one": "a minute within an hour of such a gust"
+    },
+    {
+     "name": "hourly",
+     "file": "datasets/station-wind/data/hourly.parquet",
+     "rows": 3449502,
+     "columns": 5,
+     "bytes": 5378241,
+     "one": "hours with the same month, direction and speed"
+    }
+   ],
+   "documents": [
+    [
+     "README.md",
+     "Read me"
+    ],
+    [
+     "METHODOLOGY.md",
+     "Method"
+    ],
+    [
+     "VALIDATION.md",
+     "Validation"
+    ],
+    [
+     "DATA_DICTIONARY.csv",
+     "Columns"
+    ],
+    [
+     "SOURCES.json",
+     "Sources with hashes"
+    ],
+    [
+     "RELATED.md",
+     "Other datasets"
+    ],
+    [
+     "LICENSE.md",
+     "License"
+    ],
+    [
+     "CHANGELOG.md",
+     "Versions"
+    ],
+    [
+     "CITATION.cff",
+     "Citation"
+    ]
+   ],
+   "examples": []
   }
  ]
 }

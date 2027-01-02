@@ -1,12 +1,12 @@
 // How the numbers come about: events and corrections, the statistics of the workbench with their sources, and the tests.
 
 import { load, loadIf, el, count } from "../state.js";
-import { REFS, cite } from "../refs.js";
+import { citer } from "../refs.js";
 
 const GIT = "https://github.com/abidhasan17/Natural_Hazards/blob/HEAD/";
 
 export default async function methods(room) {
-  const [C, V, K, W] = await Promise.all([load("datasets/catalog.json"), load("datasets/us-tornado/validation.json"), load("data/checks.json"), loadIf("datasets/us-thunderstorm-wind/validation.json", null)]), used = [], ref = k => { if (!used.includes(k)) used.push(k); const [, who, year] = REFS[k].text.match(/^(.+?), ((?:1[89]|20)\d\d):/), names = who.split(/, and | and /), last = t => t.replace(/^.*\. /, ""); return el("a", { href: REFS[k].url }, `${who.match(/^[^,]+/)[0]}${names.length > 1 ? (who.match(/\. /g) ?? []).length > 3 ? " and others" : ` and ${last(names.at(-1))}` : ""} ${year}`); };
+  const [C, V, K, W] = await Promise.all([load("datasets/catalog.json"), load("datasets/us-tornado/validation.json"), load("data/checks.json"), loadIf("datasets/us-thunderstorm-wind/validation.json", null)]), { ref, list } = citer();
   const part = (title, cls, ...k) => el("section", { class: "band" + (cls ? " " + cls : "") }, el("h2", {}, title), ...k), p = (...t) => el("p", { class: "prose" }, ...t), item = (h, ...t) => el("div", {}, el("dt", {}, h), el("dd", {}, ...t)), f = t => el("span", { class: "formula" }, t), sum = k => K.lists.reduce((n, r) => n + r[k], 0);
   room.append(el("header", { class: "lead" }, el("h1", {}, "Methodology"), el("p", { class: "prose" }, "What counts as an event, how lists were joined and corrected, how every statistic is computed, and how all of it is tested.")));
 
@@ -33,6 +33,13 @@ export default async function methods(room) {
     item("Two selections", "The ratio of their means per year, its interval from years drawn again for each. For sizes: the largest gap between the two distributions (Kolmogorov and Smirnov). With thousands of events even tiny gaps are certain, so look at the gap, not at p."),
     item("Map", "Events in cells of equal area, 40 km wide in North America and 200 km worldwide, smoothed with a Gaussian that you choose, as ", ref("brooks"), " did for tornadoes. At coasts and borders the number is divided by the share of land under the Gaussian. Otherwise they would look empty."))));
 
+  room.append(part("Extreme gusts at airports", "blue", p("Reports of storms are no basis for extreme winds: nobody reads them every day, and most speeds are guessed. The ", el("a", { href: "#engineering" }, "wind engineering page"), " uses instruments at airports instead."),
+    el("dl", { class: "ways" },
+      item("Broken instruments", "From 40 knots on a gust needs a witness outside the instrument: a neighboring airport, a storm report, high wind in the state, a tropical cyclone, or a windy day. Of the gusts over 100 knots in the archives hardly any has one."),
+      item("Changing instruments", "The ratio of gust to two-minute wind on windy days shows when a sensor changed and by how much. Gusts are brought to the level of 2013. ", ref("degaetano"), " found the same changes in other data."),
+      item("Return levels", "Yearly maxima or peaks over a threshold, fitted by L-moments (", ref("hosking90"), "), each kind of storm by itself and then together (", ref("gomes"), "). Intervals from 1,000 samples drawn from the fit (", ref("kysely"), "). ", el("a", { href: `${GIT}datasets/station-wind/METHODOLOGY.md` }, "The whole method"), ".")),
+    p("Nothing there is a design wind speed: one airport has 28 years, and height and terrain are not corrected.")));
+
   room.append(part("What makes years hard to compare", "buff", p("Each of these changes can look like a trend in nature. The workbench marks them in its figures."), el("div", { class: "scroll" }, el("table", {}, el("thead", {}, el("tr", {}, ["Table", "Year", "What changed"].map(h => el("th", { scope: "col" }, h)))), el("tbody", {}, C.tables.flatMap(t => t.breaks.map(([y, l, doi], i) => el("tr", {}, el("td", {}, i ? "" : t.title), el("td", {}, y), el("td", {}, l, doi ? [" (", el("a", { href: `https://doi.org/${doi}` }, "source"), ")"] : null))))))),
     p("For wind reports it goes deeper: people overestimate wind (", ref("estimates"), "), reports follow towns and the wish to verify warnings, and a few reports can stand for a severe event while many stand for a milder one (", ref("trapp"), "). Anything about wind speeds should use measured gusts only, as ", ref("measured"), " did.")));
 
@@ -44,5 +51,5 @@ export default async function methods(room) {
 
   room.append(part("Models and toys", "blue", p("Some things on this site are not records. The wind fields of hurricanes and tornadoes are models fitted to the record. Their errors against measurements stand on the ", el("a", { href: "#sources" }, "sources page"), ". The simulations on the hazard pages, such as the tornado passing a house, the downburst or the fire, follow published equations, but they are made to understand, not to design. Nothing here replaces a building code, a site study or a warning.")),
     part("Still open", "", p("Questions that need the judgment of a researcher, and weak points that are known but not solved, are listed in the open: ", el("a", { href: `${GIT}docs/REVIEW.md` }, "questions"), ", ", el("a", { href: `${GIT}docs/AUDIT.md` }, "audit"), ", ", el("a", { href: `${GIT}docs/ROADMAP.md` }, "roadmap"), ".")),
-    el("section", { class: "band buff" }, el("h2", {}, "References"), el("ol", { class: "refs" }, used.map(k => el("li", {}, cite(REFS[k]))))));
+    el("section", { class: "band buff" }, el("h2", {}, "References"), list()));
 }
