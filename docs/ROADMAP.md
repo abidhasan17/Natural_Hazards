@@ -44,6 +44,8 @@ The state of each step stands in the [changelog](CHANGELOG.md), with what is lef
 
 ## Later
 
+- **A short demo or video on the website that shows how to use it**
+- Roads, land use and elevation along tornado tracks, beside the buildings and people that are there now
 - Terrain and land cover around stations, to bring winds to standard exposure
 - ERA5 for events before 2014. A browser cannot do it: one hour of wind, temperature and humidity on all levels is about 400 MB in the open copies. A job could take out the profiles for chosen events once (REVIEW, 35)
 - A record of wind tunnel and field campaigns that are open on DesignSafe, linked to the events they belong to
