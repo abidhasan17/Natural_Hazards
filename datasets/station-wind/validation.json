@@ -19,7 +19,8 @@
    "coded report": 3.0,
    "daily archive only": 2.3,
    "doubtful": 1.2,
-   "daily archive and wind in the reports": 1.1
+   "daily archive and wind in the reports": 1.1,
+   "daily archive and its two-minute wind": 0.0
   },
   "both_by_year_percent": {
    "1996": 0.0,
@@ -62,9 +63,9 @@
   "without_percent": {
    "40 to 50": 5.0,
    "50 to 60": 8.4,
-   "60 to 70": 24.8,
-   "70 to 80": 64.8,
-   "80 to 100": 92.7,
+   "60 to 70": 24.7,
+   "70 to 80": 64.6,
+   "80 to 100": 92.5,
    "over 100": 99.9
   },
   "gusts": {
@@ -84,14 +85,14 @@
   "changes": 741,
   "knots_in_ten_years": {
    "reported": {
-    "slope": 2.52,
-    "from": 1.82,
+    "slope": 2.55,
+    "from": 1.79,
     "to": 3.15
    },
    "adjusted": {
     "slope": 0.34,
     "from": -0.17,
-    "to": 0.8
+    "to": 0.81
    },
    "two_minute": {
     "slope": 0.18,

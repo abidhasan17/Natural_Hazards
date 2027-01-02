@@ -20,6 +20,8 @@ export const REFS = {
   lin: { text: "Lin, N., and D. Chavas, 2012: On hurricane parametric wind and applications in storm surge modeling. Journal of Geophysical Research: Atmospheres, 117, D09120.", url: doi("10.1029/2011JD017126") },
   zhang: { text: "Zhang, J. A., and E. W. Uhlhorn, 2012: Hurricane sea surface inflow angle and an observation-based parametric model. Monthly Weather Review, 140 (11), 3587–3605.", url: doi("10.1175/MWR-D-11-00339.1") },
   willoughby: { text: "Willoughby, H. E., R. W. R. Darling and M. E. Rahn, 2006: Parametric representation of the primary hurricane vortex. Part II: A new family of sectionally continuous profiles. Monthly Weather Review, 134, 1102–1120.", url: doi("10.1175/MWR3106.1") },
+  done20: { text: "Done, J. M., M. Ge, G. J. Holland, I. Dima-West, S. Phibbs, G. R. Saville and Y. Wang, 2020: Modelling global tropical cyclone wind footprints. Natural Hazards and Earth System Sciences, 20, 567–580.", url: doi("10.5194/nhess-20-567-2020") },
+  vickery09: { text: "Vickery, P. J., D. Wadhera, M. D. Powell and Y. Chen, 2009: A hurricane boundary layer and wind field model for use in engineering applications. Journal of Applied Meteorology and Climatology, 48, 381–405.", url: doi("10.1175/2008JAMC1841.1") },
   harper: { text: "Harper, B. A., J. D. Kepert and J. D. Ginger, 2010: Guidelines for converting between various wind averaging periods in tropical cyclone conditions. World Meteorological Organization, WMO/TD-No. 1555.", url: "https://www.systemsengineeringaustralia.com.au/download/WMO_TC_Wind_Averaging_27_Aug_2010.pdf" },
 
   // tornadoes

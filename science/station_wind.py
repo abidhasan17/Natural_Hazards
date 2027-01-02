@@ -27,7 +27,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 from common import RAW                                                                     # noqa: E402
 from science.provenance import DATASETS                                                    # noqa: E402
 
-HOME, KEPT, VERSION = DATASETS / "station-wind", RAW / "station_wind", "0.9.0"
+HOME, KEPT, VERSION = DATASETS / "station-wind", RAW / "station_wind", "0.10.0"
 YEARS = range(1997, 2025)
 LIST = "https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv"
 FILE = "https://noaa-global-hourly-pds.s3.amazonaws.com/{year}/{station}.csv"
@@ -291,6 +291,10 @@ def witnesses(p, s):
     high wind     Storm Events has high wind, a winter storm or a tropical storm in the state on that day, with at least 75% of it (without a speed: 48 knots)
     cyclone       a tropical cyclone within 300 km, up to 130 knots
     steady wind   the mean wind of the whole day is at least 30% of it; only up to 80 knots, because it comes from the same instrument
+
+    Near a tropical cyclone the day itself may be incomplete, because power or instrument failed. Then its two-minute wind says nothing. So
+    there a gust counts if a neighbor has 60% of it and either the report itself or that two-minute wind does. (Marianna in Hurricane Michael,
+    89 knots: the daily archive ends before it, the report of the National Hurricane Center has it.)
     """
     import tornado_link as L
     from science.provenance import files
@@ -340,6 +344,9 @@ def witnesses(p, s):
     enough = hit.any(1) & calm
     p["witness"] = [", ".join(names[q]) if w >= 40 else "" for q, w in zip(hit, v)]
     p["doubtful"] = p["doubtful"] | ((v >= 40) & ~enough)
+    saved = p["doubtful"].to_numpy() & (v >= 40) & signs["cyclone"] & signs["neighbor"] & (np.fmax(p["report_kt"].to_numpy(), mean2) >= 0.6 * v)
+    p.loc[saved, "doubtful"] = False
+    p.loc[saved & p["evidence"].eq("doubtful"), "evidence"] = "daily archive and its two-minute wind"
     return p
 
 

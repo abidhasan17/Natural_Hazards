@@ -478,7 +478,7 @@ code { font: 0.94em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 /* --- wind engineering --------------------------------------------------------------------------------- */
 .askmap.tall2 { height: 300px; margin-top: 0; }
 .bench2 .main > .plot h3, .plots > .plot > h3 { font-size: 1.5rem; }
-.plots > .plot.half { grid-column: span 6; }
+.plots > .plot.half, .plots > .scroll.half { grid-column: span 6; }
 .files > summary { font-weight: 600; color: var(--muted); padding: 8px 0; }
 .files > summary:hover { color: var(--lamp); }
 .files .row { gap: 0 22px; }
@@ -492,7 +492,7 @@ h3.apart { margin-top: 44px; }
 .band .prose + .plots { margin-top: 30px; }
 @media (min-width: 1001px) and (min-height: 800px) { #part-strong .side { position: sticky; top: 14px; } }
 .band .tools + .plots, .band .plots + .scroll, .band .plots + .tools { margin-top: 24px; }
-@media (max-width: 1000px) { .plots > .plot.half { grid-column: auto; } }
+@media (max-width: 1000px) { .plots > .plot.half, .plots > .scroll.half { grid-column: auto; } }
 
 /* --- the air around an event --------------------------------------------------------------------------- */
 #air .scroll, #air .tools { margin: 18px 0 14px; }

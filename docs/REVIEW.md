@@ -27,6 +27,11 @@ Things that should not be settled by code or by an assistant. Each says what was
 16. **Is a page with return levels of single airports right at all?** It says in several places that nothing on it is a design wind speed. Is that clear enough for a student who is in a hurry?
 17. **Compare with your own code.** The fits agree with SciPy, with a textbook case and with each other in three languages. A comparison with a program that you trust for wind would be worth more.
 
+## Hurricanes at airports
+
+33. **Should the wind model know land?** Airports measure 82% of its gust over open water, and the wind comes from 7° further inward (`datasets/station-wind/VALIDATION.md`). The page shows both side by side and leaves the model as it is. Would you rather have a roughness model in it, as in Done and others (2020), or a choice "gust at an airport"?
+34. **Missing peaks.** In more than half of the passages in which the model has 80 knots or more, the wind record has a gap around the peak. The page on wind engineering names these storms but does not fill them in. Would you treat such a year as censored (at least as strong as the last gust on record), leave it out, or fill it from the model with its error?
+
 ## The report for an address
 
 30. **What is near?** Hurricanes count within 100 km, tsunamis within 25 km, volcanoes within 200 km, tornadoes and gusts within 25 miles unless the reader changes it. Would you choose other distances?

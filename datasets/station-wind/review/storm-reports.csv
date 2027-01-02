@@ -226,7 +226,7 @@ Harvey 2017,KLCH,30,25,39,2017-08-30,39.1,31.3,both archives,False,0.1
 Harvey 2017,KNQI,25,31,42,2017-08-25,42.6,31.3,both archives,False,0.6
 Harvey 2017,KPSX,26,43,60,2017-08-26,60.1,39.1,both archives,False,0.1
 Harvey 2017,KSAT,26,30,46,2017-08-26,45.3,30.5,both archives,False,-0.7
-Harvey 2017,KVCT,26,37,51,2017-08-26,72.1,50.3,doubtful,True,21.1
+Harvey 2017,KVCT,26,37,51,2017-08-26,72.1,50.3,daily archive and its two-minute wind,False,21.1
 Helene 2024,KAGS,27,45,71,2024-09-27,71.3,45.3,both archives,False,0.3
 Helene 2024,KCAE,27,38,58,2024-09-27,58.3,38.3,both archives,False,0.3
 Helene 2024,KCHS,27,35,55,2024-09-27,54.8,35.6,both archives,False,-0.2

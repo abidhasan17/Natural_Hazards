@@ -1,0 +1,213 @@
+{
+ "gust": 1.11,
+ "from_kt": 50,
+ "passages": 458,
+ "storms": 85,
+ "airports": 109,
+ "lost": 138,
+ "gaps": [
+  [
+   50,
+   60,
+   290,
+   0.121
+  ],
+  [
+   60,
+   70,
+   138,
+   0.174
+  ],
+  [
+   70,
+   80,
+   96,
+   0.323
+  ],
+  [
+   80,
+   200,
+   72,
+   0.556
+  ]
+ ],
+ "correlation": 0.6,
+ "ratio": [
+  0.823,
+  0.734,
+  0.922
+ ],
+ "ratio_interval": [
+  0.805,
+  0.841
+ ],
+ "ratio_90": [
+  0.579,
+  1.083
+ ],
+ "bands": [
+  [
+   "gust in the model, kt",
+   50,
+   60,
+   248,
+   0.839,
+   0.752,
+   0.942
+  ],
+  [
+   "gust in the model, kt",
+   60,
+   70,
+   114,
+   0.809,
+   0.742,
+   0.913
+  ],
+  [
+   "gust in the model, kt",
+   70,
+   80,
+   64,
+   0.793,
+   0.714,
+   0.886
+  ],
+  [
+   "gust in the model, kt",
+   80,
+   200,
+   32,
+   0.766,
+   0.665,
+   0.838
+  ],
+  [
+   "distance from the center, km",
+   0,
+   50,
+   59,
+   0.808,
+   0.73,
+   0.905
+  ],
+  [
+   "distance from the center, km",
+   50,
+   100,
+   181,
+   0.817,
+   0.734,
+   0.912
+  ],
+  [
+   "distance from the center, km",
+   100,
+   200,
+   167,
+   0.831,
+   0.742,
+   0.93
+  ],
+  [
+   "distance from the center, km",
+   200,
+   900,
+   51,
+   0.859,
+   0.717,
+   0.958
+  ],
+  [
+   "in radii of maximum wind",
+   0,
+   1,
+   164,
+   0.791,
+   0.719,
+   0.878
+  ],
+  [
+   "in radii of maximum wind",
+   1,
+   2,
+   182,
+   0.826,
+   0.72,
+   0.916
+  ],
+  [
+   "in radii of maximum wind",
+   2,
+   4,
+   80,
+   0.884,
+   0.763,
+   0.991
+  ],
+  [
+   "in radii of maximum wind",
+   4,
+   99,
+   32,
+   0.877,
+   0.814,
+   0.961
+  ],
+  [
+   "years",
+   1997,
+   2006,
+   129,
+   0.806,
+   0.696,
+   0.914
+  ],
+  [
+   "years",
+   2006,
+   2015,
+   105,
+   0.822,
+   0.763,
+   0.897
+  ],
+  [
+   "years",
+   2015,
+   2025,
+   224,
+   0.836,
+   0.752,
+   0.939
+  ]
+ ],
+ "test": {
+  "share": 0.826,
+  "passages": 164,
+  "storms": 35,
+  "median_miss_kt": -0.6,
+  "typical_miss_kt": 5.9,
+  "mean_miss_kt": 7.3,
+  "typical_miss_without_model_kt": 7.8,
+  "mean_miss_without_model_kt": 9.8,
+  "within_10_kt": 0.762,
+  "typical_miss": 0.112
+ },
+ "turn": [
+  -7.0,
+  -23.0,
+  8.0
+ ],
+ "turn_interval": [
+  -11.0,
+  -5.0
+ ],
+ "turn_within_30": 0.737,
+ "late_h": [
+  0.167,
+  -1.904,
+  2.025
+ ],
+ "late_within_3": 0.638
+}

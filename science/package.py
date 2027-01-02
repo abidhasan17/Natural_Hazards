@@ -29,8 +29,8 @@ CODE = {"us-tornado": ["science/__init__.py", "science/provenance.py", "science/
         "tornado-wind-benchmark": ["science/__init__.py", "science/wind_benchmark.py", "science/benchmark_score.py", "science/benchmark_directions.m", "science/ef_scale.csv", "science/examples_wind_benchmark.py", "science/examples_us_tornado.py", "science/package.py",
                                    "pipeline/common.py", "pipeline/requirements.txt", "tests/conftest.py", "tests/test_benchmark.py"],
         "compound": ["science/__init__.py", "science/compound.py", "science/zones.py", "science/zone_counties.csv", "science/together.py", "science/package.py", "pipeline/common.py", "pipeline/tornado_link.py", "pipeline/requirements.txt", "tests/conftest.py", "tests/test_compound.py", "assets/js/lab/together.js", "assets/js/lab/stats.js", "tests/together.mjs"],
-        "station-wind": ["science/__init__.py", "science/provenance.py", "science/sources.csv", "science/station_wind.py", "science/gust_shape.py", "science/extremes.py", "science/extremes.m", "science/validate_station_wind.py", "science/us_tornado.py", "science/package.py",
-                         "pipeline/common.py", "pipeline/geography.py", "pipeline/tornado_link.py", "pipeline/requirements.txt", "tests/conftest.py", "tests/test_extremes.py", "tests/test_extremes_m.py", "assets/js/lab/extremes.js", "tests/extremes.mjs"]}
+        "station-wind": ["science/__init__.py", "science/provenance.py", "science/sources.csv", "science/station_wind.py", "science/gust_shape.py", "science/extremes.py", "science/extremes.m", "science/validate_station_wind.py", "science/cyclone_gusts.py", "science/cyclone_model.mjs", "science/us_tornado.py", "science/package.py",
+                         "pipeline/common.py", "pipeline/geography.py", "pipeline/tornado_link.py", "pipeline/requirements.txt", "tests/conftest.py", "tests/test_extremes.py", "tests/test_extremes_m.py", "assets/js/lab/extremes.js", "assets/js/vortex.js", "assets/js/lab/passage.js", "tests/extremes.mjs", "tests/test_cyclone_gusts.py", "tests/landfall.mjs"]}
 
 
 def documents(name):

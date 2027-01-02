@@ -2,6 +2,23 @@
 
 Newest first. F and M numbers are the findings in [AUDIT.md](AUDIT.md). Datasets have their own version history.
 
+## 2 January 2027, stage 8: hurricanes at airports, and a test of the wind model
+
+**New**
+
+- "What airports measured" on the page of every tropical cyclone since 1997 that came near American airports (146 storms, 1,816 passages): strongest gusts beside those of the page's wind model, and any airport minute by minute, live from the archive in Iowa, with the model drawn over it. The sliders of the model move the dots, so one can see what fits. The gusts can also be shown on the chart of the track.
+- Table `cyclones` in `datasets/station-wind` (version 0.10.0) with all 3,392 passages of 179 storms, made by `science/cyclone_gusts.py`.
+
+**Found on the way**
+
+- Airports measured 82% of the gust that the model gives for open water (95% interval 81 to 84%), whatever the distance from the center and the years. With that share the model typically misses a gust by 5.9 knots, 11%, in storms that were not used to find it. Always saying the usual gust would miss by 7.8 knots: the model helps, but not by much at a single airport.
+- The wind came from 7° further inward than in the model (5 to 11°). Its inflow was measured over the sea; over land there is more.
+- The stronger the wind, the more often it is missing. With 50 to 60 knots in the model 12% of the passages have no wind on record for three hours or more around the peak, with more than 80 knots 56%. So yearly maxima of airports on hurricane coasts are too low. The page on wind engineering now names these storms for each airport, and `hours_without_wind` in the table says how long the gap was.
+
+**Corrected**
+
+- Twelve real gusts near tropical cyclones were marked as doubtful, among them 89 knots at Marianna in Hurricane Michael, which the National Hurricane Center lists, too. The daily archive ended before them, and the rule took the calm part of the day for the whole.
+
 ## 2 January 2027, stage 7: a report for any address, and a recount every month
 
 **New**

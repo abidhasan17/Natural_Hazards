@@ -2303,7 +2303,7 @@
    "title": "Measured gusts at airports, United States",
    "period": "1997 to 2024",
    "lead": "The strongest gust of each day at 469 airports, with its minute, direction and kind of storm. Broken instruments are found by witnesses outside them, changes of the sensors are measured and adjusted, and thousands of strong gusts have their wind minute by minute.",
-   "version": "0.9.0",
+   "version": "0.10.0",
    "doi": null,
    "folder": "datasets/station-wind/",
    "files": [
@@ -2312,7 +2312,7 @@
      "file": "datasets/station-wind/data/peaks.parquet",
      "rows": 636999,
      "columns": 21,
-     "bytes": 18472992,
+     "bytes": 18473032,
      "one": "a day with a gust of 30 knots or more at an airport"
     },
     {
@@ -2320,7 +2320,7 @@
      "file": "datasets/station-wind/data/stations.parquet",
      "rows": 469,
      "columns": 16,
-     "bytes": 43069,
+     "bytes": 43076,
      "one": "an airport"
     },
     {
@@ -2346,6 +2346,14 @@
      "columns": 18,
      "bytes": 230758,
      "one": "a gust of 50 knots or more: gust factors, rise, fall, turn of the wind"
+    },
+    {
+     "name": "cyclones",
+     "file": "datasets/station-wind/data/cyclones.parquet",
+     "rows": 3392,
+     "columns": 22,
+     "bytes": 148072,
+     "one": "a tropical cyclone that passed an airport: strongest gust measured, and the wind of a model"
     },
     {
      "name": "minutes",

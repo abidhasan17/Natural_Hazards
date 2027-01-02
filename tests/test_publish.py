@@ -1,4 +1,5 @@
 """Names, license and DOI go into the documents without touching anything else. Tried on copies, with made-up people."""
+import importlib
 import json
 import re
 import shutil
@@ -7,6 +8,7 @@ import pytest
 from conftest import ROOT
 
 from science import publish as P
+from science.package import BUILDER
 
 PEOPLE = {"authors": [{"family": "Example", "given": "Ada Maria", "affiliation": "Test University", "orcid": "0000-0002-1825-0097"}, {"family": "Muster", "given": "Jan-Erik"}], "license": "CC-BY-4.0", "datasets": ["us-tornado"]}
 NAMES = ["us-tornado", "us-thunderstorm-wind", "tornado-wind-benchmark", "station-wind", "compound"]
@@ -60,3 +62,13 @@ def test_doi(home, monkeypatch):
     assert "**Published: [doi:10.5281/zenodo.1234567](https://doi.org/10.5281/zenodo.1234567).**" in text and "Not published yet" not in text
     with pytest.raises(SystemExit):
         P.published("us-tornado", "zenodo 12")
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_one_version(name):
+    """The program, the read me, the citation, the list of versions and the catalog of the library name the same version."""
+    version, home = importlib.import_module(f"science.{BUILDER[name]}").VERSION, ROOT / "datasets" / name
+    assert re.search(r"^version: (\S+)", (home / "CITATION.cff").read_text(encoding="utf-8"), re.M)[1].strip('"') == version
+    assert f"Version {version}" in (home / "README.md").read_text(encoding="utf-8")
+    assert re.search(r"^## (\S+?),", (home / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)[1] == version
+    assert next(d for d in json.loads((ROOT / "datasets" / "catalog.json").read_text(encoding="utf-8"))["databases"] if d["id"] == name)["version"] == version

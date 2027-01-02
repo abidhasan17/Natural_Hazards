@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Not published yet. When it has a DOI, cite that. Always name the sources too: NOAA National Centers for Environmental Information, Integrated Surface Database, Global Historical Climatology Network Daily, and ASOS one-minute data."
 title: "Measured gusts at 469 airports of the United States, 1997 to 2024"
-version: 0.9.0
+version: 0.10.0
 date-released: 2027-01-02
 type: dataset
 authors:

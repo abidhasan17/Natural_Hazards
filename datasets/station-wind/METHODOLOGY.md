@@ -42,6 +42,8 @@ Broken sensors report 134 knots on quiet days, sometimes for months, and both ar
 
 The limits were chosen by looking at known storms and known failures. They are judgment, not statistics. Gusts that fail stay in the table with `doubtful` = true.
 
+Near a tropical cyclone the day itself may be incomplete, because power or instrument failed, and its two-minute wind then says nothing. There a gust counts if a neighbor has 60% of it and either the report itself or that two-minute wind does. Twelve gusts were saved by this, one was not: 125 knots at Albany in 2006, with 22 knots in the report.
+
 ## 5. Changes of the instrument
 
 A gust depends on how fast an instrument reacts and over how many seconds it averages. A two-minute wind hardly does. So on days with large-scale wind of 30 to 50 knots the ratio of gust to two-minute wind describes the instrument and its place. For each airport the series of these days is cut where the two sides differ most, again and again, as long as the cut is beyond doubt (t above 6, at least 2%, at least 40 days on each side). Within each piece the instrument is taken as constant.
@@ -68,7 +70,21 @@ In `extremes.py` and its twins in MATLAB and JavaScript, tested against each oth
 - **Intervals:** 1,000 samples drawn from the fitted distribution, fitted again (parametric bootstrap; Kyselý 2008). They hold the chance in the sample, not the doubt about the distribution.
 - **Goodness of fit:** Anderson and Darling's distance, its probability from the same samples.
 
+## 8. Tropical cyclones, and the wind model of the website
+
+`science/cyclone_gusts.py`. A row of `cyclones` is one storm at one airport. Counted are the whole local days on which the center was within 300 km, while the storm was tropical or subtropical and had 34 knots or more. The measured gust is the strongest of these days that is not doubtful. Days with less than 30 knots come from the daily archive, so weak winds are not left out.
+
+Beside it stands the wind of the model that the website shows: a Holland (1980) profile on the best track of IBTrACS, with the reported radii where there are any, the motion of the storm, and an inflow of 22.6 degrees (Zhang and Uhlhorn 2012). It gives the one-minute wind at 10 m over open water. Times 1.11 that is a 3-second gust at sea (Harper, Kepert and Ginger 2010). It knows neither land nor terrain. Models that do are described by Vickery and others (2009) and Done and others (2020).
+
+The test uses passages where the model has gusts of 50 knots and more, the record has no gap of 3 hours or more around the peak, and the gust is adjusted to the instrument of today. What it gives stands in VALIDATION.md. Two limits: the best track was drawn by people who had seen some of these gusts, and "within 300 km" leaves out the far rain bands.
+
 ## References
+
+Done, J. M., and others, 2020: Modelling global tropical cyclone wind footprints. *Nat. Hazards Earth Syst. Sci.*, 20, 567–580, doi:10.5194/nhess-20-567-2020.
+Harper, B. A., J. D. Kepert and J. D. Ginger, 2010: Guidelines for converting between various wind averaging periods in tropical cyclone conditions. WMO/TD-No. 1555.
+Holland, G. J., 1980: An analytic model of the wind and pressure profiles in hurricanes. *Mon. Wea. Rev.*, 108, 1212–1218.
+Vickery, P. J., and others, 2009: A hurricane boundary layer and wind field model for use in engineering applications. *J. Appl. Meteor. Climatol.*, 48, 381–405, doi:10.1175/2008JAMC1841.1.
+Zhang, J. A., and E. W. Uhlhorn, 2012: Hurricane sea surface inflow angle and an observation-based parametric model. *Mon. Wea. Rev.*, 140, 3587–3605, doi:10.1175/MWR-D-11-00339.1.
 
 Cook, N. J., 2022: Curating the TD6405 database of 1-min interval wind observations across the USA for use in Wind Engineering studies. *J. Wind Eng. Ind. Aerodyn.*, 224, 104961, doi:10.1016/j.jweia.2022.104961.
 Cook, N. J., 2022: Locating the anemometers of the US ASOS network and classifying their local shelter. *Weather*, 77, 256–263, doi:10.1002/wea.4131.

@@ -109,7 +109,10 @@ def words(V, r):
     top = r.sort_values("report_gust_kt", ascending=False).head(12)
     table = "\n".join(f"| {q.cyclone} | {q.icao} | {q.report_gust_kt} | {q.speed_kt:.0f} |" for q in top.itertuples())
     far = r[r["d"].abs() > 3].assign(z=lambda d: d["d"].abs()).sort_values("z", ascending=False)
-    k = i["knots_in_ten_years"]
+    k, c = i["knots_in_ten_years"], json.loads((HOME / "cyclone-model.json").read_text())
+    pc = lambda v: int(100 * v + 0.5)                                                       # like the page: half a percent goes up
+    gaps = ", ".join(f"{a} {'kt and more' if b > 150 else f'to {b} kt'} {pc(v)}%" for a, b, _, v in c["gaps"])
+    bands = "\n".join(f"| {a} {'kt and more' if b > 150 else f'to {b} kt'} | {n} | {pc(m)}% | {pc(lo)} to {pc(hi)}% |" for what, a, b, n, m, lo, hi in c["bands"] if what.startswith("gust"))
     (HOME / "VALIDATION.md").write_text(f"""# Gusts at airports: how well do they hold?
 
 Made by `science/validate_station_wind.py`. Every number below is computed there and also in `validation.json`.
@@ -151,6 +154,21 @@ Mean yearly maximum of {i['airports']} airports with at least 27 years, in knots
 as reported {k['reported']['slope']} ({k['reported']['from']} to {k['reported']['to']}), two-minute wind {k['two_minute']['slope']} ({k['two_minute']['from']} to {k['two_minute']['to']}), adjusted {k['adjusted']['slope']} ({k['adjusted']['from']} to {k['adjusted']['to']}).
 The adjustment uses the ratio of gust to two-minute wind on windy days, not the yearly maxima. That the trend of the maxima disappears
 with it is therefore a test, although not an independent one: both use the two-minute wind as the steady measure.
+
+## The wind model of the website against airports in tropical cyclones
+
+{c['passages']} passages of {c['storms']} storms at {c['airports']} airports in which the model has gusts of {c['from_kt']} knots or more over open water, without a gap in the record.
+Another {c['lost']} are left out because of a gap or because no gust is on record. Airports measured {pc(c['ratio'][0])}% of the modeled gust (median; 95% interval {pc(c['ratio_interval'][0])} to {pc(c['ratio_interval'][1])}%, whole storms
+drawn again), half of them between {pc(c['ratio'][1])} and {pc(c['ratio'][2])}%. With the share from the storms of even years, {pc(c['test']['share'])}%, the model misses the gusts of odd years
+typically by {c['test']['typical_miss_kt']} knots ({pc(c['test']['typical_miss'])}%); saying the usual gust every time would miss by {c['test']['typical_miss_without_model_kt']}. The wind came from {-c['turn'][0]:.0f} degrees further to the left than in the
+model (95% interval {-c['turn_interval'][1]:.0f} to {-c['turn_interval'][0]:.0f}), which is more inflow, as one expects over rough ground. {pc(c['late_within_3'])}% of the gusts came within three hours of the modeled peak.
+
+| Modeled gust | Passages | Median share | Middle half |
+|---|---|---|---|
+{bands}
+
+**Gaps.** Share of the passages without any wind on record for three hours or more around the peak, by the modeled gust: {gaps}. So the
+yearly maxima of airports on hurricane coasts lack some of the strongest gusts, and extremes computed from them are too low. `cyclones` says where.
 """, encoding="utf-8")
 
 

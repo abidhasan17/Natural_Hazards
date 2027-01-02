@@ -1,6 +1,6 @@
 # Measured gusts at 469 airports of the United States, 1997 to 2024
 
-Version 0.9.0, a release candidate. **Not published yet and without a DOI.** What is still open stands at the end.
+Version 0.10.0, a release candidate. **Not published yet and without a DOI.** What is still open stands at the end.
 
 The strongest gust of every day with 30 knots or more: when, from where, in what kind of storm, and whether it can be believed. Made for extreme value analysis, for the comparison of thunderstorm wind with other wind, and for teaching both.
 
@@ -18,6 +18,7 @@ In `data/`, as Parquet. The package for an archive has the same tables as CSV.
 | `instruments` | a span of time with the same instrument, and the factor for its gusts |
 | `shapes` | a gust of 50 knots or more with its minutes: gust factors, rise, fall, turn of the wind |
 | `minutes` | a minute within an hour of such a gust: two-minute mean and strongest seconds, each with direction |
+| `cyclones` | a tropical cyclone that came within 300 km of an airport: strongest gust measured with time, direction, distance and side of the storm, gaps in the record, and the wind of a parametric model |
 | `hourly` | hours with the same month, direction and speed, for wind roses and distributions |
 
 | Document | |
@@ -55,7 +56,8 @@ Fits, return levels and intervals: `science/extremes.py` and `science/extremes.m
 3. **Count only complete years** (`years.complete`), or a missing storm season looks like a calm one.
 4. **"Large-scale" means everything else.** It also holds dry downbursts, and thunderstorms whose thunder was not reported at the airport.
 5. **Since 2014 some of the strongest thunderstorm gusts are missing** at the source: a quality check inside the instruments removes them (Cook 2023).
-6. **In `shapes`, use only `in_sample` for statistics.** The others were added because they are the strongest of their airport.
+6. **In `cyclones`, look at `hours_without_wind`.** In the strongest storms power and instruments fail, often before the peak. From 3 hours on, the strongest gust may be missing.
+7. **In `shapes`, use only `in_sample` for statistics.** The others were added because they are the strongest of their airport.
 
 ## What is still open before it is published
 

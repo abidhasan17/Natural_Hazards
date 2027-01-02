@@ -37,6 +37,7 @@ What is planned, what was found wrong, and what needs the judgment of a research
 - **Season page.** All tracks on a map, a player, and a list you can sort by wind, pressure, landfall, ACE or damage.
 - **Storm page.** Track with a moving wind field, contours of the highest wind, and an anemometer you can place anywhere: wind speed and direction through the storm, as 1-min, 10-min or 3-s gust, saved as CSV.
 - **Pictures.** Infrared for almost every storm since 1980, NASA true color since 2000, NOAA aerial photos of the damage since 2005.
+- **What airports measured.** For storms near the United States since 1997 the strongest gusts at airports beside the wind model of the page, minute by minute where you click, with a [test of the model](https://abidhasan17.github.io/Natural_Hazards/#methods) in 458 passages.
 - **Losses and insurance.** Total cost, flood insurance claims, and single figures from official reports outside the United States.
 
 ## Tornadoes
@@ -329,7 +330,7 @@ The full reference list, with the papers behind the wind models, is on the site'
 **Hurricanes**
 
 - Winds are 1-minute means from the U.S. best track. For 509 storms with little or no U.S. wind, the responsible agency's winds are used instead, and the storm page says so.
-- The wind field is a Holland (1980) vortex. It is fitted to the reported wind radii where there are any. At six stations in Hurricane Delta (2020) its gusts missed the reported ones by 13 kt on average. Do not use it for design.
+- The wind field is a Holland (1980) vortex. It is fitted to the reported wind radii where there are any. In 458 passages at airports since 1997 the measured gusts were 82% of its gusts over open water; with that share it typically misses by 5.9 kt ([test](datasets/station-wind/VALIDATION.md)). Do not use it for design.
 - Before satellites, storms that stayed at sea were often missed.
 - Tracks of 2026 and 2027 are provisional: estimates made while the storms were active, not the final review.
 - Checked against NHC's own Atlantic database (HURDAT2, 1851 to 2025): 1,980 of 1,985 peak winds, 1,282 of 1,284 lowest pressures and 724 of 725 landfall winds are identical. The rest are storms whose identifiers were merged.
