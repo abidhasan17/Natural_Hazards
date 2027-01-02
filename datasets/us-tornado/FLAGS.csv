@@ -1,0 +1,28 @@
+flag,kind,meaning,use
+T1,time,"SPC time an hour off (1993 to 1995), Storm Events used",none needed
+T2,time,Time zone code of the SPC list unexplained or unknown,hour can be wrong by one or more
+T3,time,The two lists differ by more than 15 minutes,check before using the time
+T4,time,No end time,no duration and no speed
+P1,place,No end position,track is a point
+P2,place,Touchdown given to a tenth of a degree or less precisely,good to about 10 km
+P3,place,Touchdown more than 5 km outside the county it is said to lie in,position or county is wrong
+L1,size,No length,
+L2,size,Ends lie much farther apart than the length says,length or a position is wrong
+L3,size,Ends lie much closer together than the length says,"curved path, or length or a position is wrong"
+W1,size,No width,
+W2,size,Mean width (until 1994),do not compare with later years
+R1,strength,Not rated,
+R2,strength,Rating estimated by the SPC in 2016 from loss and length,leave out when studying strength
+R3,strength,Rating raised to the highest along the path,
+R4,strength,The two lists have different ratings,
+H1,harm,Deaths or injuries differ between the two lists,
+D1,damage,Damage is a class,use the two limits
+D2,damage,No damage on file,unknown is not zero
+D3,damage,Damage known for a part of the path only,too low
+J1,join,Only in the SPC list,"no text, no county pieces"
+J2,join,Only in Storm Events although the SPC list covers the year,
+J3,join,Probability of the join under 0.9,text may belong to another tornado
+J4,join,Two lines of the SPC list taken as one tornado,about one in ten is wrong
+J5,join,May be the same tornado as another entry here,see maybe_same_as
+S1,track,Surveyed line,
+S2,track,Surveyed line for a part of the path,

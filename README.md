@@ -5,7 +5,7 @@ An open record of natural hazards for the wind engineering community. Pick a haz
 | Hazard | Where | Since | Entries |
 |---|---|---|---|
 | Hurricanes | worldwide | 1842 | 13,307 storms |
-| Tornadoes | United States | 1950 | 74,604 |
+| Tornadoes | United States | 1950 | 74,605 |
 | Tornadoes | Canada | 1980 to 2009, and 2017 on | 2,788 |
 | Thunderstorm winds | United States | 1955 | 562,053 reports on 15,809 days |
 | Floods | worldwide | 1985 | 5,494 |
@@ -307,7 +307,9 @@ The full reference list, with the papers behind the wind models, is on the site'
 **Tornadoes**
 
 - A rating is an estimate of the wind from the damage. Over open country it is often too low.
-- The two NOAA files are joined tornado by tornado. Where both have a tornado, the deaths agree in 99.98% of cases and the ratings in 99.9%.
+- The two NOAA files are joined tornado by tornado. Every join has a probability; about 1 in 70 of those made by rule is expected to be wrong. That the deaths agree in 99.98% of cases shows that the joins are right, not that the numbers are: the two files are not independent.
+- In 1993 to 1995 the list of the Storm Prediction Center is an hour off for 518 tornadoes outside Central time. Storm Events is used for them. See [docs/AUDIT.md](docs/AUDIT.md), F3.
+- The [integrated tornado database](datasets/us-tornado/README.md) has all of this in full precision, with flags, scores and every correction.
 - For more than 10,800 tornadoes since 2007 the track is the line the surveyors drew. The other tracks are straight lines between the points on record.
 - Storm Events holds wrong positions for several hundred tornadoes of 2001 and 2003 to 2006, and misses many of 1993 to 1995. The Storm Prediction Center list is used for those.
 - The wind on tornado pages is a round model vortex made to fit the rating, the forward speed and the path width. The core radius, the fading of the forward speed outside the core and the place of the center are assumptions. Tested on 9,933 surveyed damage points of 168 random tornadoes since 2014 (EF1 or stronger, 3 miles or longer), it is 2 mph too high in the middle, misses a point by 21 mph on average, and has 58% of them within 20 mph. Within one tornado it hardly tells which points were hit harder (correlation 0.17). Do not use it for design.

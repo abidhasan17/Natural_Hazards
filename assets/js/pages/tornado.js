@@ -1,7 +1,7 @@
 // One tornado: its track with a model wind field, the wind at a spot, radar, pictures, survey text, losses, sources.
 
 import { loadIf, el, on, fit, keepDrawn, pageSignal, ink, efInk, efName, EF_LIMITS, EF_WORD, efRange, useScale, wind, windMph, far, across, metric, count, money, latlon, compass, calm, scrolling, suggestUnit, tip, state } from "../state.js";
-import { allTornadoes, counties, placeName, slug, yearFile, dateOf, dayOf, dayStamp, daySlug, rated, badge } from "../twisters.js";
+import { allTornadoes, counties, placeName, slug, slugOf, yearFile, dateOf, dayOf, dayStamp, daySlug, rated, badge } from "../twisters.js";
 import { Passage, history, reach, drop, SHAPES, MPH, YARD } from "../twister.js";
 import { ChartMap } from "../map.js";
 import { localLayers } from "../local.js";
@@ -28,6 +28,7 @@ function localTime(minute, zone, state, year) {
 export default async function tornado(room, id, land = "us") {
   const ca = land === "ca"; useScale(land); suggestUnit(ca ? "kmh" : "mph");
   const [T, names, radars, images, losses] = await Promise.all([allTornadoes(land), ca ? null : counties(), loadIf("data/radars.json", { sites: {} }), ca ? {} : loadIf("data/tornado-images.json", {}), loadIf(ca ? "data/canada-tornado-losses.json" : "data/tornado-losses.json", null)]), i = T.at.get(id), { many } = T.land;
+  if (i == null && !ca) { const now = (await loadIf("data/tornado-alias.json", {}))[id]; if (now) { location.replace(`#tornado-${slugOf(now)}`); return; } }          // an address from before, or the number of a later piece
   if (i == null) { room.append(el("section", { class: "band" }, el("h1", {}, "No such tornado"), el("p", { class: "prose", style: { "margin-top": "12px" } }, "The link does not match any tornado on record. ", el("a", { href: "#" + many }, "Pick a year"), " or search by town."))); return; }
   const file = await yearFile(T, T.y[i]), rec = file.tornadoes.find(t => t.id === T.id[i]), year = T.y[i], pieces = rec.in ?? [], title = placeName(T, i, names), ef = T.r[i], drawn = ca ? rec.line === 1 : !!rec.line;          // drawn: the track is a line from a survey
   const pass = new Passage({ path: rec.path, pieces, start: T.t[i], minutes: T.dur[i], rating: ef, mph: T.mph[i], miles: T.l[i], yards: T.w[i] });

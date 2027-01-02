@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Not published yet. When it has a DOI, cite that. Always name the sources too: NOAA Storm Prediction Center, NOAA National Centers for Environmental Information, National Weather Service."
+title: "An integrated, quality-controlled database of tornadoes in the United States, 1950 to 2026"
+version: 0.9.0
+date-released: 2027-01-02
+type: dataset
+authors:
+  - name: "Natural Hazards Record"   # names, affiliations and ORCID of the authors go here before publication
+url: "https://abidhasan17.github.io/Natural_Hazards/"
+repository-code: "https://github.com/abidhasan17/Natural_Hazards"
+keywords: [tornado, wind engineering, natural hazards, record linkage, damage survey, United States]

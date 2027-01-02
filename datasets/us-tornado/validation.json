@@ -1,0 +1,131 @@
+{
+ "version": "0.9.0",
+ "books": {
+  "spc_lines": 73458,
+  "spc_lines_used_once": true,
+  "storm_events_rows": 81788,
+  "rows_in_a_tornado": 81465,
+  "rows_used_twice": 0,
+  "rows_without_a_tornado": 323,
+  "deaths_spc": 6341,
+  "deaths_here": 6341,
+  "injuries_spc": 99311,
+  "injuries_here": 99311,
+  "f5_ef5": 60
+ },
+ "county_field": {
+  "rows_naming_the_next_county": 3755,
+  "with_a_row_there": 3731,
+  "joined": 3632,
+  "percent": 97.35,
+  "not_joined_but_touching": 18,
+  "percent_counting_only_touching": 99.51,
+  "tornadoes_of_several_rows_since_2008": 2810,
+  "confirmed_by_the_field": 2729,
+  "percent_confirmed": 97.12
+ },
+ "decoys": {
+  "0.7 degrees north": {
+   "rows": 28080,
+   "joined": 1127,
+   "percent": 4.01
+  },
+  "0.9 degrees east": {
+   "rows": 28080,
+   "joined": 1710,
+   "percent": 6.09
+  },
+  "a week later": {
+   "rows": 28080,
+   "joined": 107,
+   "percent": 0.38
+  }
+ },
+ "damage": [
+  {
+   "probability": "0 to 0.5",
+   "tornadoes": 45,
+   "agree_percent": 64.44,
+   "by_chance_percent": 4.44
+  },
+  {
+   "probability": "0.5 to 0.9",
+   "tornadoes": 14,
+   "agree_percent": 78.57,
+   "by_chance_percent": 0.0
+  },
+  {
+   "probability": "0.9 to 0.99",
+   "tornadoes": 63,
+   "agree_percent": 58.73,
+   "by_chance_percent": 4.76
+  },
+  {
+   "probability": "0.99 to 0.999",
+   "tornadoes": 155,
+   "agree_percent": 77.42,
+   "by_chance_percent": 2.58
+  },
+  {
+   "probability": "0.999 to 1",
+   "tornadoes": 2788,
+   "agree_percent": 94.15,
+   "by_chance_percent": 3.34
+  }
+ ],
+ "expected_wrong": {
+  "joined_by_rule": 16417,
+  "expected_wrong": 220.7,
+  "percent": 1.34
+ },
+ "clock": {
+  "texts_with_a_time_and_zone": 2053,
+  "within_15_min_percent": 90.7,
+  "hour_off": {
+   "texts": 31,
+   "here_within_15_min": 25,
+   "spc_within_15_min": 0
+  }
+ },
+ "county_position": {
+  "1950 to 1992": {
+   "tornadoes": 31930,
+   "inside_percent": 92.12,
+   "within_2_km_percent": 96.02,
+   "more_than_10_km": 668
+  },
+  "1993 to 1995": {
+   "tornadoes": 3469,
+   "inside_percent": 92.51,
+   "within_2_km_percent": 96.92,
+   "more_than_10_km": 52
+  },
+  "1996 to 2006": {
+   "tornadoes": 13859,
+   "inside_percent": 93.39,
+   "within_2_km_percent": 97.75,
+   "more_than_10_km": 83
+  },
+  "2007 to 2025": {
+   "tornadoes": 24129,
+   "inside_percent": 97.94,
+   "within_2_km_percent": 99.59,
+   "more_than_10_km": 39
+  }
+ },
+ "survey": {
+  "tornadoes": 10817,
+  "begin_km_50_90_99": [
+   0.005,
+   0.27,
+   0.869
+  ],
+  "length_difference_mi_50_90_99": [
+   0.015,
+   0.237,
+   1.219
+  ],
+  "width_equal_percent": 94.3,
+  "note": "only lines whose ends lie within 2 km of the ends on record were matched, so larger differences cannot appear here"
+ }
+}

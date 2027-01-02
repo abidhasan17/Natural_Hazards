@@ -46,7 +46,7 @@ export function allTornadoes(land = "us") {
   });
 }
 /** Event number of NOAA Storm Events or of the Northern Tornadoes Project, or year and number in the list for the others. */
-const slugOf = id => id > 0 ? String(id) : `${Math.floor(-id / 1e6)}n${-id % 1e6}`;
+export const slugOf = id => id > 0 ? String(id) : `${Math.floor(-id / 1e6)}n${-id % 1e6}`;
 export const slug = (T, i) => `${T.land.one}-${slugOf(T.id[i])}`;
 export const idOf = (T, i) => slugOf(T.id[i]);
 export const yearFile = (T, y) => load(`${T.land.years}${y}.json`);

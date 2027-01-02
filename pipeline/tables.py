@@ -10,7 +10,7 @@ import csv
 import json
 from datetime import datetime, timedelta
 
-from common import DATA
+from common import DATA, ROOT
 
 HOME = "https://abidhasan17.github.io/Natural_Hazards/#"
 OUT = DATA / "csv"
@@ -76,14 +76,18 @@ def hurricanes():
 
 
 def tornadoes():
-    L = List("tornadoes", 1950)
-    d, dead, hurt, usd, mph, dur = L.d, L.few("dead"), L.few("hurt"), L.few("usd", 1000), L.few("mph"), L.few("dur")
-    slug = lambda i: str(i) if i > 0 else f"{-i // 10 ** 6}n{-i % 10 ** 6}"
+    import pandas as pd
+    t = pd.read_parquet(ROOT / "datasets" / "us-tornado" / "data" / "tornadoes.parquet")           # in full precision
+    named = {i: v for i, v in json.loads((DATA / "tornadoes.json").read_text())["name"].items()}
+    plain = lambda c: [None if v is pd.NA or v != v else int(v) if float(v).is_integer() else float(v) for v in t[c]]
+    text = lambda c: [None if v is None or v != v else v for v in t[c]]
     return write("tornadoes-us", "Tornadoes, United States", "NOAA Storm Prediction Center and Storm Events", [
-        ("id", "event in Storm Events, or year n number of the older list", [slug(i) for i in d["id"]]), ("begin_utc", "", L.when()), ("state", "where it began", L.place("states")), ("rating", "F scale, from February 2007 EF scale; empty: not rated", ["" if c == "u" else c for c in d["r"]]),
-        ("begin_lat", "", L.deg("a")), ("begin_lon", "", L.deg("o")), ("end_lat", "", [round((a + b) / 1000, 3) for a, b in zip(d["a"], d["da"])]), ("end_lon", "", [round((a + b) / 1000, 3) for a, b in zip(d["o"], d["do"])]),
-        ("length_mi", "", [v / 10 for v in d["l"]]), ("width_yd", "greatest width", d["w"]), ("minutes", "", dur), ("deaths", "direct", {i: dead.get(i, 0) for i in range(L.n)}), ("injuries", "direct", {i: hurt.get(i, 0) for i in range(L.n)}),
-        ("damage_usd", "property, dollars of the year, as estimated soon after", usd), ("wind_mph", "estimate of the survey", mph), ("name", "common name", {int(k): v for k, v in d["name"].items()}), ("page", "", [f"{HOME}tornado-{slug(i)}" for i in d["id"]])])
+        ("id", "permanent number", text("tornado_id")), ("begin_utc", "", [v.strftime("%Y-%m-%d %H:%M") for v in t["begin_utc"]]), ("begin_local_standard", "without daylight saving time", [v.strftime("%Y-%m-%d %H:%M") for v in t["begin_local_standard"]]), ("state", "where it began", text("state")), ("county", "", text("county")),
+        ("rating", "F scale, from February 2007 EF scale; empty: not rated", plain("rating")), ("rating_status", "", text("rating_status")), ("begin_lat", "", plain("begin_lat")), ("begin_lon", "", plain("begin_lon")), ("end_lat", "empty: not recorded", plain("end_lat")), ("end_lon", "", plain("end_lon")),
+        ("length_mi", "empty: not recorded", plain("length_mi")), ("width_yd", "mean width until 1994, greatest since; empty: not recorded", plain("width_yd")), ("minutes", "empty: not recorded", plain("duration_min")), ("deaths", "direct", plain("deaths_direct")), ("injuries", "direct", plain("injuries_direct")),
+        ("damage_usd", "property, dollars of the year, as estimated soon after; since 1996; empty: no number, not zero", plain("damage_usd")), ("damage_low_usd", "lower limit; until 1995 the loss is a class", plain("damage_low_usd")), ("damage_high_usd", "upper limit", plain("damage_high_usd")), ("wind_mph", "estimated from damage, never measured", plain("wind_mph")),
+        ("flags", "quality flags, see FLAGS.csv of the full dataset", text("flags")), ("name", "common name", {int(k): v for k, v in named.items()}), ("page", "", [f"{HOME}tornado-{w}" for w in t["website_id"]])],
+        "From the integrated tornado database, which has more columns, the county pieces, tracks and texts.")
 
 
 def canada():

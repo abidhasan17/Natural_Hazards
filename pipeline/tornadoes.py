@@ -21,9 +21,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from common import CURATED, DATA, RAW, download, write_json
+from common import CURATED, DATA, RAW, ROOT, download, write_json
 from geography import atlas, polygons
-from tornado_link import KM, chain, km, link, tidy_rows, utc_offset
+from tornado_link import KM, chain, doubles, km, link, tidy_rows, utc_offset
 from tornado_survey import surveyed
 
 SPC = "https://www.spc.noaa.gov/wcm/data/1950-2025_actual_tornadoes.csv"
@@ -40,8 +40,12 @@ LOSS_CLASS = {1: 30, 2: 250, 3: 2500, 4: 25e3, 5: 250e3, 6: 2.5e6, 7: 25e6, 8: 2
 
 def spc_list():
     s = pd.read_csv(download(SPC, RAW / "spc_tornadoes.csv"), low_memory=False, dtype={"om": str})
-    # Times are CST. Code 9 is GMT; code 6 is not explained, but only states on Mountain time have it.
-    shift = pd.to_timedelta(s["tz"].map({6: 7, 9: 0}).fillna(6), unit="h")
+    s["line"] = np.arange(len(s)) + 2                             # its line in the file, where the heading is line 1
+    twice = s.duplicated(["yr", "om"], keep=False)                # three numbers were given out twice: the time tells them apart
+    s["key"] = s["yr"].astype(str) + ":" + s["om"] + np.where(twice, ":" + s["time"].str.replace(":", ""), "")
+    # Times are CST. Code 9 is GMT. Code 6 is not explained; Storm Events has MDT for all of these, which is as far from UTC as CST.
+    # Code 0 means unknown; CST is assumed.
+    shift = pd.to_timedelta(s["tz"].map({9: 0}).fillna(6), unit="h")
     s["b"] = pd.to_datetime(s["date"] + " " + s["time"]) + shift
     s["e"] = pd.to_datetime(s["edat"] + " " + s["etime"], errors="coerce") + shift
     s["mag"] = pd.to_numeric(s["mag"], errors="coerce").fillna(-9).astype(int)
@@ -71,6 +75,7 @@ def rejoin(s):
     km = np.hypot((p["slat2"] - p["elat"]) * 111.2, (p["slon2"] - p["elon"]) * 111.2 * np.cos(np.radians(p["elat"])))
     p = p[(p["i"] != p["i2"]) & (km < 0.3) & ((p["b2"] - p["e"]).abs() <= pd.Timedelta(minutes=1)) & ((p["stf"] != p["stf2"]) | (p["f1"] != p["f12"]))]
     head = {}
+    s["more_lines"] = ""
     for q in p.sort_values("b").itertuples():
         a, b = head.get(q.i, q.i), q.i2
         if a == b or b in head:
@@ -81,6 +86,7 @@ def rejoin(s):
             s.loc[a, k] = max(s.loc[a, k], s.loc[b, k])
         for k in ("elat", "elon", "e"):
             s.loc[a, k] = s.loc[b, k]
+        s.loc[a, "more_lines"] = f"{s.loc[a, 'more_lines']} {s.loc[b, 'line']}".strip()
         s.loc[a, "ns"] = s.loc[a, "ns"] + (s.loc[a, "stf"] != s.loc[b, "stf"])
         spare = [k for k in ("f2", "f3", "f4") if not s.loc[a, k]]
         if spare and s.loc[a, "stf"] == s.loc[b, "stf"]:
@@ -112,7 +118,7 @@ class Counties:
             return ""
         if sf == 22:
             return n + " Parish"
-        if sf in (2, 11) or (sf == 51 and cf >= 500) or n.endswith("City"):
+        if sf in (2, 11, 60, 66, 72, 78) or (sf == 51 and cf >= 500) or n.endswith("City"):      # Alaska, Washington, the territories, free cities
             return n
         return n + " County"
 
@@ -226,18 +232,58 @@ def track(rows, start, end, length):
     return pts + [end]
 
 
+REGISTRY = ROOT / "datasets" / "registry" / "us-tornado.csv"
+
+
+def published():
+    """{number in a source: id on the website} of every tornado that has had a page. Its address must not change when the sources do."""
+    if not REGISTRY.exists():
+        return {}
+    return {k: int(r["website"]) for r in csv.DictReader(open(REGISTRY, encoding="utf-8")) if r["website"] for k in r["keys"].split()}
+
+
+def addresses(made, kept):
+    """
+    Gives every tornado the address it had before: first after its line in the SPC list, which is the whole tornado, then after
+    its pieces, which can move from one tornado to another. What is left gets the number of its first piece that is free.
+    """
+    done, used = set(), set()
+    for keys in (lambda m: [f"spc:{m['key']}"], lambda m: [f"se:{e}" for e in m["rows"]]):
+        for k, m in enumerate(made):
+            old = [] if k in done else [i for i in map(kept.get, keys(m)) if i is not None and i not in used]
+            if old:
+                m["id"] = old[0]
+                done.add(k)
+                used.add(old[0])
+    taken = used | set(kept.values())
+    for k, m in enumerate(made):
+        if k not in done:
+            # All its pieces can be addresses of others. Then it gets one of the kind 2014n603934, year and end of the event number.
+            spare = [-(m["b"].year * 10 ** 6 + int(e) % 10 ** 6) for e in m["rows"]]
+            m["id"] = next(i for i in [int(e) for e in m["rows"]] + [m["id"]] + spare if i not in taken)
+            taken.add(m["id"])
+    assert len({m["id"] for m in made}) == len(made), "two tornadoes with one address"
+
+
+def in_order(g, t):
+    """County rows in the order of the path. Before 1996 all rows of a tornado have the same time: then the one nearest to the touchdown comes first."""
+    far = lambda q: km(q["la"], q["lo"], t.slat, t.slon) if t is not None and q["la"] == q["la"] else 1e9
+    return sorted(g, key=lambda q: (q["b"], far(q), int(q["EVENT_ID"])))
+
+
 def build(rows, spc, county):
-    last, made, mine, loose = int(spc["yr"].max()), [], {}, {}
-    for q in rows.sort_values("b").to_dict("records"):
+    last, made, mine, loose, kept = int(spc["yr"].max()), [], {}, {}, published()
+    for q in rows.sort_values(["b", "EVENT_ID"]).to_dict("records"):
         if q["om"] >= 0:
             mine.setdefault((q["year"], q["om"]), []).append(q)
-        elif q["year"] >= 2007 and q["la"] == q["la"]:
+        elif q["year"] >= 2007 and q["la"] == q["la"] and not q["double_of"]:
             loose.setdefault(q["chain"], []).append(q)
     for t in spc.itertuples():
-        made.append(one(mine.get((t.yr, t.om), []), t, county))
+        made.append(one(in_order(mine.get((t.yr, t.om), []), t), t, county))
     # Tornadoes only Storm Events has: all of them after the SPC list ends, and late additions before.
     for g in loose.values():
         made.append(one(g, None, county))
+    addresses(made, kept)
     made.sort(key=lambda m: (m["b"], m["id"]))
     print(len(made), "tornadoes,", sum(m["id"] < 0 for m in made), "only in the SPC list,", sum(m["om"] is None and m["b"].year <= last for m in made), "up to", last, "only in Storm Events")
     return made
@@ -249,10 +295,18 @@ def together(key, pieces, year):
     return max(v) if year < 1996 else sum(v)
 
 
+def hour_off(t, b):
+    """
+    In 1993 to 1995 the SPC list is exactly an hour off for more than half of the tornadoes outside Central time, as if the
+    zone had been converted twice. Where a text in Storm Events names the clock time, it agrees with Storm Events.
+    """
+    return 1993 <= t.yr <= 1995 and abs(abs((b - t.b).total_seconds()) - 3600) <= 120
+
+
 def one(g, t, county):
     """One tornado from its county rows (dicts, in time order; may be empty) and its SPC line (may be None)."""
     b = t.b if t is not None else g[0]["b"]
-    if g and t is not None and abs((g[0]["b"] - t.b).total_seconds()) < 900:
+    if g and t is not None and (abs((g[0]["b"] - t.b).total_seconds()) < 900 or hour_off(t, g[0]["b"])):
         b = g[0]["b"]
     if g and b.year >= 1996:
         dur = max(0, round((max(q["e"] for q in g) - g[0]["b"]).total_seconds() / 60))
@@ -285,10 +339,10 @@ def one(g, t, county):
     return {"id": int(g[0]["EVENT_ID"]) if g else -(int(t.yr) * 10 ** 6 + int(t.om)), "om": int(t.om) if t is not None else None, "b": b, "dur": dur, "r": top, "ef": b >= EF_FROM,
             "guess": bool(t is not None and t.fc), "len": length, "wid": int(t.wid) if t is not None else max(p["wid"] for p in pieces),
             "dead": int(t.fat) if t is not None else sum(p["dead"] for p in pieces), "hurt": int(t.inj) if t is not None else sum(p["hurt"] for p in pieces),
-            "usd": together("usd", pieces, b.year) if g else round(t.usd), "crop": together("crop", pieces, b.year), "mph": max([p["mph"] for p in pieces if p["r"] == top], default=0),
+            "usd": round(t.usd) if t is not None and (not g or (b.year >= 1996 and not any(q["DAMAGE_PROPERTY"].strip() for q in g))) else together("usd", pieces, b.year), "crop": together("crop", pieces, b.year), "mph": max([p["mph"] for p in pieces if p["r"] == top], default=0),
             "zone": utc_offset(g[0]["CZ_TIMEZONE"].strip()) if g and b.year >= 1996 else -6, "path": track(g, start, end, length), "states": states, "fips": fips, "pieces": pieces,
             "ends": [((q["la"], q["lo"]), (q["lb"], q["lp"]), q["b"], int(q["r"]) if q["r"] == q["r"] else -1, float(q["len"])) for q in g if q["la"] == q["la"] and q["lb"] == q["lb"]],
-            "ep": g[0]["EPISODE_ID"] if g else "", "wfo": g[0]["WFO"].strip() if g else "", "rows": [q["EVENT_ID"] for q in g]}
+            "key": t.key if t is not None else "", "ep": g[0]["EPISODE_ID"] if g else "", "wfo": g[0]["WFO"].strip() if g else "", "rows": [q["EVENT_ID"] for q in g]}
 
 
 # ---- output --------------------------------------------------------------------------------------------
@@ -389,11 +443,18 @@ def linked(spc):
     kept = RAW / f"tornado_linked-{key}.parquet"
     if kept.exists():
         return pd.read_parquet(kept)
-    rows = link(tidy_rows(source), spc)
-    # Leftover rows before the SPC list ends still need chains of their own.
+    rows = settle(link(tidy_rows(source), spc))
+    rows.to_parquet(kept)
+    return rows
+
+
+def settle(rows):
+    """Leftover rows before the SPC list ends still need chains of their own, unless they only repeat another entry."""
+    rows = rows.assign(double_of=0)
+    for i, n in doubles(rows).items():
+        rows.loc[i, "double_of"] = n
     for _, g in rows[(rows["om"] < 0) & (rows["chain"] < 0)].groupby("year"):
         rows.loc[g.index, "chain"] = g.index.to_numpy()[chain(g.reset_index(drop=True))]
-    rows.to_parquet(kept)
     return rows
 
 
@@ -411,6 +472,14 @@ def fill_winds(made):
     print(n, "winds from survey lines")
 
 
+def alias(rows, made):
+    """{event: tornado} for every event of Storm Events that is not itself the address of a page: a later piece of a tornado, or a repeated entry."""
+    home = {int(e): m["id"] for m in made for e in m["rows"]}
+    home.update({int(e): home[int(n)] for e, n in zip(rows["EVENT_ID"], rows["double_of"]) if n and int(n) in home})
+    pages = {m["id"] for m in made}
+    return {str(e): i for e, i in sorted(home.items()) if e not in pages and e != i}
+
+
 def main():
     spc = spc_list()
     rows, county = linked(spc), Counties()
@@ -419,6 +488,7 @@ def main():
     surveyed(made)
     fill_winds(made)
     write(made, episodes, county)
+    write_json(DATA / "tornado-alias.json", alias(rows, made))
 
 
 if __name__ == "__main__":

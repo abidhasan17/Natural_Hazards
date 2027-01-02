@@ -194,18 +194,21 @@ def tornadoes():
     dead, hurt, by = spread(x, "dead"), spread(x, "hurt"), defaultdict(list)
     for i, t in enumerate(when):
         by[t.date()].append(i)
-    lines, found, lost = list(csv.DictReader(open(FRESH / "spc_torn.csv"))), defaultdict(list), 0
+    lines, found, lost, hour = list(csv.DictReader(open(FRESH / "spc_torn.csv"))), defaultdict(list), 0, 0
     for r in lines:
-        t = datetime.fromisoformat(r["date"] + " " + r["time"]) + timedelta(hours={"6": 7, "9": 0}.get(r["tz"], 6))
+        t = datetime.fromisoformat(r["date"] + " " + r["time"]) + timedelta(hours=0 if r["tz"] == "9" else 6)
         la, lo, best = float(r["slat"]), float(r["slon"]), None
         for d in {(t + timedelta(hours=h)).date() for h in (-2, 0, 2)}:
             for i in by.get(d, ()):
                 late, far = abs((when[i] - t).total_seconds()) / 60, math.hypot(x["a"][i] / 1000 - la, x["o"][i] / 1000 - lo)
+                if 1993 <= t.year <= 1995 and abs(late - 60) <= 2 and far <= 0.02:          # the list is an hour off there: docs/AUDIT.md, F3
+                    late = 15
                 score = late + 100 * far + 3 * (i in found) + 0.5 * (x["r"][i] != r["mag"] and not (r["mag"] == "-9" and x["r"][i] == "u"))
                 if late <= 16 and far <= 0.15 and (best is None or score < best[0]):
                     best = (score, i)
         if best:
             found[best[1]].append(r)
+            hour += abs((when[best[1]] - t).total_seconds()) > 3400
         else:
             lost += 1
     T = Tally("Tornadoes, United States", "Storm Prediction Center, list 1950 to 2025", ["place and time", "rating", "deaths", "injuries"])
@@ -213,7 +216,7 @@ def tornadoes():
         mag = max(int(r["mag"]) for r in rs)
         T.entry(f"{when[i]:%d %b %Y %H:%M} UTC, {x['states'][x['s'][i]]}", rating=(x["r"][i], "u" if mag < 0 else str(mag)), deaths=(dead[i], sum(int(r["fat"]) for r in rs)), injuries=(hurt[i], sum(int(r["inj"]) for r in rs)))
     late = sum(t.year > 2025 for t in when)
-    return T.done(len(when) - len(found) - late, lost, newer=late, meant=["Pieces of one track that NOAA cut at county lines are one tornado here; tornadoes of the same minute and place can be taken for each other by this recount"], sums={"deaths": [sum(d for d, t in zip(dead, when) if t.year <= 2025), sum(int(r["fat"]) for r in lines)]})
+    return T.done(len(when) - len(found) - late, lost, newer=late, meant=[f"{hour} tornadoes of 1993 to 1995 begin an hour earlier or later here than in the list: it is off there, as the texts of Storm Events show", "Pieces of one track that NOAA cut at county lines are one tornado here; tornadoes of the same minute and place can be taken for each other by this recount"], sums={"deaths": [sum(d for d, t in zip(dead, when) if t.year <= 2025), sum(int(r["fat"]) for r in lines)]})
 
 
 def canada_old():
