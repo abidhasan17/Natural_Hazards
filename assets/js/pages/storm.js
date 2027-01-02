@@ -1,7 +1,7 @@
 // One storm: chart, moving wind field, a site anemometer, pictures, losses, sources.
 
 import { load, loadIf, allStorms, el, on, fit, keepDrawn, pageSignal, ink, classInk, classOf, CLASS_NAME, LIMITS, limits, BASIN, title, wind, speed,
-  stamp, day, dateRange, count, money, latlon, compass, calm, scrolling, tip } from "../state.js";
+  stamp, day, dateRange, count, money, latlon, compass, calm, scrolling, tip, metric } from "../state.js";
 import { ChartMap, drawTrack } from "../map.js";
 import { cyclone, barb, signal } from "../glyphs.js";
 import { Track, vortex, profile, siteHistory, footprint, bearing, KT, NMI } from "../vortex.js";
@@ -10,9 +10,12 @@ import { Streaks } from "../streaks.js";
 import { ticks } from "../plots.js";
 import { scaleKey, giveFile } from "../parts.js";
 import { pictures, infrared, nasaDay } from "../pictures.js";
-import { REFS, cite } from "../refs.js";
+import { REFS, cite, citer } from "../refs.js";
 import { airportSection } from "../landfall.js";
+import { modelSection } from "../modelsection.js";
+import { FIRST, near } from "../lab/hrrr.js";
 
+const LOWER48 = new Set(["Alabama", "Connecticut", "Delaware", "Florida", "Georgia", "Louisiana", "Maine", "Maryland", "Massachusetts", "Mississippi", "New Hampshire", "New Jersey", "New York", "North Carolina", "Rhode Island", "South Carolina", "Texas", "Virginia"]), speedless = km => metric() ? `${km} km` : `${Math.round(km * 0.621371 / 5) * 5} miles`;
 // Averaging periods, for winds over the sea: Harper, Kepert and Ginger (2010), WMO/TD-No. 1555.
 const AVERAGING = { one: ["1-min", 1, "1-minute mean"], ten: ["10-min", 0.93, "10-minute mean"], gust: ["3-s gust", 1.11, "3-second gust"] };
 
@@ -239,6 +242,13 @@ export default async function storm(room, id) {
 
   // --- gusts measured at airports ------------------------------------------------------------------------------------
   if (gusts.storms?.[s.sid]) airports = airportSection({ track, s, data: gusts, name: `${title(s)} ${s.season}`, slug: `${(s.name || s.sid).toLowerCase()}-${s.season}`, place });
+  /** HRRR at the strongest landfall in the contiguous United States. */
+  function atLandfall() {
+    const l = falls.filter(q => LOWER48.has(q.place) && +track.date(q.t) >= FIRST).sort((p, q) => q.w - p.w)[0]; if (!l) return null; const { ref, list } = citer(), c = track.at(l.t), lon = ((c.lon + 540) % 360) - 180, top = (airports?.list ?? []).filter(a => a.kt >= 34 && Math.abs(a.h - l.t) < 12).slice(0, 7);
+    return el("section", { class: "band" }, modelSection({ title: `${title(s)} ${s.season}`, slug: `${(s.name || s.sid).toLowerCase()}-${s.season}`, when: +track.date(l.t), nearest: true, moment: `the center came ashore in ${l.place}`, spot: [c.lat, lon], spotName: "the center", line: track.t.map((t, i) => Math.abs(t - l.t) < 30 ? [track.lat[i], ((track.lon[i] + 540) % 360) - 180] : null).filter(Boolean), dots: [{ lat: c.lat, lon, on: true }, ...top.map(a => ({ lat: a.lat, lon: a.lon, name: a.id }))], kinds: ["wind", "gust", "rain", "pressure"], first: "wind", wide: 560, high: 390,
+      intro: ["The wind field above knows no land. The analysis of HRRR, the American weather model with cells of 3 km, does: bays, forests and towns slow the wind (", ref("hrrr"), "). In return it is usually too weak at the eyewall. So look at it for the pattern on land, not for the strongest wind. It exists for landfalls in the contiguous United States since 2014."],
+      columns(all, show, a) { const at = track.at((a.at - track.t0) / 36e5), q = k => all[k] ? near(all[k], at.lat, ((at.lon + 540) % 360) - 180, 200) : {}; return { head: [`Within ${speedless(200)} of the center`, "HRRR", "Best track"], rows: [["Strongest wind at 10 m", show("wind", q("wind").top), `${wind(at.w)}, 1-minute mean`], ["Strongest gust", show("gust", q("gust").top), "not in it"], ["Lowest pressure", show("pressure", q("pressure").least), at.p ? `${Math.round(at.p)} hPa` : "unknown"]], note: "At ten landfalls from 2017 to 2024 the strongest wind of the analysis was between 49 and 97% of the one in the best track, 67% in the middle." }; } }), list());
+  }
   /** The strongest first; a number that would cover another one is left out, its dot stays. */
   function drawAirports(g) {
     const taken = []; g.save(); g.font = `600 13px "Sofia Sans", sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
@@ -264,7 +274,7 @@ export default async function storm(room, id) {
     s.w && el("section", { class: "band blue" }, el("h2", {}, "Wind at a site"),
       el("div", { class: "sitehead" }, el("p", { class: "prose" }, "Click anywhere on the chart, or type a position, to stand an anemometer there. The history comes from the wind model above, at 10 m over open water. Land roughness, terrain and rainbands are not in it, so use it to compare sites and timing, not for design."),
       el("div", { class: "row" }, el("label", { class: "field", for: "site-lat" }, "Latitude", latIn), el("label", { class: "field", for: "site-lon" }, "Longitude", lonIn), average, saveSite)), siteFacts, el("div", { style: { "margin-top": "16px" } }, siteChart)),
-    airports?.node, pictures({ images, s, track }), lossBand(s, loss, losses, floods[s.sid]), sourceBand(s, rec, track, images, loss, losses));
+    airports?.node, s.w && atLandfall(), pictures({ images, s, track }), lossBand(s, loss, losses, floods[s.sid]), sourceBand(s, rec, track, images, loss, losses));
 
   keepDrawn(trace, drawTrace); keepDrawn(radial, refresh); keepDrawn(siteChart, () => site && measure());
   if (s.w) { const f = hard ?? track.at(peakHour); place(+(f.lat + (hard ? 0 : 0.3)).toFixed(3), +((((f.lon + (hard ? 0 : 0.3)) + 540) % 360) - 180).toFixed(3)); }

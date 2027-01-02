@@ -58,6 +58,14 @@ const DATA = {
     ["What came: gusts at airports", "Iowa Environmental Mesonet", "Iowa State University", "Public domain. The Mesonet appreciates being named."],
     ["What came: wind damage", "Storm reports of the day", "NOAA Storm Prediction Center", "Public domain, U.S. Government work."],
     ["Learning the corrections, 163 days", "High-Resolution Rapid Refresh (HRRR)", "NOAA; archive on Amazon Web Services", "Public domain, U.S. Government work."]],
+  "Around an event, and the tools": [
+    ["Strongest gust of each day at airports, 1997 to 2024", "Global Historical Climatology Network Daily; Integrated Surface Database", NCEI, "Public domain, U.S. Government work."],
+    ["Airports minute by minute and weather balloons around an event, read live", "Iowa Environmental Mesonet", "Iowa State University; observations by NOAA and partners", "Public domain. The Mesonet appreciates being named."],
+    ["The weather model at the hour of an event, 2014 on, read live", "High-Resolution Rapid Refresh (HRRR), analyses", "NOAA; archive on Amazon Web Services", "Public domain, U.S. Government work."],
+    ["Buildings of today along a track, read live", "Overture Maps, buildings", "Overture Maps Foundation, with data of OpenStreetMap contributors, Microsoft, Google and others", "Open Database License."],
+    ["People and homes along a track, 2010 and 2020, read live", "TIGERweb, census blocks", "U.S. Census Bureau", "Public domain, U.S. Government work."],
+    ["Places by name for the address report, asked only on the press of the button", "Nominatim", "OpenStreetMap contributors", "Open Database License."],
+    ["Prices of 2024", "Consumer Price Index, all urban consumers", "U.S. Bureau of Labor Statistics", "Public domain, U.S. Government work."]],
   "Several hazards": [
     ["Aerial pictures of the damage", "Emergency Response Imagery", "NOAA National Geodetic Survey", "Public domain, U.S. Government work."],
     ["Total cost and deaths, United States, 1980 to 2024", "Billion-Dollar Weather and Climate Disasters", NCEI, "Public. Retired by NOAA in 2025, so 2024 is the last year."],

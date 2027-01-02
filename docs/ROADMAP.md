@@ -27,7 +27,7 @@ From a website about natural hazards to a platform that researchers can use, cit
 | 4 | **Integrated U.S. tornado database** | README, dictionary, method, validation, manifest, notebook, MATLAB script, citation; search for comparable datasets | see below |
 | 5 | **Research workbench** | Own questions in the browser; the exported Python script gives the same numbers as the page | see below |
 | 6 | **Wind engineering** | Extremes only from stations, with intervals and tests of fit; checked against published values | done 2 January 2027, see CHANGELOG; comparison with published extremes of single stations is open |
-| 6b | Observations near an event (airports, soundings, radar) | Values equal those of the archive; the page says what they are not | tornadoes, thunderstorm wind and hurricanes done 2 January 2027; model fields (HRRR, ERA5) open |
+| 6b | Observations near an event (airports, soundings, radar) | Values equal those of the archive; the page says what they are not | tornadoes, thunderstorm wind, hurricanes and the analyses of HRRR since 2014 done 2 January 2027; ERA5 open |
 | 7 | **Compound hazards** | Matching rules are stated and can be changed; association is not called causation | done 2 January 2027; drought is left out, because Storm Events has it only by month |
 | 7b | Exposure (people, buildings) | Exposure then and now are kept apart | buildings of today, and people of 2020 and 2010, along tornado tracks: done 2 January 2027; roads, land use and other hazards are open |
 | 8 | **Severe wind database** and **tornado wind field benchmark** | Same documents as step 4 | both release candidates 2 January 2027; search of repositories, authors and license open |
@@ -45,5 +45,5 @@ The state of each step stands in the [changelog](CHANGELOG.md), with what is lef
 ## Later
 
 - Terrain and land cover around stations, to bring winds to standard exposure
-- ERA5 and HRRR profiles for chosen events
+- ERA5 for events before 2014. A browser cannot do it: one hour of wind, temperature and humidity on all levels is about 400 MB in the open copies. A job could take out the profiles for chosen events once (REVIEW, 35)
 - A record of wind tunnel and field campaigns that are open on DesignSafe, linked to the events they belong to

@@ -37,7 +37,7 @@ What is planned, what was found wrong, and what needs the judgment of a research
 - **Season page.** All tracks on a map, a player, and a list you can sort by wind, pressure, landfall, ACE or damage.
 - **Storm page.** Track with a moving wind field, contours of the highest wind, and an anemometer you can place anywhere: wind speed and direction through the storm, as 1-min, 10-min or 3-s gust, saved as CSV.
 - **Pictures.** Infrared for almost every storm since 1980, NASA true color since 2000, NOAA aerial photos of the damage since 2005.
-- **What airports measured.** For storms near the United States since 1997 the strongest gusts at airports beside the wind model of the page, minute by minute where you click, with a [test of the model](https://abidhasan17.github.io/Natural_Hazards/#methods) in 458 passages.
+- **What airports measured.** For storms near the United States since 1997 the strongest gusts at airports beside the wind model of the page, minute by minute where you click, with a [test of the model](https://abidhasan17.github.io/Natural_Hazards/#methods) in 458 passages. For landfalls since 2014 also the wind of the weather model HRRR, which knows the land.
 - **Losses and insurance.** Total cost, flood insurance claims, and single figures from official reports outside the United States.
 
 ## Tornadoes
@@ -45,7 +45,7 @@ What is planned, what was found wrong, and what needs the judgment of a research
 - **Every American tornado since 1950.** More than 74,000, by year, state and rating, and the season moving across the country month by month.
 - **Canada.** 2,788 tornadoes on the same kinds of pages, with surveyed tracks, winds and texts since 2017. A chart shows what the search for fallen trees in satellite pictures added.
 - **Day page.** An outbreak played on a map, across the border too, with what the weather offices or survey teams wrote.
-- **The air around it.** Airports nearby minute by minute and the last weather balloon, fetched live, with buoyancy, shear and helicity, and everything about the event in one file for research.
+- **The air around it.** Airports nearby minute by minute and the last weather balloon, fetched live, with buoyancy, shear and helicity, and everything about the event in one file for research. Since 2014 also maps of the weather model HRRR for that hour, read from NOAA's archive in your browser.
 - **Tornado page.** The track (for most recent tornadoes the line the surveyors drew), a model wind field that travels with it, and the gust, direction and pressure at any spot, with three vortex models you can adjust. Survey text, victims by place, losses.
 - **Damage points.** Every building and tree the National Weather Service or the Northern Tornadoes Project surveyed, with its degree of damage, wind and photo, beside the gust the model has at the same place. Saved as CSV.
 - **Radar.** For tornadoes since 1991 the page reads the original NEXRAD files from NOAA's archive in your browser: velocity, reflectivity and debris, scan by scan, with the rotation measured at the tornado.

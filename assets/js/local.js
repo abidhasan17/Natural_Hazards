@@ -4,7 +4,7 @@ import { ink, load } from "./state.js";
 import { counties } from "./twisters.js";
 
 let lines, towns;
-const countyLines = () => lines ??= load("data/map-counties.json").then(d => d.lines.map(r => {
+export const countyLines = () => lines ??= load("data/map-counties.json").then(d => d.lines.map(r => {
   const n = r.length / 2, x = new Float32Array(n), y = new Float32Array(n); let a = 0, b = 0, w = 999, e = -999, s = 99, t = -99;
   for (let i = 0; i < n; i++) { a += r[2 * i]; b += r[2 * i + 1]; x[i] = a * d.unit; y[i] = b * d.unit; w = Math.min(w, x[i]); e = Math.max(e, x[i]); s = Math.min(s, y[i]); t = Math.max(t, y[i]); }
   return { x, y, w, e, s, n: t };

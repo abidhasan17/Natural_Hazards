@@ -24,7 +24,7 @@ export const world = () => worldFile ??= Promise.all([load("data/map-world.json"
 export const abroad = () => load("data/map-abroad.json").then(d => d.land.map(r => unwindSteps(r, d.unit)));
 
 /** The finer coast, fetched only when a map is zoomed in. Layout: pipeline/geography.py. */
-const detail = () => detailFile ??= load("data/map-detail.bin", "bytes").then(buf => {
+export const detail = () => detailFile ??= load("data/map-detail.bin", "bytes").then(buf => {
   const d = new DataView(buf), unit = 0.002, nLand = d.getUint32(0, true), nAll = nLand + d.getUint32(4, true);
   const out = { land: [], borders: [] };
   let p = 8;

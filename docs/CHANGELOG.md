@@ -2,6 +2,14 @@
 
 Newest first. F and M numbers are the findings in [AUDIT.md](AUDIT.md). Datasets have their own version history.
 
+## 2 January 2027, stage 9: the weather model around an event
+
+**New**
+
+- "The weather model at that hour" in the air part of every American tornado and every day with thunderstorm wind since 2014, of Canadian tornadoes in the south, and on the pages of hurricanes that came ashore in the contiguous United States since then. Maps of 3 km cells with the track on them: energy for updrafts and what holds them down, helicity, wind shear, temperature, dewpoint and radar echo; for hurricanes wind, gusts, pressure and radar echo. A table gives the values at the spot and around it, where the model has no rain.
+- The browser reads the analyses of NOAA's model HRRR straight from the open archive at Amazon, only the fields that are needed (about 1 MB each), and only after a click. The reader (`assets/js/lab/grib.js`) was compared with ecCodes of ECMWF: twelve fields of 2015 to 2021 with 1.9 million numbers each, and not one differs.
+- `science/hrrr_landfalls.mjs`: at ten landfalls the strongest wind of the analysis was 49 to 97% of the best track's, 67% in the middle. The page says so.
+
 ## 2 January 2027, stage 8: hurricanes at airports, and a test of the wind model
 
 **New**

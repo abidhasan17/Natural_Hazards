@@ -1,7 +1,7 @@
 // Drawings of the air around an event: an airport minute by minute, a balloon sounding, and how its wind turns with height.
 
 import { widthOf } from "./figure.js";
-import { frame, grid, below, room, steps, most, scale, brief } from "./charts.js";
+import { frame, grid, below, room, steps, most, scale, brief, say } from "./charts.js";
 import { heightOf, windLayer } from "./thermo.js";
 
 const sizeOf = o => o.theme === "paper" ? 8.5 : 13, hhmm = ms => new Date(ms).toISOString().slice(11, 16), low = v => v.reduce((a, b) => Math.min(a, b), Infinity), high = v => v.reduce((a, b) => Math.max(a, b), -Infinity);
@@ -38,6 +38,27 @@ export function versusChart(points, o) {
   const r = size * 0.34, ground = F.ink.ground ?? "#0b1b18"; for (const p of [...points].sort((a, b) => !!a.on - !!b.on)) F.dot(X.at(p.x), Y.at(p.y), p.on ? r * 1.35 : r, p.open ? ground : p.on ? F.ink.b : F.ink.a, { stroke: p.open ? p.on ? F.ink.b : F.ink.a : ground, width: size * (p.open ? 0.15 : 0.08) });
   for (const p of [...points].sort((a, b) => !!b.on - !!a.on || b.y - a.y).slice(0, 7)) { const w = widthOf(p.id, size), x = X.at(p.x) + w + size > box.r ? X.at(p.x) - w - size * 0.6 : X.at(p.x) + size * 0.6, y = Y.at(p.y), b = [x, y - size * 0.7, x + w, y + size * 0.5]; if (taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]) || points.some(q => q !== p && X.at(q.x) > b[0] - r && X.at(q.x) < b[2] + r && Y.at(q.y) > b[1] - r && Y.at(q.y) < b[3] + r)) continue; taken.push(b); F.text(p.id, x, y + size * 0.35, { size, bold: p.on }); }
   for (const p of points) F.spot(X.at(p.x) - size * 0.7, Y.at(p.y) - size * 0.7, size * 1.4, size * 1.4, p.lines, p.go); return F;
+}
+
+/** n shades of one blue in equal steps of lightness (Ottosson's OKLab), from the ground to the far end: every class looks as different from the next as any other. */
+function even(theme, n) {
+  const [a, b] = theme === "paper" ? [0.97, 0.3] : [0.27, 0.95], h = 250 * Math.PI / 180, to = v => Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
+  const rgb = (L, C) => { const x = C * Math.cos(h), y = C * Math.sin(h), l = (L + 0.3963377774 * x + 0.2158037573 * y) ** 3, m = (L - 0.1055613458 * x - 0.0638541728 * y) ** 3, s = (L - 0.0894841775 * x - 1.291485548 * y) ** 3; return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s]; };
+  return Array.from({ length: n }, (_, i) => { const t = n > 1 ? i / (n - 1) : 1, L = a + (b - a) * t; let C = 0.03 + 0.135 * Math.sin(Math.PI * t) ** 0.7, c = rgb(L, C); while (C > 0 && c.some(v => v < 0 || v > 1)) c = rgb(L, C -= 0.004); return "#" + c.map(v => to(Math.min(1, Math.max(0, v))).toString(16).padStart(2, "0")).join(""); });
+}
+/**
+ * A field on the grid of a weather model. f: { nx, ny, cell: km, value } with row 0 in the south; limits: steps of color; lines: [{ kind: "county" | "state" | "coast" | "track", points: [[column, row]] }];
+ * dots: [{ x, y, name, on }]; tell(column, row, value) -> lines for the hand; bar: { length: km, name }.
+ */
+export function fieldChart(f, { limits, unit, lines = [], dots = [], tell, bar, ...o }) {
+  const size = sizeOf(o), { F, box } = frame({ ...o, size, left: 0 }), k = Math.min((box.r - box.l) / f.nx, (box.b - box.t - size * 2.4) / f.ny), l = box.l, t = box.t, r = l + f.nx * k, b = t + f.ny * k, X = x => l + x * k, Y = y => b - y * k, tone = even(o.theme, limits.length + 1), classOf = v => { let c = 0; while (c < limits.length && v >= limits[c]) c++; return c; };
+  for (let j = 0; j < f.ny; j++) for (let i = 0; i < f.nx;) { const v = f.value[j * f.nx + i]; if (v !== v) { i++; continue; } const c = classOf(v); let e = i + 1; while (e < f.nx && f.value[j * f.nx + e] === f.value[j * f.nx + e] && classOf(f.value[j * f.nx + e]) === c) e++; F.rect(X(i), Y(j + 1), (e - i) * k + 0.12, k + (j ? 1 : 0), tone[c]); i = e; }
+  const inside = ([x, y]) => x >= 0 && x <= f.nx && y >= 0 && y <= f.ny, LOOK = { county: [F.ink.ink, 0.045, 0.3], state: [F.ink.ink, 0.11, 0.75], coast: [F.ink.ink, 0.11, 0.9], track: [F.ink.b, 0.3, 1] };
+  for (const q of lines) { const [c, w, alpha] = LOOK[q.kind]; let run = []; const put = () => { if (run.length > 1) { if (w > 0.1) F.line(run, F.ink.ground ?? "#0b1b18", { width: size * (w + 0.13), alpha: 0.5 }); F.line(run, c, { width: size * w, alpha }); } run = []; }; for (const p of q.points) inside(p) ? run.push([X(p[0]), Y(p[1])]) : put(); put(); }
+  for (const d of dots) { if (!inside([d.x, d.y])) continue; const x = X(d.x), y = Y(d.y), w = widthOf(d.name ?? "", size); F.dot(x, y, size * (d.on ? 0.42 : 0.3), d.on ? F.ink.b : F.ink.ink, { stroke: F.ink.ground ?? "#0b1b18", width: size * 0.1 }); if (d.name) { const left = x + w + size > r, tx = left ? x - size * 0.7 : x + size * 0.7; F.rect(left ? tx - w - 2 : tx - 2, y - size * 0.62, w + 4, size * 1.2, F.ink.ground ?? "#0b1b18", { alpha: 0.62 }); F.text(d.name, tx, y + size * 0.35, { size, anchor: left ? "end" : "start", bold: d.on }); } }
+  if (bar) { const w = bar.length / f.cell * k, x = r - size * 0.8 - w, y = b - size * 0.8; F.rect(x - size * 0.4, y - size * 1.45, w + size * 0.8, size * 1.95, F.ink.ground ?? "#0b1b18", { alpha: 0.62 }); F.line([[x, y - size * 0.3], [x, y], [x + w, y], [x + w, y - size * 0.3]], F.ink.ink, { width: size * 0.11 }); F.text(bar.name, x + w / 2, y - size * 0.42, { size, anchor: "middle" }); }
+  const kw = Math.min(size * 4.4, (r - l) / (limits.length + 2.4)), ky = b + size * 0.9; tone.forEach((c, i) => F.rect(l + i * kw, ky, kw - 1, size * 0.8, c)); limits.forEach((v, i) => F.text(say(v), l + (i + 1) * kw - 0.5, ky + size * 1.95, { size, anchor: "middle" })); F.text(unit, l + tone.length * kw + size * 0.6, ky + size * 0.72, { size, fill: F.ink.soft });
+  if (tell) { const N = 26, M = Math.round(N * f.ny / f.nx), w = (r - l) / N, h = (b - t) / M; for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const c = Math.floor((i + 0.5) / N * f.nx), q = Math.floor((1 - (j + 0.5) / M) * f.ny), v = f.value[q * f.nx + c]; if (v === v) F.spot(l + i * w, t + j * h, w, h, tell(c, q, v)); } } return F;
 }
 
 /** Wind barb: short stroke 5, long stroke 10, flag 50 knots, pointing to where the wind comes from. */

@@ -8,6 +8,8 @@ import { exhibit } from "./lab/exhibit.js";
 import * as A from "./lab/air.js";
 import * as T from "./lab/thermo.js";
 import * as C from "./lab/aircharts.js";
+import { FIRST } from "./lab/hrrr.js";
+import { modelSection } from "./modelsection.js";
 
 const MIN = 6e4, hhmm = ms => new Date(ms).toISOString().slice(11, 16), dated = ms => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }), POINTS = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"], side = d => POINTS[Math.round(d / 45) % 8];
 const bearing = (a, o, b, p) => { const k = Math.PI / 180, y = Math.sin((p - o) * k) * Math.cos(b * k), x = Math.cos(a * k) * Math.sin(b * k) - Math.sin(a * k) * Math.cos(b * k) * Math.cos((p - o) * k); return (Math.atan2(y, x) / k + 360) % 360; };
@@ -79,5 +81,8 @@ export function airSection(ev) {
         const files = packageFiles({ event: ev, line: ev.line, airports: air, balloon: q ? { ...q, values: val } : null, asked: [...new Set(asked)], sources: [...ev.sources, "Airport reports and balloons: NOAA National Weather Service and partners, through the Iowa Environmental Mesonet, Iowa State University, https://mesonet.agron.iastate.edu/", ...["bolton", "rasmussen94", "bunkers", "thompson", "rasmussen98", "potvin"].map(k => `${REFS[k].text} ${REFS[k].url}`)], programs: { py, m }, page: location.href }); save(`${ev.slug}.zip`, zip(files));
       } catch (e) { console.error(e); b.textContent = "Did not work"; setTimeout(() => b.textContent = "Research package (ZIP)", 2500); } b.disabled = false; } }, "Research package (ZIP)"); take.replaceChildren(b);
   }
+  // --- the weather model ------------------------------------------------------------------------------------------------------------------
+  if (ev.begin >= FIRST) { const own = citer(), [a, o] = ev.line[0]; node.append(modelSection({ title: ev.title, slug: ev.slug, when: ev.begin, moment: twister ? "the tornado began" : "the strongest gust was measured", spot: [a, o], spotName: twister ? "the start of the path" : "the gust", line: ev.line, dots: twister ? [] : [{ lat: a, lon: o, on: true }], kinds: ["cape", "cin", "srh1", "srh3", "shear", "warm", "moist", "rain"], first: "cape", wide: 360, high: 250,
+    intro: ["A balloon is often far away and hours old. Since 2014 there is another view of the air: the analysis of HRRR, the American weather model with cells of 3 km, which starts every hour with the newest radar and measurements (", own.ref("hrrr"), "). Researchers have used such analyses in place of balloons for a long time (", own.ref("thompson"), "). It is a model, not a measurement."] }), own.list()); }
   on(window, "unit", () => { if (air.length) { table(); weather(); } if (sky.length) balloon(); }); return node;
 }

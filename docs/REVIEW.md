@@ -32,6 +32,8 @@ Things that should not be settled by code or by an assistant. Each says what was
 33. **Should the wind model know land?** Airports measure 82% of its gust over open water, and the wind comes from 7° further inward (`datasets/station-wind/VALIDATION.md`). The page shows both side by side and leaves the model as it is. Would you rather have a roughness model in it, as in Done and others (2020), or a choice "gust at an airport"?
 34. **Missing peaks.** In more than half of the passages in which the model has 80 knots or more, the wind record has a gap around the peak. The page on wind engineering names these storms but does not fill them in. Would you treat such a year as censored (at least as strong as the last gust on record), leave it out, or fill it from the model with its error?
 
+35. **Which old events deserve ERA5?** The weather model HRRR shows the air around events since 2014. Before that there is only ERA5, with cells of 31 km. Taking out the profile for one event means reading about 400 MB. For the 621 tornadoes of F4 and F5 before the middle of 2014 that is about 250 GB, for the 11,885 of F2 and more nearly 5,000 GB. Which list would you take, and is 31 km good enough for you?
+
 ## The report for an address
 
 30. **What is near?** Hurricanes count within 100 km, tsunamis within 25 km, volcanoes within 200 km, tornadoes and gusts within 25 miles unless the reader changes it. Would you choose other distances?
