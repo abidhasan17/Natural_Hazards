@@ -2,6 +2,13 @@
 
 Newest first. F and M numbers are the findings in [AUDIT.md](AUDIT.md). Datasets have their own version history.
 
+## 2 January 2027, stage 6: the second dataset
+
+**New**
+
+- `datasets/us-thunderstorm-wind` is complete as a release candidate: read me, method, related datasets, license, citation, versions, dictionary of all 52 columns, flags, sources with hashes, a notebook and a MATLAB script. `python science/package.py us-thunderstorm-wind` makes the package for an archive, 95 MB zipped.
+- Tests for it: reports counted once, every change listed, times and places sound, two known events, and the same numbers in the documents as in the data.
+
 ## 2 January 2027, stage 5: compound hazards
 
 **New**

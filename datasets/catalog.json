@@ -2247,17 +2247,56 @@
      "file": "datasets/us-thunderstorm-wind/data/corrections.parquet",
      "rows": 12533,
      "columns": 7,
-     "bytes": 246734,
+     "bytes": 246630,
      "one": "a change, with old and new value"
     }
    ],
    "documents": [
     [
+     "README.md",
+     "Read me"
+    ],
+    [
+     "METHODOLOGY.md",
+     "Method"
+    ],
+    [
      "VALIDATION.md",
      "Validation"
+    ],
+    [
+     "DATA_DICTIONARY.csv",
+     "Columns"
+    ],
+    [
+     "FLAGS.csv",
+     "Quality flags"
+    ],
+    [
+     "SOURCES.json",
+     "Sources with hashes"
+    ],
+    [
+     "RELATED.md",
+     "Other datasets"
+    ],
+    [
+     "LICENSE.md",
+     "License"
+    ],
+    [
+     "CHANGELOG.md",
+     "Versions"
+    ],
+    [
+     "CITATION.cff",
+     "Citation"
     ]
    ],
-   "examples": []
+   "examples": [
+    "datasets/us-thunderstorm-wind/examples/wind_examples.ipynb",
+    "datasets/us-thunderstorm-wind/examples/wind_examples.m"
+   ]
   },
   {
    "id": "station-wind",

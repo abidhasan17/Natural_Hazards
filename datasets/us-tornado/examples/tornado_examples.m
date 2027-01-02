@@ -1,5 +1,5 @@
 %% Three questions to the tornado database
-% Needs MATLAB R2019a or later (parquetread). Written without MATLAB at hand: please tell us if a line fails.
+% Needs MATLAB R2021a or later. Written without MATLAB at hand: please tell us if a line fails.
 % Winds and ratings in this database are judgments from damage, not measurements.
 
 base = "https://abidhasan17.github.io/Natural_Hazards/datasets/us-tornado/data/";

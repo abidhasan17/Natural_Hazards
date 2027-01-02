@@ -1,0 +1,62 @@
+table,column,unit,meaning
+reports,report_id,,"Key of a report. se:EVENT_ID where Storm Events has it, else spc:year:number of the SPC list (with the time where the list uses a number twice)"
+reports,begin_utc,UTC,"Time of the report, to the minute. From Storm Events, else from the SPC list; corrected for 1992 and 2004 (see time_status)"
+reports,begin_local_standard,local,"begin_utc in the standard time of the county. No daylight saving time, in any season"
+reports,utc_offset_standard_h,h,Hours from UTC to the standard time of the county: the zone most entries of this county use
+reports,time_status,,"as listed; zone corrected (1992); SPC list corrected (2004); zone inferred (2004): no second source; lists differ by hours: 58 minutes or more, reason unknown"
+reports,state,,"State or territory, as in the two lists"
+reports,state_fips,,FIPS code of the state
+reports,county,,"Name of the county, from its FIPS code"
+reports,county_fips,,"FIPS code of the county, state times 1000 plus county. Empty where no list has one"
+reports,place,,"Place name of Storm Events, as written there"
+reports,lat,deg north,Latitude. Of the two positions the one nearer to the county it is said to be in
+reports,lon,deg east,"Longitude, negative in America"
+reports,position_source,,Storm Events or SPC. Empty: no position
+reports,position_decimals,,"Decimals of the position in its source, the larger number of the two coordinates. 1 is about 11 km"
+reports,county_gap_km,km,"Distance from the position to the outline of its county, 0 inside"
+reports,speed_kt,kt,"Speed of the wind, corrected (see speed_status). Look at speed_kind before you use it. Empty: no speed, which does not mean weak wind"
+reports,speed_mph,mph,speed_kt times 1.150779
+reports,speed_kind,,"measured gust; estimated gust; measured sustained; estimated sustained; not stated: nobody says, nearly all before 2000; no speed"
+reports,speed_status,,"as listed; typed in mph, corrected; digit missing, SPC list used; lists differ: Storm Events used; no speed"
+reports,reporter,,"Who reported it, in the words of Storm Events (column SOURCE), lower case"
+reports,reporter_group,,"The same in six groups: instrument network, weather service, trained observer, official, public or media, not stated"
+reports,deaths_direct,people,Direct deaths: the larger number of the two lists
+reports,injuries_direct,people,Direct injuries: the larger number of the two lists
+reports,deaths_indirect,people,"Indirect deaths, only Storm Events"
+reports,injuries_indirect,people,"Indirect injuries, only Storm Events"
+reports,damage_usd,US$,"Property damage since 1996 in dollars of the year, NOAA's estimate soon after. 0 is a stated zero, empty means no number"
+reports,damage_low_usd,US$,"Lower limit: until 1995 of the loss class of the SPC list, since 1996 equal to damage_usd"
+reports,damage_high_usd,US$,"Upper limit, likewise"
+reports,damage_status,,"stated; stated zero; class: until 1995, only the limits are known; not recorded"
+reports,crop_damage_usd,US$,"Damage to crops since 1996 in dollars of the year, Storm Events"
+reports,tornado_id,,"The nearest tornado of the database us-tornado whose path passes within 10 km while it was on the ground, give or take 15 minutes. The gust can be its wind, the rear-flank downdraft or another storm: a report alone cannot tell"
+reports,tornado_km,km,Distance to the straight line between the two ends of that tornado
+reports,cyclone_id,,IBTrACS number (SID) of the nearest tropical cyclone whose center was within 500 km at that time
+reports,cyclone,,Its name and season
+reports,cyclone_km,km,"Distance to its center, between the best-track positions"
+reports,flags,,"Quality flags, separated by blanks; see FLAGS.csv"
+reports,repeats,,"true: same minute, place and speed as a report before it in the table. Can be one gust reported twice"
+reports,join,,"How the two lists were paired, from strict to loose: same entry; same time, county and speed; whole hours apart; same time and place; same time and county; same time, state and speed; near in time and place. Or: only Storm Events; only SPC"
+reports,event_id,,EVENT_ID of Storm Events. Key to narratives
+reports,episode_id,,EPISODE_ID of Storm Events: the same number for everything one storm system did in the area of an office
+reports,spc_line,,"Line of the file of the SPC list, the heading being line 1"
+reports,spc_number,,"Number in the SPC list (om), within a year. Not unique in all years"
+reports,spc_begin_utc,UTC,"Time as in the SPC list, read as Central Standard Time, without correction"
+reports,storm_events_begin_utc,UTC,"Time as in Storm Events, with the correction for 1992"
+reports,begin_difference_min,min,storm_events_begin_utc minus spc_begin_utc
+reports,storm_events_speed_kt,kt,"Speed as in Storm Events (MAGNITUDE), without correction"
+reports,spc_speed_kt,kt,"Speed as in the SPC list (mag), without correction"
+reports,spc_deaths,people,Deaths as in the SPC list
+reports,storm_events_deaths,people,Direct deaths as in Storm Events
+reports,spc_injuries,people,Injuries as in the SPC list
+reports,storm_events_injuries,people,Direct injuries as in Storm Events
+reports,website_day,,"Day of its page on the website, from 12 to 12 UTC: #wind-YYYYMMDD"
+corrections,rule,,"zone-1992, zone-2004, mph-as-knots, speed-1995, no-place; see METHODOLOGY.md, 6"
+corrections,record,,"Which record: report_id, or the event or line of the source"
+corrections,field,,The column that was changed
+corrections,original,,Value in the source
+corrections,corrected,,Value in this database. Empty: removed
+corrections,reason,,Why
+corrections,source,,What the new value rests on
+narratives,event_id,,EVENT_ID of Storm Events
+narratives,event_narrative,,"Text of the weather office about the report, unchanged"

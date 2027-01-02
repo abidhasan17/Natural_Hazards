@@ -61,19 +61,20 @@ t[t["join_probability"].lt(0.5)].sort_values("join_probability")[cols].head(8)''
 ]
 
 
-def main():
+def run(cells, out, name):
+    """Cells by turns text and code: written as a notebook, run from the folder it lies in, saved with its results."""
     nb = nbformat.v4.new_notebook(metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}})
-    nb.cells = [nbformat.v4.new_code_cell(c) if i % 2 else nbformat.v4.new_markdown_cell(c) for i, c in enumerate(CELLS)]
+    nb.cells = [nbformat.v4.new_code_cell(c) if i % 2 else nbformat.v4.new_markdown_cell(c) for i, c in enumerate(cells)]
     for i, c in enumerate(nb.cells):
         c["id"] = f"cell-{i}"
-    NotebookClient(nb, timeout=180, resources={"metadata": {"path": str(OUT)}}).execute()
+    NotebookClient(nb, timeout=180, resources={"metadata": {"path": str(out)}}).execute()
     for c in nb.cells:
         c.metadata.pop("execution", None)
-    nbformat.write(nb, OUT / "tornado_examples.ipynb")
+    nbformat.write(nb, out / name)
     for c in nb.cells:
         for o in c.get("outputs", []):
             print(o.get("text") or o.get("data", {}).get("text/plain", "")[:900])
 
 
 if __name__ == "__main__":
-    main()
+    run(CELLS, OUT, "tornado_examples.ipynb")

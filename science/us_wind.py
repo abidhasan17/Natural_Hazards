@@ -239,7 +239,7 @@ def build():
     d["time_status"] = np.select([old.to_numpy()[np.maximum(row, 0)] & in_se, zone_2004, lonely, both & (gap.abs() >= 58).to_numpy()], ["zone corrected (1992)", "SPC list corrected (2004)", "zone inferred (2004)", "lists differ by hours"], "as listed")
     d["spc_begin_utc"], d["storm_events_begin_utc"], d["begin_difference_min"] = spc_b, se_b, gap
     for k, why in ((zone_2004, "In 2004 the SPC list has local standard time as if it were Central time. Of 37 airports with a coded peak wind, 33 agree with Storm Events within 10 minutes and none with the list."), (lonely, "As for the other reports of 2004 outside Central time; no Storm Events entry to compare with.")):
-        fixes.append(pd.DataFrame({"rule": "zone-2004", "record": "spc line " + sp("line").to_numpy()[k].astype(str).astype(object), "field": "begin_utc", "original": spc_b[k].dt.strftime("%Y-%m-%dT%H:%MZ"), "corrected": d["begin_utc"][k].dt.strftime("%Y-%m-%dT%H:%MZ"), "reason": why, "source": "Storm Events" if k is zone_2004 else ""}))
+        fixes.append(pd.DataFrame({"rule": "zone-2004", "record": "spc line " + pd.Series(sp("line").to_numpy()[k]).astype(int).astype(str).to_numpy(object), "field": "begin_utc", "original": spc_b[k].dt.strftime("%Y-%m-%dT%H:%MZ"), "corrected": d["begin_utc"][k].dt.strftime("%Y-%m-%dT%H:%MZ"), "reason": why, "source": "Storm Events" if k is zone_2004 else ""}))
     # ---- place: the position that lies nearer to the county it is said to be in
     d["state_fips"], d["county_fips"] = fips // 1000, pd.array(np.where(fips % 1000 > 0, fips, 0), "Int32")
     d.loc[d["county_fips"] == 0, "county_fips"] = pd.NA
