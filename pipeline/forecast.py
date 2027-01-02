@@ -386,11 +386,15 @@ def make(out, now, C=None):
 
 
 def keep(out, info):
-    """A copy of the evening's forecast, as it was shown, to be graded when its days are over. Evenings by NOAA's run of 12 UTC; another one only if an evening was missed."""
+    """A copy of the evening's forecast, as it was shown, to be graded when its days are over. Evenings by NOAA's run of 12 UTC; another one only if an evening was missed, and it gives way if the evening comes after all."""
     old = sorted((out / "kept").glob("2*"))
     stamp = datetime.strptime(info["made"], "%Y-%m-%dT%H:%MZ")
     last = datetime.strptime(old[-1].name, "%Y%m%d%H") if old else datetime(2000, 1, 1)
-    if stamp - last > timedelta(hours=30) or (info["noaa"] and info["noaa"][11:13] == "12" and stamp - last > timedelta(hours=12)):
+    evening = bool(info["noaa"]) and info["noaa"][11:13] == "12"
+    if old and evening and stamp - last <= timedelta(hours=12) and (json.loads((old[-1] / "forecast.json").read_text())["noaa"] or "")[11:13] != "12":
+        shutil.rmtree(old.pop())                                 # it only stood in, and holds no whole second day of storms
+        last = datetime(2000, 1, 1)
+    if stamp - last > timedelta(hours=30) or (evening and stamp - last > timedelta(hours=12)):
         new = out / "kept" / f"{stamp:%Y%m%d%H}"
         new.mkdir(parents=True, exist_ok=True)
         for name in ("forecast.json", info["near"]["file"], info["areas"]["mainland"]["file"]):
