@@ -1,0 +1,134 @@
+{
+ "version": "0.9.0",
+ "books": {
+  "reports": 594070,
+  "spc_lines": 562088,
+  "spc_lines_used_once": true,
+  "storm_events_rows": 586724,
+  "storm_events_rows_used_once": true
+ },
+ "pairs": {
+  "steps": [
+   {
+    "step": "same entry",
+    "pairs": 521650,
+    "false_expected": 5.0,
+    "with_casualties": 4789,
+    "casualties_agree_percent": 99.6
+   },
+   {
+    "step": "same time, county and speed",
+    "pairs": 25503,
+    "false_expected": 4.7,
+    "with_casualties": 362,
+    "casualties_agree_percent": 93.4
+   },
+   {
+    "step": "whole hours apart",
+    "pairs": 5981,
+    "false_expected": 4.6,
+    "with_casualties": 59,
+    "casualties_agree_percent": 93.2
+   },
+   {
+    "step": "same time and place",
+    "pairs": 297,
+    "false_expected": 0.0,
+    "with_casualties": 1,
+    "casualties_agree_percent": 100.0
+   },
+   {
+    "step": "same time and county",
+    "pairs": 509,
+    "false_expected": 0.8,
+    "with_casualties": 11,
+    "casualties_agree_percent": 90.9
+   },
+   {
+    "step": "same time, state and speed",
+    "pairs": 777,
+    "false_expected": 16.1,
+    "with_casualties": 8,
+    "casualties_agree_percent": 100.0
+   },
+   {
+    "step": "near in time and place",
+    "pairs": 25,
+    "false_expected": 1.7,
+    "with_casualties": 1,
+    "casualties_agree_percent": 0.0
+   }
+  ],
+  "only_spc": 7346,
+  "only_storm_events_until_2025": 9563
+ },
+ "airports": {
+  "clock_2004": {
+   "gusts": 37,
+   "storm_events_within_10_min": 33,
+   "spc_within_10_min": 0
+  },
+  "by_chance": {
+   "with_remark": 463,
+   "same_speed": 441,
+   "same_speed_percent": 95.2,
+   "same_time": 434,
+   "same_time_percent": 93.7,
+   "like_mph_typed_as_knots": 6
+  }
+ },
+ "speeds": {
+  "measured gust": {
+   "reports": 49021,
+   "fifty_or_52_knots_percent": 25.0,
+   "mph_ends_in_0_or_5_percent": 17.7,
+   "median_mph": 62.0,
+   "reach_75_mph_percent": 9.3
+  },
+  "estimated gust": {
+   "reports": 295724,
+   "fifty_or_52_knots_percent": 66.0,
+   "mph_ends_in_0_or_5_percent": 36.0,
+   "median_mph": 60.0,
+   "reach_75_mph_percent": 6.8
+  }
+ },
+ "county_position": {
+  "1955 to 1992": {
+   "reports": 89912,
+   "inside_percent": 94.9,
+   "within_2_km_percent": 98.0,
+   "more_than_50_km": 308
+  },
+  "1993 to 1995": {
+   "reports": 24839,
+   "inside_percent": 94.5,
+   "within_2_km_percent": 96.9,
+   "more_than_50_km": 350
+  },
+  "1996 to 2006": {
+   "reports": 129836,
+   "inside_percent": 95.9,
+   "within_2_km_percent": 98.5,
+   "more_than_50_km": 370
+  },
+  "2007 to 2026": {
+   "reports": 343378,
+   "inside_percent": 98.2,
+   "within_2_km_percent": 99.7,
+   "more_than_50_km": 231
+  }
+ },
+ "corrections": {
+  "zone-1992": 6443,
+  "zone-2004": 5352,
+  "mph-as-knots": 640,
+  "speed-1995": 59,
+  "no-place": 39
+ },
+ "near": {
+  "within_5_km_of_a_tornado": 8187,
+  "measured_among_them": 651,
+  "within_500_km_of_a_cyclone": 2719
+ }
+}

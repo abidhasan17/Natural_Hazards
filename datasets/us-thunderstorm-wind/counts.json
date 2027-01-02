@@ -1,0 +1,47 @@
+{
+ "version": "0.9.0",
+ "reports": 594070,
+ "flags": {
+  "T1": 11691,
+  "T2": 104,
+  "T3": 733,
+  "P1": 4972,
+  "P2": 13065,
+  "P3": 3359,
+  "V1": 117978,
+  "V2": 58846,
+  "V3": 252883,
+  "V4": 169,
+  "V5": 640,
+  "V6": 251,
+  "V7": 1654,
+  "H1": 148,
+  "D1": 33446,
+  "D2": 212950,
+  "J1": 7346,
+  "J2": 9563,
+  "J3": 1311,
+  "R1": 1808,
+  "N1": 8187,
+  "N2": 2719,
+  "N3": 1568
+ },
+ "corrections": {
+  "zone-1992": 6443,
+  "zone-2004": 5352,
+  "mph-as-knots": 640,
+  "speed-1995": 59,
+  "no-place": 39
+ },
+ "joins": {
+  "same entry": 521650,
+  "only Storm Events": 31982,
+  "same time, county and speed": 25503,
+  "only SPC": 7346,
+  "whole hours apart": 5981,
+  "same time, state and speed": 777,
+  "same time and county": 509,
+  "same time and place": 297,
+  "near in time and place": 25
+ }
+}

@@ -1,7 +1,7 @@
 // Front page: a flight through the Geirangerfjord, one stop for each hazard. Scrolling flies on; the list on the right goes straight there.
 
 import { el, on, calm } from "../state.js";
-import { fly, letters } from "../fjord/land.js";
+import { fly, letters, plain } from "../fjord/land.js";
 
 // extent: what the record holds. lines: the name on narrow screens, with `stack` on all. In the order of the views in fjord/land.js.
 const HAZARDS = [
@@ -16,7 +16,12 @@ const HAZARDS = [
   { name: "Volcanic eruptions", lines: ["VOLCANIC", "ERUPTIONS"], stack: true, href: "#eruptions", extent: "Every confirmed eruption since 1700, worldwide: size, deaths, satellite pictures, where the wind takes the ash. And a volcano to set off." },
 ];
 
+/** Without the landscape: the same nine as a plain list. */
+const list = room => room.append(el("header", { class: "lead" }, el("h1", {}, "Hazard explorer"), el("p", { class: "prose" }, "Pick a hazard, then a year, then an event. Or ask the whole record a question in the ", el("a", { href: "#workbench" }, "research workbench"), ".")),
+  el("section", { class: "band" }, el("ul", { class: "nine" }, HAZARDS.map(h => el("li", {}, el("h2", {}, el("a", { href: h.href }, h.name)), el("p", {}, h.extent))))));
+
 export default async function hazards(room) {
+  if (plain) return list(room);
   const stops = HAZARDS.map(h => el("section", { class: "stop" }, el("div", { class: "say" }, el("h2", {}, el("a", { href: h.href }, h.name)), el("p", {}, h.extent), el("a", { class: "go", href: h.href }, `Open ${h.name.toLowerCase()}`))));
   const jump = i => scrollTo({ top: stops[i].offsetTop, behavior: calm() ? "auto" : "smooth" }), marks = HAZARDS.map((h, i) => el("button", { type: "button", onclick: () => jump(i) }, h.name));
   room.append(el("h1", { class: "hush" }, "Pick a natural hazard"), ...stops, el("ol", { class: "index", "aria-label": "Hazards" }, marks.map(b => el("li", {}, b))));

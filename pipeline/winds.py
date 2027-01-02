@@ -2,40 +2,42 @@
 Thunderstorm winds since 1955: every report, the days they came on, and the strongest measured gusts.
 
     python pipeline/storm_events.py    # first
+    python science/us_wind.py          # the reports with their corrections
     python pipeline/winds.py
 
 Writes data/storm-winds.json (one entry per day with reports) and data/storm-winds/<year>.json.
-A day runs from 12 to 12 UTC, as at the Storm Prediction Center (SPC).
+A day runs from 12 to 12 UTC, as at the Storm Prediction Center (SPC). Only reports of the SPC list are counted, so the numbers
+can be compared with the SPC; the times, places and speeds are the corrected ones of datasets/us-thunderstorm-wind.
 """
 import csv
-import io
-import re
-import zipfile
+from collections import Counter
 
 import numpy as np
 import pandas as pd
 
-from common import CURATED, RAW, download
+from common import CURATED, RAW, ROOT
 from record import cut, save
 from tornado_link import utc_offset
 from tornadoes import clean
 
-SPC = "https://www.spc.noaa.gov/wcm/data/1955-2025_wind.csv.zip"
-KT = 1.15078
+KT = 1.150779
 CLASS = [58, 75, 90, 105]                       # mph; the first is the limit of "severe", 75 mph that of "significant"
-SPEED = re.compile(r"(\d{2,3})\s*(?:-\s*)?(?:mph|miles (?:per|an) hour)", re.I)
+SET = ROOT / "datasets" / "us-thunderstorm-wind" / "data"
 
 
 def reports():
-    z = zipfile.ZipFile(io.BytesIO(open(download(SPC, RAW / "spc_wind.zip"), "rb").read()))
-    d = pd.read_csv(io.BytesIO(z.read(z.namelist()[0])), low_memory=False)
-    shift = pd.to_timedelta(d["tz"].map({6: 7, 9: 0}).fillna(6), unit="h")
-    d["b"] = pd.to_datetime(d["date"] + " " + d["time"], errors="coerce") + shift
-    d["kt"] = pd.to_numeric(d["mag"], errors="coerce").fillna(0)
-    d["measured"] = d["mt"].isin(["MG", "MS"])
-    d["usd"] = np.where(d["yr"] < 1996, 0, d["loss"] * np.where(d["yr"] < 2007, 1e6, 1))
-    d = d[d["b"].notna() & d["slat"].between(15, 72) & d["slon"].between(-180, -60)]
-    return d[["b", "st", "kt", "measured", "inj", "fat", "usd", "slat", "slon"]].reset_index(drop=True)
+    """The reports of the SPC list. The gust inside the tornado of El Reno (24 May 2011) is left out: it was no thunderstorm wind."""
+    d = pd.read_parquet(SET / "reports.parquet")
+    d = d[d["spc_line"].notna() & d["lon"].lt(0)].sort_values("spc_line").reset_index(drop=True)
+    d["st"] = d["state_fips"].map({int(q["fips"]): q["st"] for q in csv.DictReader(open(CURATED / "states.csv", encoding="utf-8"))})
+    assert d["st"].notna().all()
+    words = pd.read_parquet(SET / "narratives.parquet").set_index("event_id")["event_narrative"]
+    d["measured"] = d["speed_kind"].str.startswith("measured")
+    d["text"] = np.where(d["measured"], d["event_id"].map(words).fillna(""), "")
+    inside = d["text"].str.contains(r"EF-?[2-5] tornado", case=False) & d["measured"] & (d["speed_kt"] >= 100)
+    print(len(d), "reports,", int(d["measured"].sum()), "measured,", int((d["measured"] & d["speed_status"].eq("typed in mph, corrected")).sum()), "of them typed in mph,", int(inside.sum()), "inside a tornado")
+    d = d[~inside]
+    return pd.DataFrame({"b": d["begin_utc"], "st": d["st"], "kt": d["speed_kt"].fillna(0), "measured": d["measured"], "inj": d["injuries_direct"], "fat": d["deaths_direct"], "usd": d["damage_usd"].fillna(0), "slat": d["lat"], "slon": d["lon"], "text": d["text"]}).reset_index(drop=True)
 
 
 def texts():
@@ -47,58 +49,44 @@ def texts():
     return r
 
 
-def mend_units(d, r):
-    """
-    Some measured gusts are miles per hour typed in as knots (126 in Iowa on 10 August 2020). Where the text of
-    a gust names the same number in mph, and no number that would fit it in knots, the text is right.
-    """
-    m = d[d["measured"] & (d["kt"] >= 50) & (d["b"] >= "2006")].reset_index()
-    q = r[r["MAGNITUDE_TYPE"] == "MG"]
-    key = lambda f, a, o: f["b"].dt.strftime("%Y%m%d%H%M") + (f[a] * 100).round().astype("Int64").astype(str) + (f[o] * 100).round().astype("Int64").astype(str)
-    said = q.assign(key=key(q, "la", "lo")).groupby("key")["EVENT_NARRATIVE"].first()
-    m["text"] = key(m, "slat", "slon").map(said).fillna("")
-    speeds = m["text"].map(lambda t: [int(v) for v in SPEED.findall(t)])
-    slip = np.array([any(abs(v - k) <= 1 for v in s) and not any(abs(v - k * KT) <= 3 for v in s) for s, k in zip(speeds, m["kt"])])
-    # The strongest gust of the Oklahoma Mesonet was measured inside the El Reno tornado of 24 May 2011.
-    inside = m["text"].str.contains(r"EF-?[2-5] tornado", case=False) & (m["kt"] >= 100)
-    d["text"] = ""
-    d.loc[m["index"], "text"] = m["text"].to_numpy()
-    d.loc[m["index"][slip & ~inside], "kt"] = (m["kt"][slip & ~inside] / KT).to_numpy()
-    print(len(m), "measured gusts,", int((m["text"] != "").sum()), "with a text,", int(np.sum(slip & ~inside)), "typed in mph,", int(inside.sum()), "inside a tornado")
-    return d.drop(index=m["index"][inside])
-
-
 def main():
-    r = texts()
-    d = mend_units(reports(), r)
-    d["mph"] = d["kt"] * KT
-    d["k"] = np.searchsorted(CLASS, d["mph"].round(), "right")
+    r, d = texts(), reports()
     noon = pd.Timedelta(hours=12)
     d["day"], r["day"] = (d["b"] - noon).dt.floor("D"), (r["b"] - noon).dt.floor("D")
+    d = d.sort_values("b", kind="stable").reset_index(drop=True)
+    d["mph"] = d["kt"] * KT
+    d["k"] = np.searchsorted(CLASS, d["mph"].round(), "right")
     names = {q["date"]: q["name"] for q in csv.DictReader(open(CURATED / "wind_days.csv", encoding="utf-8"))}
-    story = dict(list(r[r["EPISODE_NARRATIVE"] != ""].groupby("day")))
+    story = r[r["EPISODE_NARRATIVE"] != ""].groupby("day").indices
+    told = r[r["EPISODE_NARRATIVE"] != ""]
     state = {q["st"]: q["name"] for q in csv.DictReader(open(CURATED / "states.csv", encoding="utf-8"))}
+    # Plain arrays: there are 15,800 days, and a pandas step on each of them takes longer than the whole work.
+    kt, mph, k, measured, fat, inj, usd, la, lo, text = (d[c].to_numpy() for c in ("kt", "mph", "k", "measured", "fat", "inj", "usd", "slat", "slon", "text"))
+    st, hit = d["st"].tolist(), measured & (kt >= 50)
+    minute = ((d["b"] - d["day"] - noon).dt.total_seconds() // 60).astype(int)
+    flat = np.column_stack([minute, np.round(la * 100), np.round(lo * 100), np.round(mph), np.where(measured, 2, kt > 0)]).astype(int).tolist()
+    first = np.flatnonzero(d["day"].ne(d["day"].shift()).to_numpy())
     events, extra = [], {"count": [], "strong": [], "gust": []}
-    for day, g in d.sort_values("b").groupby("day"):
-        stamp, best = day.strftime("%Y%m%d"), g[g["measured"]].nlargest(1, "kt")
-        at = best.iloc[0] if len(best) and best.iloc[0]["kt"] >= 50 else g.loc[g["kt"].idxmax()]
-        page = {"r": [[int((q.b - day - noon).total_seconds() // 60), round(q.slat * 100), round(q.slon * 100), round(q.mph), 2 if q.measured else 1 if q.kt else 0] for q in g.itertuples()]}
-        hurt = [[i, int(a), int(b)] for i, (a, b) in enumerate(zip(g["fat"], g["inj"])) if a or b]
+    for a, b in zip(first, [*first[1:], len(d)]):
+        day, g = d["day"].iloc[a], np.arange(a, b)
+        stamp, sure = day.strftime("%Y%m%d"), g[hit[a:b]]
+        best = sure[np.argmax(kt[sure])] if len(sure) else None
+        at = best if best is not None else g[np.argmax(kt[a:b])]
+        page = {"r": flat[a:b]}
+        hurt = [[int(i - a), int(fat[i]), int(inj[i])] for i in g[(fat[a:b] > 0) | (inj[a:b] > 0)]]
         if hurt:
             page["hurt"] = hurt
-        top = g[g["measured"] & (g["text"] != "")].nlargest(6, "kt")
-        if len(top) and top["kt"].iloc[0] >= 65:
-            page["say"] = [[round(q.mph), state.get(q.st, q.st), round(q.slat, 2), round(q.slon, 2), cut(clean(q.text), 420)] for q in top.itertuples() if q.kt >= 65]
-        if day in story and (len(g) >= 60 or g["fat"].sum() or g["usd"].sum() >= 1e7 or stamp in names):
-            s = story[day]
-            e = s.groupby("EPISODE_ID").agg(n=("EVENT_ID", "size"), text=("EPISODE_NARRATIVE", "first"), wfo=("WFO", "first"), st=("STATE", "first")).nlargest(5, "n")
+        top = [i for i in g[measured[a:b] & (kt[a:b] >= 65)] if text[i]]
+        if top:
+            page["say"] = [[round(mph[i]), state.get(st[i], st[i]), round(la[i], 2), round(lo[i], 2), cut(clean(text[i]), 420)] for i in sorted(top, key=lambda i: -kt[i])[:6]]
+        lost = fat[a:b].sum(), usd[a:b].sum()
+        if day in story and (b - a >= 60 or lost[0] or lost[1] >= 1e7 or stamp in names):
+            e = told.iloc[story[day]].groupby("EPISODE_ID").agg(n=("EVENT_ID", "size"), text=("EPISODE_NARRATIVE", "first"), wfo=("WFO", "first"), st=("STATE", "first")).nlargest(5, "n")
             page["text"] = [[q.st.title(), q.wfo.strip(), cut(clean(q.text), 1500)] for q in e.itertuples()]
-        places = g["st"].value_counts()
-        events.append({"id": stamp, "t": day + noon, "end": day + noon + pd.Timedelta(days=1), "a": at["slat"], "o": at["slon"], "k": int(g["k"].max()), "v": round(best["mph"].iloc[0]) if len(best) and best["kt"].iloc[0] >= 50 else None,
-                       "s": [state.get(p, p) for p in places.index], "dead": int(g["fat"].sum()), "hurt": int(g["inj"].sum()), "usd": float(g["usd"].sum()), "name": names.get(stamp, ""), "page": page})
-        extra["count"].append(len(g)); extra["strong"].append(int((g["k"] >= 2).sum())); extra["gust"].append(int((g["measured"] & (g["kt"] >= 50)).sum()))
-    y = d["day"].dt.year
-    tally = {int(a): np.bincount(b["k"], minlength=5).tolist() for a, b in d.groupby(y)}
+        events.append({"id": stamp, "t": day + noon, "end": day + noon + pd.Timedelta(days=1), "a": la[at], "o": lo[at], "k": int(k[a:b].max()), "v": round(mph[best]) if best is not None else None,
+                       "s": [state.get(p, p) for p, _ in Counter(st[a:b]).most_common()], "dead": int(lost[0]), "hurt": int(inj[a:b].sum()), "usd": float(lost[1]), "name": names.get(stamp, ""), "page": page})
+        extra["count"].append(int(b - a)); extra["strong"].append(int((k[a:b] >= 2).sum())); extra["gust"].append(len(sure))
+    tally = {int(y): np.bincount(q, minlength=5).tolist() for y, q in d.groupby(d["day"].dt.year)["k"]}
     save("storm-winds", events, "Storm Prediction Center wind reports and NOAA Storm Events", d["b"].max(), tally=tally, reports=len(d), **extra)
     print(d[d["measured"]].nlargest(8, "mph")[["b", "st", "mph"]].round(0).to_string(index=False))
 

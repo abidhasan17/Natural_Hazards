@@ -95,6 +95,26 @@ The SPC tornado list has 6 pairs of lines that are the same in everything but th
 
 The website says that deaths agree in 99.98% of cases between the two lists. They are not independent: the older part of Storm Events was filled from the SPC list, and since 1996 both come from the same offices. Agreement shows that the join is right, not that the number is.
 
+### F11. The wind list of 2004 has local time as if it were Central time
+
+Found on 2 January 2027 while pairing the wind list with Storm Events. In 2004, 5,248 reports outside Central time are off by exactly the difference between the zones: an hour late in the East, an hour early in the Mountain zone, two hours early on the Pacific coast. In Central time nothing is off, and in other years hardly anything.
+
+Which list is right was settled with a witness that neither of them wrote. Airports put the strongest gust and its minute, in UTC, into their own coded reports (METAR, remark PK WND). Of 37 measured gusts of 2004 with such a remark of the same strength, 33 agree with Storm Events within 10 minutes, and **none** with the list. The pairs are in `datasets/us-thunderstorm-wind/review/airports.csv`.
+
+*Done:* Storm Events is used. For the 104 reports that only the list has, the hour is inferred and flagged (T2). The website showed the wrong hours until this date.
+
+### F12. Storm Events calls all wind reports of 1992 Pacific time
+
+6,443 rows of 1992 say PST, also those of Texas and Ohio. Read as Central Standard Time, like the years before, they agree with the other list to the minute.
+
+*Done:* read as Central Standard Time. The website never used these times.
+
+### F13. Miles per hour typed in as knots
+
+640 speeds have the same number as their text, but the text says miles per hour: 60 mph are 52 knots. The website had corrected 112 of them, only measured ones since 2006.
+
+*Done:* corrected where the text has the number in miles per hour, none that fits it in knots, and it is 58 or more. In a sample of 463 airport gusts, 6 more look like this (1.3%), without a text that shows it. So some remain.
+
 ## Findings in the method
 
 ### M1. No automatic tests

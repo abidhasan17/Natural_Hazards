@@ -29,13 +29,6 @@
 <header class="mast">
   <a class="mark" href="#hazards">Natural Hazards Record</a>
   <button type="button" id="back" hidden>Back</button>
-  <nav aria-label="Main">
-    <a href="#hazards">Hazards</a>
-    <a id="nav-hazard" hidden></a>
-    <a href="#site">Check a site</a>
-    <a href="#pictures">In pictures</a>
-    <a href="#sources">Sources</a>
-  </nav>
   <fieldset class="units" id="units">
     <legend class="hush">Wind speed unit</legend>
     <label><input type="radio" name="unit" value="kt" id="unit-kt"><span>kt</span></label>
@@ -44,6 +37,22 @@
     <label><input type="radio" name="unit" value="kmh" id="unit-kmh"><span>km/h</span></label>
   </fieldset>
   <button type="button" id="dusk">Night storm</button>
+  <button type="button" id="plain" title="Without the moving landscape: lighter, calmer, faster">Research mode</button>
+  <button type="button" id="menu" aria-expanded="false" aria-controls="pages">Menu</button>
+  <nav aria-label="Main" id="pages">
+    <a href="#hazards">Hazard explorer</a>
+    <a id="nav-hazard" hidden></a>
+    <a href="#workbench">Research workbench</a>
+    <a href="#datasets">Dataset library</a>
+    <a href="#methods">Methodology</a>
+    <details class="more" id="more"><summary>More</summary><div>
+      <a href="#site">Check a site</a>
+      <a href="#pictures">In pictures</a>
+      <a href="#sources">Sources</a>
+      <a href="#trust">Checked against the source</a>
+      <a href="#app">As an app</a>
+    </div></details>
+  </nav>
 </header>
 <main id="view" tabindex="-1"><p class="wait">Loading the record.</p></main>
 <footer class="foot">

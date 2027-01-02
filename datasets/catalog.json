@@ -1,0 +1,2163 @@
+{
+ "site": "https://abidhasan17.github.io/Natural_Hazards/",
+ "version": "2027.01",
+ "tables": [
+  {
+   "id": "us-tornado",
+   "file": "datasets/tables/us-tornado.parquet",
+   "rows": 74605,
+   "bytes": 3299459,
+   "sha256": "15ac58df8eab98e2521218dc74b9cf0eaa3cb884abf061149831a0ac6b328ea3",
+   "first": "1950-01-03",
+   "through": "2026-08-27",
+   "title": "Tornadoes, United States",
+   "hazard": "tornadoes",
+   "pair": [
+    "rating",
+    "length_mi"
+   ],
+   "one": "tornado",
+   "many": "tornadoes",
+   "region": "United States",
+   "time": "time_utc",
+   "place": "state",
+   "county": "county_fips",
+   "intensity": "rating",
+   "page": "tornado-",
+   "full": "datasets/us-tornado/",
+   "version": "0.9.0",
+   "license": "Sources in the public domain; license of the compilation not decided yet",
+   "last": 2025,
+   "sources": [
+    "NOAA Storm Prediction Center, Severe Weather Database, tornadoes 1950 to 2025",
+    "NOAA NCEI, Storm Events Database",
+    "National Weather Service, Damage Assessment Toolkit"
+   ],
+   "start": {
+    "from": 1995,
+    "to": 2025,
+    "where": [
+     {
+      "column": "rating",
+      "min": 1
+     }
+    ]
+   },
+   "columns": [
+    {
+     "name": "id",
+     "label": "Number",
+     "kind": "text",
+     "note": "permanent"
+    },
+    {
+     "name": "time_utc",
+     "label": "Begin",
+     "kind": "time",
+     "note": "UTC"
+    },
+    {
+     "name": "utc_offset_h",
+     "label": "Standard time",
+     "unit": "h",
+     "kind": "number",
+     "what": "",
+     "note": "hours from UTC, without daylight saving time"
+    },
+    {
+     "name": "state",
+     "label": "State",
+     "kind": "text",
+     "note": "where it began"
+    },
+    {
+     "name": "county",
+     "label": "County",
+     "kind": "text",
+     "note": "where it began"
+    },
+    {
+     "name": "county_fips",
+     "label": "County code",
+     "unit": "",
+     "kind": "number",
+     "what": "",
+     "note": "FIPS"
+    },
+    {
+     "name": "lat",
+     "label": "Latitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees north"
+    },
+    {
+     "name": "lon",
+     "label": "Longitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees east, so negative in America"
+    },
+    {
+     "name": "end_lat",
+     "label": "End, latitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "empty: not recorded"
+    },
+    {
+     "name": "end_lon",
+     "label": "End, longitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "empty: not recorded"
+    },
+    {
+     "name": "rating",
+     "label": "F/EF rating",
+     "unit": "",
+     "kind": "number",
+     "what": "inferred from damage",
+     "note": "F scale, from February 2007 EF scale; empty: not rated. A rating is the wind read from damage, so a tornado over open land gets a low one or none",
+     "classes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "classname": "F/EF"
+    },
+    {
+     "name": "rating_status",
+     "label": "How it was rated",
+     "kind": "text",
+     "note": "assigned by the office, estimated in 2016 from length and damage, or the highest along the path"
+    },
+    {
+     "name": "wind_mph",
+     "label": "Strongest wind",
+     "unit": "mph",
+     "kind": "number",
+     "what": "inferred from damage",
+     "note": "3-second gust estimated in the survey, since 2007; empty where no survey names one",
+     "wind": true
+    },
+    {
+     "name": "length_mi",
+     "label": "Path length",
+     "unit": "mi",
+     "kind": "number",
+     "what": "estimated or surveyed",
+     "note": "empty: not recorded",
+     "log": true
+    },
+    {
+     "name": "width_yd",
+     "label": "Path width",
+     "unit": "yd",
+     "kind": "number",
+     "what": "estimated or surveyed",
+     "note": "mean width until 1994, greatest width since 1995; empty: not recorded",
+     "log": true
+    },
+    {
+     "name": "width_kind",
+     "label": "Kind of width",
+     "kind": "text",
+     "note": "mean or greatest"
+    },
+    {
+     "name": "duration_min",
+     "label": "Duration",
+     "unit": "min",
+     "kind": "number",
+     "what": "estimated",
+     "note": "from begin and end as listed, to the minute; empty: no end on record",
+     "log": true
+    },
+    {
+     "name": "forward_mph",
+     "label": "Forward speed",
+     "unit": "mph",
+     "kind": "number",
+     "what": "computed",
+     "note": "path length over duration, only for 5 minutes or more. Times are rounded and often read from radar, so single values are rough",
+     "wind": true
+    },
+    {
+     "name": "track_kind",
+     "label": "Track",
+     "kind": "text",
+     "note": "how the path is known"
+    },
+    {
+     "name": "deaths",
+     "label": "Deaths",
+     "unit": "people",
+     "kind": "number",
+     "what": "counted",
+     "note": "direct deaths",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "injuries",
+     "label": "Injuries",
+     "unit": "people",
+     "kind": "number",
+     "what": "counted",
+     "note": "direct injuries",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "damage_usd",
+     "label": "Damage",
+     "unit": "US$",
+     "kind": "number",
+     "what": "estimated",
+     "note": "property damage in dollars of the year, NOAA's estimate soon after; empty: no number, which is not zero. Before 1996 the source has only classes, see damage_low_usd and damage_high_usd of the full database",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "name",
+     "label": "Common name",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "flags",
+     "label": "Quality flags",
+     "kind": "text",
+     "note": "codes, separated by blanks"
+    },
+    {
+     "name": "page",
+     "label": "Page",
+     "kind": "text",
+     "note": "the address of its page is the site, #, the prefix of the catalog and this"
+    }
+   ],
+   "breaks": [
+    [
+     1953,
+     "Before 1953 many tornadoes are missing",
+     "10.1175/JAMC-D-13-0235.1"
+    ],
+    [
+     1974,
+     "Ratings of 1953 to 1973 were made later and are too high",
+     "10.1175/JAMC-D-13-0235.1"
+    ],
+    [
+     1995,
+     "Width: the greatest instead of the mean; the 1990s also brought the Doppler radars",
+     "10.1175/JAMC-D-13-0235.1"
+    ],
+    [
+     2007,
+     "EF scale instead of the F scale",
+     ""
+    ]
+   ],
+   "limits": [
+    "A list of tornadoes that somebody saw or found traces of. More people, phones and radars find more weak ones, so more reports do not mean more tornadoes; F/EF1 and stronger is steadier.",
+    "Ratings are winds read from damage, not measured, and too low where there was little to hit.",
+    "2026 is not complete."
+   ],
+   "flagnames": {
+    "T1": "SPC time an hour off (1993 to 1995), Storm Events used",
+    "T2": "Time zone code of the SPC list unexplained or unknown",
+    "T3": "The two lists differ by more than 15 minutes",
+    "T4": "No end time",
+    "P1": "No end position",
+    "P2": "Touchdown given to a tenth of a degree or less precisely",
+    "P3": "Touchdown more than 5 km outside the county it is said to lie in",
+    "L1": "No length",
+    "L2": "Ends lie much farther apart than the length says",
+    "L3": "Ends lie much closer together than the length says",
+    "W1": "No width",
+    "W2": "Mean width (until 1994)",
+    "R1": "Not rated",
+    "R2": "Rating estimated by the SPC in 2016 from loss and length",
+    "R3": "Rating raised to the highest along the path",
+    "R4": "The two lists have different ratings",
+    "H1": "Deaths or injuries differ between the two lists",
+    "D1": "Damage is a class",
+    "D2": "No damage on file",
+    "D3": "Damage known for a part of the path only",
+    "J1": "Only in the SPC list",
+    "J2": "Only in Storm Events although the SPC list covers the year",
+    "J3": "Probability of the join under 0.9",
+    "J4": "Two lines of the SPC list taken as one tornado",
+    "J5": "May be the same tornado as another entry here",
+    "S1": "Surveyed line",
+    "S2": "Surveyed line for a part of the path"
+   }
+  },
+  {
+   "id": "us-thunderstorm-wind",
+   "file": "datasets/tables/us-thunderstorm-wind.parquet",
+   "rows": 594070,
+   "bytes": 14278673,
+   "sha256": "7c6c5d2d3f90814d82d83ee9eb6191c628770643f1246032ae3f80039a057041",
+   "first": "1955-02-01",
+   "through": "2026-09-01",
+   "title": "Thunderstorm wind reports, United States",
+   "hazard": "storm-winds",
+   "pair": [
+    "speed_kt",
+    "damage_usd"
+   ],
+   "one": "report",
+   "many": "reports",
+   "region": "United States",
+   "time": "time_utc",
+   "place": "state",
+   "county": "county_fips",
+   "intensity": "speed_kt",
+   "page": "wind-",
+   "full": "datasets/us-thunderstorm-wind/",
+   "version": "0.9.0",
+   "license": "Sources in the public domain; license of the compilation not decided yet",
+   "last": 2025,
+   "sources": [
+    "NOAA Storm Prediction Center, Severe Weather Database, wind 1955 to 2025",
+    "NOAA NCEI, Storm Events Database"
+   ],
+   "start": {
+    "from": 2006,
+    "to": 2025,
+    "where": [
+     {
+      "column": "speed_kind",
+      "in": [
+       "measured gust"
+      ]
+     },
+     {
+      "column": "speed_kt",
+      "min": 50
+     }
+    ]
+   },
+   "columns": [
+    {
+     "name": "id",
+     "label": "Number",
+     "kind": "text",
+     "note": "se: event of Storm Events; spc: year and number of the SPC list"
+    },
+    {
+     "name": "time_utc",
+     "label": "Time",
+     "kind": "time",
+     "note": "UTC"
+    },
+    {
+     "name": "utc_offset_h",
+     "label": "Standard time",
+     "unit": "h",
+     "kind": "number",
+     "what": "",
+     "note": "hours from UTC, without daylight saving time"
+    },
+    {
+     "name": "state",
+     "label": "State",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "county",
+     "label": "County",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "county_fips",
+     "label": "County code",
+     "unit": "",
+     "kind": "number",
+     "what": "",
+     "note": "FIPS"
+    },
+    {
+     "name": "lat",
+     "label": "Latitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees north"
+    },
+    {
+     "name": "lon",
+     "label": "Longitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees east, so negative in America"
+    },
+    {
+     "name": "speed_kt",
+     "label": "Wind speed",
+     "unit": "kt",
+     "kind": "number",
+     "what": "measured or estimated, see its kind",
+     "note": "empty: the report has no speed, only damage. 50 and 52 knots are often entered by default for damage",
+     "wind": true
+    },
+    {
+     "name": "speed_kind",
+     "label": "Kind of speed",
+     "kind": "text",
+     "note": "measured by an instrument or estimated; not stated for most of the years before 2000"
+    },
+    {
+     "name": "reporter",
+     "label": "Who reported",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "deaths",
+     "label": "Deaths",
+     "unit": "people",
+     "kind": "number",
+     "what": "counted",
+     "note": "direct deaths",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "injuries",
+     "label": "Injuries",
+     "unit": "people",
+     "kind": "number",
+     "what": "counted",
+     "note": "direct injuries",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "damage_usd",
+     "label": "Damage",
+     "unit": "US$",
+     "kind": "number",
+     "what": "estimated",
+     "note": "property damage in dollars of the year, NOAA's estimate soon after; empty: no number, which is not zero",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "tornado_km",
+     "label": "Distance to a tornado",
+     "unit": "km",
+     "kind": "number",
+     "what": "computed",
+     "note": "to the track of a tornado that was on the ground within 15 minutes; empty: none within 10 km"
+    },
+    {
+     "name": "cyclone",
+     "label": "Tropical cyclone",
+     "kind": "text",
+     "note": "one with its center within 500 km at that time"
+    },
+    {
+     "name": "flags",
+     "label": "Quality flags",
+     "kind": "text",
+     "note": "codes, separated by blanks"
+    },
+    {
+     "name": "page",
+     "label": "Page",
+     "kind": "text",
+     "note": "the day, from 12 to 12 UTC"
+    }
+   ],
+   "breaks": [
+    [
+     1996,
+     "Reports of 1993 to 1995 have no positions in Storm Events, and some are missing",
+     ""
+    ],
+    [
+     2006,
+     "The list begins to say which gusts were measured",
+     "10.1175/JAMC-D-17-0306.1"
+    ]
+   ],
+   "limits": [
+    "Reports, not a wind record: their number has grown enormously since the 1950s, much of it to verify warnings (Doswell and others 2005), and it follows where people live.",
+    "People overestimate wind (Edwards and others 2018). Use measured gusts for anything about wind speeds.",
+    "Measured gusts come from instruments of many kinds and heights, not all 10 m above open ground.",
+    "Not suited for design wind speeds: reports begin at 50 knots or at damage, and a station is not read every time."
+   ],
+   "flagnames": {
+    "T1": "The time was corrected: one of the two lists has the wrong time zone",
+    "T2": "The time was corrected, but there is no second source for it",
+    "T3": "The two lists differ by whole hours and it is not known which is right",
+    "P1": "No position",
+    "P2": "Position to a tenth of a degree or coarser",
+    "P3": "Position more than 5 km outside the county it is said to be in",
+    "V1": "No speed, only damage",
+    "V2": "Nobody says whether the speed was measured or estimated",
+    "V3": "50 or 52 knots and not measured: often entered by default for damage",
+    "V4": "More than 100 knots: look at it before using it",
+    "V5": "Typed in miles per hour instead of knots, corrected",
+    "V6": "The two lists have different speeds",
+    "V7": "A sustained wind, not a gust",
+    "H1": "The two lists have different numbers of deaths or injuries",
+    "D1": "The damage is a class of the SPC list",
+    "D2": "No number for the damage",
+    "J1": "Only in the SPC list",
+    "J2": "Only in Storm Events",
+    "J3": "The two lists were paired by less than time and place",
+    "R1": "Repeats another report: same minute, place and speed",
+    "N1": "Within 5 km of a tornado that was on the ground within 15 minutes",
+    "N2": "Within 500 km of the center of a tropical cyclone",
+    "N3": "The text mentions a tornado"
+   }
+  },
+  {
+   "id": "tropical-cyclones",
+   "file": "datasets/tables/tropical-cyclones.parquet",
+   "rows": 13307,
+   "bytes": 549208,
+   "sha256": "9862864d43995270aff53cf6aaa2572a4a700648d32586a790a845fde88e3dc8",
+   "first": "1842-10-25",
+   "through": "2026-12-22",
+   "title": "Tropical cyclones, worldwide",
+   "hazard": "hurricanes",
+   "pair": [
+    "max_wind_kt",
+    "min_pressure_hpa"
+   ],
+   "one": "storm",
+   "many": "storms",
+   "region": "World",
+   "time": "time_utc",
+   "place": "basin",
+   "intensity": "max_wind_kt",
+   "page": "storm-",
+   "version": "2027.01",
+   "license": "Public",
+   "last": 2026,
+   "season": "season",
+   "sources": [
+    "IBTrACS v04r01, NOAA NCEI, doi:10.25921/82ty-9e16"
+   ],
+   "start": {
+    "from": 1980,
+    "to": 2025,
+    "where": [
+     {
+      "column": "max_wind_kt",
+      "min": 64
+     }
+    ]
+   },
+   "columns": [
+    {
+     "name": "id",
+     "label": "Number",
+     "kind": "text",
+     "note": "in IBTrACS"
+    },
+    {
+     "name": "time_utc",
+     "label": "First position",
+     "kind": "time",
+     "note": "UTC"
+    },
+    {
+     "name": "name",
+     "label": "Name",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "season",
+     "label": "Season",
+     "unit": "",
+     "kind": "number",
+     "what": "",
+     "note": "July to June in the southern hemisphere, named after the later year"
+    },
+    {
+     "name": "basin",
+     "label": "Basin",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "lat",
+     "label": "Latitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "where its wind was strongest"
+    },
+    {
+     "name": "lon",
+     "label": "Longitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "where its wind was strongest"
+    },
+    {
+     "name": "max_wind_kt",
+     "label": "Highest wind",
+     "unit": "kt",
+     "kind": "number",
+     "what": "estimated (best track)",
+     "note": "1-minute mean at 10 m; empty: not known",
+     "wind": true
+    },
+    {
+     "name": "category",
+     "label": "Category",
+     "unit": "",
+     "kind": "number",
+     "what": "computed",
+     "note": "Saffir-Simpson; 0 tropical storm, -1 weaker",
+     "classes": [
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "classname": ""
+    },
+    {
+     "name": "min_pressure_hpa",
+     "label": "Lowest pressure",
+     "unit": "hPa",
+     "kind": "number",
+     "what": "estimated or measured",
+     "note": "empty: not known"
+    },
+    {
+     "name": "days",
+     "label": "Length of the track",
+     "unit": "days",
+     "kind": "number",
+     "what": "computed",
+     "note": ""
+    },
+    {
+     "name": "track_km",
+     "label": "Way",
+     "unit": "km",
+     "kind": "number",
+     "what": "computed",
+     "note": ""
+    },
+    {
+     "name": "ace",
+     "label": "Accumulated cyclone energy",
+     "unit": "10⁴ kt²",
+     "kind": "number",
+     "what": "computed",
+     "note": "",
+     "log": true
+    },
+    {
+     "name": "landfall_kt",
+     "label": "Strongest landfall",
+     "unit": "kt",
+     "kind": "number",
+     "what": "estimated (best track)",
+     "note": "empty: none, or not known",
+     "wind": true
+    },
+    {
+     "name": "page",
+     "label": "Page",
+     "kind": "text",
+     "note": "the address of its page is the site, #, the prefix of the catalog and this"
+    }
+   ],
+   "breaks": [
+    [
+     1966,
+     "Satellites begin to see storms far from ships and coasts",
+     ""
+    ],
+    [
+     1980,
+     "From here on counts of all basins are usually compared",
+     ""
+    ]
+   ],
+   "limits": [
+    "Before aircraft and satellites, storms that met no ship or coast are missing, and peak winds are too low.",
+    "Winds are estimates of analysts, mostly from satellite pictures, rounded to 5 knots.",
+    "The point on the map is the place of the strongest wind, not the whole track."
+   ],
+   "flagnames": {}
+  },
+  {
+   "id": "tropical-landfalls",
+   "file": "datasets/tables/tropical-landfalls.parquet",
+   "rows": 4652,
+   "bytes": 184691,
+   "sha256": "3f1d583ef5a007da78d52de07a1533caaacef5fe59ad5a239c778acef6943931",
+   "first": "1851-06-25",
+   "through": "2026-11-03",
+   "title": "Landfalls of tropical cyclones, worldwide",
+   "hazard": "hurricanes",
+   "pair": [
+    "wind_kt",
+    "pressure_hpa"
+   ],
+   "one": "landfall",
+   "many": "landfalls",
+   "region": "World",
+   "time": "time_utc",
+   "place": "place",
+   "intensity": "wind_kt",
+   "page": "storm-",
+   "version": "2027.01",
+   "license": "Public",
+   "last": 2025,
+   "sources": [
+    "IBTrACS v04r01, NOAA NCEI, doi:10.25921/82ty-9e16"
+   ],
+   "start": {
+    "from": 1980,
+    "to": 2025,
+    "where": [
+     {
+      "column": "wind_kt",
+      "min": 64
+     }
+    ]
+   },
+   "columns": [
+    {
+     "name": "id",
+     "label": "Number",
+     "kind": "text",
+     "note": "storm and order of the landfall"
+    },
+    {
+     "name": "time_utc",
+     "label": "Time",
+     "kind": "time",
+     "note": "UTC"
+    },
+    {
+     "name": "name",
+     "label": "Name",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "basin",
+     "label": "Basin",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "place",
+     "label": "State or country",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "lat",
+     "label": "Latitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees north"
+    },
+    {
+     "name": "lon",
+     "label": "Longitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees east, so negative in America"
+    },
+    {
+     "name": "wind_kt",
+     "label": "Wind at landfall",
+     "unit": "kt",
+     "kind": "number",
+     "what": "estimated (best track)",
+     "note": "1-minute mean at 10 m, interpolated between positions where the best track marks no landfall",
+     "wind": true
+    },
+    {
+     "name": "pressure_hpa",
+     "label": "Pressure at landfall",
+     "unit": "hPa",
+     "kind": "number",
+     "what": "estimated or measured",
+     "note": "empty: not known"
+    },
+    {
+     "name": "by",
+     "label": "Found by",
+     "kind": "text",
+     "note": "marked in the best track, or computed here from the track and the coast"
+    },
+    {
+     "name": "page",
+     "label": "Page",
+     "kind": "text",
+     "note": "the address of its page is the site, #, the prefix of the catalog and this"
+    }
+   ],
+   "breaks": [
+    [
+     1966,
+     "Satellites begin to see storms far from ships and coasts",
+     ""
+    ]
+   ],
+   "limits": [
+    "The U.S. best track marks landfalls in the United States for nearly every year, in other countries only for 1951 to 1965 and since 1991. All others are computed here.",
+    "A storm can have several landfalls, and each counts.",
+    "The wind is the storm's strongest at that time, not the wind at that point of the coast."
+   ],
+   "flagnames": {}
+  },
+  {
+   "id": "us-floods",
+   "file": "datasets/tables/us-floods.parquet",
+   "rows": 5787,
+   "bytes": 318819,
+   "sha256": "d222ef458c273795ac753dac8ca6817391ec4606a9c60f03fe12b59a50efd7bc",
+   "first": "1996-01-07",
+   "through": "2026-08-29",
+   "title": "Floods, United States",
+   "hazard": "floods",
+   "region": "United States",
+   "time": "time_local",
+   "place": "state",
+   "intensity": "damage_usd",
+   "page": "flood-",
+   "version": "2027.01",
+   "columns": [
+    {
+     "name": "id",
+     "label": "Number",
+     "kind": "text",
+     "note": "episode in Storm Events"
+    },
+    {
+     "name": "time_local",
+     "label": "Begin",
+     "kind": "time",
+     "note": "local standard time"
+    },
+    {
+     "name": "time_precision",
+     "label": "Date known to",
+     "kind": "text",
+     "note": "minute, day, month or year"
+    },
+    {
+     "name": "state",
+     "label": "State",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "name",
+     "label": "Where",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "lat",
+     "label": "Latitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees north"
+    },
+    {
+     "name": "lon",
+     "label": "Longitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees east, so negative in America"
+    },
+    {
+     "name": "deaths",
+     "label": "Deaths",
+     "unit": "people",
+     "kind": "number",
+     "what": "counted",
+     "note": "direct deaths",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "injuries",
+     "label": "Injuries",
+     "unit": "people",
+     "kind": "number",
+     "what": "counted",
+     "note": "direct injuries",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "damage_usd",
+     "label": "Damage",
+     "unit": "US$",
+     "kind": "number",
+     "what": "estimated",
+     "note": "property damage in dollars of the year, NOAA's estimate soon after; empty: no number, which is not zero",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "insurance_usd",
+     "label": "Flood insurance paid",
+     "unit": "US$",
+     "kind": "number",
+     "what": "counted",
+     "note": "by the National Flood Insurance Program in the same counties and days; empty: none found",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "page",
+     "label": "Page",
+     "kind": "text",
+     "note": "the address of its page is the site, #, the prefix of the catalog and this"
+    }
+   ],
+   "pair": [
+    "damage_usd",
+    "insurance_usd"
+   ],
+   "one": "flood",
+   "many": "floods",
+   "license": "Public domain sources",
+   "last": 2025,
+   "sources": [
+    "NOAA NCEI, Storm Events Database",
+    "FEMA, OpenFEMA Dataset: FIMA NFIP Redacted Claims"
+   ],
+   "start": {
+    "from": 1996,
+    "to": 2025,
+    "where": []
+   },
+   "breaks": [
+    [
+     2007,
+     "Floods have exact positions from here on",
+     ""
+    ]
+   ],
+   "limits": [
+    "Only floods that killed someone, cost half a million dollars, or had 25 reports.",
+    "One entry is the report of one weather office: a large storm appears once for each.",
+    "Damage is a quick estimate and often far below the final cost."
+   ],
+   "flagnames": {}
+  },
+  {
+   "id": "world-floods",
+   "file": "datasets/tables/world-floods.parquet",
+   "rows": 5494,
+   "bytes": 290872,
+   "sha256": "d6b847544039fd856fd3e5fe10fc92bef1411b66feee9cfa4e322c531cbbaa9a",
+   "first": "1985-01-01",
+   "through": "2023-12-30",
+   "title": "Floods, worldwide",
+   "hazard": "floods",
+   "region": "World",
+   "time": "time_utc",
+   "place": "country",
+   "intensity": "displaced",
+   "page": "world-flood-",
+   "version": "2027.01",
+   "columns": [
+    {
+     "name": "id",
+     "label": "Number",
+     "kind": "text",
+     "note": "of the observatory"
+    },
+    {
+     "name": "time_utc",
+     "label": "Time",
+     "kind": "time",
+     "note": "UTC"
+    },
+    {
+     "name": "country",
+     "label": "Country",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "name",
+     "label": "Name",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "lat",
+     "label": "Latitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees north"
+    },
+    {
+     "name": "lon",
+     "label": "Longitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees east, so negative in America"
+    },
+    {
+     "name": "deaths",
+     "label": "Deaths",
+     "unit": "people",
+     "kind": "number",
+     "what": "counted",
+     "note": "as in the news of the time",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "displaced",
+     "label": "People displaced",
+     "unit": "people",
+     "kind": "number",
+     "what": "estimated",
+     "note": "as in the news of the time",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "area_km2",
+     "label": "Area",
+     "unit": "km²",
+     "kind": "number",
+     "what": "estimated",
+     "note": "inside which flooding was reported, not the water itself",
+     "log": true
+    },
+    {
+     "name": "severity",
+     "label": "Severity",
+     "unit": "",
+     "kind": "number",
+     "what": "assigned",
+     "note": "1, 1.5 or 2, by the observatory",
+     "classes": [
+      1,
+      1.5,
+      2
+     ],
+     "classname": "",
+     "real": true
+    },
+    {
+     "name": "cause",
+     "label": "Cause",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "page",
+     "label": "Page",
+     "kind": "text",
+     "note": "the address of its page is the site, #, the prefix of the catalog and this"
+    }
+   ],
+   "pair": [
+    "area_km2",
+    "displaced"
+   ],
+   "one": "flood",
+   "many": "floods",
+   "license": "See the observatory: free for research and education with citation",
+   "last": 2023,
+   "sources": [
+    "DFO Flood Observatory, University of Colorado: Global Flood Records 0.9.0"
+   ],
+   "start": {
+    "from": 1985,
+    "to": 2023,
+    "where": []
+   },
+   "breaks": [],
+   "limits": [
+    "Made from news reports. How many floods a year has depends on what the news wrote: do not read a trend from it.",
+    "Deaths and people displaced are early numbers."
+   ],
+   "flagnames": {}
+  },
+  {
+   "id": "us-winter-storms",
+   "file": "datasets/tables/us-winter-storms.parquet",
+   "rows": 642,
+   "bytes": 32713,
+   "sha256": "957e28d4768e665b41d42e22a2a6303e250d062e29718386eaec4b6199d47e7f",
+   "first": "1900-02-26",
+   "through": "2026-04-01",
+   "title": "Snow and ice storms, United States",
+   "hazard": "winter-storms",
+   "region": "United States",
+   "time": "time_local",
+   "place": "kind",
+   "intensity": "snowfall_index",
+   "page": "snow-",
+   "version": "2027.01",
+   "columns": [
+    {
+     "name": "id",
+     "label": "Number",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "time_local",
+     "label": "Begin",
+     "kind": "time",
+     "note": "day"
+    },
+    {
+     "name": "kind",
+     "label": "Kind",
+     "kind": "text",
+     "note": "snow, or ice"
+    },
+    {
+     "name": "name",
+     "label": "Name",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "category",
+     "label": "Category",
+     "unit": "",
+     "kind": "number",
+     "what": "computed",
+     "note": "Regional Snowfall Index, 0 to 5; empty for ice storms",
+     "classes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "classname": ""
+    },
+    {
+     "name": "snowfall_index",
+     "label": "Snowfall index",
+     "unit": "",
+     "kind": "number",
+     "what": "computed",
+     "note": "from snow depth, area and people, the largest of the regions; empty for ice storms",
+     "log": true,
+     "real": true
+    },
+    {
+     "name": "deaths",
+     "label": "Deaths",
+     "unit": "people",
+     "kind": "number",
+     "what": "counted",
+     "note": "direct deaths",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "damage_usd",
+     "label": "Damage",
+     "unit": "US$",
+     "kind": "number",
+     "what": "estimated",
+     "note": "property damage in dollars of the year, NOAA's estimate soon after; empty: no number, which is not zero",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "page",
+     "label": "Page",
+     "kind": "text",
+     "note": "the address of its page is the site, #, the prefix of the catalog and this"
+    }
+   ],
+   "pair": [
+    "snowfall_index",
+    "damage_usd"
+   ],
+   "one": "storm",
+   "many": "storms",
+   "license": "Public domain sources",
+   "last": 2025,
+   "sources": [
+    "NOAA NCEI, Regional Snowfall Index",
+    "NOAA NCEI, Storm Events Database"
+   ],
+   "start": {
+    "from": 1950,
+    "to": 2025,
+    "where": [
+     {
+      "column": "kind",
+      "in": [
+       "snow"
+      ]
+     }
+    ]
+   },
+   "breaks": [
+    [
+     1996,
+     "Ice storms, deaths and damage begin with Storm Events",
+     ""
+    ]
+   ],
+   "limits": [
+    "Snowstorms east of the Rocky Mountains only, by NOAA's index.",
+    "The index counts people under the snow, so it grows with the population."
+   ],
+   "flagnames": {}
+  },
+  {
+   "id": "us-wildfires",
+   "file": "datasets/tables/us-wildfires.parquet",
+   "rows": 20719,
+   "bytes": 1000164,
+   "sha256": "1aad06b1c470b57520985c0d474bb159695b17309369e5428f0bf3c00fa677e6",
+   "first": "1910-01-01",
+   "through": "2026-11-21",
+   "title": "Large wildfires, United States",
+   "hazard": "wildfires",
+   "region": "United States",
+   "time": "time_local",
+   "place": "state",
+   "intensity": "acres",
+   "page": "fire-",
+   "version": "2027.01",
+   "columns": [
+    {
+     "name": "id",
+     "label": "Number",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "time_local",
+     "label": "Begin",
+     "kind": "time",
+     "note": "local standard time"
+    },
+    {
+     "name": "time_precision",
+     "label": "Date known to",
+     "kind": "text",
+     "note": "minute, day, month or year"
+    },
+    {
+     "name": "state",
+     "label": "State",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "name",
+     "label": "Name",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "lat",
+     "label": "Latitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "middle of the outline"
+    },
+    {
+     "name": "lon",
+     "label": "Longitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "middle of the outline"
+    },
+    {
+     "name": "acres",
+     "label": "Burned area",
+     "unit": "acres",
+     "kind": "number",
+     "what": "measured or estimated",
+     "note": "from the outline, since 2014 also from the incident list",
+     "log": true
+    },
+    {
+     "name": "cause",
+     "label": "Cause",
+     "kind": "text",
+     "note": "people or nature; empty: not known"
+    },
+    {
+     "name": "deaths",
+     "label": "Deaths",
+     "unit": "people",
+     "kind": "number",
+     "what": "counted",
+     "note": "empty: nothing on file",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "damage_usd",
+     "label": "Damage",
+     "unit": "US$",
+     "kind": "number",
+     "what": "estimated",
+     "note": "empty: nothing on file",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "fighting_usd",
+     "label": "Cost of fighting",
+     "unit": "US$",
+     "kind": "number",
+     "what": "estimated",
+     "note": "last estimate in the incident list",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "page",
+     "label": "Page",
+     "kind": "text",
+     "note": "the address of its page is the site, #, the prefix of the catalog and this"
+    }
+   ],
+   "pair": [
+    "acres",
+    "fighting_usd"
+   ],
+   "one": "fire",
+   "many": "fires",
+   "license": "Public domain sources",
+   "last": 2025,
+   "sources": [
+    "National Interagency Fire Center",
+    "NOAA NCEI, Storm Events Database"
+   ],
+   "start": {
+    "from": 1984,
+    "to": 2025,
+    "where": []
+   },
+   "breaks": [
+    [
+     1984,
+     "Before the 1980s many fires are missing",
+     ""
+    ],
+    [
+     2014,
+     "Size, cause and day of discovery from the incident list",
+     ""
+    ]
+   ],
+   "limits": [
+    "Fires of 1,000 acres or more.",
+    "Before the 1980s many fires are missing, and about half of all entries have no date beyond the year."
+   ],
+   "flagnames": {}
+  },
+  {
+   "id": "earthquakes",
+   "file": "datasets/tables/earthquakes.parquet",
+   "rows": 15502,
+   "bytes": 837001,
+   "sha256": "104059ae6382a022df1549c2823e002c272399a33f16312adb3c4ad6128765c5",
+   "first": "1900-01-05",
+   "through": "2026-12-30",
+   "title": "Earthquakes, worldwide",
+   "hazard": "earthquakes",
+   "region": "World",
+   "time": "time_utc",
+   "place": "country",
+   "intensity": "magnitude",
+   "page": "quake-",
+   "version": "2027.01",
+   "columns": [
+    {
+     "name": "id",
+     "label": "Number",
+     "kind": "text",
+     "note": "in ComCat; n: only in NOAA's database"
+    },
+    {
+     "name": "time_utc",
+     "label": "Time",
+     "kind": "time",
+     "note": "UTC"
+    },
+    {
+     "name": "time_precision",
+     "label": "Date known to",
+     "kind": "text",
+     "note": "minute, day, month or year"
+    },
+    {
+     "name": "country",
+     "label": "Country",
+     "kind": "text",
+     "note": "empty: at sea"
+    },
+    {
+     "name": "name",
+     "label": "Where",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "lat",
+     "label": "Latitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees north"
+    },
+    {
+     "name": "lon",
+     "label": "Longitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees east, so negative in America"
+    },
+    {
+     "name": "magnitude",
+     "label": "Magnitude",
+     "unit": "",
+     "kind": "number",
+     "what": "measured",
+     "note": "before the 1960s often a later estimate",
+     "real": true
+    },
+    {
+     "name": "depth_km",
+     "label": "Depth",
+     "unit": "km",
+     "kind": "number",
+     "what": "measured",
+     "note": "empty: not known",
+     "real": true
+    },
+    {
+     "name": "deaths",
+     "label": "Deaths",
+     "unit": "people",
+     "kind": "number",
+     "what": "counted",
+     "note": "with those of its tsunami; empty: nothing on file",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "damage_usd",
+     "label": "Damage",
+     "unit": "US$",
+     "kind": "number",
+     "what": "estimated",
+     "note": "property damage in dollars of the year, NOAA's estimate soon after; empty: no number, which is not zero",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "page",
+     "label": "Page",
+     "kind": "text",
+     "note": "the address of its page is the site, #, the prefix of the catalog and this"
+    }
+   ],
+   "pair": [
+    "magnitude",
+    "deaths"
+   ],
+   "one": "earthquake",
+   "many": "earthquakes",
+   "license": "Public domain sources",
+   "last": 2026,
+   "sources": [
+    "U.S. Geological Survey, ANSS Comprehensive Catalog",
+    "NOAA NCEI, Global Significant Earthquake Database"
+   ],
+   "start": {
+    "from": 1965,
+    "to": 2025,
+    "where": [
+     {
+      "column": "magnitude",
+      "min": 6.5
+     }
+    ]
+   },
+   "breaks": [],
+   "limits": [
+    "Magnitude 6 and more, and smaller ones only if they did harm.",
+    "Around 1900 few stations recorded, so most earthquakes near magnitude 6 are missing."
+   ],
+   "flagnames": {}
+  },
+  {
+   "id": "tsunamis",
+   "file": "datasets/tables/tsunamis.parquet",
+   "rows": 1549,
+   "bytes": 74651,
+   "sha256": "acca9d81f56ab10986c99524ba482fcaf504af5d3c3cb418c92de04703c6f501",
+   "first": "1700-01-27",
+   "through": "2026-11-30",
+   "title": "Tsunamis, worldwide",
+   "hazard": "tsunamis",
+   "region": "World",
+   "time": "time_utc",
+   "place": "country",
+   "intensity": "height_m",
+   "page": "tsunami-",
+   "version": "2027.01",
+   "columns": [
+    {
+     "name": "id",
+     "label": "Number",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "time_utc",
+     "label": "Time",
+     "kind": "time",
+     "note": "UTC"
+    },
+    {
+     "name": "time_precision",
+     "label": "Date known to",
+     "kind": "text",
+     "note": "minute, day, month or year"
+    },
+    {
+     "name": "country",
+     "label": "Country",
+     "kind": "text",
+     "note": "where it began"
+    },
+    {
+     "name": "name",
+     "label": "Where it began",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "lat",
+     "label": "Latitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees north"
+    },
+    {
+     "name": "lon",
+     "label": "Longitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees east, so negative in America"
+    },
+    {
+     "name": "height_m",
+     "label": "Highest water",
+     "unit": "m",
+     "kind": "number",
+     "what": "measured or reported",
+     "note": "above sea level on any shore; empty: not known",
+     "log": true,
+     "real": true
+    },
+    {
+     "name": "cause",
+     "label": "Cause",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "deaths",
+     "label": "Deaths",
+     "unit": "people",
+     "kind": "number",
+     "what": "counted",
+     "note": "empty: nothing on file",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "damage_usd",
+     "label": "Damage",
+     "unit": "US$",
+     "kind": "number",
+     "what": "estimated",
+     "note": "property damage in dollars of the year, NOAA's estimate soon after; empty: no number, which is not zero",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "page",
+     "label": "Page",
+     "kind": "text",
+     "note": "the address of its page is the site, #, the prefix of the catalog and this"
+    }
+   ],
+   "pair": [
+    "height_m",
+    "deaths"
+   ],
+   "one": "tsunami",
+   "many": "tsunamis",
+   "license": "Public domain sources",
+   "last": 2025,
+   "sources": [
+    "NOAA NCEI, Global Historical Tsunami Database"
+   ],
+   "start": {
+    "from": 1965,
+    "to": 2025,
+    "where": [
+     {
+      "column": "height_m",
+      "min": 1
+     }
+    ]
+   },
+   "breaks": [],
+   "limits": [
+    "Events since 1700 that NOAA calls probable or definite.",
+    "Heights come from surveys, tide gauges and eyewitnesses and are not all measured the same way.",
+    "Small waves are found by instruments, so their number grows with the instruments."
+   ],
+   "flagnames": {}
+  },
+  {
+   "id": "eruptions",
+   "file": "datasets/tables/eruptions.parquet",
+   "rows": 6008,
+   "bytes": 167374,
+   "sha256": "a31c5ab78ebaf11431e051360c419824e5a049ab81333c403ecc746e7a7457fe",
+   "first": "1700-01-01",
+   "through": "2026-11-12",
+   "title": "Volcanic eruptions, worldwide",
+   "hazard": "eruptions",
+   "region": "World",
+   "time": "time_utc",
+   "place": "country",
+   "intensity": "vei",
+   "page": "eruption-",
+   "version": "2027.01",
+   "columns": [
+    {
+     "name": "id",
+     "label": "Number",
+     "kind": "text",
+     "note": "of the Smithsonian; n: only in NOAA's database"
+    },
+    {
+     "name": "time_utc",
+     "label": "Time",
+     "kind": "time",
+     "note": "UTC"
+    },
+    {
+     "name": "time_precision",
+     "label": "Date known to",
+     "kind": "text",
+     "note": "minute, day, month or year"
+    },
+    {
+     "name": "country",
+     "label": "Country",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "volcano",
+     "label": "Volcano",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "lat",
+     "label": "Latitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees north"
+    },
+    {
+     "name": "lon",
+     "label": "Longitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees east, so negative in America"
+    },
+    {
+     "name": "vei",
+     "label": "Explosivity index",
+     "unit": "",
+     "kind": "number",
+     "what": "assigned",
+     "note": "VEI, 0 to 8, from deposits and accounts; empty: not known",
+     "classes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "classname": "VEI "
+    },
+    {
+     "name": "deaths",
+     "label": "Deaths",
+     "unit": "people",
+     "kind": "number",
+     "what": "counted",
+     "note": "empty: nothing on file",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "damage_usd",
+     "label": "Damage",
+     "unit": "US$",
+     "kind": "number",
+     "what": "estimated",
+     "note": "property damage in dollars of the year, NOAA's estimate soon after; empty: no number, which is not zero",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "page",
+     "label": "Page",
+     "kind": "text",
+     "note": "the address of its page is the site, #, the prefix of the catalog and this"
+    }
+   ],
+   "pair": [
+    "vei",
+    "deaths"
+   ],
+   "one": "eruption",
+   "many": "eruptions",
+   "license": "Open with citation",
+   "last": 2025,
+   "sources": [
+    "Smithsonian Institution, Global Volcanism Program: Volcanoes of the World",
+    "NOAA NCEI, Global Significant Volcanic Eruptions Database"
+   ],
+   "start": {
+    "from": 1900,
+    "to": 2025,
+    "where": [
+     {
+      "column": "vei",
+      "min": 3
+     }
+    ]
+   },
+   "breaks": [],
+   "limits": [
+    "Confirmed eruptions since 1700, counted in the year they began.",
+    "Small and remote eruptions of earlier times are missing."
+   ],
+   "flagnames": {}
+  },
+  {
+   "id": "canada-tornadoes",
+   "file": "datasets/tables/canada-tornadoes.parquet",
+   "rows": 2788,
+   "bytes": 127430,
+   "sha256": "07fbebf5056aa9bf20cfc709c7c7782e69f4d96bf6ef3e96920cbd2523c71e5c",
+   "first": "1980-04-07",
+   "through": "2026-09-08",
+   "title": "Tornadoes, Canada",
+   "hazard": "tornadoes",
+   "region": "Canada",
+   "time": "time_utc",
+   "place": "province",
+   "intensity": "rating",
+   "page": "canada-tornado-",
+   "version": "2027.01",
+   "columns": [
+    {
+     "name": "id",
+     "label": "Number",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "time_utc",
+     "label": "Time",
+     "kind": "time",
+     "note": "UTC"
+    },
+    {
+     "name": "time_precision",
+     "label": "Date known to",
+     "kind": "text",
+     "note": "minute, day, month or year"
+    },
+    {
+     "name": "province",
+     "label": "Province",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "name",
+     "label": "Where",
+     "kind": "text",
+     "note": ""
+    },
+    {
+     "name": "lat",
+     "label": "Latitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees north"
+    },
+    {
+     "name": "lon",
+     "label": "Longitude",
+     "unit": "°",
+     "kind": "number",
+     "what": "",
+     "note": "degrees east, so negative in America"
+    },
+    {
+     "name": "rating",
+     "label": "F/EF rating",
+     "unit": "",
+     "kind": "number",
+     "what": "inferred from damage",
+     "note": "F scale, from April 2013 EF scale; empty: not rated",
+     "classes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "classname": "F/EF"
+    },
+    {
+     "name": "length_km",
+     "label": "Path length",
+     "unit": "km",
+     "kind": "number",
+     "what": "surveyed",
+     "note": "empty: not recorded",
+     "log": true,
+     "real": true
+    },
+    {
+     "name": "width_m",
+     "label": "Path width",
+     "unit": "m",
+     "kind": "number",
+     "what": "surveyed",
+     "note": "empty: not recorded",
+     "log": true
+    },
+    {
+     "name": "wind_kmh",
+     "label": "Strongest wind",
+     "unit": "km/h",
+     "kind": "number",
+     "what": "inferred from damage",
+     "note": "estimate of the survey, since 2017",
+     "wind": true
+    },
+    {
+     "name": "deaths",
+     "label": "Deaths",
+     "unit": "people",
+     "kind": "number",
+     "what": "counted",
+     "note": "direct deaths",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "injuries",
+     "label": "Injuries",
+     "unit": "people",
+     "kind": "number",
+     "what": "counted",
+     "note": "direct injuries",
+     "log": true,
+     "loss": true
+    },
+    {
+     "name": "page",
+     "label": "Page",
+     "kind": "text",
+     "note": "the address of its page is the site, #, the prefix of the catalog and this"
+    }
+   ],
+   "pair": [
+    "rating",
+    "length_km"
+   ],
+   "one": "tornado",
+   "many": "tornadoes",
+   "license": "1980 to 2009 Open Government Licence, Canada; since 2017 CC BY-NC 4.0, Northern Tornadoes Project: not for commercial use",
+   "last": 2025,
+   "sources": [
+    "Environment and Climate Change Canada, Canadian National Tornado Database 1980 to 2009",
+    "Northern Tornadoes Project, Western University, since 2017"
+   ],
+   "gap": [
+    2010,
+    2016
+   ],
+   "start": {
+    "from": 1980,
+    "to": 2025,
+    "where": [
+     {
+      "column": "rating",
+      "min": 1
+     }
+    ]
+   },
+   "breaks": [
+    [
+     2010,
+     "No open record for 2010 to 2016",
+     ""
+    ],
+    [
+     2017,
+     "The Northern Tornadoes Project searches satellite pictures: about half of its EF1 and stronger were found that way",
+     ""
+    ]
+   ],
+   "limits": [
+    "Two lists made in different ways. Do not compare their numbers as if they were one.",
+    "No open record for 2010 to 2016."
+   ],
+   "flagnames": {}
+  }
+ ],
+ "databases": [
+  {
+   "id": "us-tornado",
+   "title": "Integrated tornado database, United States",
+   "period": "1950 to 2026",
+   "lead": "The two American lists joined tornado by tornado, with surveyed tracks, the texts of the weather offices, a probability for every join, quality flags, and every correction with its reason.",
+   "version": "0.9.0",
+   "doi": null,
+   "folder": "datasets/us-tornado/",
+   "files": [
+    {
+     "name": "tornadoes",
+     "file": "datasets/us-tornado/data/tornadoes.parquet",
+     "rows": 74605,
+     "columns": 64,
+     "bytes": 8288150,
+     "one": "a tornado"
+    },
+    {
+     "name": "segments",
+     "file": "datasets/us-tornado/data/segments.parquet",
+     "rows": 81788,
+     "columns": 52,
+     "bytes": 7482692,
+     "one": "a piece of a tornado in one county"
+    },
+    {
+     "name": "tracks",
+     "file": "datasets/us-tornado/data/tracks.parquet",
+     "rows": 74605,
+     "columns": 4,
+     "bytes": 3707242,
+     "one": "the line of a tornado"
+    },
+    {
+     "name": "spc_lines",
+     "file": "datasets/us-tornado/data/spc_lines.parquet",
+     "rows": 73458,
+     "columns": 33,
+     "bytes": 3142667,
+     "one": "a line of the SPC list, unchanged"
+    },
+    {
+     "name": "survey_lines",
+     "file": "datasets/us-tornado/data/survey_lines.parquet",
+     "rows": 13128,
+     "columns": 11,
+     "bytes": 1796071,
+     "one": "a line drawn by surveyors"
+    },
+    {
+     "name": "narratives",
+     "file": "datasets/us-tornado/data/narratives.parquet",
+     "rows": 81788,
+     "columns": 2,
+     "bytes": 8863686,
+     "one": "the text for a piece"
+    },
+    {
+     "name": "episodes",
+     "file": "datasets/us-tornado/data/episodes.parquet",
+     "rows": 14143,
+     "columns": 2,
+     "bytes": 3901153,
+     "one": "the text for an episode"
+    },
+    {
+     "name": "fatalities",
+     "file": "datasets/us-tornado/data/fatalities.parquet",
+     "rows": 2840,
+     "columns": 8,
+     "bytes": 55813,
+     "one": "a person killed"
+    },
+    {
+     "name": "corrections",
+     "file": "datasets/us-tornado/data/corrections.parquet",
+     "rows": 670,
+     "columns": 8,
+     "bytes": 27170,
+     "one": "a change, with old and new value"
+    }
+   ],
+   "documents": [
+    [
+     "README.md",
+     "Read me"
+    ],
+    [
+     "METHODOLOGY.md",
+     "Method"
+    ],
+    [
+     "VALIDATION.md",
+     "Validation"
+    ],
+    [
+     "DATA_DICTIONARY.csv",
+     "Columns"
+    ],
+    [
+     "FLAGS.csv",
+     "Quality flags"
+    ],
+    [
+     "SOURCES.json",
+     "Sources with hashes"
+    ],
+    [
+     "RELATED.md",
+     "Other datasets"
+    ],
+    [
+     "LICENSE.md",
+     "License"
+    ],
+    [
+     "CHANGELOG.md",
+     "Versions"
+    ],
+    [
+     "CITATION.cff",
+     "Citation"
+    ]
+   ],
+   "examples": [
+    "datasets/us-tornado/examples/tornado_examples.ipynb",
+    "datasets/us-tornado/examples/tornado_examples.m"
+   ]
+  },
+  {
+   "id": "us-thunderstorm-wind",
+   "title": "Severe thunderstorm wind reports, United States",
+   "period": "1955 to 2026",
+   "lead": "Every report of both American lists, paired, with measured and estimated speeds kept apart, times of 1992 and 2004 put right, speeds typed in the wrong unit corrected, and tornadoes and tropical cyclones close by.",
+   "version": "0.9.0",
+   "doi": null,
+   "folder": "datasets/us-thunderstorm-wind/",
+   "files": [
+    {
+     "name": "reports",
+     "file": "datasets/us-thunderstorm-wind/data/reports.parquet",
+     "rows": 594070,
+     "columns": 52,
+     "bytes": 44165992,
+     "one": "a report"
+    },
+    {
+     "name": "narratives",
+     "file": "datasets/us-thunderstorm-wind/data/narratives.parquet",
+     "rows": 417463,
+     "columns": 2,
+     "bytes": 21312865,
+     "one": "the text for a report"
+    },
+    {
+     "name": "corrections",
+     "file": "datasets/us-thunderstorm-wind/data/corrections.parquet",
+     "rows": 12533,
+     "columns": 7,
+     "bytes": 246734,
+     "one": "a change, with old and new value"
+    }
+   ],
+   "documents": [
+    [
+     "VALIDATION.md",
+     "Validation"
+    ]
+   ],
+   "examples": []
+  }
+ ]
+}

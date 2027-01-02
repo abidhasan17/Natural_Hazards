@@ -2,16 +2,16 @@
 // cloud that throws its shadow on the land by day and lights it at night.
 // The page itself always comes first: the fjord takes only the power that is left over. See `pace` and `frame`.
 import { painting } from "../state.js";
-import { Living } from "./living.js";
-import { Weather } from "./weather.js";
-import { Pointer } from "./cloud.js";
 
 export const VIEWS = ["hurricanes", "tornadoes", "winds", "floods", "winter", "fires", "quakes", "tsunamis", "eruptions"];
 const less = matchMedia("(prefers-reduced-motion: reduce)"), box = document.getElementById("land"), root = document.documentElement, ramp = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 const keep = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* fine without */ } }, kept = k => { try { return localStorage.getItem(k); } catch { return null; } };
 let scene = null, sky = null, cloud = null, canvas = null, gl = null, night = !!kept("fjord-night"), held = !!kept("fjord-still") || Date.now() - (kept("fjord-slow") ?? 0) < 7 * 864e5, dark = night ? 1 : 0, name = "hurricanes", goal = null, words = null, clock = 0, fog = 1, bolt = 0, next = 3, sway = [0, 0], last = 0, drawn = 0, scrolled = -1e9, stirred = 0, running = false;
 
-const poster = n => { box.style.backgroundImage = `url(assets/fjord/${n}.jpg)`; };
+/** Research mode: no landscape at all. Nothing of it is loaded; the pages stand on a plain ground. Also by address: ?plain */
+export const plain = !!kept("plain") || new URLSearchParams(location.search).has("plain"); if (plain) root.classList.add("plain");
+export const setPlain = on => { keep("plain", on ? "1" : null); if (!on && location.search.includes("plain")) history.replaceState(null, "", location.pathname + location.hash); };
+const poster = n => { if (!plain) box.style.backgroundImage = `url(assets/fjord/${n}.jpg)`; };
 /** No motion: the system asks for less of it, someone pressed the switch, or the machine cannot do it smoothly. */
 export const isStill = () => less.matches || held;
 export const isNight = () => night;
@@ -19,7 +19,7 @@ export function setNight(on) { night = on; root.classList.toggle("night", on); i
 /** Hold the fjord still, or let it move again. */
 export function setStill(on, remember = true) { held = on; if (remember) { keep("fjord-still", on ? "1" : null); if (!on) keep("fjord-slow", null); } bad = 0; root.classList.toggle("cloudy", !isStill() && !!cloud); if (cloud) cloud.canvas.hidden = isStill(); dispatchEvent(new Event("fjord-still")); if (isStill()) once(); else if (scene) { level = Math.max(level, 2); size(); go(); } }
 /** Show this view behind a normal page. */
-export function show(n) { words = null; goal = n; building = performance.now() + 2200; root.classList.remove("front"); if (!scene) { name = n; poster(n); } else if (isStill()) once(); }
+export function show(n) { if (plain) { root.classList.remove("front"); return; } words = null; goal = n; building = performance.now() + 2200; root.classList.remove("front"); if (!scene) { name = n; poster(n); } else if (isStill()) once(); }
 /** Front page: `where()` gives the place on the flight, 0 to 8; `list` the names as pictures of letters. */
 export function fly(where, list) { words = { where, list, z: where() }; goal = null; root.classList.add("front"); building = performance.now() + 500; if (!scene) { name = VIEWS[Math.round(words.z)]; poster(name); } else { size(); if (isStill()) once(); } }
 
@@ -86,8 +86,10 @@ function kind() { const phone = matchMedia("(pointer: coarse)").matches && Math.
 /** Without WebGL 2: still pictures, which follow the scrolling on the front page. */
 function flat() { root.classList.add("flat"); root.classList.remove("cloudy"); box.classList.remove("on"); canvas?.remove(); cloud?.canvas.remove(); cloud = null; poster(name); addEventListener("scroll", () => { if (words) poster(VIEWS[Math.round(words.where())]); }, { passive: true }); }
 export async function start() {
+  if (plain) return;
   root.classList.toggle("night", night);
   try {
+    const [{ Living }, { Weather }, { Pointer }] = await Promise.all([import("./living.js"), import("./weather.js"), import("./cloud.js")]);
     // Without hardware acceleration the browser would paint everything on the processor: a still picture then. (fjord-soft lifts this, for tests on machines without a graphics card.)
     canvas = document.createElement("canvas"); canvas.setAttribute("aria-hidden", "true"); gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance", failIfMajorPerformanceCaveat: !kept("fjord-soft") }); const info = gl?.getExtension("WEBGL_debug_renderer_info"), card = gl ? String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) : ""; if (!gl || /swiftshader|llvmpipe|softpipe|software|basic render|\bwarp\b/i.test(card) && !kept("fjord-soft")) throw new Error("no graphics card that helps");
     const s = new Living(gl, "assets/fjord/", kind()); sky = new Weather(gl); await Promise.all([s.about(), s.sea(), s.ready(), document.fonts.load("900 100px 'Sofia Sans Extra Condensed'").catch(() => {})]); await s.get(words ? VIEWS[Math.round(words.where())] : goal ?? name); scene = s; name = words ? VIEWS[Math.round(words.where())] : goal ?? name; size(); box.append(canvas); sky.ready().catch(() => {});

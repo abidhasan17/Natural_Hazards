@@ -28,6 +28,7 @@ PACKS = [
     ("floods", "Floods", "Worldwide since 1985, the United States since 1996", ["data/floods.json", "data/floods/*", "data/flood-insurance.json", "data/world-floods.json", "data/world-floods/*"]),
     ("winter", "Winter storms", "Since 1900", ["data/winter-storms.json", "data/winter-storms/*"]),
     ("fires", "Wildfires", "Outlines since 1910", ["data/wildfires.json", "data/wildfires/*"]),
+    ("workbench", "Research workbench", "One table for each hazard, to ask your own questions", ["datasets/catalog.json", "datasets/tables/*", "datasets/us-tornado/validation.json", "assets/vendor/parquet.js", "science/workbench.py", "science/workbench.m"]),
     ("earth", "Earthquakes, tsunamis and eruptions", "Worldwide", ["data/earthquakes.json", "data/earthquakes/*", "data/tsunamis.json", "data/tsunamis/*", "data/sea.json", "data/eruptions.json", "data/eruptions/*"]),
 ]
 

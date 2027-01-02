@@ -7,7 +7,7 @@ An open record of natural hazards for the wind engineering community. Pick a haz
 | Hurricanes | worldwide | 1842 | 13,307 storms |
 | Tornadoes | United States | 1950 | 74,605 |
 | Tornadoes | Canada | 1980 to 2009, and 2017 on | 2,788 |
-| Thunderstorm winds | United States | 1955 | 562,053 reports on 15,809 days |
+| Thunderstorm winds | United States | 1955 | 562,053 reports on 15,808 days |
 | Floods | worldwide | 1985 | 5,494 |
 | Floods in detail | United States | 1996 | 5,787 |
 | Winter storms | United States, east of the Rockies | 1900 | 642 |
@@ -17,6 +17,15 @@ An open record of natural hazards for the wind engineering community. Pick a haz
 | Volcanic eruptions | worldwide | 1700 | 6,008 |
 
 The lists were [counted again against their sources](https://abidhasan17.github.io/Natural_Hazards/#trust), and you can take each of them along as one plain table for Excel, Python or MATLAB.
+
+## For research
+
+- **[Research workbench](https://abidhasan17.github.io/Natural_Hazards/#workbench).** Ask any list your own question: which events, where (states, counties, a circle, an area of your own), when, how strong, measured or estimated, with or without doubtful entries. See years, months, hours, distributions, two quantities against each other, or a map, and two selections side by side. Every mean has an interval that allows for outbreaks, and every change in reporting is marked. Take the figure as SVG, PDF or PNG, the events as CSV, Parquet or GeoJSON, and the whole question as a Python program, a Jupyter notebook or a MATLAB script that finds the same numbers.
+- **[Dataset library](https://abidhasan17.github.io/Natural_Hazards/#datasets).** Full databases with quality flags, original values and a list of every correction: [tornadoes](datasets/us-tornado/README.md) since 1950 and thunderstorm wind reports since 1955. And one compact table for each hazard, described in one [catalog](datasets/catalog.json).
+- **[Methodology](https://abidhasan17.github.io/Natural_Hazards/#methods).** How lists are joined and corrected, how each statistic is computed, and how all of it is tested.
+- **Research mode**, at the top of every page, switches the landscape off.
+
+What is planned, what was found wrong, and what needs the judgment of a researcher: [roadmap](docs/ROADMAP.md), [audit](docs/AUDIT.md), [questions](docs/REVIEW.md), [changelog](docs/CHANGELOG.md).
 
 ## Hurricanes
 
@@ -145,6 +154,16 @@ python pipeline/tornado_pictures.py     # aerial crops and satellite pairs
 python pipeline/canada_tornadoes.py     # Canada, all of it: lists, tracks, damage points, aerial photos, losses
 ```
 
+The databases. The website takes its tornadoes and wind reports from the same records:
+
+```bash
+python science/provenance.py --fetch    # the original files, with date and hash
+python science/us_tornado.py            # tornadoes in full precision, and their permanent numbers
+python science/validate_us_tornado.py   # tests against what was not used
+python science/us_wind.py               # thunderstorm wind reports; before pipeline/winds.py
+python science/validate_us_wind.py --airports
+```
+
 The other hazards, in this order:
 
 ```bash
@@ -166,6 +185,7 @@ The graphics, the tables to take along, and the recount, after all lists:
 ```bash
 python pipeline/pictures.py             # the numbers behind the ten graphics
 python pipeline/tables.py               # every list as one CSV file in data/csv
+python science/tables.py                # the tables of the workbench and their catalog
 python checks/recount.py                # downloads the original lists again (700 MB) and compares
 ```
 
@@ -224,6 +244,7 @@ To refresh the tracks, delete `raw/ibtracs.ALL.v04r01.csv` and run `tracks.py` a
 After any change, of code or data:
 
 ```bash
+python -m pytest -q tests               # about 20 seconds; needs Node.js, and GNU Octave for the MATLAB code
 python pipeline/app.py                  # tells installed apps that there is something new
 ```
 
@@ -236,11 +257,16 @@ It writes the list of files and a version number into `sw.js`, and the sizes int
 | `assets/js/fjord` | the fjord and the cloud: `living.js` puts the layers together, `land.js` flies between the views, `cloud.js` is the pointer, `weather.js` rain and lightning |
 | `assets/fjord` | the pictures of the fjord, in layers; `small` is half the size, `tall` the upright part for phones |
 | `assets/js/radar` | reads and draws NEXRAD Level II files, no library needed |
+| `assets/js/lab` | the research workbench: `table.js` reads Parquet, `query.js` selects, `stats.js` and `analyse.js` compute, `figure.js` draws for screen, SVG, PNG and PDF. Twins in Python and MATLAB: `science/workbench.py` and `.m` |
 | `assets/js/scene` | the tornado and the house |
 | `assets/js/labs` | the simulations. The solvers stand on their own: `chamber.js` (tornado), `inflow.js` and `cyclone.js` (hurricane), `pour.js` (downburst), `shallow.js` (water), `spread.js` (fire), `membrane.js` (ground), `lava.js`, `drift.js` (snow). `world.js`, `whirl3d.js` and `storm3d.js` draw |
 | `assets/js/hazards` | one file for each of the other seven hazards: what it shows and its tool |
 | `assets/js/sea.js` | tsunami travel times, on its own |
 | `data` | what the website reads, written by the pipeline; `data/csv` holds the tables to take along, `data/forecast` one old forecast as an example |
+| `datasets` | the databases with their documents, the tables of the workbench, the catalog, the registry of permanent numbers |
+| `science` | Python scripts that make and test `datasets` |
+| `tests` | automatic tests, which GitHub runs after every change |
+| `docs` | audit, roadmap, changelog, questions |
 | `checks` | the recount: the lists, downloaded and counted again by a script that shares nothing with the pipeline |
 | `pipeline` | Python scripts that make `data`, the pictures and the forecast |
 | `pipeline/fjord` | elevation, satellite colors, trees, rock, clouds and light of the fjord |

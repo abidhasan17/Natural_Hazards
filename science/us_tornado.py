@@ -97,7 +97,10 @@ def county_gap(lat, lon, fips):
         if g is None or g.is_empty:
             continue
         k = i.to_numpy()
-        c = np.cos(np.radians(np.nanmean(lat[k])))
+        k = k[~np.isnan(lat[k])]
+        if not len(k):
+            continue
+        c = np.cos(np.radians(lat[k].mean()))
         flat = shapely.transform(g, lambda p: p * [c * 111.195, 111.195])
         out[k] = shapely.distance(flat, shapely.points(lon[k] * c * 111.195, lat[k] * 111.195))
     return out

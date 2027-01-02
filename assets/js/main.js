@@ -21,6 +21,9 @@ const ROUTES = [
   [/^site$/, "site"],
   [/^site-tornadoes$/, "site-tornadoes"],
   [/^forecast(?:-([a-z0-9-]+))?$/, "forecast"],
+  [/^workbench(?:-(.+))?$/, "workbench"],
+  [/^datasets$/, "datasets"],
+  [/^methods$/, "methods"],
   [/^pictures$/, "pictures"],
   [/^trust$/, "trust"],
   [/^sources$/, "sources"],
@@ -28,7 +31,7 @@ const ROUTES = [
 ];
 
 /** Which link in the masthead a page belongs to. */
-const HOME = { season: "hurricanes", storm: "hurricanes", "tornado-year": "tornadoes", "tornado-day": "tornadoes", tornado: "tornadoes", house: "tornadoes", "site-tornadoes": "site", trust: "sources" };
+const HOME = { season: "hurricanes", storm: "hurricanes", "tornado-year": "tornadoes", "tornado-day": "tornadoes", tornado: "tornadoes", house: "tornadoes", "site-tornadoes": "site", trust: "methods", sources: "methods" };
 
 const NAMES = { hurricanes: "Hurricanes", tornadoes: "Tornadoes", "storm-winds": "Thunderstorm winds", floods: "Floods", "world-floods": "Floods", "winter-storms": "Winter storms", wildfires: "Wildfires", earthquakes: "Earthquakes", tsunamis: "Tsunamis", eruptions: "Volcanic eruptions" };
 const ONE = { wind: "storm-winds", flood: "floods", world: "world-floods", snow: "winter-storms", fire: "wildfires", quake: "earthquakes", tsunami: "tsunamis", eruption: "eruptions" };
@@ -71,6 +74,10 @@ for (const box of boxes) box.addEventListener("change", () => setUnit(box.value)
 mark(); addEventListener("unit", mark);
 document.getElementById("skip").addEventListener("click", () => view.focus());
 const dusk = document.getElementById("dusk"), say = () => { dusk.textContent = land.isNight() ? "Daylight" : "Night storm"; }; dusk.addEventListener("click", () => { land.setNight(!land.isNight()); say(); }); say();
+const plain = document.getElementById("plain"); plain.textContent = land.plain ? "With landscape" : "Research mode"; plain.addEventListener("click", () => { land.setPlain(!land.plain); location.reload(); }); if (land.plain) { dusk.hidden = true; document.getElementById("hold").parentElement.hidden = true; }
+// What is used less is behind "More"; on a phone all pages are behind "Menu".
+const more = document.getElementById("more"), menu = document.getElementById("menu"), pages = document.getElementById("pages"), unfold = on => { pages.classList.toggle("open", on); menu.setAttribute("aria-expanded", on); more.open = on; };
+menu.addEventListener("click", () => unfold(!pages.classList.contains("open"))); addEventListener("click", e => { if (menu.contains(e.target)) return; if (pages.classList.contains("open")) unfold(false); else if (more.open && !more.querySelector("summary").contains(e.target)) more.open = false; }); addEventListener("keydown", e => { if (e.key === "Escape") unfold(false); });
 const hold = document.getElementById("hold"), tell = () => { hold.textContent = land.isStill() ? "Let it move" : "Hold it still"; hold.hidden = matchMedia("(prefers-reduced-motion: reduce)").matches; }; hold.addEventListener("click", () => land.setStill(!land.isStill())); addEventListener("fjord-still", tell); tell();
 // The foot of the page: the result of the last recount, and a way to report a mistake that already names the page.
 const proof = document.getElementById("proof"), sight = new IntersectionObserver(async ([e]) => {

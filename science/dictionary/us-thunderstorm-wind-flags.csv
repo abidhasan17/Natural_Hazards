@@ -1,0 +1,24 @@
+flag,kind,meaning,use
+T1,time,The time was corrected: one of the two lists has the wrong time zone,"1992: Storm Events says PST everywhere, read as Central Standard Time. 2004: the SPC list has local standard time as if it were Central time; Storm Events is used"
+T2,time,"The time was corrected, but there is no second source for it","2004, outside Central time, only in the SPC list"
+T3,time,The two lists differ by whole hours and it is not known which is right,"58 minutes or more; the time of Storm Events is used"
+P1,position,No position,neither list has one inside the United States
+P2,position,Position to a tenth of a degree or coarser,at most one decimal in both coordinates
+P3,position,Position more than 5 km outside the county it is said to be in,distance to the outline of the county
+V1,speed,"No speed, only damage",the field is 0 or empty in both lists
+V2,speed,Nobody says whether the speed was measured or estimated,no type in either list; nearly all before 2000
+V3,speed,50 or 52 knots and not measured: often entered by default for damage,speed_kt is 50 or 52 and speed_kind is not measured
+V4,speed,More than 100 knots: look at it before using it,"some are slips: 175 knots appears four times in 1994 to 1997, perhaps the size of hail, 1.75 inches"
+V5,speed,"Typed in miles per hour instead of knots, corrected","the text has the same number in miles per hour, none that fits it in knots, and it is 58 or more"
+V6,speed,The two lists have different speeds,more than 0.6 knots apart; Storm Events is used
+V7,speed,"A sustained wind, not a gust",type MS or ES
+H1,losses,The two lists have different numbers of deaths or injuries,the larger one is used and both are kept
+D1,losses,The damage is a class of the SPC list,before 1996
+D2,losses,No number for the damage,"not the same as no damage"
+J1,source,Only in the SPC list,no partner in Storm Events
+J2,source,Only in Storm Events,"no partner in the SPC list, which ends with 2025"
+J3,source,The two lists were paired by less than time and place,"same time and county, same time with state and speed, or near in time and place"
+R1,repeats,"Repeats another report: same minute, place and speed",can be one gust reported twice
+N1,near,Within 5 km of a tornado that was on the ground within 15 minutes,distance to the line between the ends of its path
+N2,near,Within 500 km of the center of a tropical cyclone,between the best-track positions
+N3,near,The text mentions a tornado,the word in the text of Storm Events

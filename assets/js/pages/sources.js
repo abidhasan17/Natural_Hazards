@@ -98,7 +98,8 @@ const TORNADO = [
 const OTHER = {
   "Thunderstorm winds": [
     ["Reports, not a wind record", "Most speeds are estimates from damage or by eye. Since 2006 the list says which gusts were measured. More spotters, phones and houses bring more reports, so the totals grow without more wind."],
-    ["Corrections", "112 gusts were typed in as knots although the report says miles per hour; they are corrected. One gust measured inside a tornado is left out. A day runs from 12 to 12 UTC."],
+    ["Times put right in January 2027", "For 2004 the list has local time as if it were Central time, so nearly every report in the East was an hour late and in the West an hour or two early. Of 37 airports whose own coded report names the strongest gust and its minute, 33 agree with Storm Events and none with the list. Storm Events is used."],
+    ["Other corrections", "640 speeds were typed in as knots although the report says miles per hour. Where both American lists count the dead and injured, the larger number stands. One gust measured inside a tornado is left out. A day runs from 12 to 12 UTC. The database of wind reports in the dataset library has every change."],
     ["The downburst on the page is a model", "Vicroy's (1991) formulas, with the storm's motion added at every height. They were checked here against the balance of mass they are built on. A real downburst grows, fades and gusts; do not design with it."]],
   Floods: [
     ["United States: one entry is one office's report", "A large storm appears once for the area of each weather office. Days and times are local standard time, as NOAA files them. Damage is NOAA's quick estimate and often far below the final cost."],

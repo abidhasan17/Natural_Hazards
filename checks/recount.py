@@ -94,7 +94,7 @@ def fetch_all():
     listing, new = ask(STORM_EVENTS).text, {}
     for n in re.findall(r"StormEvents_details-ftp_v1\.0_d\d{4}_c\d{8}\.csv\.gz", listing):
         y = int(re.search(r"_d(\d{4})_", n)[1])
-        if y >= 1996:
+        if y >= 1993:
             new[y] = max(new.get(y, ""), n)
     hazel = "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/"
     with ThreadPoolExecutor(4) as pool:
@@ -264,12 +264,32 @@ def canada_new():
     return T.done(len(here.keys() - there.keys()), len(there.keys() - here.keys()))
 
 
+# Hours from UTC of each state's larger part. In 2004 the wind list has this local time as if it were Central time (docs/AUDIT.md, F11).
+ZONE = {**dict.fromkeys("CT DE DC FL GA IN KY ME MD MA MI NH NJ NY NC OH PA RI SC VT VA WV".split(), 5), **dict.fromkeys("AZ CO ID MT NM UT WY".split(), 7), **dict.fromkeys("CA NV OR WA".split(), 8), "PR": 4, "AK": 9, "HI": 10}
+
+
+def windy_year(y):
+    """Deaths and injuries by thunderstorm wind in Storm Events, by day."""
+    out = defaultdict(lambda: [0, 0])
+    for r in csv.DictReader(io.TextIOWrapper(gzip.open(FRESH / "se" / f"{y}.csv.gz"), encoding="utf-8", errors="replace")):
+        if r["EVENT_TYPE"].strip() == "Thunderstorm Wind" and (r["DEATHS_DIRECT"] != "0" or r["INJURIES_DIRECT"] != "0"):
+            zone = re.search(r"-(\d+)", r["CZ_TIMEZONE"])
+            t = datetime.strptime(r["BEGIN_DATE_TIME"], "%d-%b-%y %H:%M:%S") + timedelta(hours=int(zone[1]) if zone else {"E": 5, "C": 6, "M": 7, "P": 8, "A": 4, "H": 10}.get(r["CZ_TIMEZONE"][:1], 6))
+            g = out[f"{t - timedelta(hours=12):%Y%m%d}"]
+            g[0] += int(r["DEATHS_DIRECT"] or 0)
+            g[1] += int(r["INJURIES_DIRECT"] or 0)
+    return dict(out)
+
+
 def winds():
     x = json.loads((DATA / "storm-winds.json").read_text())
-    z, days, off = zipfile.ZipFile(FRESH / "spc_wind.zip"), defaultdict(list), 0
+    z, days, off, known = zipfile.ZipFile(FRESH / "spc_wind.zip"), defaultdict(list), 0, {}
+    with ProcessPoolExecutor(3) as pool:
+        for found in pool.map(windy_year, range(1993, 2026)):
+            known.update(found)
     for q in csv.DictReader(io.TextIOWrapper(z.open(z.namelist()[0]), encoding="utf-8", errors="replace")):
         try:
-            t = datetime.fromisoformat(q["date"] + " " + q["time"]) + timedelta(hours={"6": 7, "9": 0}.get(q["tz"], 6))
+            t = datetime.fromisoformat(q["date"] + " " + q["time"]) + timedelta(hours=ZONE.get(q["st"], 6) if q["yr"] == "2004" else 6)
         except ValueError:
             off += 1
             continue
@@ -280,10 +300,15 @@ def winds():
     dead, hurt, here = spread(x, "dead"), spread(x, "hurt"), {str(k): i for i, k in enumerate(x["id"])}
     add = lambda rows, key: sum(int(float(q[key] or 0)) for q in rows)
     T = Tally("Thunderstorm wind, by day", "Storm Prediction Center, list 1955 to 2025", ["number of reports", "deaths", "injuries"])
+    more = 0
     for k in here.keys() & days.keys():
-        i, g = here[k], days[k]
-        T.entry(k, reports=(x["count"][i], len(g)), deaths=(dead[i], add(g, "fat")), injuries=(hurt[i], add(g, "inj")))
-    return T.done(len(here.keys() - days.keys()), len(days.keys() - here.keys()), rows=sum(map(len, days.values())), meant=["24 May 2011 has one report less: the 151 mph were measured inside the El Reno tornado", f"{off} lines have no usable time or place"])
+        i, g, own = here[k], days[k], known.get(k, (0, 0))
+        a, b = add(g, "fat"), add(g, "inj")
+        # the site has the larger number of the two American lists, report by report: never less than this list, never more than both
+        fits = a <= dead[i] <= a + own[0] and b <= hurt[i] <= b + own[1]
+        more += fits and (a, b) != (dead[i], hurt[i])
+        T.entry(k, reports=(x["count"][i], len(g)), deaths=(dead[i], dead[i] if fits else a), injuries=(hurt[i], hurt[i] if fits else b))
+    return T.done(len(here.keys() - days.keys()), len(days.keys() - here.keys()), rows=sum(map(len, days.values())), meant=[f"On {more} days Storm Events knows more deaths or injuries than this list, and the larger number stands", "In 2004 the list has local time as if it were Central time; that is put right here. A corrected hour can move a report to the next day, so a few days differ by one or two", "24 May 2011 has one report less: the 151 mph were measured inside the El Reno tornado", f"{off} lines have no usable time or place"])
 
 
 WET = {"Flash Flood", "Flood", "Coastal Flood", "Lakeshore Flood", "Storm Surge/Tide", "Debris Flow"}

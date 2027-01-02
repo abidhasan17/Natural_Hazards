@@ -2,6 +2,26 @@
 
 Newest first. F and M numbers are the findings in [AUDIT.md](AUDIT.md). Datasets have their own version history.
 
+## 2 January 2027, stage 2: research workbench, dataset library, methodology
+
+**Corrected on the website**
+
+- Wind reports of 2004 outside Central time begin an hour or two earlier or later than before: 5,352 reports. The list of the Storm Prediction Center has local time there as if it were Central time (F11).
+- 640 speeds typed in miles per hour instead of knots are corrected, up from 112 (F13).
+- On 32 days more deaths or injuries by thunderstorm wind, because Storm Events knows more than the other list.
+- The day page of 25 October 2004 is gone: its only report belongs to the day before.
+
+**New**
+
+- Research workbench (`#workbench`): select events of any table by time, place, strength, kind of number and quality flags; years, months, hours, distributions, two quantities, map, single events side by side; two selections against each other; every mean with an interval that allows for clusters; changes in reporting marked in the figure. Figures as SVG, PDF and PNG on white paper, events as CSV, Parquet and GeoJSON, the question as a link, as JSON, and as a program in Python, MATLAB and Jupyter.
+- `science/workbench.py` and `.m`: the same analyses outside the browser. Tests compare page, Python and MATLAB code.
+- `datasets/tables`: one compact table for each hazard, with `datasets/catalog.json`.
+- `datasets/us-thunderstorm-wind`: all 594,070 reports of both American lists, paired, corrected and validated against airports. Version 0.9.0, documents to follow.
+- Dataset library (`#datasets`), methodology (`#methods`), new navigation, research mode without the landscape.
+- 20 more automatic tests.
+
+**Unchanged:** all other pages and their addresses.
+
 ## 2 January 2027, stage 1: data infrastructure and the tornado database
 
 **Corrected on the website**
