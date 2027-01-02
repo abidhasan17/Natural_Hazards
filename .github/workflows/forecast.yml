@@ -1,7 +1,6 @@
 # Makes the forecast four times a day and grades the days that are over.
 # The files go to the branch "forecast", which always holds one single commit, so the repository does not grow.
 # To stop it: Actions, Forecast, the three dots, Disable workflow.
-# It runs only from .github/workflows/forecast.yml. Here it is a copy that does nothing.
 name: Forecast
 
 on:
@@ -17,6 +16,7 @@ concurrency:
 
 jobs:
   make:
+    if: github.repository == 'abidhasan17/Natural_Hazards'                         # not in copies of the repository
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

@@ -2,6 +2,10 @@
 
 Newest first. F and M numbers are the findings in [AUDIT.md](AUDIT.md). Datasets have their own version history.
 
+## 2 January 2027: the forecast runs
+
+- `.github/workflows/forecast.yml` makes a new forecast every six hours and grades the days that are over. The page `#forecast` shows the newest one from the branch `forecast` instead of the example.
+
 ## 2 January 2027, stage 9: the weather model around an event
 
 **New**

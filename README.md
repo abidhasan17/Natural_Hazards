@@ -208,7 +208,7 @@ python pipeline/forecast.py out --keep  # makes one from the newest runs, about 
 python pipeline/forecast_grade.py out   # grades the kept ones whose days are over
 ```
 
-`pipeline/forecast_job.yml` is the GitHub Actions job that does both every six hours and puts the files on a branch of their own, `forecast`. It works only from `.github/workflows/forecast.yml`.
+On GitHub the job `.github/workflows/forecast.yml` does both every six hours, since 2 January 2027, and puts the files on a branch of their own, `forecast`, which always holds a single commit. To stop it: Actions, Forecast, the three dots, Disable workflow.
 
 What the forecast learned from past weather lies in `pipeline/forecast_learned.npz`, and how well that worked in `data/forecast-skill.json`. To learn it again, which reads roughly 100 GB:
 
