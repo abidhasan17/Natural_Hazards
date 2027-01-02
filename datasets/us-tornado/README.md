@@ -59,4 +59,4 @@ strong = t(t.rating >= 2 & ~contains(t.flags, "R2"), :);
 
 - A person who knows tornado records should judge the joins in `review/joins_to_judge.csv`.
 - Authors, affiliation and license have to be decided by the people who publish it.
-- The search for comparable datasets in [RELATED.md](RELATED.md) has to be finished.
+- The files of the Tornado Archive, the closest relative, have to be compared by a person ([RELATED.md](RELATED.md)). The repositories have been searched.

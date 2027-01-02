@@ -7,6 +7,8 @@ Newest first. F and M numbers are the findings in [AUDIT.md](AUDIT.md). Datasets
 **New**
 
 - A job on GitHub (`.github/workflows/recount.yml`) counts all lists again on the fourth of every month and puts the result on the page "Checked against the source". An agency that does not answer keeps its last result, with its date. If one is silent, or a list agrees clearly less than before, the run ends red and GitHub writes to the owner.
+- People along a tornado track on "What stands there today": census of 2020, and of 2010 for tornadoes of 2005 to 2014, by the share of each block that the path covers. Checked with exact areas: 23,162 people for Moore 2013, the page says 23,000.
+- Every repository that registers at DataCite was searched for similar datasets, and `RELATED.md` of all datasets rewritten. Most important: Elnahla, Guo and Wu published a larger set of airport wind events by kind of storm at DesignSafe on 31 December 2026. `datasets/station-wind` says so at the top.
 - Publishing is prepared: `docs/PUBLISHING.md` has the steps, `science/publish.py` puts names, ORCID and license into all documents, makes the packages and the answers for the upload form, and later writes the DOI everywhere. It publishes nothing by itself.
 - `checks/recount.py` tells entries that an agency has added since from entries that are missing here, and finds the lists of the Storm Prediction Center when their address changes with the year.
 

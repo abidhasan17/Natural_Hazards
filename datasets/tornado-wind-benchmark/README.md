@@ -63,5 +63,5 @@ Four models of the website and a plain wind without any vortex were scored ([VAL
 
 - A person who knows surveys should look at the 56 trees marked as perhaps reversed.
 - Authors, affiliation and license have to be decided by the people who publish it.
-- The search for comparable datasets in [RELATED.md](RELATED.md) has to be finished.
-- Passes at mesonet stations and at research instruments would help most. They are not openly archived in one place.
+- Winds measured by mobile radars and by instruments set out in front of tornadoes would make it much stronger. They exist with DOIs ([RELATED.md](RELATED.md)); their terms have to be read.
+- Passes at mesonet stations are missing. They are not openly archived in one place.

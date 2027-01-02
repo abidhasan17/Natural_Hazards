@@ -55,6 +55,8 @@ def page():
         # a track to the east, then to the north, with a sharp bend at 35 N, 97 W
         "path": [[35.0, -97.1], [35.0, -97.0], [35.1, -97.0]],
         "spots": [[35.002, -97.05], [34.998, -97.05], [34.997, -96.997], [35.0, -97.2], [35.2, -97.0], [35.05, -97.002]],
+        # a square block, one with a hole in its eastern half, one without people
+        "blocks": [{"people": 100, "homes": 40, "rings": [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]]}, {"people": 60, "homes": 10, "rings": [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]], [[0.5, 0], [1, 0], [1, 1], [0.5, 1], [0.5, 0]]]}, {"people": 0, "homes": 0, "rings": [[[0, 0], [1, 0], [1, 1], [0, 0]]]}],
         "losses": [[1e6, 1974], [1e6, 2024], [1e6, 1912], [2e9, 2013]]}
     return json.loads(subprocess.run(["node", str(ROOT / "tests" / "today.mjs")], input=json.dumps(asked), capture_output=True, text=True, check=True).stdout), asked
 
@@ -80,6 +82,14 @@ def test_beside(page):
     assert abs(corner["left"]) == pytest.approx(far, abs=1)              # outside of a bend the whole distance counts
     assert before is None and after is None                             # beyond the ends nothing is beside the track
     assert second["left"] == pytest.approx(0.002 * 111195 * math.cos(math.radians(35.05)), abs=0.5)
+
+
+def test_people_by_area(page):
+    """Half of a block holds half of its people, and a hole holds none."""
+    west, middle, all_ = page[0]["census"]
+    assert west == {"people": pytest.approx(50 + 60), "homes": pytest.approx(20 + 10)}
+    assert middle == {"people": pytest.approx(50 + 30), "homes": pytest.approx(20 + 5)}
+    assert all_ == {"people": pytest.approx(160), "homes": pytest.approx(50)}
 
 
 def test_prices(page):

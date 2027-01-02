@@ -56,5 +56,4 @@ d = d(d.speed_kind == "measured gust" & ~d.repeats & d.cyclone_id == "" & ~(d.to
 ## What is still open before it is published
 
 - Authors, affiliation and license have to be decided by the people who publish it.
-- The search for comparable datasets in [RELATED.md](RELATED.md) has to be finished.
 - Measured gusts of more than 100 knots (flag V4) should be looked at by a person, one by one.

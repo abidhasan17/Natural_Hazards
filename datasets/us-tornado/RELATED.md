@@ -1,6 +1,8 @@
 # Other datasets, and what is different here
 
-**This search is not finished.** What is below was found on 2 January 2027 with a web search, Crossref and a literature search engine. DataCite, Zenodo and the DesignSafe Data Depot have not been searched directly yet. Until that is done, nobody should call this database the first of its kind.
+**How this was searched.** On 2 January 2027 with a web search, Crossref, a literature search engine, and DataCite, where DesignSafe, Zenodo, Mendeley, Harvard Dataverse, figshare, Dryad and most other repositories register their DOIs. 294 datasets there have "tornado" in the title, 64 of them at DesignSafe and 95 at Zenodo; 292 name Storm Events or the Storm Prediction Center in their description. All titles were read, and the descriptions of those that come close.
+
+**What could not be searched:** datasets without a DOI, and the files of the Tornado Archive, whose website admits no programs. A person can open it. Until that comparison is made, nobody should call this database the first of its kind.
 
 ## What exists
 
@@ -10,14 +12,18 @@
 | **Curated EF3 to EF5 tornadoes**, Li and others 2026, [doi:10.3389/fbuil.2026.1971791](https://doi.org/10.3389/fbuil.2026.1971791) | About 630 tornadoes of 2007 to 2025 for a machine learning study | The same three sources | Everything below EF3 and before 2007 |
 | **SPC Severe Weather Database** and **Storm Events** | The sources themselves | | The join |
 | **Damage Assessment Toolkit**, National Weather Service | Surveyed lines, polygons and damage points, mostly since 2011 | Lines | The join to the two lists for all tornadoes |
+| **Illinois Tornado Climatology**, Barton 2026, [doi:10.5281/zenodo.22432157](https://doi.org/10.5281/zenodo.22432157) | 1,128 tornadoes in Illinois, 2007 to 2025, curated by hand, with kind of storm and environment | Tornado by tornado | The other states |
+| **Debris Fallout Atlas**, Lorusso 2026, [doi:10.5281/zenodo.22754401](https://doi.org/10.5281/zenodo.22754401) | Radar signatures of lofted debris for 236 tornadoes of EF3 and more, 2011 to 2024 | Strong tornadoes | It is about radar |
 | **TorNet**, Veillette and others 2025, [doi:10.1175/AIES-D-24-0006.1](https://doi.org/10.1175/AIES-D-24-0006.1) | Radar pictures with and without tornadoes, for machine learning | Uses Storm Events | It is about radar |
-| DesignSafe | Building damage after single tornadoes (for example Nashville 2020, Quad-State 2021) | | No database of all tornadoes was found in a web search |
+| **Processed Storm Events**, Liao and Walls 2024, [doi:10.7910/DVN/CIZ377](https://doi.org/10.7910/DVN/CIZ377) | Losses by kind of hazard, county and month, 1995 to 2022 | Storm Events | Single tornadoes |
+| Copies and counts of the SPC list, for example Fricker 2015, [doi:10.6084/m9.figshare.1356175](https://doi.org/10.6084/m9.figshare.1356175.v1), or Nouri and Devineni 2020, [doi:10.5281/zenodo.4037564](https://doi.org/10.5281/zenodo.4037564) | The list as it was, or numbers by year and state | The SPC list | Anything joined or corrected |
+| DesignSafe, 64 entries | Buildings after single tornadoes, models in tornado simulators, interviews and surveys | | No list of all tornadoes |
 
 So joining these sources is **not new**. The Tornado Archive did it before, covers the world and reaches further back. Anyone who needs a worldwide or longer record should use it.
 
 ## What may be new here
 
-To be confirmed when the search is complete:
+None of the datasets above says that it has the following. The Tornado Archive remains to be compared.
 
 1. Every join has a probability and its second choice, and is tested with information that was not used.
 2. The error of one hour in the SPC list of 1993 to 1995 is found and corrected.
@@ -27,6 +33,6 @@ To be confirmed when the search is complete:
 
 ## To do before publication
 
-- [ ] Search DataCite for "tornado" in all repositories, DesignSafe (10.17603) and Zenodo (10.5281) above all
-- [ ] Compare with the files of the Tornado Archive: same tornadoes, same joins?
+- [x] Search DataCite in all repositories
+- [ ] Open tornadoarchive.com, take its file for the United States, and compare: same tornadoes, same joins?
 - [ ] Ask the authors of the Tornado Archive whether they know of the hour in 1993 to 1995

@@ -163,6 +163,8 @@ export const REFS = {
   weinkle: { text: "Weinkle, J., C. Landsea, D. Collins, R. Musulin, R. P. Crompton, P. J. Klotzbach and R. Pielke, 2018: Normalized hurricane damage in the continental United States 1900\u20132017. Nature Sustainability, 1, 808\u2013813.", url: doi("10.1038/s41893-018-0165-2") },
   simmons2013: { text: "Simmons, K. M., D. Sutter and R. Pielke, 2013: Normalized tornado damage in the United States: 1950\u20132011. Environmental Hazards, 12, 132\u2013147.", url: doi("10.1080/17477891.2012.738642") },
   overture: { text: "Overture Maps Foundation: Overture Maps, theme buildings. Made from OpenStreetMap and other sources, Open Database License.", short: "Overture", url: "https://overturemaps.org/" },
+  tiger: { text: "U.S. Census Bureau: TIGERweb, census blocks with population and housing units, 2020 and 2010 census.", short: "Census Bureau", url: "https://tigerweb.geo.census.gov/" },
+  elnahla: { text: "Elnahla, M., Y. Guo and T. Wu, 2026: A storm-classified wind-event dataset with one-minute-interval observations from the United States ASOS network. DesignSafe-CI.", url: doi("10.17603/ds2-rmt3-h138") },
   typology: { text: "Zscheischler, J., and others, 2020: A typology of compound weather and climate events. Nature Reviews Earth & Environment, 1, 333–347.", url: doi("10.1038/s43017-020-0060-z") },
   compound18: { text: "Zscheischler, J., and others, 2018: Future climate risk from compound events. Nature Climate Change, 8, 469–477.", url: doi("10.1038/s41558-018-0156-3") },
   compound20: { text: "AghaKouchak, A., and others, 2020: Climate extremes and compound hazards in a warming world. Annual Review of Earth and Planetary Sciences, 48, 519–548.", url: doi("10.1146/annurev-earth-071719-055228") },

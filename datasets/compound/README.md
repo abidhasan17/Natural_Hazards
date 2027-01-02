@@ -30,6 +30,10 @@ A case is a county and a day with hazard A. *Seen* is the number of cases with h
 - Two reports can describe one thing, such as a tornado whose wind damage was reported too.
 - What nobody reported is not here.
 
+## Related
+
+Searched on 2 January 2027 at Crossref and DataCite. Nielsen and Schumacher 2021, [doi:10.17603/ds2-1vwk-rp47](https://doi.org/10.17603/ds2-1vwk-rp47), have all tornado and flash flood *warnings* that overlapped; here it is reports, of twelve hazards. Liao and Walls 2024, [doi:10.7910/DVN/CIZ377](https://doi.org/10.7910/DVN/CIZ377), have losses by kind of hazard, county and *month*; here it is days. The county table of the Spatial Hazard Events and Losses Database (SHELDUS) was not looked at, because it is not open.
+
 ## Sources and license
 
 NOAA National Centers for Environmental Information, Storm Events Database. NOAA National Weather Service, forecast zones. U.S. Census Bureau, counties (package us-atlas). All in the public domain. The license of what was added here is not decided yet; proposed is CC BY 4.0.
