@@ -297,11 +297,11 @@ id,begin_local,state,name,lat,lon,acres,cause,deaths,damage_usd,cost_of_fighting
 1917-red-cap,1917,California,Red Cap fire,41.215,-123.559,1810,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1917-red-cap
 1917-section-28,1917,California,Section 28 fire,38.947,-120.847,1698,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1917-section-28
 1917-thatcher,1917,California,Thatcher fire,34.484,-119.292,29638,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1917-thatcher
-1917-uknown,1917,California,Uknown fire,38.065,-122.616,5067,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1917-uknown
-1917-uknown-2,1917,California,Uknown fire,38.168,-122.696,2927,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1917-uknown-2
-1917-uknown-3,1917,California,Uknown fire,37.97,-122.775,2920,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1917-uknown-3
-1917-uknown-4,1917,California,Uknown fire,37.999,-122.506,1184,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1917-uknown-4
-1917-uknown-5,1917,California,Uknown fire,38.121,-122.891,1061,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1917-uknown-5
+1917-uknown,1917,California,,38.065,-122.616,5067,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1917-uknown
+1917-uknown-2,1917,California,,38.168,-122.696,2927,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1917-uknown-2
+1917-uknown-3,1917,California,,37.97,-122.775,2920,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1917-uknown-3
+1917-uknown-4,1917,California,,37.999,-122.506,1184,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1917-uknown-4
+1917-uknown-5,1917,California,,38.121,-122.891,1061,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1917-uknown-5
 1917-unknown,1917,California,,34.511,-118.849,44009,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1917-unknown
 1917-unknown-10,1917,California,,35.804,-121.131,9354,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1917-unknown-10
 1917-unknown-11,1917,California,,40.024,-121.809,9204,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1917-unknown-11
@@ -600,7 +600,7 @@ id,begin_local,state,name,lat,lon,acres,cause,deaths,damage_usd,cost_of_fighting
 1923-bartlett-mtn,1923,California,Bartlett Mtn fire,39.143,-122.798,9915,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1923-bartlett-mtn
 1923-ridge,1923,California,Ridge fire,34.556,-118.647,2051,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1923-ridge
 1923-streeter-ridge,1923,California,Streeter Ridge fire,39.266,-123.007,14996,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1923-streeter-ridge
-1923-uknown,1923,California,Uknown fire,38.006,-122.639,31769,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1923-uknown
+1923-uknown,1923,California,,38.006,-122.639,31769,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1923-uknown
 1923-unknown,1923,California,,34.562,-119.733,61896,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1923-unknown
 1923-unknown-10,1923,California,,34.684,-118.988,2156,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1923-unknown-10
 1923-unknown-11,1923,California,,33.653,-117.487,2150,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1923-unknown-11
@@ -1254,7 +1254,7 @@ id,begin_local,state,name,lat,lon,acres,cause,deaths,damage_usd,cost_of_fighting
 1937-blackwater,1937,Wyoming,Blackwater fire,44.406,-109.744,1305,,15,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1937-blackwater
 1937-bouquet-no-67,1937,California,Bouquet No. 67 fire,34.573,-118.373,2031,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1937-bouquet-no-67
 1937-high-valley,1937,California,High Valley fire,39.09,-122.717,2796,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1937-high-valley
-1937-uknown,1937,California,Uknown fire,38.056,-122.516,1098,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1937-uknown
+1937-uknown,1937,California,,38.056,-122.516,1098,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1937-uknown
 1937-unknown,1937,California,,33.491,-117.507,4916,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1937-unknown
 1937-unknown-2,1937,California,,36.892,-119.099,1787,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1937-unknown-2
 1937-unknown-3,1937,California,,39.754,-120.48,1065,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1937-unknown-3
@@ -3565,7 +3565,7 @@ id,begin_local,state,name,lat,lon,acres,cause,deaths,damage_usd,cost_of_fighting
 1972-unknown-3,1972,New Mexico,,36.202,-104.046,2315,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1972-unknown-3
 1972-unknown-4,1972,California,,40.001,-120.886,1676,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1972-unknown-4
 1972-unknown-5,1972,California,,37.772,-118.966,1458,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1972-unknown-5
-1972-unknown001,1972,Alaska,Unknown001 fire,68.043,-160.811,2282,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1972-unknown001
+1972-unknown001,1972,Alaska,,68.043,-160.811,2282,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1972-unknown001
 1972-unnamed,1972,Idaho,,43.225,-112.696,4970,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1972-unnamed
 1972-unnamed-2,1972,Colorado,,37.191,-108.44,2349,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1972-unnamed-2
 1972-unnamed-3,1972,Idaho,,43.122,-112.664,1436,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1972-unnamed-3
@@ -3735,7 +3735,7 @@ id,begin_local,state,name,lat,lon,acres,cause,deaths,damage_usd,cost_of_fighting
 1974-unknown-2,1974,California,,36.418,-121.658,2652,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1974-unknown-2
 1974-unknown-3,1974,New Mexico,,35.5,-105.444,1526,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1974-unknown-3
 1974-unknown-4,1974,California,,36.064,-121.352,1335,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1974-unknown-4
-1974-unknown001,1974,Alaska,Unknown001 fire,68.082,-157.875,8364,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1974-unknown001
+1974-unknown001,1974,Alaska,,68.082,-157.875,8364,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1974-unknown001
 1974-unnamed,1974,Washington,,46.385,-122.027,3589,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1974-unnamed
 1974-unnamed-2,1974,Idaho,,44.299,-112.114,1234,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1974-unnamed-2
 1974-unnamed-3,1974,Idaho,,44.273,-111.871,1211,,,,,https://abidhasan17.github.io/Natural_Hazards/#fire-1974-unnamed-3

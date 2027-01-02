@@ -10,8 +10,10 @@ export const asCsv = ([head, rows], about = []) => [...about.map(t => "# " + t),
  * The drawing follows the width of its box. On paper the title stands above it and the words of `sub`, `key` and `source` below.
  */
 export function exhibit({ cls = "", level = "h3" } = {}) {
+  let theme = "screen";
   const title = el(level), sub = el("p", { class: "sub" }), stage = el("div", { class: "easel" }), key = el("p", { class: "note" }), said = el("div", { class: "said" }), sum = el("summary", {}, "Numbers and files"), more = el("details", { class: "files" }, sum), node = el("figure", { class: `plot ${cls}`.trim() }, title, sub, stage, key, said, more); let now = null, wide = 0;
-  const paint = () => { const w = Math.round(stage.clientWidth); if (!w || !now?.draw) return; stage.replaceChildren(now.draw(w, Math.round(now.high(w)), "screen", {}).node(now.title, (e, lines) => e ? tip(e, strong(lines[0]), ...lines.slice(1)) : tip(null))); };
+  const paint = () => { const w = Math.round(stage.clientWidth); if (!w || !now?.draw) return; stage.replaceChildren(now.draw(w, Math.round(now.high(w)), theme, {}).node(now.title, (e, lines) => e ? tip(e, strong(lines[0]), ...lines.slice(1)) : tip(null))); };
+  for (const [e, t] of [["beforeprint", "paper"], ["afterprint", "screen"]]) on(window, e, () => { theme = t; paint(); });             // on paper: dark lines on white
   new ResizeObserver(() => { const w = stage.clientWidth; if (Math.abs(w - wide) > 1) { wide = w; paint(); } }).observe(stage);
   const paper = () => { const w = 539, about = [now.sub, now.key, now.source].filter(Boolean), h = Math.round(now.high(w * 1.5) / 1.5), foot = about.reduce((n, t) => n + Math.ceil(t.length * 4 / w), 0) * 9 + 30; return now.draw(w, h + foot, "paper", { title: now.title, caption: about }); };
   const give = (t, make) => { const b = el("button", { class: "quiet", type: "button", onclick: async () => { b.disabled = true; try { const { save } = await import("./export.js"); await make(save); } catch (e) { console.error(e); b.textContent = "Did not work"; setTimeout(() => b.textContent = t, 2500); } b.disabled = false; } }, t); return b; };

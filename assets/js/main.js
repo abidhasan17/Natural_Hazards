@@ -18,6 +18,7 @@ const ROUTES = [
   [/^canada-tornadoes-(\d{8})$/, "tornado-day", "ca"],
   [/^canada-tornado-(\d+(?:n\d+)?)$/, "tornado", "ca"],
   [/^((?:storm-winds|floods|world-floods|winter-storms|wildfires|earthquakes|tsunamis|eruptions)(?:-\d{4})?|(?:wind|flood|world-flood|snow|fire|quake|tsunami|eruption)-[0-9a-z_-]+)$/, "record"],
+  [/^address(?:-(.+))?$/, "address"],
   [/^site$/, "site"],
   [/^site-tornadoes$/, "site-tornadoes"],
   [/^forecast(?:-([a-z0-9-]+))?$/, "forecast"],

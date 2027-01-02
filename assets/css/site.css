@@ -680,7 +680,25 @@ h3.apart { margin-top: 44px; }
 /* A phone held sideways: only the word and the way in. */
 @media (max-height: 540px) { .index, .say p { display: none; } .say { padding-bottom: 14px; } .lead { padding-top: 120px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-@media print { .mast nav, .units, .zoom, .player, .actions, .foot, #land, #dusk, #back, #plain, .bench2 .side, .tabs, .tools, .take { display: none; } :root { --plate: #0b1b18; } }
+.whereabouts { align-items: end; gap: 16px 26px; margin-top: 20px; }
+.sumup td { vertical-align: top; }
+.sumup td:nth-child(3) { min-width: 170px; }
+.sumup td:first-child { white-space: nowrap; font-weight: 700; }
+.sumup td small { display: block; color: var(--muted); font-size: 0.84rem; }
+.sumup .quiet2 { color: var(--muted); }
+.tick .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin: 0 7px 0 0; }
+.haz .plots { margin-top: 18px; }
+.haz .prose { margin-top: 12px; }
+.haz .note { margin-top: 10px; }
+@media (max-width: 700px) { .sumup thead { display: none; } .sumup tr { display: grid; grid-template-columns: 1fr; padding: 10px 0; border-bottom: 1px solid var(--hair); } .sumup td, .sumup td:nth-child(3) { min-width: 0; border: 0; padding: 2px 0; text-align: left; } .sumup td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); } .sumup td small { display: inline; } }
+
+/* Paper: dark text on white, charts in the colors of paper (lab/exhibit.js draws them again), no controls. */
+@media print {
+  .mast nav, .mast a[href="#plain"], .units, .zoom, .player, .actions, .foot, #land, #dusk, #back, #plain, .bench2 .side, .tabs, .tools, .take, #menu, .whereabouts, .layers, .files, .note.more, .lead .note { display: none !important; }
+  :root { color-scheme: light; --ink: #16201b; --muted: #4c5a53; --hair: #c9d1cb; --aurora: #16201b; --lamp: #16201b; --plate: #fff; --water: #fff; --shoal: #fff; --land-edge: #6f8468; }
+  html, body { background: #fff !important; } .band, .lead { background: none !important; box-shadow: none; text-shadow: none; padding: 10px 0; border-color: var(--hair); } .lead h1 { font-size: 26pt; } h2 { font-size: 17pt; } .block dd { font-size: 17pt; } body { font-size: 9.5pt; }
+  a { color: inherit; text-decoration: none; } tr, figure, .block > div, .chart { break-inside: avoid; } .easel svg text { font-family: var(--sign) !important; font-size: 9.5px !important; } .pill, .chart, .swatches i, .keys i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .chart { background: #0b1b18; } h2, h3 { break-after: avoid; } .scroll { overflow: visible; max-height: none; }
+}
 
 .foot { display: grid; gap: 8px 48px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); margin-top: 60px; padding: 30px var(--gutter) 44px; font-size: 0.97rem; line-height: 1.5; background: rgb(6 17 14 / 0.86); }
 .front .foot { margin-top: 0; }

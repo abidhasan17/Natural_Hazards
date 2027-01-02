@@ -17,7 +17,7 @@ const HAZARDS = [
 ];
 
 /** Without the landscape: the same nine as a plain list. */
-const list = room => room.append(el("header", { class: "lead" }, el("h1", {}, "Hazard explorer"), el("p", { class: "prose" }, "Pick a hazard, then a year, then an event. Or ask the whole record a question in the ", el("a", { href: "#workbench" }, "research workbench"), ".")),
+const list = room => room.append(el("header", { class: "lead" }, el("h1", {}, "Hazard explorer"), el("p", { class: "prose" }, "Pick a hazard, then a year, then an event. For one place and all nine hazards take the ", el("a", { href: "#address" }, "report for an address"), ". Or ask the whole record a question in the ", el("a", { href: "#workbench" }, "research workbench"), ".")),
   el("section", { class: "band" }, el("ul", { class: "nine" }, HAZARDS.map(h => el("li", {}, el("h2", {}, el("a", { href: h.href }, h.name)), el("p", {}, h.extent))))));
 
 export default async function hazards(room) {

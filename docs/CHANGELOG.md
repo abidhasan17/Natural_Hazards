@@ -2,6 +2,19 @@
 
 Newest first. F and M numbers are the findings in [AUDIT.md](AUDIT.md). Datasets have their own version history.
 
+## 2 January 2027, stage 7: a report for any address
+
+**New**
+
+- Page `#address`: type a town, an address or a position, or click the map. All nine hazards for that place: what came near, how strong it was, how often, with a figure by year, the strongest events, and what the record cannot tell. Prints on white paper, saves all events as CSV, and its address in the browser brings the same report back.
+  - Hurricanes within 100 km, tornadoes, measured gusts and large fires within a distance you choose, earthquakes by the shaking calculated for the place, tsunamis by heights on record within 25 km, volcanoes within 200 km, floods and winter storms by days in the county, compared with all other counties.
+  - The chance of a tornado gust at a point, and the 50-year gust of the nearest airport.
+- `pipeline/near.py` makes three compact files for it: 48,882 measured gusts, 18,663 heights of tsunamis, and the days of twelve hazards in 3,216 counties.
+- The two tools "Check a site" now use the same calculation (`assets/js/lab/near.js`), with the same results as before. Tests compare it with Shapely and with the full datasets.
+- Every page prints dark on white now.
+
+**Corrected:** nine fires of 1917 to 1974 were called "Uknown" or "Unknown001", a slip in the source. They count as unnamed.
+
 ## 2 January 2027, stage 6: the second and the third dataset
 
 **New**

@@ -27,6 +27,12 @@ Things that should not be settled by code or by an assistant. Each says what was
 16. **Is a page with return levels of single airports right at all?** It says in several places that nothing on it is a design wind speed. Is that clear enough for a student who is in a hurry?
 17. **Compare with your own code.** The fits agree with SciPy, with a textbook case and with each other in three languages. A comparison with a program that you trust for wind would be worth more.
 
+## The report for an address
+
+30. **What is near?** Hurricanes count within 100 km, tsunamis within 25 km, volcanoes within 200 km, tornadoes and gusts within 25 miles unless the reader changes it. Would you choose other distances?
+31. **The strongest wind of a hurricane** is the one of the storm, not of the place. A wind at the place needs the wind radii, which exist since 2004 in full. Worth adding for these years?
+32. **Chance of a tornado at a point:** all damage paths within the circle since 1980, after Thom (1963). Is the circle of 25 miles too small for places with few tornadoes?
+
 ## The benchmark for tornado wind models
 
 25. **Inflow angle.** The website's model turns the wind 30° inward. Fallen trees fit better with 45° to 75°. Should the model change, or do the trees show something else, for example that they break before the strongest wind arrives?

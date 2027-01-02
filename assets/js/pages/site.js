@@ -4,7 +4,7 @@ import { allStorms, load, el, on, keepDrawn, ink, classInk, classOf, CLASS, CLAS
 import { ChartMap } from "../map.js";
 import { plot, columns, s as svg, text } from "../plots.js";
 import { scaleKey, giveFile } from "../parts.js";
-import { distanceKm, bearing } from "../vortex.js";
+import { unpack, cyclones } from "../lab/near.js";
 
 const START = { name: "Lake Charles, Louisiana", lat: 30.226, lon: -93.217 };
 
@@ -14,9 +14,7 @@ export const siteSwitch = now => el("nav", { class: "cells", "aria-label": "Haza
 export default async function site(room) {
   suggestUnit("kt");
   const [all, bytes] = await Promise.all([allStorms(), load("data/tracks.bin", "bytes")]);
-  // Layout: pipeline/tracks.py, pack_tracks. Storms are in the same order as storms.json.
-  const d = new DataView(bytes), n = d.getUint32(0, true), m = d.getUint32(4, true), first = new Uint32Array(bytes, 8, n + 1);
-  const base = 8 + 4 * (n + 1), lat = new Int16Array(bytes.slice(base, base + 2 * m)), lon = new Int16Array(bytes.slice(base + 2 * m, base + 4 * m)), hour = new Uint16Array(bytes.slice(base + 4 * m, base + 6 * m)), kt = new Uint8Array(bytes, base + 6 * m, m);
+  const tracks = unpack(bytes), { first, lat, lon, hour, kt } = tracks;
   const last = all.now, end = Date.parse(all.through);
   let here = { ...START }, radius = 100, since = 1980, hits = [];
 
@@ -53,27 +51,7 @@ export default async function site(room) {
 
   // --- search ----------------------------------------------------------------------------------------
   function search() {
-    const R = radius / 111.195, cosl = Math.max(0.2, Math.cos(here.lat * Math.PI / 180));
-    hits = [];
-    for (let i = 0; i < n; i++) {
-      const s = all[i]; if (s.season < since) continue;
-      let near = 1e9, w = null, h = 0, dir = 0;
-      for (let k = first[i]; k < first[i + 1] - 1; k++) {
-        const a = lat[k] / 100, b = lat[k + 1] / 100; if (Math.min(a, b) > here.lat + R || Math.max(a, b) < here.lat - R) continue;
-        const o = lon[k] / 100; let e = o - here.lon, step = lon[k + 1] / 100 - o; e -= 360 * Math.round(e / 360); step -= 360 * Math.round(step / 360);
-        // This leg on a flat earth around the site, in degrees: start (x, y), direction (dx, dy).
-        const x = e * cosl, y = a - here.lat, dx = step * cosl, dy = b - a, A = dx * dx + dy * dy, B = x * dx + y * dy, C = x * x + y * y - R * R;
-        const f = A ? Math.max(0, Math.min(1, -B / A)) : 0, reach = Math.hypot(x + f * dx, y + f * dy);
-        if (reach > R) continue;
-        // The part of the leg inside the circle, and the stronger wind at its two ends.
-        const root = A ? Math.sqrt(Math.max(0, B * B - A * C)) : 0, f0 = A ? Math.max(0, (-B - root) / A) : 0, f1 = A ? Math.min(1, (-B + root) / A) : 1;
-        const p = kt[k], q = kt[k + 1], v = p === 255 && q === 255 ? null : p === 255 ? q : q === 255 ? p : Math.max(p + f0 * (q - p), p + f1 * (q - p));
-        if (v != null && v > (w ?? -1)) w = v;
-        const km = distanceKm(here.lat, here.lon, a + f * dy, o + f * step);
-        if (km < near) { near = km; h = (hour[k] + f * (hour[k + 1] - hour[k])) / 10; dir = A ? bearing(a, o, b, o + step) : dir; }
-      }
-      if (near < 1e9 && (w == null || w >= 34)) hits.push({ i, s, near, w, dir, when: new Date(Date.parse(s.start) + h * 3600e3) });
-    }
+    hits = cyclones(tracks, here.lat, here.lon, radius, i => all[i].season >= since).filter(h => h.w == null || h.w >= 34).map(h => ({ ...h, s: all[h.i], when: new Date(Date.parse(all[h.i].start) + h.h * 3600e3) }));
     hits.sort((p, q) => (q.w ?? -1) - (p.w ?? -1) || p.near - q.near);
     paint();
   }

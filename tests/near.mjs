@@ -1,0 +1,7 @@
+// The page's side of tests/test_near.py: what came near a place.
+import fs from "node:fs"; import * as N from "../assets/js/lab/near.js";
+const q = JSON.parse(fs.readFileSync(0, "utf8")), read = p => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), "utf8")), bytes = a => a.buffer.slice(a.byteOffset, a.byteOffset + a.byteLength), T = N.unpack(bytes(fs.readFileSync(new URL("../data/tracks.bin", import.meta.url)))), made = N.unpack(bytes(Uint8Array.from(q.packed))), G = read("data/near/gusts.json"), C = read("data/near/counties.json"), U = read("data/near/runups.json"), a = N.unstep(G.a), o = N.unstep(G.o), codes = N.unstep(C.fips), W = C.hazards.length;
+console.log(JSON.stringify({
+  paths: q.paths.map(p => N.crossing(...p)), made: N.cyclones(made, ...q.center), real: q.real.map(([lat, lon, r]) => N.cyclones(T, lat, lon, r)), shaking: q.shaking.map(s => N.shaking(...s)), inside: q.spots.map(s => N.inside(q.rings, ...s)),
+  gusts: q.places.map(([lat, lon, r]) => { let n = 0, top = 0; for (let i = 0; i < a.length; i++) if (N.distanceKm(lat, lon, a[i] / 100, o[i] / 100) <= r) { n++; top = Math.max(top, G.v[i]); } return [n, top]; }), counties: q.fips.map(f => { const k = codes.indexOf(f); return [C.days.slice(k * W, (k + 1) * W), C.years.slice(k * W, (k + 1) * W)]; }),
+  runups: [U.i.length, N.unstep(U.i).at(-1), Math.max(...U.p), U.names.length, U.gauge.length, U.m.length], hits: N.hits(q.hits.paths, q.hits.share, q.hits.radius, q.hits.years) }));

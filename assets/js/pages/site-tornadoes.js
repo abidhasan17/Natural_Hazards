@@ -8,6 +8,7 @@ import { plot, columns, s as svg, text } from "../plots.js";
 import { efKey, cells, figure, giveFile } from "../parts.js";
 import { vortex, reach, MPH, YARD, TYPICAL } from "../twister.js";
 import { REFS } from "../refs.js";
+import { crossing } from "../lab/near.js";
 import { siteSwitch } from "./site.js";
 
 const KM = 111.195, START = { lat: 35.339, lon: -97.487 };
@@ -46,13 +47,10 @@ export default async function siteTornadoes(room) {
 
   // --- search ------------------------------------------------------------------------------------------------
   function search() {
-    const c = Math.cos(here.lat * Math.PI / 180) * KM; hits = [];
+    hits = [];
     for (const T of LANDS) for (let i = T.from.get(since) ?? 0; i < T.n; i++) {
-      if (T.r[i] < least || Math.abs(T.a[i] - here.lat) * KM > radius + 400) continue;
-      const x = (T.o[i] - here.lon) * c, y = (T.a[i] - here.lat) * KM, dx = (T.p[i] - T.o[i]) * c, dy = (T.b[i] - T.a[i]) * KM, A = dx * dx + dy * dy, B = x * dx + y * dy, f = A ? Math.max(0, Math.min(1, -B / A)) : 0, near = Math.hypot(x + f * dx, y + f * dy); if (near > radius) continue;
-      // km of the path inside the circle; the recorded length is a little more than the straight line
-      const root = A ? Math.sqrt(Math.max(0, B * B - A * (x * x + y * y - radius * radius))) : 0, f0 = A ? Math.max(0, (-B - root) / A) : 0, f1 = A ? Math.min(1, (-B + root) / A) : 1;
-      hits.push({ T, i, near, inside: Math.max(0, f1 - f0) * T.l[i] * 1.609344, dir: A > 0.05 ? (Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360 : null });
+      if (T.r[i] < least || Math.abs(T.a[i] - here.lat) * KM > radius + 400) continue; const c = crossing(here.lat, here.lon, radius, T.a[i], T.o[i], T.b[i], T.p[i]);
+      if (c) hits.push({ T, i, near: c.near, inside: c.share * T.l[i] * 1.609344, dir: c.heading });               // the recorded length is a little more than the straight line
     }
     hits.sort((p, q) => q.T.r[q.i] - p.T.r[p.i] || p.near - q.near); shown = 60; paint();
   }

@@ -94,7 +94,7 @@ def bare(name):
 
 
 def nameless(p):
-    return not p or not re.search(r"[A-Z]{3}|\d", p) or bool(re.match(r"^(UNNAMED|UNKNOWN|NO NAME|NONE|N A|NOT NAMED|UNK|NULL|NEW)\b|^[\d ]+$", p))
+    return not p or not re.search(r"[A-Z]{3}|\d", p) or bool(re.match(r"^(UNNAMED|UNKNOWN\d*|UKNOWN|NO NAME|NONE|N A|NOT NAMED|UNK|NULL|NEW)\b|^[\d ]+$", p))
 
 
 def nice(name):
