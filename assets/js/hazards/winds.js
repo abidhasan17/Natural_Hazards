@@ -1,6 +1,9 @@
 // Thunderstorm winds: one entry for every day with reports, from the Storm Prediction Center.
 
 import { load, loadIf, el, fit, on, ink, count, money, windMph, unitName, metric, tip, strong, latlon, day, keepDrawn, calm, scrolling, pageSignal } from "../state.js";
+import { airSection } from "../airsection.js";
+import { distance } from "../lab/query.js";
+import { REFS } from "../refs.js";
 import { COUNTRY, dateAt, minuteAt } from "../record.js";
 import { ChartMap } from "../map.js";
 import { localLayers } from "../local.js";
@@ -62,10 +65,12 @@ export default {
     const go = () => { if (clock === Infinity) clock = t0; play.textContent = "Pause"; let last = performance.now(); const tick = n => { clock += (t1 - t0) / 16000 * Math.min(60, n - last); last = n; if (clock >= t1) { clock = Infinity; stop(); } slide.value = clock === Infinity ? 1000 : 1000 * (clock - t0) / (t1 - t0); show(); if (playing) playing = requestAnimationFrame(tick); }; playing = requestAnimationFrame(tick); };
     slide.addEventListener("input", () => { stop(); clock = +slide.value >= 1000 ? Infinity : t0 + (t1 - t0) * slide.value / 1000; show(); }); on(window, "hashchange", stop); show();
     const strong_ = all.filter(q => q.how === 2 && q.mph >= 65).sort((a, b) => b.mph - a.mph), radar = best && R.y[i] >= 1991 && radarSection({ passage: new Passage({ path: [[best.a, best.o], [best.a, best.o]], pieces: [], start: 0, minutes: 24, rating: 0, mph: 60, miles: 0, yards: 100 }), start: minuteOf(dateAt(best.t - 12)), sites: radars.sites, title, what: "gust" });
+    /** What airports and balloons around the strongest measured gust saw, when somebody asks. */
+    const around_ = () => { if (!best) return null; const at = +dateAt(best.t), w = `${Math.round(best.mph)} mph`; return airSection({ kind: "gust", title: `Thunderstorm wind, ${title}`, slug: `wind-${R.id[i]}`, begin: at, end: at, line: [[best.a, best.o]], nearest: (a, o) => ({ km: distance(a, o, best.a, best.o), at, lat: best.a, lon: best.o }), record: { reports: all.length }, facts: [["Strongest measured gust", w], ["Time", new Date(at).toISOString().slice(0, 16) + "Z"], ["Place", `${best.a}, ${best.o}`], ["Reports on this day", R.count[i]], ["Deaths", R.dead[i]], ["Injuries", R.hurt[i]]], sources: ["spcWind", "stormEvents"].map(k => `${REFS[k].text} ${REFS[k].url}`) }); };
     return {
       when: `${day(R.date(i))}, from 12:00 UTC to 12:00 UTC the next day.`, figures: () => [figure("Reports", count(R.count[i]), `${count(R.strong[i])} of ${windMph(75)} or more`), best && figure("Strongest measured", windMph(best.mph), `${hhmm(best.t)} UTC, ${latlon(best.a, best.o)}`), figure("States", count([R.s[i], ...(R.also.get(i) ?? [])].length), R.places[R.s[i]] + " had the most"), figure("Deaths", count(R.dead[i]), R.hurt[i] ? `${count(R.hurt[i])} injured` : null), R.usd[i] > 0 && figure("Damage", money(R.usd[i]), "NOAA estimate, dollars of the year")],
       first: el("div", { style: { "margin-top": "24px" } }, host, el("div", { class: "player" }, play, el("label", { class: "slide" }, slide), out), el("p", { class: "note", style: { "margin-top": "8px" } }, `Every report, by gust. Rings: measured gusts of ${windMph(75)} or more.`)),
-      sections: [page.say?.length && section("What the strongest gusts did", "Reports that belong to the strongest measured gusts.", el("div", {}, page.say.map(([mph, st, a, o, t]) => el("p", { class: "prose", style: { "margin-top": "10px" } }, el("b", {}, `${windMph(mph)}, ${st}. `), t)))), radar,
+      sections: [page.say?.length && section("What the strongest gusts did", "Reports that belong to the strongest measured gusts.", el("div", {}, page.say.map(([mph, st, a, o, t]) => el("p", { class: "prose", style: { "margin-top": "10px" } }, el("b", {}, `${windMph(mph)}, ${st}. `), t)))), radar, around_(),
         strong_.length && section("Measured gusts", null, table([["Gust", 1], ["Time, UTC", 1], ["Place"]], strong_.map(q => [el("b", {}, windMph(q.mph)), hhmm(q.t), latlon(q.a, q.o)]), 15)), page.text?.length && section("The storms of the day", null, stories(page.text))].filter(Boolean),
       losses: () => R.usd[i] ? [["Property damage", money(R.usd[i]), R.places[R.s[i]] + (R.also.get(i) ? " and others" : ""), "Estimate made soon after the event, dollars of the year. Usually below the final cost", "https://www.ncei.noaa.gov/stormevents/", "NOAA Storm Events"]] : [], refs: radar ? ["nexrad", "pyart"] : [],
       save: () => [`wind-${R.id[i]}.csv`, ["time_utc,lat,lon,gust_mph,kind", ...[...all].sort((a, b) => a.t - b.t).map(q => [dateAt(q.t).toISOString().slice(0, 16) + "Z", q.a, q.o, q.mph || "", ["unknown", "estimated", "measured"][q.how]].join())].join("\n")], saveName: "Save the reports as CSV",

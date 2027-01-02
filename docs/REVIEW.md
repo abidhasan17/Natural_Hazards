@@ -27,6 +27,11 @@ Things that should not be settled by code or by an assistant. Each says what was
 16. **Is a page with return levels of single airports right at all?** It says in several places that nothing on it is a design wind speed. Is that clear enough for a student who is in a hurry?
 17. **Compare with your own code.** The fits agree with SciPy, with a textbook case and with each other in three languages. A comparison with a program that you trust for wind would be worth more.
 
+## The air around an event
+
+18. **Which balloon counts?** The page offers the nearest ones in space and time and always says how far and how old they are. For a climatology of tornado environments fixed limits would be needed (Potvin and others 2010). Which would you take?
+19. **Name the cold air?** A fall of 4 °C within 20 minutes with a gust is called "a gust front or a downdraft". Rear-flank downdraft and outflow cannot be told apart from one station. Is the wording careful enough?
+
 ## Tornado winds and widths
 
 10. **Width of old tornadoes.** Mean until 1994, greatest since. Agee and Childs (2014) adjust for it. We do not: the value is marked instead (W2). Is that the right choice for your work?

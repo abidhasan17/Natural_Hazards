@@ -2,6 +2,17 @@
 
 Newest first. F and M numbers are the findings in [AUDIT.md](AUDIT.md). Datasets have their own version history.
 
+## 2 January 2027, stage 4: the air around an event
+
+**New**
+
+- On every tornado page and every day page of thunderstorm wind: "The air around it". On a click the page asks the archive of Iowa State University (Iowa Environmental Mesonet) for the airports within 130 km and the last weather balloons. Wind, direction, temperature and pressure on one clock with the event, minute by minute where such data exist; where cold air of the storm arrived; temperature and wind with height, buoyancy, inhibition, cloud base, shear and helicity. The page says each time that a wind measured near a tornado is not its vortex.
+- Research package of an event as one ZIP file: record, track, all reports, balloon, sources with the addresses that were asked, and programs in Python and MATLAB that draw it.
+- `data/airports.json` (3,537 places) and `data/balloons.json` (176 places whose soundings are in the archive), made by `pipeline/observers.py`.
+- Tests compare the values from the balloon with MetPy for 16 soundings of 1966 to 2021: cloud base, shear and helicity equal, buoyancy within 1% in the middle case.
+
+**Not done:** HRRR and ERA5 fields, hurricanes. See ROADMAP.
+
 ## 2 January 2027, stage 3: wind engineering
 
 **New**

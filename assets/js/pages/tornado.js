@@ -13,6 +13,7 @@ import { radarSection } from "../radar/view.js";
 import { groundPictures } from "../ground.js";
 import { surveySection, drawPoints, pointAt, pointTip, modelGusts } from "../survey.js";
 import { REFS, cite } from "../refs.js";
+import { airSection } from "../airsection.js";
 import * as canada from "../canada.js";
 import { damageText, MONTHS } from "./tornado-year.js";
 
@@ -151,9 +152,16 @@ export default async function tornado(room, id, land = "us") {
       spotFacts, el("div", { class: "bench", style: { "margin-top": "18px" } }, spotChart, el("div", { class: "panels" }, el("div", { class: "panel" }, el("h3", {}, "Change the tornado"), el("div", { style: { margin: "4px 0 8px" } }, profile), S.map(s => s.row), el("div", { class: "actions" }, reset, el("button", { class: "burgee plain", type: "button", onclick: e => giveFile(`${slug(T, i)}-spot.csv`, spotCsv(), e.target) }, "Save as CSV"),
         el("button", { class: "burgee", type: "button", onclick: () => { const o = site.o; state.pass = { title, gust: (o.s + o.move) / MPH, move: o.move / MPH, r: o.r, off: o.shift - site.left, shape: rules.shape, inflow: rules.inflow, decay: rules.decay }; location.hash = "tornado-house"; } }, "Put a house here")))))),
     surveySection({ T, i, pass, file, rec, known: drawn, title, rules: () => rules, place, slug: slug(T, i), ready: some => { points = some; layerRow.append(tick("points", `Damage points (${count(some.length)})`)); map.draw(); } }) ?? "",
-    radar ?? "", groundPictures({ T, i, pass, images: images[id], title, more: ca ? canada.aerialFigures(rec.img, pass, title) : [] }) ?? "",
+    radar ?? "", air(), groundPictures({ T, i, pass, images: images[id], title, more: ca ? canada.aerialFigures(rec.img, pass, title) : [] }) ?? "",
     ...(ca ? [canada.report(T, i, rec), canada.lossBand(T, i, rec, losses, states), canada.sources(T, i, rec, losses, radar)] : [report(T, i, rec, file, pieces, names), lossBand(T, i, rec, losses, id, year, states), sources(T, i, rec, id, year, rules, images[id], losses)]));
 
+  /** What airports and balloons around it measured, when somebody asks. */
+  function air() {
+    const begin = +dateOf(T.t[i]), at = s => begin + (pass.km > 0.05 ? s / pass.km : 0) * (T.dur[i] || 0) * 6e4, known = T.dur[i] > 0, old = T.y[i] < 2010, from = ca ? [old ? "eccc" : "ntp"] : ["spcList", "stormEvents", ...(rec.line ? ["dat"] : [])];
+    return airSection({ kind: "tornado", title: `${title} tornado, ${new Date(begin).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })} (UTC)`, slug: slug(T, i), begin, end: begin + (T.dur[i] || 0) * 6e4, line: rec.path, record: rec, nearest: (a, o) => { const n = pass.nearest(a, o), p = pass.spot(n.s); return { km: n.d, at: at(n.s), lat: p.lat, lon: p.lon }; },
+      facts: [["Rating", rated(T, i)], ["Strongest wind, estimated from damage", T.mph[i] ? ca ? `${Math.round(T.mph[i] * 1.609344)} km/h` : `${Math.round(T.mph[i])} mph` : "not on record"], ["Begin", `${new Date(begin).toISOString().slice(0, 16)}Z`], ["On the ground", known ? `${T.dur[i]} min` : "end not on record"], ["Path length", T.l[i] ? ca ? `${+(T.l[i] * 1.609344).toFixed(2)} km` : `${+T.l[i].toFixed(2)} mi` : "not on record"], ["Path width", T.w[i] ? ca ? `${Math.round(T.w[i] * 0.9144)} m` : `${Math.round(T.w[i])} yd` : "not on record"], ["Deaths", T.dead[i]], ["Injuries", T.hurt[i] ?? 0]],
+      sources: [...from.filter(k => REFS[k]).map(k => `${REFS[k].text} ${REFS[k].url}`), ...(ca ? [old ? "Used under the Open Government Licence - Canada." : "License of the record of this tornado: CC BY-NC 4.0, so not for commercial use."] : [])] });
+  }
   makeStrips(); const p0 = pass.spot(middle(pass)); place(p0.lat, p0.lon); S.forEach(s => s.set());
   keepDrawn(trace, drawTrace); keepDrawn(spotChart, () => { if (site) measure(); refresh(); S.forEach(s => s.set()); });
 

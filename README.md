@@ -41,6 +41,7 @@ What is planned, what was found wrong, and what needs the judgment of a research
 - **Every American tornado since 1950.** More than 74,000, by year, state and rating, and the season moving across the country month by month.
 - **Canada.** 2,788 tornadoes on the same kinds of pages, with surveyed tracks, winds and texts since 2017. A chart shows what the search for fallen trees in satellite pictures added.
 - **Day page.** An outbreak played on a map, across the border too, with what the weather offices or survey teams wrote.
+- **The air around it.** Airports nearby minute by minute and the last weather balloon, fetched live, with buoyancy, shear and helicity, and everything about the event in one file for research.
 - **Tornado page.** The track (for most recent tornadoes the line the surveyors drew), a model wind field that travels with it, and the gust, direction and pressure at any spot, with three vortex models you can adjust. Survey text, victims by place, losses.
 - **Damage points.** Every building and tree the National Weather Service or the Northern Tornadoes Project surveyed, with its degree of damage, wind and photo, beside the gust the model has at the same place. Saved as CSV.
 - **Radar.** For tornadoes since 1991 the page reads the original NEXRAD files from NOAA's archive in your browser: velocity, reflectivity and debris, scan by scan, with the rotation measured at the tornado.

@@ -494,6 +494,14 @@ h3.apart { margin-top: 44px; }
 .band .tools + .plots, .band .plots + .scroll, .band .plots + .tools { margin-top: 24px; }
 @media (max-width: 1000px) { .plots > .plot.half { grid-column: auto; } }
 
+/* --- the air around an event --------------------------------------------------------------------------- */
+#air .scroll, #air .tools { margin: 18px 0 14px; }
+#air .block { margin: 10px 0 30px; }
+#air .refs { margin-top: 22px; }
+.near td, .near th { vertical-align: middle; }
+.near .quiet { padding: 4px 0; text-align: left; }
+.near tr.on td { background: rgb(232 242 223 / 0.07); }
+
 /* --- dataset library and methodology --------------------------------------------------------------- */
 .deposit { border-top: 1px solid rgb(232 242 223 / 0.25); margin-top: 26px; padding-top: 20px; }
 .deposit h3 { font: 850 1.6rem/1.1 var(--loud); margin-bottom: 8px; }
